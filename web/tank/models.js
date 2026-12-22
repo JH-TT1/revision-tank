@@ -10,7 +10,7 @@ function build(d){
  if(d.up){const x0=Math.ceil(d.up[0][0]),x1=Math.floor(d.up[d.up.length-1][0]);
   for(let x=x0;x<=x1;x++){const u=at(d.up,x),l=at(d.lo,x),yc=(u+l)/2,h=(u-l)/2+.45,wx=d.w*at(d.wp||[[x0,.3],[x0+(x1-x0)*.35,.8],[x0+(x1-x0)*.65,1],[x1,.45]],x);
    for(let y=Math.round(l);y<=Math.round(u);y++){const q=1-((y-yc)/h)**2;if(q<=0)continue;const hw=Math.round(wx*Math.pow(q,d.sq||.5));
-    for(let z=-hw;z<=hw;z++)set(x,y,z,d.col(x,y,z,(y-yc)/h,(x-x0)/(x1-x0)))}}}
+    for(let z=-hw;z<=hw;z++){const c=d.col(x,y,z,(y-yc)/h,(x-x0)/(x1-x0));if(c)set(x,y,z,c)} /* no colour: leave a gap, for see-through bodies */}}}
  for(const f of d.fins||[]){const[a,b,c,e]=box(f.p),C=typeof f.c==='function'?f.c:()=>f.c;
   for(let x=a;x<=b;x++)for(let y=c;y<=e;y++){if(!inside(f.p,x+.01,y+.01))continue;
    if(f.flat!==undefined){for(const s of[1,-1])if(!get(x,f.flat,s*y))set(x,Math.round(f.flat+(f.rise||0)*(y-c)),s*y,C(x,y),(f.flap||0)*(y-c))}
@@ -165,6 +165,20 @@ S.loach={name:'Clown loach',latin:'Chromobotia macracanthus',does:'Noses over th
  fins:[{p:[[5,1.8],[1,5.4],[-1,5.4],[1.4,0],[-1,-5.4],[1,-5.4],[5,-1.6]],c:(x,y)=>x<1?'#ff5a34':'#f0401f'},{p:[[15,3.8],[11,8.2],[9,7.6],[9.6,3]],c:(x,y)=>y>6?'#ff7a4a':'#1a1613'},{p:[[20,-2.6],[16,-4.8],[15,-2.6]],c:'#f0401f'},{p:[[11,-2.4],[8,-4.8],[7,-2.2]],c:'#f0401f'},{p:[[20,2],[16,5],[15,3.6],[17,2]],flat:-2,c:'#f0401f'}],
  extra:(set)=>{for(const s of[1,-1]){set(24,-3,s,'#f0b070');set(25,-3,s,'#f0b070');set(25,-3,s*2,'#f0b070')}},
  eye:{x:21,y:2,r:.6,ring:'#1a1613',pupil:'#e8d8a0'}};
+S.stick={name:'Twig catfish',latin:'Farlowella vittata',does:'Holds on to wood and glass, pretending to be a stick',up:[[2,.4],[14,.9],[24,1.8],[31,1.7],[36,1],[44,.6]],lo:[[2,-.4],[14,-.6],[24,-1],[36,-1],[44,-.6]],w:2.6,wp:[[2,.16],[14,.3],[24,.95],[31,.9],[36,.4],[44,.22]],sq:.4,
+ col:(x,y,z,v)=>y<=-1?'#c8b48a':Math.abs(z)===(x>20&&x<34?2:1)?'#3d2d1e':hash(x,y,z)>.8?'#a48a5e':v>.4?'#8a7048':'#745c3a',
+ fins:[{p:[[24,1.4],[22.6,6.4],[19.4,5.6],[20,1]],c:(x,y)=>(x+y)%3?'#8a7048':'#5a452c'},{p:[[4,.4],[-1,3.6],[-4,5],[-1,0],[-4,-3.6],[-1,-2.4],[4,-.4]],c:(x)=>(x&1)?'#8a7048':'#5a452c'},{p:[[30,2],[25.6,7],[23.8,6],[26.6,2]],flat:0,c:(x,y)=>(x+y)%3?'#8a7048':'#5a452c'},{p:[[22,1.4],[19.6,4],[18.6,3],[19.6,1.2]],flat:0,c:'#745c3a'}],
+ eye:{x:32,top:2,r:.5,ring:'#e2c98a'}};
+S.halfbeak={name:'Wrestling halfbeak',latin:'Dermogenys pusilla',does:'Hangs at the very top, beak just under the surface',up:[[3,.8],[8,1.6],[18,2],[25,1.6],[28.6,.6]],lo:[[3,-.8],[8,-1.5],[18,-1.8],[25,-1.3],[28.6,-.6]],w:1.5,
+ col:(x,y,z,v)=>v>.55?'#a7b98a':y===0?'#7fc6d0':v<-.6?'#f3f4ea':hash(x,y,6)>.8?'#e9f0ea':'#cfdcd6',
+ fins:[{p:[[4,.7],[0,3.2],[-1.6,2.6],[-1.6,-2.6],[0,-3.2],[4,-.7]],c:(x)=>x<0?'#e8b45a':'#dfe6da'},{p:[[10,1.4],[7,4.4],[4.6,3.4],[6,1.2]],c:(x,y)=>y>3?'#e2492f':'#efe0b0'},{p:[[10,-1.4],[7,-3.8],[4.6,-3],[6,-1.2]],c:'#efe0b0'},{p:[[23,.4],[19.4,3],[18.6,1.4]],side:1.4,splay:.5,flap:.24,c:'#eef3ea'}],
+ extra:(set)=>{for(let k=0;k<9;k++)set(28+k,-1,0,k>6?'#e2492f':'#8fa07a');set(28,0,0,'#cfdcd6');set(29,0,0,'#cfdcd6')},
+ eye:{x:25,y:1,r:1,ring:'#f4f0c8'}};
+S.glass={name:'Glass catfish',latin:'Kryptopterus vitreolus',does:'Hovers in a slanting group, almost invisible',up:[[3,.7],[9,1.7],[17,2.6],[23,2.6],[26.6,.8]],lo:[[3,-.7],[9,-2],[17,-3.2],[22,-3.4],[26.6,-1.4]],w:1.3,
+ col:(x,y,z,v)=>x>19.6?(x>24||v>.5?'#c9d8dc':hash(x,y,z)>.5?'#eef6f8':'#b8cdd6'):y===1&&z===0?'#f4fbff':z===0&&x%2===0&&v>-.86?'#a9c4d0':z===0&&v<-.7?'#8fb0be':z===0&&v>.8?'#8fb0be':null,
+ fins:[{p:[[5,.9],[1,4],[-1,4.6],[1.4,0],[-1,-4.6],[1,-4],[5,-.9]],c:(x,y)=>(x+Math.round(y))%2?'#a9c4d0':'#7f9fae'},{p:[[19,-3.2],[12,-4.6],[4,-2.6],[5,-1.2]],c:(x)=>(x&1)?'#a9c4d0':'#7f9fae'},{p:[[20.6,-.4],[17.4,1],[17,-1.4]],side:1.4,splay:.5,flap:.3,c:'#b8d0da'}],
+ extra:(set)=>{for(const s of[1,-1])for(let k=0;k<8;k++)set(27+k,Math.round(k*.35),s*(1+(k>>2)),'#dbe9ee',.05*k*s)},
+ eye:{x:24,y:0,r:1,ring:'#dfeaf0'}};
 S.kuhli={name:'Kuhli loach',latin:'Pangio kuhlii',does:'Wriggles through the plants and under the wood like a tiny eel',up:[[2,1],[8,1.9],[24,2.3],[30,1.9],[33.6,.2]],lo:[[2,-1],[8,-1.7],[24,-1.9],[30,-1.7],[33.6,-1]],w:2,
  col:(x,y,z,v)=>v<-.45?'#ffcf8a':[29.6,25.4,21,16.6,12.2,7.8].some(b=>Math.abs(x-b)<1.25+(v>.3?.5:0))?'#3a2219':v>.6?'#e8913a':'#f7ab52',
  fins:[{p:[[3,1],[0,2.6],[-1.6,2],[-1.6,-2],[0,-2.6],[3,-1]],c:(x)=>x>1?'#3a2219':'#f3c48a'},{p:[[13,2],[11,4],[9.6,3.4],[10.4,1.8]],c:'#f3c48a'},{p:[[8.6,-1.6],[7,-3],[6.2,-1.6]],c:'#f3c48a'},{p:[[29,1.6],[26.6,3.4],[26,2]],flat:-1,c:'#f3c48a'}],
@@ -200,7 +214,7 @@ S.arowana={name:'Silver arowana',latin:'Osteoglossum bicirrhosum',does:'Glides j
    for(let x=24;x<=31;x++)for(let z=0;z<=3;z++)for(let y=2;y<=4;y++){if(x>27&&(z===1||z===2&&x>29))continue;if(x===31&&z===3||x===24&&z!==1&&z!==2)continue;set(x,y,s*(4+z),y===4?q.l:x>29?q.tip:q.a)}}}});
 S.crayfish={name:'Everglades crayfish',latin:'Procambarus alleni',does:'Marches over the sand with its claws up',w:1,forms:{'Electric blue':cray({a:'#1f6fe0',d:'#154aa8',l:'#58a8ff',tip:'#ff9a5a'}),'Bright orange':cray({a:'#ff7a26',d:'#cf4f12',l:'#ffb070',tip:'#ffe0b8'}),'Snow white':cray({a:'#eef0f2',d:'#c6ccd3',l:'#ffffff',tip:'#ffd2c0'})}};}
 const CM={neon:2.8,cardinal:3.6,hatchet:5,shrimp:3,snail:2.6,cory:6.5,ram:6.5,puffer:8,archer:13,angelfish:7.6,discus:11.5,pleco:12,axolotl:22,ray:34,
- rummy:3.6,pencil:3,guppy:4,betta:7.5,gourami:7,apisto:6.5,loach:11,kuhli:10,crayfish:9,piranha:14,knife:22,oscar:19,arowana:34};
+ rummy:3.6,pencil:3,guppy:4,betta:7.5,gourami:7,apisto:6.5,loach:11,kuhli:10,stick:16,halfbeak:7,glass:6.5,crayfish:9,piranha:14,knife:22,oscar:19,arowana:34};
 const out={};for(const k in S){const d=S[k],F=d.forms||{'':{}},L=Object.entries(F).map(([form,f])=>({...build({id:k,s:1,...d,...f}),form})),t=1.78*Math.pow(CM[k],.72);
  L.forEach(m=>{const q=t*(m.rel||1)/m.len;m.s=q;for(const p of['len','hh','hw','zw'])m[p]*=q});out[k]=L[0];out[k].all=L}
 return{out,hash,at};

@@ -14,16 +14,17 @@ const HAB={
  rummy:{y:[.22,.66],plants:.7,cruise:6.6,turn:2.7,gap:1.25,flat:.6},pencil:{y:[.4,.86],plants:1,cruise:3.6,turn:2,gap:1.7,flat:.4,pause:.5},
  guppy:{y:[.55,.9],plants:.7,cruise:4.8,turn:2.8,gap:1.7,flat:.4,pause:.15},betta:{y:[.4,.84],plants:1,cruise:3,turn:1.5,pause:.5},
  gourami:{y:[.4,.82],plants:1,cruise:3.4,turn:1.4,pause:.45},apisto:{y:[.06,.22],plants:1,cruise:3.6,turn:1.7,pause:.5},
- loach:{floor:1,plants:.2,cruise:4.6,turn:1.8,gap:1.4,flat:0,pause:.4},kuhli:{floor:1,plants:.35,cruise:4,turn:2.6,pause:.45},crayfish:{floor:1,plants:.3,cruise:2.2,turn:1.1,pause:.5},
+ stick:{cruise:2},halfbeak:{y:[.93,.955],plants:.3,cruise:4,turn:1.8,gap:1.6,flat:0,pause:.45},glass:{y:[.3,.6],plants:.8,cruise:3.4,turn:1.7,gap:1.4,flat:.6,pause:.6},
+ loach:{floor:1,plants:.2,cruise:4.6,turn:1.8,gap:1.4,flat:0,pause:.4},kuhli:{floor:1,plants:.1,cruise:4,turn:2.6,pause:.45},crayfish:{floor:1,plants:.3,cruise:2.2,turn:1.1,pause:.5},
  piranha:{y:[.26,.6],plants:.4,cruise:4.8,turn:1.1,gap:1.6,flat:.3,pause:.25},knife:{y:[.2,.5],plants:.1,cruise:4,turn:1,pause:.3},
  oscar:{y:[.22,.6],plants:.2,cruise:3.6,turn:.8,pause:.4},arowana:{y:[.8,.86],plants:0,cruise:5.4,turn:.7,pause:.1}};
-const ORDER=['arowana','oscar','knife','hatchet','archer','piranha','neon','rummy','discus','angelfish','betta','gourami','guppy','puffer','cardinal','pencil','ram','apisto','cory','loach','kuhli','axolotl','crayfish','shrimp'];
+const ORDER=['arowana','oscar','knife','hatchet','halfbeak','archer','piranha','neon','rummy','discus','angelfish','betta','gourami','guppy','puffer','cardinal','glass','pencil','ram','apisto','cory','loach','kuhli','axolotl','crayfish','shrimp'];
 function make(T,stock){
 const{L,W,WATER,ground,trunk,room:space,top}=T,all=[],leaders=[],movers=[],groups=[];
 const high=(h,x,z)=>{const g=ground(x,z);return g+h*(WATER-g)};
 /* points along an animal that must stay clear of leaves, and how much space each needs */
 const probes=f=>{if(f.ghost)return[[0,0]];const l=f.m.len*.36,h=f.hh;return h>4?[[l,0],[0,h*.55],[0,-h*.55],[-l*.5,h*.95],[-l*.5,-h*.95],[0,0],[-l*1.2,0]]:[[l,0],[0,0],[-l,0]]};
-const need=f=>f.ghost?2.4+f.size*.24+(f.h.floor?1.5:0):Math.min(f.m.hw,3)+1.4;
+const need=f=>f.ghost?2.4+f.size*.24+(f.h.floor?1.5:0):Math.min(f.m.hw,3)+(f.kind==='kuhli'?2.5:1.4);
 const fits=(f,x,y,z,yaw=0)=>{const c=Math.cos(yaw),s=Math.sin(yaw),n=need(f);let m=99;for(const[a,h]of probes(f))m=Math.min(m,space(x+c*a,y+h,z+s*a)-n);return m};
 const floorY=(f,x,z)=>ground(x,z)+f.hh+.35;
 const clearPath=(f,g)=>{const dx=g.x-f.x,dy=g.y-f.y,dz=g.z-f.z,n=Math.ceil(Math.hypot(dx,dy,dz)/3)||1,yaw=Math.atan2(dz,dx);for(let i=1;i<=n;i++){const x=f.x+dx*i/n,z=f.z+dz*i/n,y=f.h.floor?floorY(f,x,z):f.y+dy*i/n;if(!f.h.floor&&y<ground(x,z)+f.hh||fits(f,x,y,z,yaw)<.2)return false}return true};
@@ -55,7 +56,7 @@ for(const kind of ORDER){const list=want[kind]||[],h=HAB[kind],M0=M[kind];if(!li
 /* animals that hold on to something: the glass, or the driftwood */
 function cling(kind,m,patch,range){const patches={right:{o:[L/2-.8,0,0],n:[-1,0,0],a:[0,0,-1],b:[0,1,0],A:[-48,0],B:[22,WATER-5]},front:{o:[0,0,W/2-.8],n:[0,0,-1],a:[1,0,0],b:[0,1,0],A:[-76,76],B:[24,WATER-5]},left:{o:[-L/2+.8,0,0],n:[1,0,0],a:[0,0,1],b:[0,1,0],A:[-40,48],B:[24,WATER-5]},wood:{path:trunk}};
  const p=patches[patch],f={kind,m,hh:m.hh,h:HAB[kind],p,ph:rnd(0,6),t:0,still:true,rest:rnd(1,4),sp:0,amp:0,range,rad:m.zw,room:m.len/2};if(p.path){f.s=rnd(...range);f.dir=Math.random()<.5?1:-1;f.face=f.dir}else{f.a=rnd(p.A[0]+m.len,p.A[1]-m.len);f.b=rnd(p.B[0]+m.len,p.B[1]-m.len);f.ang=rnd(0,6.28);f.want=f.ang}all.push(f);return f}
-(want.pleco||[]).forEach((m,i)=>cling('pleco',m,['wood','right','left','front'][i%4],[.1,.26]));(want.snail||[]).forEach((m,i)=>cling('snail',m,['front','right','wood','left'][i%4],[.4,.46]));
+(want.pleco||[]).forEach((m,i)=>cling('pleco',m,['wood','right','left','front'][i%4],[.1,.26]));(want.stick||[]).forEach((m,i)=>cling('stick',m,['left','wood','front','right'][i%4],[.2,.34]));(want.snail||[]).forEach((m,i)=>cling('snail',m,['front','right','wood','left'][i%4],[.4,.46]));
 function grazer(m){let bx=0,bz=0,t=0;for(let i=0;i<500;i++){bx=rnd(-90,90);bz=rnd(-46,24);t=top(bx,bz);if(t>ground(bx,bz)+3&&t<WATER-14)break;t=0}if(!t){const f=mover('shrimp',{m,hh:m.hh,room:m.len/2,rad:rad('shrimp',m),x:0,y:30,z:20});Object.assign(f,goal(f,1));aim(f);groups.push(f);all.push(f);return}
  all.push({kind:'shrimp',m,h:HAB.shrimp,p:{},grazer:1,hh:m.hh,room:m.len/2,rad:1,home:[bx,bz],x:bx,z:bz,y:t,yaw:rnd(0,6),want:0,pitch:0,sp:0,rest:1,still:true,ph:rnd(0,6),amp:0})}
 /* the stingray treats the sand and the front glass as one sheet joined by a curve, so it can glide up the glass and back down */
@@ -117,8 +118,8 @@ function clear(f,dt){if(f.slip)return;let worst=0,at=null;const n=need(f)-.3,c=M
  if(at){const[gx,gy,gz]=slope(...at),k=Math.min(worst*.6,dt*(f.ghost?8:11));f.x+=gx*k;f.z+=gz*k;if(!f.h.floor)f.y+=gy*k;if(worst>.5)f.hit+=dt}
  for(const o of movers){if(f.ghost||f.y+f.hh<=o.y0||f.y-f.hh>=o.y1)continue;for(const[x,z]of spots(f)){const dx=x-o.x,dz=z-o.z,d=Math.hypot(dx,dz)||.01,p=o.r+f.rad-d;if(p>0){f.x+=dx/d*Math.min(p*.5,dt*5);f.z+=dz/d*Math.min(p*.5,dt*5)}}}}
 function apart(a,b,dt){if(Math.abs(a.y-b.y)>=a.hh+b.hh||Math.abs(a.x-b.x)>30)return;const wa=b.m.len/(a.m.len+b.m.len),most=dt*(a.lead&&a.lead===b.lead?1:2);for(const[ax,az]of spots(a))for(const[bx,bz]of spots(b)){const dx=ax-bx,dz=az-bz,d=Math.hypot(dx,dz)||.01,p=Math.min(most,a.rad+b.rad-d);if(p<=0)continue;a.x+=dx/d*p*wa;a.z+=dz/d*p*wa;b.x-=dx/d*p*(1-wa);b.z-=dz/d*p*(1-wa)}}
-function creep(f,dt){const p=f.p,m=f.m;f.rest-=dt;f.t+=dt;const slow=f.kind==='snail';if(f.rest<0){f.still=!f.still;f.rest=f.still?(slow?rnd(1,4):rnd(3,9)):(slow?rnd(6,14):rnd(1,3.2));if(p.path){if(!f.still&&Math.random()<.5)f.dir*=-1}else if(!f.still)f.want=f.ang+rnd(-1.6,1.6)}
- const fast=slow?.55:f.kind==='shrimp'?2.2:4.6;f.sp+=((f.still?0:fast)-f.sp)*Math.min(1,dt*3);f.ph+=dt*(1+f.sp*2.2);f.amp=cl(f.sp/fast,0,1)*.8;
+function creep(f,dt){const p=f.p,m=f.m;f.rest-=dt;f.t+=dt;const slow=f.kind==='snail';if(f.rest<0){f.still=!f.still;f.rest=f.still?(slow?rnd(1,4):f.kind==='stick'?rnd(10,26):rnd(3,9)):(slow?rnd(6,14):rnd(1,3.2));if(p.path){if(!f.still&&Math.random()<.5)f.dir*=-1}else if(!f.still)f.want=f.ang+rnd(-1.6,1.6)}
+ const fast=slow?.55:f.kind==='shrimp'?2.2:f.kind==='stick'?2:4.6;f.sp+=((f.still?0:fast)-f.sp)*Math.min(1,dt*3);f.ph+=dt*(1+f.sp*2.2);f.amp=cl(f.sp/fast,0,1)*.8;
  if(p.path){f.s+=f.dir*f.sp*dt/76;if(f.s<f.range[0]||f.s>f.range[1]){f.s=cl(f.s,...f.range);f.dir*=-1}f.face+=cl(f.dir-f.face,-dt*2.2,dt*2.2);const c=p.path(f.s),q=p.path(f.s+.02),k=unit([q.x-c.x,q.y+q.r-c.y-c.r,q.z-c.z]),a=(1-f.face)/2*Math.PI,s=unit([-k[2],0,k[0]]);f.X=k.map((v,i)=>v*Math.cos(a)+s[i]*Math.sin(a));const up=cross(k,s),g=up[1]<0?-1:1;f.Y=up.map(v=>v*g);f.x=c.x;f.y=c.y+c.r+.7;f.z=c.z}
  else{const e=m.len/2+1,ex=Math.abs(Math.cos(f.ang))*e+Math.abs(Math.sin(f.ang))*m.zw,ey=Math.abs(Math.sin(f.ang))*e+Math.abs(Math.cos(f.ang))*m.zw;f.ang+=cl(wrap(f.want-f.ang),-dt*(slow?.25:.9),dt*(slow?.25:.9));f.a+=Math.cos(f.ang)*f.sp*dt;f.b+=Math.sin(f.ang)*f.sp*dt;
   const a0=p.A[0]+ex,a1=p.A[1]-ex,b0=p.B[0]+ey,b1=p.B[1]-ey;if(f.a<a0||f.a>a1||f.b<b0||f.b>b1)f.want=Math.atan2((b0+b1)/2-f.b,(a0+a1)/2-f.a)+rnd(-.5,.5);f.a=cl(f.a,a0,a1);f.b=cl(f.b,b0,b1);f.X=p.a.map((v,i)=>v*Math.cos(f.ang)+p.b[i]*Math.sin(f.ang));f.Y=p.n;[f.x,f.y,f.z]=p.o.map((v,i)=>v+p.a[i]*f.a+p.b[i]*f.b)}}
