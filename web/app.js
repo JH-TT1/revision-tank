@@ -261,12 +261,12 @@ function home(){
  ${goalBar()}${updateNote()}
  ${welcome!==null?`<div class="note"><p><b>Your tank is open.</b> Ten neon tetras have moved into a small tank${welcome?`, and the revision you have already done earned you ${num(welcome)} XP`:''}. ${tk?`You also have ${plural(tk,'unlock token')} for the shop.`:'Right answers earn XP to spend in the shop.'}</p><button class="btn quiet" data-a="gotit">Got it</button></div>`:tk?`<button class="note link" data-a="shop">You have ${plural(tk,'unlock token')}. Choose a new species.</button>`:''}
  <section class="today"><p class="line">${line}</p>
- ${due.length?`<button class="btn" data-a="review">Review ${plural(due.length,'card')}</button>`:''}
- ${next?`<button class="btn ${due.length?'quiet':''}" data-a="learn" data-v="${next.id}">Learn ${esc(next.title)}</button>`:''}</section>
+ ${due.length?`<button class="btn" data-a="review">Review ${due.length>Core.REVIEW?`${Core.REVIEW} of ${due.length} cards`:plural(due.length,'card')}</button>`:''}
+ ${next?`<button class="btn ${due.length?'quiet':''}" data-a="learn" data-v="${next.id}">Learn ${esc(next.title)}</button><p class="mut small mid">${Core.LENGTH} steps, about 5 minutes, new and old mixed</p>`:''}</section>
  <button class="rowb timer" data-a="study">${icon('clock')}<span class="grow"><b>Study timer</b><span class="mut small">For past papers and work away from the app</span></span>${go_}</button>
  <h2 class="gap">Modules</h2><div class="rows">${live.map(p=>{const t=Core.tally(S,p.cards);return `<button class="rowb module" data-a="open" data-v="${p.id}">${ring(t,58,8,Math.round(t.strong/t.total*100)+'<small>%</small>')}<span class="grow"><b>${esc(p.title)}</b><span class="mut small">${examText(p)}</span><span class="stages">${stagesHtml(p)}</span></span>${go_}</button>`}).join('')||'<p class="mut">Every module is archived. Bring one back from Settings.</p>'}</div>
  ${old.length?`<p class="mut small gap">${plural(old.length,'archived module')} in Settings</p>`:''}`,home,{tab:'revise'});
- on({review:()=>start(Core.reviewSession(due),home),learn:id=>start(Core.learnSession(packs.find(p=>p.id===id),'all'),home),open:id=>module(id),gotit:()=>{welcome=null;home()}});
+ on({review:()=>review(null,home),learn:id=>short(packs.find(p=>p.id===id),'all',null,home),open:id=>module(id),gotit:()=>{welcome=null;home()}});
 }
 
 /* ---------- one module ---------- */
@@ -292,8 +292,8 @@ function module(id,keep){
  /* card text is only typeset when it is opened */
  app.querySelectorAll('.tlist').forEach(e=>e.ontoggle=ev=>{if(ev.target!==e||e.done)return;e.done=1;e.querySelectorAll('.card').forEach(x=>{const c=p.cards.find(c=>c.id===x.dataset.c);x.querySelector('summary span').innerHTML=M(c.q);x.ontoggle=()=>{if(!x.done){x.done=1;x.insertAdjacentHTML('beforeend',body(c));fit()}}})});
  const back=()=>module(id,true);
- on({tier:k=>{tier=k;const y=scrollY;module(id,true);window.scrollTo(0,y)},due:()=>start(Core.reviewSession(due),back),learn:()=>start(Core.learnSession(p,tier),back),weak:()=>{const w=new Set(weak.map(c=>c.id));start(Core.learnSession(p,'all',c=>w.has(c.id)),back)},all:()=>start(Core.reviewSession(mastered),back),
-  topic:i=>{const l=of(topics[i]),left=l.some(c=>Core.card(S,c.id).lv<4);start(left?Core.learnSession(p,tier,c=>c.topic===topics[i]):Core.reviewSession(l),back)},
+ on({tier:k=>{tier=k;const y=scrollY;module(id,true);window.scrollTo(0,y)},due:()=>review([p],back),learn:()=>short(p,tier,null,back),weak:()=>{const w=new Set(weak.map(c=>c.id));short(p,'all',c=>w.has(c.id),back)},all:()=>start(Core.reviewSession(mastered),back),
+  topic:i=>{const l=of(topics[i]),left=l.some(c=>Core.card(S,c.id).lv<4);left?short(p,tier,c=>c.topic===topics[i],back):start(Core.reviewSession(l),back)},
   arch:()=>{m.archived=!m.archived;save();toast(m.archived?p.title+' archived.':p.title+' is back.');home()}});
  $('#exam').onchange=e=>{Core.setExam(S,p,e.target.value,d);save();toast(e.target.value?'Exam set for '+nice(e.target.value)+'.':'Exam date removed.')};
 }
@@ -302,18 +302,22 @@ const body=c=>`<div class="ans fit">${M(c.a,true)}</div>${c.about?`<p>${M(c.abou
 /* ---------- questions ---------- */
 const packOf=id=>packs.find(p=>p.id===Core.modOf(id));
 const LV={type:['See it','Spot it','Hint','From memory'],choose:['See it','Spot it','Closer options','Closest options']};
+/* a short mixed session, and the way to ask for another like it */
+function short(p,k,only,back){const s=Core.shortSession(S,p,Core.day(),k,only);s.more=()=>s.cards.some(c=>Core.card(S,c.id).lv<4)||Core.dueCards(S,[p],Core.day()).length;s.again=()=>short(p,k,only,back);start(s,back)}
+/* reviews come in helpings too, the most overdue first */
+function review(ps,back){const now=()=>Core.dueCards(S,ps||packs,Core.day()),s=Core.reviewSession(now().sort((a,b)=>Core.card(S,a.id).next<Core.card(S,b.id).next?-1:1).slice(0,Core.REVIEW));s.more=()=>now().length;s.again=()=>review(ps,back);start(s,back)}
 function start(s,back){sess=s;sess.xp=0;sess.log=[];sess.from=Core.tally(S,s.cards);sessBack=back;touch=Date.now();step()}
 const leave=()=>{clearTimeout(enterT);enter=choose=null;const s=sess,b=sessBack;sess=null;save();if(s&&s.asked>=5)summary(s,b);else b()};
 let enter=null,choose=null,enterT;
 function step(){
  clearTimeout(enterT);const id=Core.pick(S,sess);enter=choose=null;save();if(!id)return finished();
- const p=packOf(id),c=p.cards.find(c=>c.id===id),l=Core.level(S,sess),mode=Core.mode(c),rev=sess.kind==='review',t=Core.tally(S,sess.cards);
+ const p=packOf(id),c=p.cards.find(c=>c.id===id),l=Core.level(S,sess),mode=Core.mode(c),rev=sess.kind==='review',quick=sess.kind==='short',t=Core.tally(S,sess.cards);
  const done=rev?sess.total-sess.queue.length-(sess.isReview?1:0)-sess.relearn.length:0;
- const head=`<header class="qh"><button class="ib" data-a="leave" aria-label="Stop">${icon('close')}</button><b>${esc(c.topic)}</b><span id="purse">${sess.xp?'+'+num(sess.xp)+' XP':''}</span></header>${rev?`<span class="meter line"><i style="width:${done/sess.total*100}%"></i></span>`:seg(t)}
- <div class="where"><span class="dots" id="dots" role="img" aria-label="${sess.log.filter(x=>x).length} of ${sess.log.length} right so far">${sess.log.slice(-9).map(x=>`<i class="${x?'y':'n'}"></i>`).join('')}<i class="now"></i></span><span>${rev?`${done} of ${sess.total}`:`${t.strong} of ${t.total}`}</span></div>`;
+ const head=`<header class="qh"><button class="ib" data-a="leave" aria-label="Stop">${icon('close')}</button><b>${esc(c.topic)}</b><span id="purse">${sess.xp?'+'+num(sess.xp)+' XP':''}</span></header>${quick?`<div class="steps"><span class="bars" id="dots" role="progressbar" aria-label="This session" aria-valuemin="0" aria-valuemax="${sess.length}" aria-valuenow="${sess.at}">${Array.from({length:sess.length},(_,i)=>`<i class="${i<sess.at?['n','y','seen'][+sess.log[i]]:i===sess.at?'now':''}"></i>`).join('')}</span><span>${sess.at+1} of ${sess.length}</span></div>`:`${rev?`<span class="meter line"><i style="width:${done/sess.total*100}%"></i></span>`:seg(t)}
+ <div class="where"><span class="dots" id="dots" role="img" aria-label="${sess.log.filter(x=>x).length} of ${sess.log.length} right so far">${sess.log.slice(-9).map(x=>`<i class="${x?'y':'n'}"></i>`).join('')}<i class="now"></i></span><span>${rev?`${done} of ${sess.total}`:`${t.strong} of ${t.total}`}</span></div>`}`;
  const ask=`<div class="ask"><p class="lv">${sess.isReview?'Review':LV[mode][l]}</p><h2 class="q fit">${M(c.q)}</h2></div>`;
  const o={drill:true};
- if(l===0){show(head+`<div class="ask see"><p class="lv">New idea</p><h2 class="q fit">${M(c.q)}</h2>${c.about?`<p class="about">${M(c.about)}</p>`:''}<div class="ans fit">${M(c.a,true)}</div>${c.note?`<p class="why">${M(c.note)}</p>`:''}</div><div class="foot"><button class="btn" id="go">Got it</button></div>`,null,o);const go=()=>{result(true,c,l);step()};$('#go').onclick=go;enter=go}
+ if(l===0){show(head+`<div class="ask see"><p class="lv">New idea</p><h2 class="q fit">${M(c.q)}</h2>${c.about?`<p class="about">${M(c.about)}</p>`:''}<div class="ans fit">${M(c.a,true)}</div>${c.note?`<p class="why">${M(c.note)}</p>`:''}</div><div class="foot"><button class="btn" id="go">Got it</button></div>`,null,o);const go=()=>{result(true,c,l);if(quick)sess.log.push(2);step()};$('#go').onclick=go;enter=go}
  else if(l===1||mode==='choose'){
   const ids=Core.options(c,l),two=ids.every(i=>Core.optionText(c,i).length<=15);
   show(head+ask+`<div class="tiles ${two?'two':''}" id="ops">${ids.map(i=>`<button class="opt" data-i="${i}"><span class="fit">${M(Core.optionText(c,i),true)}</span></button>`).join('')}</div><div id="out" aria-live="polite"></div><div class="foot" id="foot"></div>`,null,o);
@@ -346,18 +350,21 @@ function symbols(i,live){
 function pay(c,l,rev,was,stages){const now=Core.card(S,c.id);let xp=Econ.give(S,Econ.worth(c,l,rev,(was||0)<4&&now.best>=4));const p=packOf(c.id);for(const k of stages){const b=Econ.give(S,Econ.STAGE_XP[k]);xp+=b;toast(`${p.title}: ${Core.STAGES.find(s=>s[0]===k)[1].toLowerCase()} stage complete. +${num(b)} XP and an unlock token.`)}sess.xp+=xp;const e=$('#purse');if(e)e.textContent='+'+num(sess.xp)+' XP';return xp}
 function result(ok,c,l){const p=packOf(c.id),rev=sess.isReview,was=Core.card(S,c.id).best,g=Core.answer(S,sess,p,ok,Core.day()),xp=ok?pay(c,l,rev,was,g):0;save();return xp}
 function verdict(ok,c,typed,l,give){
- const rev=sess.isReview,was=Core.card(S,c.id).best,xp=result(ok,c,l),done=ok&&Core.card(S,c.id).lv>=4;sess.log.push(ok);const dot=$('#dots .now');if(dot)dot.className=ok?'y':'n';
+ const rev=sess.isReview,was=Core.card(S,c.id).best,xp=result(ok,c,l),done=ok&&Core.card(S,c.id).lv>=4;sess.log.push(ok);const last=sess.kind==='short'&&sess.at>=sess.length,dot=$('#dots .now');if(dot)dot.className=ok?'y':'n';
  $('#out').innerHTML=`<div class="fb ${ok?'ok':'no'}"><p>${ok?(rev?'Right, still mastered':done?'Right, card mastered':'Right'):give?'Here it is. You will see it again soon':rev?'Not quite. It goes back a step':'Not quite'}</p><span>${ok?'+'+xp+' XP':''}</span></div>${typed?`<div class="ans fit">${M(c.a,true)}</div>`:''}<p class="why">${M(c.note||c.about||'')}</p>`;
- if($('#dock'))$('#dock').classList.remove('dock');$('#foot').innerHTML=`<button class="btn" id="go">Next</button>${typed&&!ok&&!give?'<button class="btn quiet" id="ovr">I was right, count it</button>':''}`;fit();
+ if($('#dock'))$('#dock').classList.remove('dock');$('#foot').innerHTML=`<button class="btn" id="go">${last?'Finish':'Next'}</button>${typed&&!ok&&!give?'<button class="btn quiet" id="ovr">I was right, count it</button>':''}`;fit();
  choose=null;$('#go').onclick=step;enter=null;enterT=setTimeout(()=>enter=step,250);$('#go').focus({preventScroll:true});$('#go').scrollIntoView({block:'nearest'});
- const o=$('#ovr');if(o)o.onclick=()=>{const p=packOf(c.id),g=Core.overturn(S,sess,p,Core.day()),n=pay(c,l,rev,was,g);save();sess.log[sess.log.length-1]=true;const dot=$('#dots i:last-child');if(dot)dot.className='y';const f=$('.fb');f.className='fb ok';f.innerHTML=`<p>Counted as right</p><span>+${n} XP</span>`;o.remove()};
+ const o=$('#ovr');if(o)o.onclick=()=>{const p=packOf(c.id),g=Core.overturn(S,sess,p,Core.day()),n=pay(c,l,rev,was,g);save();sess.log[sess.log.length-1]=true;if(dot)dot.className='y';const f=$('.fb');f.className='fb ok';f.innerHTML=`<p>Counted as right</p><span>+${n} XP</span>`;o.remove()};
 }
 function finished(){const s=sess,b=sessBack;sess=null;save();summary(s,b,true)}
 function summary(s,back,all){
  const rev=s.kind==='review',t=Core.tally(S,s.cards),up=t.strong-s.from.strong;
- const text=rev?(all?`You got ${s.first} of ${s.total} right first time.${s.first<s.total?' The ones you missed are back up to mastered.':''}`:`You got ${s.right} of ${s.asked} right.`):all?`${plural(s.cards.length,'card')} mastered. They come back for review from tomorrow.`:`${s.asked?`${s.right} of ${s.asked} right`:'A good start'}${up>0?`, and ${plural(up,'more card')} mastered`:''}.`;
- show(`<div class="stack wide sum"><div><h1>${all?(rev?'Review finished':'All mastered'):'Good session'}</h1><p>${text}</p></div><p class="won">+${num(s.xp)} XP</p>${ring(t,150,18,`<b>${t.strong}</b>of ${t.total}`)}<p class="legend">${keyText(t)}</p>${goalBar()}</div><div class="foot"><button class="btn" data-a="done">Done</button><button class="btn quiet" data-a="shop">Visit the shop</button></div>`,back,{drill:true,cls:'done'});
- view=back;on({done:back});enter=back;
+ const quick=s.kind==='short',mastered=t.strong===t.total,rest=s.more&&s.more(),old=quick?s.mine.length-s.fresh:0;
+ const text=rev?(all?`You got ${s.first} of ${s.total} right first time.${s.first<s.total?' The ones you missed are back up to mastered.':''}`:`You got ${s.right} of ${s.asked} right.`)
+  :quick?`${s.asked?`${s.right} of ${s.asked} right. `:''}You ${[s.fresh?`met ${plural(s.fresh,'new idea')}`:'',old?`went over ${plural(old,'older card')}`:'',up>0?`mastered ${up}`:''].filter(Boolean).join(', ').replace(/, ([^,]*)$/,' and $1')}.`
+  :all?`${plural(s.cards.length,'card')} mastered. They come back for review from tomorrow.`:`${s.asked?`${s.right} of ${s.asked} right`:'A good start'}.`;
+ show(`<div class="stack wide sum"><div><h1>${rev?(all?'Review finished':'Good session'):mastered?'All mastered':all?'Session done':'Good session'}</h1><p>${text}</p>${rest&&rev?`<p class="mut">${plural(s.more(),'card')} still to review today.</p>`:''}</div><p class="won">+${num(s.xp)} XP</p>${ring(t,150,18,`<b>${t.strong}</b>of ${t.total}`)}<p class="legend">${keyText(t)}</p>${goalBar()}</div><div class="foot">${rest?'<button class="btn" data-a="again">Another session</button><button class="btn quiet" data-a="done">Done</button>':'<button class="btn" data-a="done">Done</button><button class="btn quiet" data-a="shop">Visit the shop</button>'}</div>`,back,{drill:true,cls:'done'});
+ view=back;on({done:back,again:()=>s.again()});enter=back;
 }
 
 /* ---------- settings ---------- */

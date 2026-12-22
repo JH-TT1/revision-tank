@@ -145,3 +145,8 @@ body.bare .over,body.bare #nav{display:none}body.bare #glass.full,body.bare #she
 .lives{display:grid;grid-template-columns:64px 1fr auto;gap:12px;align-items:center;width:100%;padding:8px 0;background:none;border:0;border-bottom:1px solid var(--line);text-align:left}.lives:last-child{border:0}.lives>span{display:grid}.lives .n{font-size:18px;padding-right:4px}
 /* a folded card */
 .sh .ib{margin:-10px 0 0}.sh .txt{margin:0}#sheet.mini{padding:12px 18px 2px}#sheet.mini>:not(.sh),#sheet.mini .sh p{display:none}
+/* a short session: one bar for each step, green or red once answered */
+.steps{display:flex;align-items:center;gap:14px;margin:16px 0 14px;font-size:14.5px;color:var(--mut);white-space:nowrap}
+.bars{flex:1;display:flex;gap:3px}.bars i{flex:1;height:8px;border-radius:3px;background:var(--none)}.bars .seen{background:var(--accent)}.bars .y{background:var(--strong)}.bars .n{background:var(--weak)}.bars .now{box-shadow:0 0 0 2px var(--mut)}
+.mid{text-align:center}
+@media(max-height:520px){.steps{margin:10px 0 8px}}

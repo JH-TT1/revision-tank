@@ -85,7 +85,31 @@ const dueCards=(S,packs,d)=>packs.filter(p=>!mod(S,p.id).archived).flatMap(p=>p.
 const learnSession=(p,tier,only)=>({kind:'learn',cards:p.cards.map((c,i)=>[c,i]).filter(([c])=>(tier==='all'||c.tier===tier)&&(!only||only(c))).sort((a,b)=>ORDER[a[0].tier]-ORDER[b[0].tier]||(a[0].order??a[1])-(b[0].order??b[1])).map(x=>x[0]),cur:null,asked:0,right:0});
 const reviewSession=cards=>({kind:'review',cards,queue:shuffle(cards.map(c=>c.id)),relearn:[],t:0,due:{},cur:null,asked:0,right:0,first:0,total:cards.length});
 
+/* short : LENGTH steps, a few minutes, then stop, whatever is left. Every step moves the bar on, right or wrong.
+   Old cards (half learned, or mastered and due for a review) alternate with new ones, and each card comes back
+   a little later in the same session. The more that is half learned, the fewer new cards are started. */
+const LENGTH=15,REVIEW=12,LATE=3;
+function shortSession(S,p,d,tier='all',only,length=LENGTH){
+ const s={...learnSession(p,tier,only),kind:'short',length,at:0,day:d,first:0,t:0,due:{},relearn:[],mine:[],fresh:0},inside=new Set(s.cards.map(c=>c.id)),x=c=>card(S,c.id);
+ const half=s.cards.filter(c=>x(c).seen&&x(c).lv<4).sort((a,b)=>(strength(x(b))==='weak')-(strength(x(a))==='weak')||x(a).due-x(b).due).slice(0,5);
+ /* reviews come from this topic first, then from the rest of the module */
+ const due=p.cards.filter(c=>x(c).lv>=4&&x(c).next<=d).sort((a,b)=>inside.has(b.id)-inside.has(a.id)||(x(a).next<x(b).next?-1:1)).slice(0,only&&half.length===s.cards.length?0:half.length>2?3:5);
+ const room=Math.floor((length-half.length*1.6-due.length)/3.4),nu=s.cards.filter(c=>!x(c).seen).slice(0,Math.max(half.length<5?1:0,Math.min(4,room)));
+ const old=[];for(let i=0;i<Math.max(half.length,due.length);i++){if(due[i])old.push(due[i]);if(half[i])old.push(half[i])}
+ s.plan=[];for(let i=0;i<Math.max(old.length,nu.length);i++){if(old[i])s.plan.push(old[i].id);if(nu[i])s.plan.push(nu[i].id)}
+ return s;
+}
+function pickShort(S,s){
+ if(s.at>=s.length||!s.cards.length)return null;
+ const prev=s.cur,x=i=>card(S,i),t=mod(S,modOf(s.cards[0].id)).t,late=s.at>s.length-LATE,fine=i=>i!==prev&&(x(i).seen||!late),by=(a,b)=>x(a).due-x(b).due||x(a).lv-x(b).lv;
+ const again=s.mine.filter(i=>x(i).lv<4&&i!==prev).sort(by),take=l=>l.find(i=>!s.mine.includes(i)&&fine(i)),ids=s.cards.map(c=>c.id);
+ const raw=again.filter(i=>x(i).lv<2); /* no third new idea until one of the last two has been asked */
+ return again.find(i=>x(i).due<=t)||(raw.length>1?raw[0]:null)||take(s.plan)||take(ids.filter(i=>x(i).seen&&x(i).lv<4))||(again.length<2&&take(ids.filter(i=>!x(i).seen)))||again[0]
+  ||take(ids.filter(i=>x(i).lv>=4).sort((a,b)=>x(a).next<x(b).next?-1:1))||s.mine.find(i=>x(i).lv<4)||null;
+}
+
 function pick(S,s){
+ if(s.kind==='short'){const id=pickShort(S,s);if(id&&!s.mine.includes(id)){s.mine.push(id);if(!card(S,id).seen)s.fresh++}s.cur=id;s.isReview=!!id&&card(S,id).lv>=4;return id}
  const prev=s.cur;let id=null,review=false;
  if(s.kind==='review'){
   const by=(a,b)=>s.due[a]-s.due[b];
@@ -109,8 +133,8 @@ const level=(S,s)=>s.isReview?3:Math.min(3,card(S,s.cur).lv);
 
 function answer(S,s,p,ok,d){
  const id=s.cur,m=mod(S,p.id),x={...card(S,id)},log=today(S,d),exam=examOf(S,p),was=x.lv;
- s.undo={id,x:S.cards[id]?{...S.cards[id]}:null,t:m.t,log:{...log},stages:{...m.stages},s:{t:s.t,asked:s.asked,right:s.right,first:s.first,relearn:s.relearn&&s.relearn.slice(),due:s.due&&{...s.due}},isReview:s.isReview};
- m.t++;x.seen=true;x.last=d;
+ s.undo={id,x:S.cards[id]?{...S.cards[id]}:null,t:m.t,log:{...log},stages:{...m.stages},s:{t:s.t,asked:s.asked,right:s.right,first:s.first,at:s.at,relearn:s.relearn&&s.relearn.slice(),due:s.due&&{...s.due}},isReview:s.isReview};
+ m.t++;x.seen=true;x.last=d;if(s.kind==='short')s.at++;
  if(s.isReview){
   s.t++;s.asked++;log.reviews++;
   if(ok){s.first++;s.right++;log.right++;const early=x.next&&x.next>d;x.step=early?(x.step||0):Math.min((x.step||0)+1,STEPS.length-1);x.next=nextDate(x.step,d,exam)}
@@ -135,6 +159,6 @@ function overturn(S,s,p,d){
  return answer(S,s,p,true,d);
 }
 const setExam=(S,p,exam,d)=>{mod(S,p.id).exam=exam;for(const c of p.cards){const x=S.cards[c.id];if(x&&x.lv>=4&&x.next>d){const n=nextDate(x.step||0,x.last||d,exam);x.next=n>d?n:addDays(d,1)}}};
-return {LEVELS,TIERS,STAGES,STEPS,day,addDays,daysBetween,norm,accepts,fills,mask,shuffle,mode,choiceOnly,options,optionText,strength,tally,weakCards,checkPack,freshState,checkState,mod,card,today,examOf,nextDate,counts,markStages,dueCards,learnSession,reviewSession,pick,level,answer,overturn,setExam,modOf};
+return {LEVELS,TIERS,STAGES,STEPS,day,addDays,daysBetween,norm,accepts,fills,mask,shuffle,mode,choiceOnly,options,optionText,strength,tally,weakCards,checkPack,freshState,checkState,mod,card,today,examOf,nextDate,counts,markStages,dueCards,learnSession,reviewSession,shortSession,LENGTH,REVIEW,pick,level,answer,overturn,setExam,modOf};
 })();
 if(typeof module!=='undefined')module.exports=Core;
