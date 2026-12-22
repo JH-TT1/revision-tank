@@ -28,6 +28,8 @@ Requested after testing stage 1. Show sample cards for approval before convertin
 ### Tank
 **The user likes the moving mock-up in `web/tank3d/`. Use that code in the app so the tank behaves the same: do not redraw it.**
 - `models.js` species and colour forms, `scene.js` tank and plants, `sim.js` movement, `view.js` WebGL2 drawing and touch control, `test.js` clipping and pushing checks (`node web/tank3d/test.js`). `index.html` is only the mock-up page.
+- `Scene.room(x,y,z)` is the distance to the nearest leaf, wood or stone. It is rebuilt whenever the planting changes, so fish always use the real gaps. The stingray moves over the sand and up the front glass as one sheet. Smaller animals give way to bigger ones.
+- **Plants grow with the streak**: every planting function in `scene.js` takes a height or a count, so drive them from a growth level saved with progress. Start sparse (grass, two small swords, wood and stones), fill in over the first week until stems leave the water at 7 days, shrimp breed at 14, the lily flowers at 30, a rare colour form at 60. A missed day pauses growth and never kills anything.
 - To wire in: animals come from what the user owns and has on show, with a chosen colour form each. Colour forms are shop items. Low-power care: pause when hidden, cap the pixel ratio.
 - Sizes are true adult lengths, compressed by a power law so a stingray fits beside a tetra. Shoals follow an unseen leader; everything looks ahead to steer round others. Occasional light fin contact is fine, visible bouncing is not.
 

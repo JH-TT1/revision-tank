@@ -86,15 +86,16 @@ const rayForm=q0=>({extra:(set)=>{const cx=29,R=13;const spots=[[29,0],[34,5],[3
    for(let y=0;y<=h;y++){let c=y===0?'#efe3cf':q>.93?q0.rim:hash(x,y,z)>.8?q0.b:q0.a;if(y===h&&y>0)for(const[a,b]of spots){const r=Math.hypot(x-a,z-b);if(r<(q0.big?1.5:1.05))c=q0.in;else if(r<2.1)c=q0.out}set(x,y,z,c,w)}}
   for(let x=0;x<=17;x++)for(let z=x>8?-1:0;z<=(x>8?1:0);z++)for(let y=0;y<=(x>10?1:0);y++)set(x,y,z,x%4<1?q0.tail:q0.b);
   for(const s of[1,-1])for(let i=0;i<4;i++)for(let k=0;k<=3-i;k++)set(16+i,0,s*(2+k+i),q0.a);
+  for(let z=-2;z<=2;z++)set(z*z>3?38:37,0,z,'#a8705f');for(const s of[1,-1]){set(40,0,s*2,'#8d6a58');for(let k=0;k<4;k++)set(31+k,0,s*(4+(k>>1)),'#c9a58f',.1)}
   for(const s of[1,-1]){set(36,4,s*3,q0.a);set(37,4,s*3,q0.a);set(36,5,s*3,q0.in);set(37,5,s*3,'#15110d')}}});
-S.ray={name:'River stingray',latin:'Potamotrygon species',does:'Ripples along the sand and glides up now and then',w:1,forms:{
+S.ray={name:'River stingray',latin:'Potamotrygon species',does:'Ripples over the sand and glides up the glass',w:1,forms:{
  'Motoro':rayForm({a:'#785838',b:'#6b4d30',rim:'#8a6a45',in:'#ffb43a',out:'#2f2117',tail:'#b38d5c'}),
  'Black diamond':rayForm({a:'#26262e',b:'#1c1c23',rim:'#34343e',in:'#f6f4ec',out:'#26262e',tail:'#e8e4d8',big:1}),
  'Albino':rayForm({a:'#f6d9b0',b:'#efcb9c',rim:'#ffe9cc',in:'#ff9f43',out:'#fff6e4',tail:'#ffe9cc'})}};
 const axo=p=>({
  col:(x,y,z,v)=>x>33&&y===-1&&x>36?p.mouth:v<-.5?p.belly:hash(x,y,z)>(p.many||.9)?p.fleck:x<13?p.tail:p.skin,
  extra:(set)=>{for(const s of[1,-1]){[[31,3,5,-1],[30,1,6,0],[31,5,3,-1]].forEach(([x,y,z,a],i)=>{for(let k=0;k<6;k++){const X=x-Math.round(k*.8),Y=y+Math.round(k*(i===2?.9:i?.25:.65)),Z=s*(z+Math.round(k*(i===2?.35:.8)));set(X,Y,Z,p.gill,.1*k*s);if(k>0){set(X,Y+1,Z,p.gill2,.1*k*s);set(X-1,Y,Z,p.gill2,.1*k*s)}}});
-  for(const[x,d]of[[17,-1],[28,1]]){for(let k=0;k<4;k++)set(x+(k>1?d:0),-2-Math.min(k,2),s*(3+Math.min(k,2)),p.leg);for(let k=0;k<3;k++)set(x+d+1,-4,s*(4+k),p.leg)}
+  for(const[x,d]of[[17,-1],[28,1]]){for(let k=0;k<4;k++)set(x+(k>1?d:0),-2-Math.min(k,2),s*(3+Math.min(k,2)),p.leg,k?10+k*.35:0);for(let k=0;k<3;k++)set(x+d+1,-4,s*(4+k),p.leg,11.2)}
   set(37,2,s*5,p.eye);set(38,2,s*5,p.eye)}}});
 S.axolotl={name:'Axolotl',latin:'Ambystoma mexicanum',does:'Walks slowly along the bottom',up:[[0,1],[5,4.4],[13,4.4],[18,3.4],[30,3.8],[36,4],[40.4,1.4]],lo:[[0,0],[5,-1.6],[13,-2],[18,-2.4],[30,-2.6],[40.4,-1.6]],w:4.8,wp:[[0,.05],[12,.16],[17,.6],[24,.82],[30,.7],[34,1.16],[38,1.06],[40.4,.6]],sq:.4,forms:{
  'Leucistic':axo({mouth:'#d88a96',belly:'#fff0ee',fleck:'#f6b9c0',tail:'#fbd6d8',skin:'#ffcfd3',gill:'#e2495f',gill2:'#ff7186',leg:'#ffc3c9',eye:'#1b1518'}),
@@ -107,11 +108,11 @@ const snail=(a,b,f)=>({extra:(set)=>{for(let x=0;x<=12;x++)for(let z=-2;z<=2;z++
 S.snail={name:'Nerite snail',latin:'Neritina natalensis',does:'Creeps over the glass',w:1,forms:{'Zebra':snail('#e3c04a','#2a2119',(x,y,z)=>((Math.floor(Math.atan2(y-2,x-9)*7+z*.25)%2)+2)%2),'Tiger':snail('#1f1a16','#e07f2c',(x,y,z)=>hash(x>>1,y,z>>1)>.66)}};
 /* cherry shrimp: a small humped body, tail tucked down, short feelers and tiny legs */
 const shr=(c,d,l,leg)=>({col:(x,y,z,v)=>v>.7&&z===0&&x>3&&x<17?l:v<-.45?leg:hash(x,y,z)>.72?d:(x===5||x===8||x===11)?d:c,
- extra:(set)=>{for(const s of[1,-1]){for(const[x,y,z]of[[0,0,0],[0,0,1],[-1,-1,1],[-1,-1,0],[-1,-1,2],[0,-1,1]])set(x,y,s*z,z===2?leg:c);for(const x of[5,7,9])set(x,x<6?1:2,s,leg);for(const x of[12,14,16])set(x,1,s,leg),set(x+1,0,s*2,leg);
+ extra:(set)=>{for(const s of[1,-1]){for(const[x,y,z]of[[0,0,0],[0,0,1],[-1,-1,1],[-1,-1,0],[-1,-1,2],[0,-1,1]])set(x,y,s*z,z===2?leg:c);for(const x of[5,7,9]){set(x,x<6?1:2,s,leg,10.5);set(x-1,x<6?0:1,s,leg,10.9)}for(const x of[11,13,15,17])set(x,1,s,leg,10.35),set(x,0,s*2,leg,10.9);
    set(17,5,s*2,'#17090b');for(let k=0;k<4;k++)set(19+k,4+(k>1?1:0),s*(1+(k>>1)),leg,.05*k*s)}set(19,4,0,c);set(20,4,0,c);set(18,2,0,leg);set(19,1,0,leg)}});
 S.shrimp={name:'Cherry shrimp',latin:'Neocaridina davidi',does:'Grazes over the wood and sand',up:[[1,1.2],[4,4],[8,6.2],[11,6.4],[15,5.4],[18.4,4]],lo:[[1,.3],[4,1.8],[8,3],[12,2.4],[16,2.2],[18.4,3]],w:2,forms:{
  'Red cherry':shr('#e2282f','#c01a25','#ff6d62','#f39a90'),'Yellow':shr('#ffd21f','#f0b400','#fff07a','#ffe9a0'),'Blue velvet':shr('#2f7fe0','#1f5fbe','#7cc0ff','#a9cdf5'),'Orange':shr('#ff8a1f','#ec6c0a','#ffc070','#ffd0a0'),'Black rose':shr('#3a2a2e','#251a1e','#6d4a50','#7d6468')}};
-const CM={neon:3.5,cardinal:4.5,hatchet:5.5,shrimp:3,snail:2.6,cory:6.5,ram:6.5,puffer:8,archer:14,angelfish:11,discus:15,pleco:12,axolotl:23,ray:34};
+const CM={neon:3.5,cardinal:4.5,hatchet:5.5,shrimp:3,snail:2.6,cory:6.5,ram:6.5,puffer:8,archer:14,angelfish:9.5,discus:15,pleco:12,axolotl:23,ray:34};
 const out={};for(const k in S){const d=S[k],F=d.forms||{'':{}},L=Object.entries(F).map(([form,f])=>({...build({id:k,s:1,...d,...f}),form})),t=1.78*Math.pow(CM[k],.72);
  L.forEach(m=>{const q=t/m.len;m.s=q;for(const p of['len','hh','hw','zw'])m[p]*=q});out[k]=L[0];out[k].all=L}
 return{out,hash,at};

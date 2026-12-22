@@ -9,7 +9,7 @@ uniform mat4 uV;uniform mat3 uB;uniform vec3 uO;uniform float uS,uT,uPh,uAmp,uLe
 const vec3 N[6]=vec3[6](vec3(1,0,0),vec3(-1,0,0),vec3(0,1,0),vec3(0,-1,0),vec3(0,0,1),vec3(0,0,-1));
 void main(){vec3 p=aP;int k=int(aC.a*255.+.5);
  if(uPlant>.5){float a=uT*.75+p.x*.045+p.z*.06;p.x+=aW*sin(a);p.z+=aW*.6*sin(a*.83+1.7);}
- else{float t=clamp((uHead-p.x)/uLen,0.,1.);p.z+=uAmp*t*t*sin(uPh-(uHead-p.x)/uLen*3.6);if(uRipple>0.)p.y+=uRipple*aW*(.5+.5*sin(uPh*1.1+p.x*.33));else p.z+=aW*sin(uPh*1.7)*1.6;}
+ else{float t=clamp((uHead-p.x)/uLen,0.,1.);p.z+=uAmp*t*t*sin(uPh-(uHead-p.x)/uLen*3.6);if(uRipple>0.)p.y+=uRipple*aW*(.5+.5*sin(uPh*1.1+p.x*.33));else if(aW>9.)p.x+=(aW-10.)*1.15*sin(uPh*2.1+p.x*1.35+(p.z>0.?0.:2.6));else p.z+=aW*sin(uPh*1.7)*1.6;}
  vec3 w=uO+uB*(p*uS);vP=w;vK=float(k);float l=1.;if(k<6){vec3 n=uB*N[k];l=.68+.44*max(0.,dot(n,normalize(vec3(.2,.8,.6))));if(uPlant>-.5)l*=mix(.93,1.05,smoothstep(${SAND}.,${WATER}.,w.y));}
  vC=aC.rgb*l;gl_Position=uV*vec4(w,1);}`,
 `in vec3 vC;in vec3 vP;flat in float vK;out vec4 o;float h(vec2 p){return fract(sin(dot(p,vec2(12.98,78.23)))*43758.5);}
@@ -18,7 +18,7 @@ const soft=prog(`layout(location=0)in vec3 aP;layout(location=1)in vec2 aQ;layou
 `in vec2 q;in vec4 c;in vec3 w;uniform float uT,uKind;out vec4 o;void main(){vec4 k=c;
  if(uKind>1.5){float d=length(q);if(d>1.||d<.62)k.a=0.;if(q.x<-.2&&q.y>.2&&d<.62&&d>.3)k.a=c.a*.8;}
  else if(uKind>.5){if(dot(q,q)>1.)discard;}
- else if(c.a<.2&&q.x<9.){vec2 g=floor(w.xz)+.5;float a=0.;for(int i=0;i<5;i++){float f=float(i);vec2 e=vec2(sin(f*2.4+1.)*44.,cos(f*3.7)*22.);float d=length((g-e)*vec2(1.,1.)),r=mod(uT*2.2+f*5.,17.);float ring=step(abs(d-r),.55)+step(abs(d-r*.55),.5);float dash=step(.45,fract(atan(g.y-e.y,g.x-e.x)*(2.+f)+f));a=max(a,ring*dash*(1.-r/17.));}k.a=max(k.a,a*.75);}
+ else if(c.a<.2&&q.x<9.){vec2 g=floor(w.xz)+.5;float a=0.;for(int i=0;i<5;i++){float f=float(i);vec2 e=vec2(sin(f*2.4+1.)*54.,cos(f*3.7)*30.);float d=length((g-e)*vec2(1.,1.)),r=mod(uT*2.2+f*5.,17.);float ring=step(abs(d-r),.55)+step(abs(d-r*.55),.5);float dash=step(.45,fract(atan(g.y-e.y,g.x-e.x)*(2.+f)+f));a=max(a,ring*dash*(1.-r/17.));}k.a=max(k.a,a*.75);}
  if(k.a<.01)discard;o=k;}`);
 const hex=s=>[1,3,5].map(i=>parseInt(s.slice(i,i+2),16));
 const DIR=[[1,0,0],[-1,0,0],[0,1,0],[0,-1,0],[0,0,1],[0,0,-1]],
@@ -39,14 +39,14 @@ const mesh=new Map(),forms=[];for(const k in Models.out)for(const m of Models.ou
 /* water, shadows, bubbles are rebuilt each frame */
 const sv=gl.createVertexArray(),sb=gl.createBuffer();gl.bindVertexArray(sv);gl.bindBuffer(gl.ARRAY_BUFFER,sb);[[0,3,0],[1,2,12],[2,4,20]].forEach(([l,n,o])=>{gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,n,gl.FLOAT,false,36,o)});gl.bindVertexArray(null);
 const q6=(D,p,uv,c)=>{for(const i of[0,1,2,0,2,3])D.push(...p[i],...uv[i],...c)},UV=[[-1,-1],[1,-1],[1,1],[-1,1]],far=[[9,9],[9,9],[9,9],[9,9]];
-const bubbles=[...Array(16)].map(()=>({x:(Math.random()-.5)*110,z:(Math.random()-.5)*50+6,y:SAND+Math.random()*50,r:.5+Math.random()*1.3,v:3+Math.random()*4}));
+const bubbles=[...Array(16)].map(()=>({x:(Math.random()-.5)*134,z:(Math.random()-.5)*60+8,y:SAND+Math.random()*58,r:.5+Math.random()*1.3,v:3+Math.random()*4}));
 /* camera */
-const HOME={yaw:Math.PI/4,tilt:Math.PI/6,zoom:1,x:0,y:47,z:0},cam={...HOME},aim={...HOME};let follow=null,lineup=false,moved=false;
+const HOME={yaw:Math.PI/4,tilt:Math.PI/6,zoom:1,x:0,y:55,z:0},cam={...HOME},aim={...HOME};let follow=null,lineup=false,moved=false;
 const still=matchMedia('(prefers-reduced-motion: reduce)').matches;let time=0;
 const axes=()=>{const s=Math.sin(cam.yaw),c=Math.cos(cam.yaw),a=Math.sin(cam.tilt),b=Math.cos(cam.tilt);return{r:[c,0,-s],u:[-a*s,b,-a*c],b:[b*s,a,b*c]}};
 let aspect=1,scale=1;
 const area=()=>{const t=document.getElementById('top').offsetHeight,b=document.getElementById('dock').offsetHeight;return{t,b,w:innerWidth,h:innerHeight-t-b}};
-function view(){const{r,u,b}=axes(),A=area();scale=Math.min(A.w/166,A.h/172)*cam.zoom;const sx=2*scale/innerWidth,sy=2*scale/innerHeight,oy=(A.b-A.t)/innerHeight,c=[cam.x,cam.y,cam.z],d=v=>v[0]*c[0]+v[1]*c[1]+v[2]*c[2],k=1/600;
+function view(){const{r,u,b}=axes(),A=area();scale=Math.min(A.w/192,A.h/204)*cam.zoom;const sx=2*scale/innerWidth,sy=2*scale/innerHeight,oy=(A.b-A.t)/innerHeight,c=[cam.x,cam.y,cam.z],d=v=>v[0]*c[0]+v[1]*c[1]+v[2]*c[2],k=1/600;
  return new Float32Array([r[0]*sx,u[0]*sy,-b[0]*k,0,r[1]*sx,u[1]*sy,-b[1]*k,0,r[2]*sx,u[2]*sy,-b[2]*k,0,-d(r)*sx,-d(u)*sy+oy,d(b)*k,1])}
 const project=(V,p)=>[(V[0]*p[0]+V[4]*p[1]+V[8]*p[2]+V[12]+1)/2*innerWidth,(1-(V[1]*p[0]+V[5]*p[1]+V[9]*p[2]+V[13]))/2*innerHeight];
 const I3=[1,0,0,0,1,0,0,0,1];
@@ -62,7 +62,7 @@ function draw(){const dpr=Math.min(devicePixelRatio||1,2),pw=Math.round(innerWid
  for(const f of Sim.all){const B=Sim.basis(f);animal(f.m,[f.x,f.y,f.z],[...B[0],...B[1],...B[2]],f.m.s,f.ph*2.1,f.amp,!!f.p)}
  gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);gl.depthMask(false);gl.useProgram(soft.p);gl.uniformMatrix4fv(soft.u.uV,false,V);gl.uniform1f(soft.u.uT,time);gl.bindVertexArray(sv);gl.bindBuffer(gl.ARRAY_BUFFER,sb);
  const go=(D,k)=>{gl.uniform1f(soft.u.uKind,k);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(D),gl.DYNAMIC_DRAW);gl.drawArrays(gl.TRIANGLES,0,D.length/9)};
- let D=[];for(const f of Sim.all){if(f.p)continue;const c=Math.cos(f.yaw),s=Math.sin(f.yaw),a=f.m.len*.42,b=Math.max(f.m.hw,f.m.zw*.8)*1.05,y=SAND-.35,al=.34-.2*(f.y-SAND)/(WATER-SAND);q6(D,UV.map(([u,v])=>[f.x+c*a*u-s*b*v,y,f.z+s*a*u+c*b*v]),UV,[.22,.15,.14,al])}go(D,1);
+ let D=[];for(const f of Sim.all){if(f.p&&!f.ray||f.y>WATER-2||f.ray&&f.X[1]*f.X[1]+f.Y[2]*f.Y[2]>.35)continue;const c=Math.cos(f.yaw),s=Math.sin(f.yaw),a=f.m.len*.42,b=Math.max(f.m.hw,f.m.zw*.8)*1.05,y=SAND-.35,al=.34-.2*(f.y-SAND)/(WATER-SAND);q6(D,UV.map(([u,v])=>[f.x+c*a*u-s*b*v,y,f.z+s*a*u+c*b*v]),UV,[.22,.15,.14,al])}go(D,1);
  D=[];const t=[.32,.72,.74];q6(D,[[-x,SAND,z-.1],[x,SAND,z-.1],[x,WATER,z-.1],[-x,WATER,z-.1]],far,[...t,.07]);q6(D,[[x-.1,SAND,z],[x-.1,SAND,-z],[x-.1,WATER,-z],[x-.1,WATER,z]],far,[...t,.1]);q6(D,[[-x,WATER,z],[x,WATER,z],[x,WATER,-z],[-x,WATER,-z]],[[0,0],[0,0],[0,0],[0,0]],[.53,.95,.86,.09]);go(D,0);
  D=[];const{r,u}=axes();for(const b of bubbles)q6(D,UV.map(([s,v])=>[b.x+(r[0]*s+u[0]*v)*b.r,b.y+(r[1]*s+u[1]*v)*b.r,b.z+(r[2]*s+u[2]*v)*b.r]),UV,[.53,.95,.86,.85]);go(D,2)}
 /* species sheet: each one turning slowly, sized to fit its cell */
@@ -72,12 +72,12 @@ function sheet(){gl.uniform1f(solid.u.uPlant,-1);const dpr=cv.width/innerWidth;g
   gl.viewport(b.left*dpr,(innerHeight-b.top-h)*dpr,b.width*dpr,h*dpr);const y0=Math.max(0,innerHeight-b.top-h),y1=innerHeight-Math.max(b.top,top);gl.scissor(b.left*dpr,y0*dpr,b.width*dpr,Math.max(0,y1-y0)*dpr);
   const sx=2*s/b.width,sy=2*s/h;gl.uniformMatrix4fv(solid.u.uV,false,new Float32Array([-sx,0,0,0,0,ce*sy,-se/90,0,0,-se*sy,-ce/90,0,0,0,0,1]));
   animal(m,[0,0,0],[c,0,q,0,1,0,q,0,-c].map((v,j)=>j>5?-v:v),m.s,time*5+i,.8,false)});gl.disable(gl.SCISSOR_TEST)}
-let last=0;function frame(now){const dt=Math.min(.05,(now-last)/1000||0);last=now;if(!document.hidden&&!still){time+=dt;if(!lineup)Sim.step(dt);for(const b of bubbles){b.y+=b.v*dt;b.x+=Math.sin(time*2+b.z)*dt*.6;if(b.y>WATER-b.r){b.y=SAND+1;b.x=(Math.random()-.5)*110;b.z=(Math.random()-.5)*50+6}}}
+let last=0;function frame(now){const dt=Math.min(.05,(now-last)/1000||0);last=now;if(!document.hidden&&!still){time+=dt;if(!lineup)Sim.step(dt);for(const b of bubbles){b.y+=b.v*dt;b.x+=Math.sin(time*2+b.z)*dt*.6;if(b.y>WATER-b.r){b.y=SAND+1;b.x=(Math.random()-.5)*134;b.z=(Math.random()-.5)*60+8}}}
  if(follow){aim.x=follow.x;aim.y=follow.y;aim.z=follow.z}const k=still?1:1-Math.exp(-dt*5);for(const q in cam)cam[q]+=(aim[q]-cam[q])*k;draw();requestAnimationFrame(frame)}
 /* touch: drag to turn, pinch or scroll to zoom, tap an animal to follow it */
 const pts=new Map();let gap=0,down=null;const info=document.getElementById('info'),reset=document.getElementById('reset');
 const pickAt=(px,py)=>{const V=view();let best=null,bd=1e9;for(const f of Sim.all){const[a,b]=project(V,[f.x,f.y,f.z]),d=Math.hypot(a-px,b-py),r=Math.max(22,f.m.len*.55*scale);if(d<r&&d/r<bd){bd=d/r;best=f}}return best};
-function select(f){follow=f;const m=f&&f.m;if(f){aim.zoom=Math.max(aim.zoom,Math.min(6.5,34/f.m.len));info.innerHTML='';const b=document.createElement('b'),i=document.createElement('i'),p=document.createElement('span');b.textContent=m.name;i.textContent=m.latin;p.textContent=m.form||m.does;info.append(b,i,p);const all=Models.out[f.kind].all;if(all.length>1){const d=document.createElement('div');d.className='sw';all.forEach(q=>{const w=document.createElement('button');w.style.setProperty('--c',q.main);w.setAttribute('aria-label',q.form);w.setAttribute('aria-pressed',q===f.m);w.onclick=()=>{f.m=q;select(f)};d.append(w)});info.append(d)}}else info.innerHTML='<span>Drag to turn the tank, pinch to zoom, tap an animal to follow it.</span>';show()}
+function select(f){follow=f;const m=f&&f.m;if(f){aim.zoom=Math.max(aim.zoom,Math.min(6.5,41/f.m.len));info.innerHTML='';const b=document.createElement('b'),i=document.createElement('i'),p=document.createElement('span');b.textContent=m.name;i.textContent=m.latin;p.textContent=m.form||m.does;info.append(b,i,p);const all=Models.out[f.kind].all;if(all.length>1){const d=document.createElement('div');d.className='sw';all.forEach(q=>{const w=document.createElement('button');w.style.setProperty('--c',q.main);w.setAttribute('aria-label',q.form);w.setAttribute('aria-pressed',q===f.m);w.onclick=()=>{f.m=q;select(f)};d.append(w)});info.append(d)}}else info.innerHTML='<span>Drag to turn the tank, pinch to zoom, tap an animal to follow it.</span>';show()}
 function show(){reset.hidden=!(follow||Math.abs(aim.zoom-1)>.05||moved)}
 function home(){Object.assign(aim,HOME);aim.yaw=HOME.yaw+Math.round((cam.yaw-HOME.yaw)/6.2832)*6.2832;moved=false;select(null)}
 cv.onpointerdown=e=>{cv.setPointerCapture(e.pointerId);pts.set(e.pointerId,[e.clientX,e.clientY]);down=pts.size===1?[e.clientX,e.clientY]:null;gap=0};
