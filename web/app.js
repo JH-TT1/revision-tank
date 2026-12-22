@@ -137,14 +137,22 @@ function step(){
   choose=b=>{if(!b||bs[0].disabled)return;const ok=b.textContent===c.a;bs.forEach(x=>{x.disabled=true;if(x.textContent===c.a)x.classList.add('right')});if(!ok)b.classList.add('wrong');verdict(ok,c,false,l)};
   bs.forEach(b=>b.onclick=()=>choose(b));choose.list=bs;
  }else{
-  const ks=['^','(',')','/','√','²','π','ρ','θ','ω','α','γ','δ','σ','λ','φ','∂','∇','∞','·','=','−'];
-  show(head+(l===2?`<p class="hint" aria-label="Hint">${esc(Core.mask(c.a))}</p>`:'')+`<input class="in" id="in" aria-label="Your answer" placeholder="Type the answer" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done"><div class="keys">${ks.map(k=>`<button tabindex="-1">${k}</button>`).join('')}</div><p class="mut small" id="tip">Names work too, such as rho or theta.</p><div id="out" aria-live="polite"></div><div class="foot" id="foot"><button class="btn" id="ck">Check</button><button class="btn quiet" id="idk">Show me</button></div>`,null,true);
+  show(head+(l===2?`<p class="hint" aria-label="Hint">${esc(Core.mask(c.a))}</p>`:'')+`<input class="in" id="in" aria-label="Your answer" placeholder="Type the answer" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done"><p class="mut small" id="tip">Names work too, such as rho or theta.</p><div id="out" aria-live="polite"></div><div class="foot dock" id="foot"><div class="two"><button class="btn quiet" id="idk">Show me</button><button class="btn" id="ck">Check</button></div><div id="sym"></div></div>`,null,true);
   const i=$('#in');i.focus();
-  app.querySelectorAll('.keys button').forEach(b=>{b.onpointerdown=e=>e.preventDefault();b.onclick=()=>{i.setRangeText(b.textContent,i.selectionStart,i.selectionEnd,'end');i.focus()}});
-  const check=give=>{if(i.disabled)return;if(!give&&!i.value.trim()){i.focus();return}const ok=!give&&Core.accepts(c,i.value);i.disabled=true;i.blur();$('.keys').remove();$('#tip').remove();verdict(ok,c,true,l,give)};
+  symbols(i);
+  const check=give=>{if(i.disabled)return;if(!give&&!i.value.trim()){i.focus();return}const ok=!give&&Core.accepts(c,i.value);i.disabled=true;i.blur();$('#tip').remove();verdict(ok,c,true,l,give)};
   $('#ck').onclick=()=>check(false);$('#idk').onclick=()=>check(true);enter=()=>check(false);
  }
  on({leave});
+}
+/* Symbol bar: sits above the keyboard. The last group used stays open. */
+const SYM={Common:['^','(',')','/','=','+','−','√','²','½','π','∞','·','|','_'],Greek:['α','β','γ','δ','ε','θ','λ','μ','ν','ξ','ρ','σ','τ','φ','ψ','ω','Γ','Δ','Σ','Φ','Ω'],Calculus:['∂','∇','∫','∬','∮','d/dt','d/dx',['ẋ','\u0307'],['ẍ','\u0308'],['x̄','\u0304'],'′','≤','≥','≈','→'],Powers:['⁻¹','²','³','⁴','ⁿ','ᵀ','½','¼','₀','₁','₂','₃','ℓ']};
+function symbols(i){
+ const g=SYM[S.settings.symbols]?S.settings.symbols:'Common',box=$('#sym');
+ box.innerHTML=`<div class="tabs" role="group" aria-label="Symbol groups">${Object.keys(SYM).map(k=>`<button tabindex="-1" data-g="${k}" aria-pressed="${k===g}">${k}</button>`).join('')}</div><div class="keys">${SYM[g].map((k,n)=>`<button tabindex="-1" data-n="${n}">${Array.isArray(k)?k[0]:k}</button>`).join('')}</div>`;
+ box.querySelectorAll('button').forEach(b=>{b.onmousedown=b.onpointerdown=e=>e.preventDefault();b.onclick=()=>{ /* preventDefault keeps the keyboard open */
+  if(b.dataset.g){S.settings.symbols=b.dataset.g;symbols(i)}else{const k=SYM[g][b.dataset.n];i.setRangeText(Array.isArray(k)?k[1]:k,i.selectionStart,i.selectionEnd,'end')}
+  if(document.activeElement!==i)i.focus()}});
 }
 let gained=[];
 function result(ok){const p=packOf(sess.cur);const g=Core.answer(S,sess,p,ok,Core.day());gained=g.map(k=>[p,k]);save();if(g.length)cheer()}
@@ -153,7 +161,7 @@ function verdict(ok,c,typed,l,give){
  const rev=sess.isReview;result(ok);
  const done=ok&&Core.card(S,c.id).lv>=4;
  $('#out').innerHTML=`<p class="fb ${ok?'ok':'no'}">${ok?(rev?'Right, still mastered.':done?'Right, card mastered.':'Right.'):give?'Here it is. You will see it again soon.':rev?'Not quite. It goes back to the hint level.':'Not quite.'}</p>${typed?`<div class="ans">${esc(c.a)}</div>`:''}<p class="why">${esc(c.note||'')}</p>`;
- $('#foot').innerHTML=`<button class="btn" id="go">Next</button>${typed&&!ok&&!give?'<button class="btn quiet" id="ovr">I was right, count it</button>':''}`;
+ $('#foot').classList.remove('dock');$('#foot').innerHTML=`<button class="btn" id="go">Next</button>${typed&&!ok&&!give?'<button class="btn quiet" id="ovr">I was right, count it</button>':''}`;
  choose=null;$('#go').onclick=step;enter=null;enterT=setTimeout(()=>enter=step,250);$('#go').focus({preventScroll:true});$('#go').scrollIntoView({block:'nearest'});
  const o=$('#ovr');if(o)o.onclick=()=>{const p=packOf(c.id),g=Core.overturn(S,sess,p,Core.day());gained=g.map(k=>[p,k]);save();if(g.length)cheer();const f=$('.fb');f.className='fb ok';f.textContent='Counted as right.';o.remove()};
 }

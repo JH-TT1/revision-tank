@@ -46,11 +46,18 @@ body.drill #app{min-height:100vh;display:flex;flex-direction:column;padding-bott
 .opt:disabled{cursor:default}
 .hint{font-size:18px;letter-spacing:.05em;color:var(--mut);margin-bottom:12px;overflow-wrap:anywhere}
 .in{width:100%;min-height:54px;padding:12px 14px;font-size:18px;background:var(--deep);border:2px solid var(--glass);border-radius:0}
-.keys{display:flex;gap:6px;overflow-x:auto;padding:10px 0;scrollbar-width:none}
-.keys button{flex:0 0 auto;min-width:44px;height:44px;border:0;background:var(--deep);font:500 17px Mono,monospace}
+#tip{margin-top:12px}
+.dock{position:sticky;bottom:0;background:var(--dusk);padding:12px 0 8px;margin-bottom:-16px;z-index:2}
+.foot>*,.two>*{min-width:0}#sym{overflow:hidden}
+.tabs{display:flex;gap:4px}.tabs button{flex:1;min-height:40px;border:0;border-bottom:3px solid transparent;background:none;color:var(--mut);font-size:14px;padding:4px}
+.tabs button[aria-pressed=true]{color:var(--ink);border-color:var(--water)}
+.keys{display:flex;gap:6px;overflow-x:auto;padding:8px 0 4px;scrollbar-width:none}
+.keys button{flex:0 0 auto;min-width:46px;height:46px;padding:0 10px;border:0;background:var(--deep);font:500 17px Mono,monospace}
 .fb{font-weight:600;font-size:18px;margin:16px 0 10px}.fb.ok{color:var(--leaf)}.fb.no{color:var(--coral)}
 .foot{margin-top:auto;padding-top:20px;display:grid;gap:10px}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+/* short screen: the keyboard is open, so make room for the question */
+@media(max-height:520px){body.drill #app{padding-top:4px}body.drill .bar{margin-bottom:4px}body.drill .prog{margin-bottom:10px}.dock .btn{min-height:46px;padding:8px}.q{margin-bottom:10px;font-size:19px}#tip{display:none}}
 /* lists and settings */
 .group{display:grid;gap:10px;padding:20px 0;border-top:2px solid var(--line)}
 .card{border-top:1px solid var(--line);padding:12px 0}.card summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:12px}
