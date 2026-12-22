@@ -3,7 +3,10 @@
 Stage 1 (built): three decks, see/practise/master stages, spaced reviews, backup, archive, updates.
 
 ## Stage 2: XP and the tank
-- Year 2 tank: natural Amazon tank. One tank per year of the degree, one centrepiece idea per module.
+- Year 2 has two tanks, one per term, matched to modules by the pack's `year` and `term`:
+  - **Term 1: natural Amazon tank** (the first one built).
+  - **Term 2: a larger reef tank**, because term 2 has more exams. Marine species, corals and rockwork, with a higher stocking limit.
+- Tanks for later years are undecided. Keep tanks as data (size, scenery, species list, stocking limit) so new ones can be added without touching old ones.
 - Art: original isometric pixel art. Glass box drawn as thin light-blue edges, open top, dusky purple background, sandy substrate with a darker cut edge, dense layered plants with some growing out above the water, shells, bubbles, surface ripples, small bright fish with shadows. Fish true to life in colour, proportion and behaviour (tetras shoal mid-water, corydoras forage on the bottom). Drawn with enough detail to zoom.
 - Pinch to zoom, drag to look around, tap a fish to follow it and read its bio (habitat, adult size, lifespan, diet, a fact). Check facts against a source such as FishBase. Show real origins, e.g. the figure 8 puffer and archer fish are from Southeast Asia.
 - XP weighted towards recall, not easy taps. `days` in the progress file already records answers, reviews and minutes, so earlier work can count.
