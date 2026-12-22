@@ -2,15 +2,16 @@
    Everything lives in S.tank, which older backups simply do not have. Nothing here ever takes an animal or a plant away. */
 const Econ=(()=>{
 const C=typeof Core!=='undefined'?Core:require('./core.js');
-/* price in XP, room taken in the tank */
-const SHOP={neon:[15,1],cardinal:[25,1],shrimp:[20,.5],snail:[20,.5],hatchet:[35,1],cory:[40,1.5],ram:[50,1.5],puffer:[100,2],pleco:[100,3],angelfish:[110,3],archer:[120,3],discus:[170,4],axolotl:[260,5],ray:[420,7],
- guppy:[25,1],rummy:[30,1],pencil:[30,1],apisto:[60,1.5],gourami:[70,2],halfbeak:[35,1],glass:[40,1],kuhli:[45,1],stick:[90,2],betta:[80,2],loach:[90,2],crayfish:[130,2],piranha:[180,4],knife:[220,4],oscar:[300,6],arowana:[500,8]};
+/* price in XP, room taken in the tank. Half an hour of cards a day earns 600 to 800 XP, so a shoal is about a day's work,
+   a centrepiece fish one to four days', and the tanks come after days, weeks, then months */
+const SHOP={neon:[40,1],cardinal:[60,1],shrimp:[40,.5],snail:[40,.5],hatchet:[90,1],cory:[110,1.5],ram:[150,1.5],puffer:[320,2],pleco:[350,3],angelfish:[420,3],archer:[450,3],discus:[700,4],axolotl:[1000,5],ray:[2000,7],
+ guppy:[60,1],rummy:[80,1],pencil:[80,1],apisto:[180,1.5],gourami:[220,2],halfbeak:[90,1],glass:[100,1],kuhli:[120,1],stick:[280,2],betta:[250,2],loach:[280,2],crayfish:[400,2],piranha:[650,4],knife:[900,4],oscar:[1300,6],arowana:[2500,8]};
 /* the tanks, small to river. Each is bought once with XP and kept for good, so small fish can have a small home.
    room: how much fits. NEED: the smallest tank a species can live in; anything not listed is happy in all of them */
-const TANKS=[{price:0,room:20},{price:300,room:42},{price:900,room:75},{price:2000,room:135},{price:4000,room:240}];
+const TANKS=[{price:0,room:20},{price:1500,room:42},{price:6000,room:75},{price:16000,room:135},{price:40000,room:240}];
 const NEED={halfbeak:1,angelfish:1,puffer:1,archer:1,pleco:1,stick:1,loach:1,axolotl:1,discus:2,oscar:2,piranha:2,knife:2,ray:3,arowana:3};
 const GOALS=[5,15,45],GOAL_XP={5:25,15:70,45:200},STAGE_XP={see:50,practise:120,master:250};
-const XP={see:1,spot:3,choose:4,type:7,knowChoose:6,knowType:10,reviewChoose:5,reviewType:8,mastered:10};
+const XP={see:1,spot:3,choose:4,type:7,knowChoose:6,knowType:10,reviewChoose:5,reviewType:8,early:2,mastered:10};
 /* streak rewards. They are kept for good once reached */
 /* plants: one step a day up to FULL. Every WEEK days of a streak earns an unlock token */
 const FULL=7,WEEK=7;
@@ -22,8 +23,9 @@ function ready(S,d){if(S.tank)return false;let xp=0;for(const q of Object.values
 const balance=S=>S.tank.gained-S.tank.spent;
 const boost=S=>1+Math.min(20,S.tank.streak)*.02;
 const give=(S,n)=>{const x=Math.round(n*boost(S));S.tank.gained+=x;return x};
-/* what a right answer is worth. level is the level the card was asked at */
-function worth(c,level,review,mastered){const t=C.mode(c)==='type',b=review?(t?XP.reviewType:XP.reviewChoose):level===0?XP.see:level===1?XP.spot:level===2?(t?XP.type:XP.choose):(t?XP.knowType:XP.knowChoose);return b+(mastered?XP.mastered:0)}
+/* what a right answer is worth. level is the level the card was asked at. A mastered card asked before it is due earns a little,
+   so that repeating easy cards is never the quickest way to XP */
+function worth(c,level,review,mastered,early){if(review&&early)return XP.early;const t=C.mode(c)==='type',b=review?(t?XP.reviewType:XP.reviewChoose):level===0?XP.see:level===1?XP.spot:level===2?(t?XP.type:XP.choose):(t?XP.knowType:XP.knowChoose);return b+(mastered?XP.mastered:0)}
 /* ---------- tokens and buying ---------- */
 /* a token for every EVERY cards ever mastered, whatever their module. best never falls, so neither does this */
 const EVERY=15,mastered=S=>Object.values(S.cards||{}).filter(c=>c.best>=4).length;
@@ -53,7 +55,7 @@ function setBed(S,n,i=S.tank.at){if(!Array.isArray(S.tank.beds))S.tank.beds=[];f
 function visit(S,i){if(S.tank.tanks[i])S.tank.at=i}
 /* ---------- study timer ----------
    It runs on the clock, not on the screen, so a sleeping phone changes nothing. Leaving for other apps for longer than GRACE ends it unpaid */
-const STUDY=[15,25,45,60,90],GRACE=60,PER_MIN=3;
+const STUDY=[15,25,45,60,90],GRACE=60,PER_MIN=6;
 function begin(S,mins,now){S.study={from:now,to:now+mins*6e4,mins,at:S.tank.at};return S.study}
 const left=(S,now)=>S.study?Math.max(0,S.study.to-now):0;
 /* away: longest spell in other apps, in seconds. Returns null while it is still going */

@@ -29,6 +29,7 @@ Stage 1 (built): three decks, see/practise/master stages, spaced reviews, backup
 - Learning happens in short sessions (`Core.shortSession`): 15 steps, about 4 to 5 minutes, one bar segment for each, then stop. New ideas (at most 4) alternate with half-learned cards and due reviews, and each card comes back later in the same session. Cards need not be mastered in one sitting. Reviews come 12 at a time.
 - Unlock tokens: one for every 15 cards mastered (`Econ.EVERY`), one for each module stage, one for every 7 days of a streak.
 - Symbols stand in for words where they are familiar (back, close, reset, streak, count). Anything that could be unclear keeps its words, and every symbol has a spoken label.
+- Pace: 45 minutes a day (cards and timer) earns about 900 XP. The medium tank comes in days, the large one in weeks, the giant one in about two months and the river tank after several. A mastered card asked before it is due earns 2 XP. Simulate before changing prices.
 - XP is weighted towards recall. A daily goal of 5, 15 or 45 minutes pays XP and adds a streak day.
 - **Plants follow the streak**: one step for each day the goal is met, fully grown at 7. Freezes cover missed days for the streak and the plants. With none left, each missed day takes the plants back one step. Animals are never affected.
 - Every 7 streak days earns an unlock token, on top of the module stages. Shrimp breed at 14 days, the lily flowers at 30, the albino stingray arrives at 60.
@@ -45,7 +46,7 @@ Stage 1 (built): three decks, see/practise/master stages, spaced reviews, backup
 - Add the remaining year 2 modules, written from the material the user sends.
 
 ### Study timer
-- For work away from the app. The phone turns sideways and shows the whole chosen tank, with nothing to touch except holding a button to stop early. 15 to 90 minutes, 3 XP a minute, and the time counts towards the daily goal.
+- For work away from the app. The phone turns sideways and shows the whole chosen tank, with nothing to touch except holding a button to stop early. 15 to 90 minutes, 6 XP a minute, and the time counts towards the daily goal.
 - `S.study` holds the finishing time, so sleep, a restart or a closed app changes nothing. More than a minute in other apps, or stopping early, forfeits the reward and nothing else.
 - The shell (from version code 7) pins the app, turns on Do Not Disturb if allowed and puts it back afterwards, and measures time in other apps, ignoring sleep. **Music must keep playing**: never request audio focus.
 
