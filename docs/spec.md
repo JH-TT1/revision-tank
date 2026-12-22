@@ -16,6 +16,12 @@ Requested after testing stage 1. Show sample cards for approval before convertin
   - Order cards so that a concept comes before anything that uses it.
   - Split parts get new IDs. Keep the old ID only if the card still asks the same question. Stages already reached stay reached.
 
+- **Only ask for typing when the answer is reasonable to type on a phone.** Set this per card (e.g. `mode: "type"` or `"choose"`), not by whether `accept` is empty.
+  - Type: short formulas and single terms, roughly up to 20 characters, with one natural way to write them.
+  - Choose: matrices, long or multi-part formulas, sentences and procedures (e.g. `s2-005`, the 4x4 bar stiffness matrix, `s2-002`, `s2-015`, `s2-019`, `s2-040`, `m2-008`).
+  - Choose gets harder by level: Spot it has 4 clearly different options; Hint has 4 to 6 closer ones; Know it and reviews have 6 or more near-identical ones (one sign, power, index or swapped entry changed). Write a bank of near misses per card, and make sure none is also correct.
+  - For matrices, a good alternative at the top level is filling one or two blanked entries from options.
+
 ### Tank
 - Year 2 has two tanks, one per term, matched to modules by the pack's `year` and `term`:
   - **Term 1: natural Amazon tank** (the first one built).
