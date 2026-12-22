@@ -5,7 +5,11 @@ const C=typeof Core!=='undefined'?Core:require('./core.js');
 /* price in XP, room taken in the tank */
 const SHOP={neon:[15,1],cardinal:[25,1],shrimp:[20,.5],snail:[20,.5],hatchet:[35,1],cory:[40,1.5],ram:[50,1.5],puffer:[100,2],pleco:[100,3],angelfish:[110,3],archer:[120,3],discus:[170,4],axolotl:[260,5],ray:[420,7],
  guppy:[25,1],rummy:[30,1],pencil:[30,1],apisto:[60,1.5],gourami:[70,2],halfbeak:[35,1],glass:[40,1],kuhli:[45,1],stick:[90,2],betta:[80,2],loach:[90,2],crayfish:[130,2],piranha:[180,4],knife:[220,4],oscar:[300,6],arowana:[500,8]};
-const ROOM=75,GOALS=[5,15,45],GOAL_XP={5:25,15:70,45:200},STAGE_XP={see:50,practise:120,master:250};
+/* the tanks, small to river. Each is bought once with XP and kept for good, so small fish can have a small home.
+   room: how much fits. NEED: the smallest tank a species can live in; anything not listed is happy in all of them */
+const TANKS=[{price:0,room:20},{price:300,room:42},{price:900,room:75},{price:2000,room:135},{price:4000,room:240}];
+const NEED={halfbeak:1,angelfish:1,puffer:1,archer:1,pleco:1,stick:1,loach:1,axolotl:1,discus:2,oscar:2,piranha:2,knife:2,ray:3,arowana:3};
+const GOALS=[5,15,45],GOAL_XP={5:25,15:70,45:200},STAGE_XP={see:50,practise:120,master:250};
 const XP={see:1,spot:3,choose:4,type:7,knowChoose:6,knowType:10,reviewChoose:5,reviewType:8,mastered:10};
 /* streak rewards. They are kept for good once reached */
 /* plants: one step a day up to FULL. Every WEEK days of a streak earns an unlock token */
@@ -14,7 +18,7 @@ const MILES=[[7,'stems','Plants are fully grown and reach out of the water'],[14
 const RARE={ray:{2:60}};
 const key=(k,f)=>k+':'+(f||0);
 function ready(S,d){if(S.tank)return false;let xp=0;for(const q of Object.values(S.days))xp+=(q.right||0)*4+(q.mastered||0)*10;for(const m of Object.values(S.modules))for(const k in m.stages||{})xp+=STAGE_XP[k]||0;
- S.tank={v:1,gained:xp,spent:0,unlocked:{neon:d},used:0,own:{'neon:0':10},show:{'neon:0':10},goal:15,streak:0,best:0,grown:0,extra:0,freezes:2,checked:d,gifts:{}};return xp}
+ S.tank={v:1,gained:xp,spent:0,unlocked:{neon:d},used:0,own:{'neon:0':10},tanks:[{'neon:0':10}],at:0,goal:15,streak:0,best:0,grown:0,extra:0,freezes:2,checked:d,gifts:{}};return xp}
 const balance=S=>S.tank.gained-S.tank.spent;
 const boost=S=>1+Math.min(20,S.tank.streak)*.02;
 const give=(S,n)=>{const x=Math.round(n*boost(S));S.tank.gained+=x;return x};
@@ -26,12 +30,30 @@ const tokens=S=>Math.max(0,earned(S)-S.tank.used);
 function unlock(S,k,d){if(!SHOP[k]||S.tank.unlocked[k]||tokens(S)<1)return false;S.tank.unlocked[k]=d;S.tank.used++;return true}
 const price=(k,f)=>Math.round(SHOP[k][0]*(f?RARE[k]&&RARE[k][f]?2:1.4:1)/5)*5;
 const locked=(S,k,f)=>RARE[k]&&RARE[k][f]>S.tank.best?RARE[k][f]:0;
-const owned=(S,k,f)=>S.tank.own[key(k,f)]||0,shown=(S,k,f)=>Math.min(owned(S,k,f),S.tank.show[key(k,f)]||0);
-const room=S=>Object.keys(S.tank.show).reduce((n,q)=>{const[k,f]=q.split(':');return SHOP[k]?n+shown(S,k,+f)*SHOP[k][1]:n},0);
-const add=(S,k,f,n)=>{const q=key(k,f);S.tank.own[q]=(S.tank.own[q]||0)+n;for(let i=0;i<n;i++)if(room(S)+SHOP[k][1]<=ROOM)S.tank.show[q]=(S.tank.show[q]||0)+1};
-function buy(S,k,f=0){if(!SHOP[k]||!S.tank.unlocked[k])return'locked';if(locked(S,k,f))return'streak';if(balance(S)<price(k,f))return'xp';S.tank.spent+=price(k,f);add(S,k,f,1);return''}
-function display(S,k,f,n){const q=key(k,f),was=shown(S,k,f);n=Math.max(0,Math.min(owned(S,k,f),n));if(n>was&&room(S)+(n-was)*SHOP[k][1]>ROOM)return false;S.tank.show[q]=n;return true}
-const stock=S=>Object.keys(S.tank.show).map(q=>{const[k,f]=q.split(':');return{kind:k,form:+f,n:SHOP[k]?shown(S,k,+f):0}}).filter(q=>q.n>0);
+const owned=(S,k,f)=>S.tank.own[key(k,f)]||0,shown=(S,k,f,i=S.tank.at)=>(S.tank.tanks[i]||{})[key(k,f)]||0;
+const swimming=(S,k,f)=>S.tank.tanks.reduce((n,_,i)=>n+shown(S,k,f,i),0),resting=(S,k,f)=>owned(S,k,f)-swimming(S,k,f);
+const need=k=>NEED[k]||0,size=S=>S.tank.tanks.length-1; /* the largest tank so far */
+const room=(S,i=S.tank.at)=>Object.keys(S.tank.tanks[i]).reduce((n,q)=>{const[k,f]=q.split(':');return SHOP[k]?n+shown(S,k,+f,i)*SHOP[k][1]:n},0);
+const fits=(S,k,i=S.tank.at)=>i>=need(k)&&room(S,i)+SHOP[k][1]<=TANKS[i].room;
+/* a new animal goes into the tank being looked at, or the next one with space for it, or waits. Returns the tank, or -1 */
+const place=(S,k,f)=>{const i=[S.tank.at,...S.tank.tanks.keys()].find(i=>fits(S,k,i));if(i===undefined)return -1;const t=S.tank.tanks[i],q=key(k,f);t[q]=(t[q]||0)+1;return i};
+const add=(S,k,f,n)=>{const q=key(k,f);let at=-1;S.tank.own[q]=(S.tank.own[q]||0)+n;for(let i=0;i<n;i++)at=place(S,k,f);return at};
+function buy(S,k,f=0){if(!SHOP[k]||!S.tank.unlocked[k])return'locked';if(need(k)>size(S))return'tank';if(locked(S,k,f))return'streak';if(balance(S)<price(k,f))return'xp';S.tank.spent+=price(k,f);add(S,k,f,1);return''}
+/* how many of these swim in one tank. More come from those resting, never out of another tank */
+function display(S,k,f,n,i=S.tank.at){const was=shown(S,k,f,i);n=Math.max(0,Math.min(was+resting(S,k,f),n));if(n>was&&(i<need(k)||room(S,i)+(n-was)*SHOP[k][1]>TANKS[i].room))return false;S.tank.tanks[i][key(k,f)]=n;return true}
+const stock=(S,i=S.tank.at)=>Object.keys(S.tank.tanks[i]).map(q=>{const[k,f]=q.split(':');return{kind:k,form:+f,n:SHOP[k]?shown(S,k,+f,i):0}}).filter(q=>q.n>0);
+const nextTank=S=>TANKS[size(S)+1]?{i:size(S)+1,...TANKS[size(S)+1]}:null;
+/* the animals move into the new tank together. The old one stays, empty and ready to be stocked again */
+function upgrade(S){const n=nextTank(S);if(!n)return'most';if(balance(S)<n.price)return'xp';S.tank.spent+=n.price;const old=size(S);S.tank.tanks.push(S.tank.tanks[old]);S.tank.tanks[old]={};S.tank.at=n.i;return''}
+function visit(S,i){if(S.tank.tanks[i])S.tank.at=i}
+/* ---------- study timer ----------
+   It runs on the clock, not on the screen, so a sleeping phone changes nothing. Leaving for other apps for longer than GRACE ends it unpaid */
+const STUDY=[15,25,45,60,90],GRACE=60,PER_MIN=3;
+function begin(S,mins,now){S.study={from:now,to:now+mins*6e4,mins,at:S.tank.at};return S.study}
+const left=(S,now)=>S.study?Math.max(0,S.study.to-now):0;
+/* away: longest spell in other apps, in seconds. Returns null while it is still going */
+function check(S,now,away,d){const q=S.study;if(!q)return null;if(away>GRACE){delete S.study;return{done:false,why:'left'}}if(now<q.to)return null;delete S.study;C.today(S,d).ms+=q.mins*6e4;return{done:true,mins:q.mins,xp:give(S,q.mins*PER_MIN),goal:tick(S,d)}}
+const stop=S=>{delete S.study};
 /* ---------- daily goal and streak ---------- */
 function gifts(S,d){const got=[];for(const[n,id,text]of MILES)if(S.tank.best>=n&&!S.tank.gifts[id]){S.tank.gifts[id]=d;if(id==='shrimp'){S.tank.unlocked.shrimp=S.tank.unlocked.shrimp||d;add(S,'shrimp',0,3)}got.push(text)}return got}
 /* call often: pays out once the day's minutes are done, and tops up if the goal is raised later the same day */
@@ -40,10 +62,14 @@ function tick(S,d){const day=S.days[d],t=S.tank,g=t.goal;if(!day||day.ms<g*6e4||
 /* on opening: look back over the days since last time. A freeze covers a missed day by itself, for the streak and the plants.
    With none left the streak restarts, and the plants go back one step for each day missed. They never drop straight to nothing */
 function roll(S,d){const t=S.tank,out={froze:0,lost:0,back:0};if(d<=t.checked)return out;let q=t.checked,n=0;while(q<d&&n++<4000){const day=S.days[q];if((t.streak>0||t.grown>0)&&!(day&&day.met)){if(t.freezes>0){t.freezes--;out.froze++}else{if(t.streak){out.lost=t.streak;t.streak=0}if(t.grown){t.grown--;out.back++}}}q=C.addDays(q,1)}t.checked=d;return out}
-const growth=S=>({days:Math.min(FULL-1,S.tank.grown),stems:S.tank.grown>=FULL,flower:S.tank.best>=30});
+const growth=(S,i=S.tank.at)=>({size:i,days:Math.min(FULL-1,S.tank.grown),stems:S.tank.grown>=FULL,flower:S.tank.best>=30});
 const next=S=>MILES.find(([n])=>n>S.tank.best)||null;
 /* a spare that is wrong is worse than none: repair odd values, keep everything the user has */
-function mend(S,d){const t=S.tank;for(const k of['gained','spent','used','streak','best','grown','extra','freezes'])if(!Number.isFinite(t[k])||t[k]<0)t[k]=0;for(const k of['unlocked','own','show','gifts'])if(!t[k]||typeof t[k]!=='object')t[k]={};t.grown=Math.min(FULL,t.grown);if(!GOALS.includes(t.goal))t.goal=15;if(!/^\d{4}-\d\d-\d\d$/.test(t.checked||''))t.checked=d;t.unlocked.neon=t.unlocked.neon||d}
-return{SHOP,ROOM,GOALS,GOAL_XP,STAGE_XP,MILES,FULL,WEEK,XP,ready,mend,balance,boost,give,worth,earned,tokens,unlock,price,locked,owned,shown,room,buy,display,stock,tick,roll,growth,next};
+function mend(S,d){const t=S.tank;for(const k of['gained','spent','used','streak','best','grown','extra','freezes'])if(!Number.isFinite(t[k])||t[k]<0)t[k]=0;for(const k of['unlocked','own','gifts'])if(!t[k]||typeof t[k]!=='object')t[k]={};
+ /* before there were several tanks, one list held them all: it becomes the first tank, and whatever no longer fits rests until there is a larger one */
+ if(!Array.isArray(t.tanks)||!t.tanks.length)t.tanks=[t.show&&typeof t.show==='object'?t.show:{}];delete t.show;t.tanks=t.tanks.slice(0,TANKS.length).map(q=>q&&typeof q==='object'?q:{});if(!t.tanks[t.at])t.at=0;
+ const used={};t.tanks.forEach((q,i)=>{let r=0;for(const id of Object.keys(q)){const[k,f]=id.split(':');if(!SHOP[k]){delete q[id];continue}let n=Math.min(Math.max(0,Math.floor(q[id])||0),owned(S,k,+f)-(used[id]||0));if(need(k)>i)n=0;n=Math.min(n,Math.floor((TANKS[i].room-r)/SHOP[k][1]));q[id]=n;used[id]=(used[id]||0)+n;r+=n*SHOP[k][1]}});
+ if(S.study&&!(S.study.to>S.study.from&&S.study.mins>0))delete S.study;t.grown=Math.min(FULL,t.grown);if(!GOALS.includes(t.goal))t.goal=15;if(!/^\d{4}-\d\d-\d\d$/.test(t.checked||''))t.checked=d;t.unlocked.neon=t.unlocked.neon||d}
+return{SHOP,TANKS,NEED,GOALS,GOAL_XP,STAGE_XP,MILES,FULL,WEEK,XP,STUDY,GRACE,PER_MIN,ready,mend,balance,boost,give,worth,earned,tokens,unlock,price,locked,owned,shown,swimming,resting,need,size,room,fits,buy,display,stock,nextTank,upgrade,visit,begin,left,check,stop,tick,roll,growth,next};
 })();
 if(typeof module!=='undefined')module.exports=Econ;

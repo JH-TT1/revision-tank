@@ -69,7 +69,7 @@ async function checkUpdates(manual){
  if(N)try{const r=parse(await fetchText('https://api.github.com/repos/'+REPO+'/releases/latest')),v=r&&/^v(\d+)$/.exec(r.tag_name);if(v&&+v[1]>N.shell())update={kind:'apk',name:r.name||r.tag_name,url:'https://github.com/'+REPO+'/releases/latest'}}catch(e){}
  if(web)fresh=true; /* new screens are stored and load on the next start, whether or not there is also a new APK */
  if(got.length)loadPacks();
- if(!sess&&(got.length||update||fresh)&&view)view();
+ if(!sess&&!S.study&&(got.length||update||fresh)&&view)view();
  if(got.length)toast(got.join('. ')+'.');else if(manual)toast(update||fresh?'An update is ready.':'Everything is up to date.');
 }
 function updateNote(){
@@ -81,7 +81,7 @@ const BAR={light:['#ffffff','#0b6b7c'],dark:['#12191d','#0f4a56']},DUSK='#3f3546
 function theme(){
  const m=S.settings.theme||'auto',dark=m==='dark'||m==='auto'&&(N&&N.night?N.night():matchMedia('(prefers-color-scheme: dark)').matches),k=dark?'dark':'light',c=document.body.classList;document.documentElement.dataset.theme=k;
  /* the phone's own bars take the colour of the page behind them */
- if(N&&N.bars){const[page,head]=BAR[k],top=c.contains('drill')&&!c.contains('done')?head:c.contains('tankpage')?DUSK:page;N.bars(top,page,top==='#ffffff',!dark)}
+ if(N&&N.bars){const[page,head]=BAR[k],top=c.contains('drill')&&!c.contains('done')?head:c.contains('tankpage')||c.contains('studying')?DUSK:page;N.bars(top,c.contains('studying')?DUSK:page,top==='#ffffff',!dark)}
 }
 window.onNight=()=>theme();
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>theme());
@@ -105,12 +105,12 @@ function fit(){app.querySelectorAll('.fit').forEach(e=>{e.style.fontSize='';cons
 
 /* ---------- shared bits ---------- */
 function toast(t){const e=$('#toast');e.textContent=t;e.style.display='block';clearTimeout(toastT);toastT=setTimeout(()=>e.style.display='none',5000)}
-const ICON={revise:'M11 6C9 4.4 6 4 3 4.4V17c3-.4 6 0 8 1.6 2-1.6 5-2 8-1.6V4.400C16 4 13 4.400 11 6zM11 6v12.600',tank:'M2.500 11C5 7.200 8 6 11 6c3 0 5 2 6.500 4l3-2.600v7.200l-3-2.600c-1.500 2-3.500 4-6.500 4-3 0-6-1.200-8.500-5zM7 10h.01',shop:'M4 8h14l-1 10.500H5zM7.500 8V6.500a3.500 3.500 0 0 1 7 0V8',gear:'M3 6h9M16 6h3M3 11h3M10 11h9M3 16h8M15 16h4M14 4v4M8 9v4M13 14v4',close:'M5 5l12 12M17 5L5 17',back:'M13 5l-6 6 6 6',play:'M8.500 6.500v9l7-4.500z'};
+const ICON={revise:'M11 6C9 4.4 6 4 3 4.4V17c3-.4 6 0 8 1.6 2-1.6 5-2 8-1.6V4.400C16 4 13 4.400 11 6zM11 6v12.600',tank:'M2.500 11C5 7.200 8 6 11 6c3 0 5 2 6.500 4l3-2.600v7.200l-3-2.600c-1.500 2-3.500 4-6.500 4-3 0-6-1.200-8.500-5zM7 10h.01',shop:'M4 8h14l-1 10.500H5zM7.500 8V6.500a3.500 3.500 0 0 1 7 0V8',gear:'M3 6h9M16 6h3M3 11h3M10 11h9M3 16h8M15 16h4M14 4v4M8 9v4M13 14v4',close:'M5 5l12 12M17 5L5 17',back:'M13 5l-6 6 6 6',play:'M8.500 6.500v9l7-4.500z',clock:'M11 3a8 8 0 1 0 .01 0zM11 6.500V11l3 2'};
 const icon=(k,c='')=>`<svg class="i ${c}" viewBox="0 0 22 22" aria-hidden="true"><path d="${ICON[k]}"/></svg>`,go_='<span class="play">'+icon('play')+'</span>';
 function nav(tab){$('#nav').hidden=!tab;$('#nav').innerHTML=tab?[['revise','Revise'],['tank','Tank'],['shop','Shop']].map(([k,n])=>`<button data-n="${k}" ${k===tab?'aria-current="page"':''}>${icon(k)}${n}</button>`).join(''):'';$('#nav').querySelectorAll('button').forEach(b=>b.onclick=()=>({revise:home,tank:tankScreen,shop:shop})[b.dataset.n]())}
 function show(html,fn,o={}){document.body.className=(o.drill?'drill ':'')+(o.cls||'');app.innerHTML=html;theme();view=o.drill?view:fn;nav(o.tab);const slot=$('#glass');if(slot)mount(slot,!!o.full);else if(tv)tv.stop();window.scrollTo(0,0);fit();pictures()}
 const on=(map)=>app.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{const f={...common,...map}[b.dataset.a];if(f)f(b.dataset.v,b)});
-const common={home:()=>home(),settings:()=>settings(),goal:()=>goalScreen(),shop:()=>shop(),tank:()=>tankScreen(),apk:()=>openUrl(update.url),restart:()=>N.restart(),backup:()=>exportBackup()};
+const common={home:()=>home(),settings:()=>settings(),goal:()=>goalScreen(),study:()=>studySetup(),shop:()=>shop(),tank:()=>tankScreen(),apk:()=>openUrl(update.url),restart:()=>N.restart(),backup:()=>exportBackup()};
 const openUrl=u=>N?N.openUrl(u):window.open(u,'_blank','noopener');
 const tierName=(p,k)=>(p.tiers&&p.tiers[k])||Core.TIERS[k];
 const stagesHtml=p=>{const m=Core.mod(S,p.id);return Core.STAGES.map(([k,n])=>`<span class="${m.stages[k]?'on':''}">${m.stages[k]?'✓ ':''}${n}</span>`).join('')};
@@ -131,27 +131,28 @@ function mount(slot,full){
  if(!tv||!tvCanvas){
   tvCanvas=document.createElement('canvas');tvCanvas.setAttribute('role','img');tvCanvas.setAttribute('aria-label','Your aquarium');
   tvCanvas.addEventListener('webglcontextlost',e=>{e.preventDefault();if(tv)tv.stop();tv=tvCanvas=null;tvKey='';setTimeout(()=>{const s=$('#glass');if(s&&!document.hidden){s.innerHTML='';mount(s,tvFull)}},400)});
-  try{tv=View.tank(tvCanvas,{insets:()=>tvFull?{t:56,b:$('#sheet')&&!$('#sheet').hidden?6:64}:{t:26,b:4},onSelect:s=>{if(view===tankScreen)sheet(s)},onMove:a=>{const b=$('#reset');if(b)b.hidden=!a}})}catch(e){tv=null}
+  try{tv=View.tank(tvCanvas,{insets:()=>tvFull?{t:S.tank.tanks.length>1?104:56,b:$('#sheet')&&!$('#sheet').hidden?6:64}:{t:26,b:4},onSelect:s=>{if(view===tankScreen)sheet(s)},onMove:a=>{const b=$('#reset');if(b)b.hidden=!a}})}catch(e){tv=null}
   if(!tv){noGl=true;return mount(slot,full)}
  }
  slot.appendChild(tvCanvas);tvCanvas.style.pointerEvents=full?'auto':'none';if(!full)tv.reset();
  const g=Econ.growth(S),st=Econ.stock(S),key=JSON.stringify([g,st]);
- const go=()=>{if(!tv||!slot.isConnected)return;if(key!==tvKey){const T=Scene.make(g),q=Sim.make(T,st);for(let i=0;i<60;i++)q.step(1/30);tv.load(T,q);tvKey=key}tv.start()};
- if(key===tvKey)go();else setTimeout(go,60);
+ const go=()=>{if(!tv||!slot.isConnected)return;slot.classList.remove('filling');if(key!==tvKey){const T=Scene.make(g),q=Sim.make(T,st);for(let i=0;i<60;i++)q.step(1/30);tv.load(T,q);if($('#study'))tv.study(true);tvKey=key}tv.start()};
+ if(tv.study)tv.study(!!$('#study'));if(key===tvKey)go();else{tv.stop();slot.classList.add('filling');setTimeout(go,S.tank.at>2?350:90)}
 }
 function tankScreen(){
  sess=null;const st=Econ.stock(S),n=st.reduce((a,q)=>a+q.n,0);
- show(`<div id="glass" class="full"></div><div class="over top"><h1>${plural(n,'animal')}</h1>${purse()}</div>
+ show(`<div id="glass" class="full"></div><div class="over top"><h1>${tankName()}</h1><span>${plural(n,'animal')}</span></div>${S.tank.tanks.length>1?`<div class="over pick">${tankChips()}</div>`:''}
  <div class="over low"><button class="btn quiet" id="reset" hidden>Whole tank</button><p class="mut small" id="tapme">Tap an animal or a plant to meet it. Drag to turn, pinch to zoom.</p></div><section id="sheet" hidden aria-live="polite"></section>`,tankScreen,{tab:'tank',full:true,cls:'tankpage'});
- $('#reset').onclick=()=>{tv&&tv.reset();$('#reset').hidden=true};
+ $('#reset').onclick=()=>{tv&&tv.reset();$('#reset').hidden=true};on({visit:i=>{Econ.visit(S,+i);save();tankScreen()}});
 }
 function sheet(s){
- const e=$('#sheet');if(!e)return;$('#tapme').hidden=!!s;$('.over.top').hidden=!!s;$('#reset').hidden=!s;e.hidden=!s;const g=$('#glass');g.style.bottom='';if(!s)return;
+ const e=$('#sheet');if(!e)return;$('#tapme').hidden=!!s;$('.over.top').hidden=!!s;if($('.over.pick'))$('.over.pick').hidden=!!s;$('#reset').hidden=!s;e.hidden=!s;const g=$('#glass');g.style.bottom='';if(!s)return;
  if(s.animal){const m=s.animal.m,k=m.id,b=Bios[k];e.innerHTML=`<div class="sh"><div><h2>${esc(m.name)}</h2><p class="mut"><i>${esc(m.latin)}</i>${m.form?', '+esc(m.form.toLowerCase()):''}</p></div><button class="txt" id="shut">Close</button></div><p>${esc(b.text)}</p>${facts(b)}<button class="btn quiet" id="more">Colours and numbers</button>`;$('#more').onclick=()=>species(k,Models.out[k].all.findIndex(q=>q.form===m.form))}
  else{const p=Scene.PLANTS[s.plant];e.innerHTML=`<div class="sh"><div><h2>${esc(p[0])}</h2><p class="mut"><i>${esc(p[1])}</i></p></div><button class="txt" id="shut">Close</button></div><p>${esc(p[2])}</p>`}
  $('#shut').onclick=()=>tv.reset();e.scrollTop=0;/* the canvas ends where the card starts */
  g.style.bottom=innerHeight-e.offsetTop+'px';
 }
+const tankName=(i=S.tank.at)=>Scene.SIZES[i].name,tankChips=(a='visit')=>S.tank.tanks.map((_,i)=>`<button data-a="${a}" data-v="${i}" aria-pressed="${i===S.tank.at}">${tankName(i).replace(' tank','')}</button>`).join('');
 const facts=b=>`<dl class="facts"><dt>Home</dt><dd>${esc(b.home)}</dd><dt>Size</dt><dd>${esc(b.size)}</dd><dt>Lives</dt><dd>${esc(b.life)}</dd><dt>Eats</dt><dd>${esc(b.eats)}</dd></dl>`;
 /* still pictures, drawn a few at a time so that scrolling stays smooth */
 let picT;function pictures(){clearTimeout(picT);const l=[...app.querySelectorAll('canvas[data-k]')];const go=()=>{const c=l.shift();if(!c)return;if(c.isConnected&&!noGl)try{View.thumb(Models.out[c.dataset.k].all[+c.dataset.f],c)}catch(e){}picT=setTimeout(go,8)};go()}
@@ -160,29 +161,66 @@ const pic=(k,f,w,h,cls='')=>`<canvas class="pic ${cls}" data-k="${k}" data-f="${
 /* ---------- shop ---------- */
 const kinds=()=>Object.keys(Econ.SHOP),formsOf=k=>Models.out[k].all;
 const countOf=(k,f)=>formsOf(k).reduce((n,_,i)=>n+f(S,k,i),0);
-const roomBar=()=>{const r=Econ.room(S);return `<div class="roomy"><span class="meter"><i style="width:${Math.min(100,r/Econ.ROOM*100)}%"></i></span><span class="mut small">${Math.round(r/Econ.ROOM*100)} percent of the tank is in use</span></div>`};
+const roomBar=()=>{const r=Econ.room(S),most=Econ.TANKS[S.tank.at].room;return `<div class="roomy"><span class="meter"><i style="width:${Math.min(100,r/most*100)}%"></i></span><span class="mut small">${tankName()} is ${Math.round(r/most*100)} percent full</span></div>`};
 function shop(){
  sess=null;const t=Econ.tokens(S),open=kinds().filter(k=>S.tank.unlocked[k]),shut=kinds().filter(k=>!S.tank.unlocked[k]);
- const row=k=>{const o=countOf(k,Econ.owned),s=countOf(k,Econ.shown),un=S.tank.unlocked[k];return `<button class="item ${un?'':'shut'}" data-a="kind" data-v="${k}">${pic(k,0,92,62)}<span><b>${esc(Models.out[k].name)}</b><span class="mut small">${un?(o?`${s} swimming${o>s?`, ${o-s} resting`:''}`:'None yet'):'Locked'}</span></span><span class="cost">${num(Econ.price(k,0))} XP</span></button>`};
- show(`<div class="bar"><h1>Shop</h1>${purse()}</div>${roomBar()}
+ const row=k=>{const o=countOf(k,Econ.owned),s=countOf(k,Econ.swimming),un=S.tank.unlocked[k],nd=Econ.need(k);return `<button class="item ${un?'':'shut'}" data-a="kind" data-v="${k}">${pic(k,0,92,62)}<span><b>${esc(Models.out[k].name)}</b><span class="mut small">${un?(o?`${s} swimming${o>s?`, ${o-s} resting`:''}`:'None yet'):'Locked'}${nd>Econ.size(S)?`, needs the ${tankName(nd).toLowerCase()}`:''}</span></span><span class="cost">${num(Econ.price(k,0))} XP</span></button>`};
+ show(`<div class="bar"><h1>Shop</h1>${purse()}</div>${upCard()}${roomBar()}
  <p class="tokens ${t?'has':''}">${t?`<b>${plural(t,'unlock token')}</b> to spend. Pick any locked species below.`:'You earn a token for each module stage you finish (see, practise, master) and for every 7 days of a streak.'}</p>
  <div class="items">${open.map(row).join('')}</div>${shut.length?`<h2 class="gap">Locked</h2><div class="items">${shut.map(row).join('')}</div>`:''}`,shop,{tab:'shop'});
- on({kind:k=>species(k)});
+ on({kind:k=>species(k),grow:()=>{const e=Econ.upgrade(S);if(e)return;save();toast(`Your ${tankName().toLowerCase()} is ready and everyone has moved in. The ${tankName(S.tank.at-1).toLowerCase()} is yours to restock.`);tankScreen()}});
 }
+/* the next tank up */
+function upCard(){const n=Econ.nextTank(S);if(!n)return '';const bal=Econ.balance(S),news=kinds().filter(k=>Econ.need(k)===n.i).map(k=>Models.out[k].name.toLowerCase());return `<section class="up"><div class="row"><h2>${tankName(n.i)}</h2><b class="cost">${num(n.price)} XP</b></div><p class="mut">${['','Half as big again, with more plants and stones.','Twice the room, with driftwood, stone and deep planting.','Built round the stump of a drowned tree that breaks the surface.','The largest of all, with a great stump and room for several giants.'][n.i]}${news.length?` Needed for ${news.length>3?news.slice(0,3).join(', ')+' and more':news.join(' and ')}.`:''} You keep your old tank.</p><span class="meter"><i style="width:${Math.min(100,bal/n.price*100)}%"></i></span><button class="btn" data-a="grow" ${bal<n.price?'disabled':''}>${bal<n.price?num(n.price-bal)+' XP to go':'Buy the '+tankName(n.i).toLowerCase()}</button></section>`}
 function species(k,f){
- const F=formsOf(k),m=F[f=Math.max(0,f||0)],b=Bios[k],un=S.tank.unlocked[k],wait=Econ.locked(S,k,f),cost=Econ.price(k,f),bal=Econ.balance(S),o=Econ.owned(S,k,f),s=Econ.shown(S,k,f),self=()=>species(k,f),keep=()=>{const y=scrollY;self();window.scrollTo(0,y)};
+ const F=formsOf(k),m=F[f=Math.max(0,f||0)],b=Bios[k],un=S.tank.unlocked[k],wait=Econ.locked(S,k,f),cost=Econ.price(k,f),bal=Econ.balance(S),o=Econ.owned(S,k,f),s=Econ.shown(S,k,f),rest=Econ.resting(S,k,f),nd=Econ.need(k),self=()=>species(k,f),keep=()=>{const y=scrollY;self();window.scrollTo(0,y)};
  const act=!un?(Econ.tokens(S)?`<button class="btn" data-a="unlock">Unlock with a token</button>`:'<p class="mut">You need an unlock token. You get one for each module stage (see, practise, master) and one for every 7 days of a streak.</p>')
+  :nd>Econ.size(S)?`<p class="mut">It needs the ${tankName(nd).toLowerCase()} or a larger one. You can buy tanks at the top of the shop.</p>`
   :wait?`<p class="mut">This form arrives with a ${wait}-day streak. Your best so far is ${plural(S.tank.best,'day')}.</p>`
   :`<button class="btn" data-a="buy" ${bal<cost?'disabled':''}>Buy one for ${num(cost)} XP</button>${bal<cost?`<p class="mut small">${num(cost-bal)} XP to go.</p>`:''}`;
  show(`<div class="bar"><button class="txt" data-a="shop">${icon("back")}Shop</button>${purse()}</div>${pic(k,f,320,190,'big')}
  <div class="stack wide"><div><h1>${esc(m.name)}</h1><p class="mut"><i>${esc(m.latin)}</i></p></div>
  ${F.length>1?`<div class="chips" role="group" aria-label="Colour">${F.map((q,i)=>`<button data-a="form" data-v="${i}" aria-pressed="${i===f}">${esc(q.form)}${Econ.owned(S,k,i)?' '+Econ.owned(S,k,i):''}</button>`).join('')}</div>`:''}
  <div class="stack">${act}</div>
- ${o?`<div class="step"><span><b>${s} of ${o}</b> in the tank</span><button data-a="less" aria-label="One fewer in the tank" ${s?'':'disabled'}>−</button><button data-a="more" aria-label="One more in the tank" ${s<o?'':'disabled'}>+</button></div>${roomBar()}`:''}
+ ${o?`${S.tank.tanks.length>1?`<div class="chips" role="group" aria-label="Tank">${tankChips()}</div>`:''}${nd>S.tank.at?`<p class="mut">The ${tankName().toLowerCase()} is too small for it.</p>`:`<div class="step"><span><b>${s}</b> in the ${tankName().toLowerCase()}<br><span class="mut small">You own ${o}${rest?`, ${rest} resting`:''}${o-s-rest?`, ${o-s-rest} in other tanks`:''}</span></span><button data-a="less" aria-label="One fewer in the tank" ${s?'':'disabled'}>−</button><button data-a="more" aria-label="One more in the tank" ${rest?'':'disabled'}>+</button></div>${roomBar()}`}`:''}
  <div class="group"><p>${esc(b.text)}</p>${facts(b)}<p class="mut small">${esc(m.does)}.</p></div></div>`,self,{tab:'shop'});
- on({form:i=>species(k,+i),unlock:()=>{if(Econ.unlock(S,k,Core.day())){save();toast(`${m.name} unlocked. You can buy as many as you like.`);keep()}},
-  buy:()=>{const e=Econ.buy(S,k,f);if(e)return;save();toast(Econ.shown(S,k,f)>s?`${m.name} added to your tank.`:`${m.name} bought. The tank is full, so it is resting. Take something out to let it swim.`);keep()},
-  less:()=>{Econ.display(S,k,f,s-1);save();keep()},more:()=>{if(!Econ.display(S,k,f,s+1))toast('The tank is full. Take something else out first.');save();keep()}});
+ on({visit:i=>{Econ.visit(S,+i);save();keep()},form:i=>species(k,+i),unlock:()=>{if(Econ.unlock(S,k,Core.day())){save();toast(`${m.name} unlocked. You can buy as many as you like.`);keep()}},
+  buy:()=>{const e=Econ.buy(S,k,f);if(e)return;save();toast(Econ.shown(S,k,f)>s?`${m.name} added to the ${tankName().toLowerCase()}.`:Econ.resting(S,k,f)>rest?`${m.name} bought. It is resting until a tank has space.`:`${m.name} bought. It went to a tank with space for it.`);keep()},
+  less:()=>{Econ.display(S,k,f,s-1);save();keep()},more:()=>{if(!Econ.display(S,k,f,s+1))toast('This tank is full. Take something else out first.');save();keep()}});
+}
+
+/* ---------- study timer ---------- */
+let quietPref=true,awakePref=false,mins=25,studyT=0;
+function studySetup(){
+ const ok=!!(N&&N.study),can=ok&&N.canQuiet();if(S.settings.study)[mins,quietPref,awakePref]=S.settings.study;
+ show(`<div class="bar"><button class="txt" data-a="home">${icon('back')}Back</button></div><div class="stack wide"><div><h1>Study timer</h1><p class="mut">For work away from the app, such as past papers. Put the phone down and the tank keeps you company.</p></div>
+ <div class="chips" role="group" aria-label="Minutes">${Econ.STUDY.map(n=>`<button data-a="mins" data-v="${n}" aria-pressed="${n===mins}">${n} min</button>`).join('')}</div>
+ ${S.tank.tanks.length>1?`<div class="stack"><b>Tank to watch</b><div class="chips" role="group" aria-label="Tank">${tankChips()}</div></div>`:''}
+ <div class="stack"><label class="tick"><input type="checkbox" id="quiet" ${quietPref&&can?'checked':''} ${ok?'':'disabled'}><span><b>Do Not Disturb</b><span class="mut small">Hides notifications. Music keeps playing.</span></span></label>
+ <label class="tick"><input type="checkbox" id="awake" ${awakePref?'checked':''} ${ok?'':'disabled'}><span><b>Keep the screen on</b><span class="mut small">Otherwise the phone sleeps as usual and the timer carries on.</span></span></label></div>
+ ${ok?'':`<div class="note"><p>Turning sideways, pinning the app and Do Not Disturb need version 1.6 of the app. The timer works without them.</p></div>`}
+ <div class="stack"><button class="btn" data-a="begin">Start ${mins} minutes</button><p class="mut small">Finishing earns ${num(Math.round(mins*Econ.PER_MIN*Econ.boost(S)))} XP and counts towards your daily goal. Leaving for other apps for more than a minute, or stopping early, earns nothing.</p></div></div>`,studySetup,{tab:'revise'});
+ const keep=()=>{quietPref=$('#quiet').checked;awakePref=$('#awake').checked;S.settings.study=[mins,quietPref,awakePref];save()};
+ $('#awake').onchange=keep;$('#quiet').onchange=e=>{keep();if(e.target.checked&&ok&&!N.canQuiet()){toast('Allow Revision Tank in the list, then come back.');N.askQuiet()}};
+ on({mins:n=>{mins=+n;S.settings.study=[mins,quietPref,awakePref];save();studySetup()},visit:i=>{Econ.visit(S,+i);save();studySetup()},begin:()=>{keep();Econ.begin(S,mins,Date.now());save();studying()}});
+}
+/* the whole tank, sideways, with nothing to press except the way out */
+function studying(){
+ if(N&&N.study)N.study(true,quietPref,awakePref);Econ.visit(S,S.study.at);
+ show(`<div id="study"><div id="glass" class="full"></div><div class="clock" id="clock" role="timer"></div><button id="end">Hold to stop early</button></div>`,studying,{cls:'studying'});
+ const e=$('#end');let h=0;const off=()=>{clearTimeout(h);e.classList.remove('held')};
+ e.onpointerdown=()=>{e.classList.add('held');h=setTimeout(()=>{Econ.stop(S);save();studyEnd({done:false,why:'stopped'})},1800)};e.onpointerup=e.onpointerleave=e.onpointercancel=off;e.oncontextmenu=v=>v.preventDefault();
+ clearInterval(studyT);studyT=setInterval(studyTick,1000);studyTick();
+}
+function studyTick(){
+ if(!S.study){clearInterval(studyT);return}if(document.hidden)return;
+ const r=Econ.check(S,Date.now(),N&&N.away?N.away():0,Core.day());if(r){save();return studyEnd(r)}
+ const t=Math.ceil(Econ.left(S,Date.now())/1000),c=$('#clock');if(c)c.textContent=Math.floor(t/60)+':'+String(t%60).padStart(2,'0');
+}
+function studyEnd(r){
+ clearInterval(studyT);if(N&&N.study)N.study(false,false,false);
+ show(`<div class="stack wide sum"><div><h1>${r.done?'Study session done':'Session ended'}</h1><p>${r.done?`${plural(r.mins,'minute')} of proper work.`:r.why==='left'?'You were in other apps for more than a minute, so this one earns no XP.':'Stopped early, so this one earns no XP. Your streak and tank are unchanged.'}</p></div>${r.done?`<p class="won">+${num(r.xp)} XP</p>`:''}${goalBar()}</div><div class="foot"><button class="btn" data-a="home">Done</button><button class="btn quiet" data-a="study">Start another</button></div>`,home,{drill:true,cls:'done'});
+ view=home;on({});if(r.goal)goalDone(r.goal);
 }
 
 /* ---------- daily goal and streak ---------- */
@@ -208,10 +246,11 @@ function home(){
  show(`<div class="bar"><h1>Revise</h1><span class="end">${purse()}<button class="ib" data-a="settings" aria-label="Settings">${icon('gear')}</button></span></div>
  <section class="window"><div id="glass"></div><button class="enter" data-a="tank" aria-label="Open your tank"></button></section>
  ${goalBar()}${updateNote()}
- ${welcome!==null?`<div class="note"><p><b>Your tank is open.</b> Ten neon tetras have moved in${welcome?`, and the revision you have already done earned you ${num(welcome)} XP`:''}. ${tk?`You also have ${plural(tk,'unlock token')} for the shop.`:'Right answers earn XP to spend in the shop.'}</p><button class="btn quiet" data-a="gotit">Got it</button></div>`:tk?`<button class="note link" data-a="shop">You have ${plural(tk,'unlock token')}. Choose a new species.</button>`:''}
+ ${welcome!==null?`<div class="note"><p><b>Your tank is open.</b> Ten neon tetras have moved into a small tank${welcome?`, and the revision you have already done earned you ${num(welcome)} XP`:''}. ${tk?`You also have ${plural(tk,'unlock token')} for the shop.`:'Right answers earn XP to spend in the shop.'}</p><button class="btn quiet" data-a="gotit">Got it</button></div>`:tk?`<button class="note link" data-a="shop">You have ${plural(tk,'unlock token')}. Choose a new species.</button>`:''}
  <section class="today"><p class="line">${line}</p>
  ${due.length?`<button class="btn" data-a="review">Review ${plural(due.length,'card')}</button>`:''}
  ${next?`<button class="btn ${due.length?'quiet':''}" data-a="learn" data-v="${next.id}">Learn ${esc(next.title)}</button>`:''}</section>
+ <button class="rowb timer" data-a="study">${icon('clock')}<span class="grow"><b>Study timer</b><span class="mut small">For past papers and work away from the app</span></span>${go_}</button>
  <h2 class="gap">Modules</h2><div class="rows">${live.map(p=>{const t=Core.tally(S,p.cards);return `<button class="rowb module" data-a="open" data-v="${p.id}">${ring(t,58,8,Math.round(t.strong/t.total*100)+'<small>%</small>')}<span class="grow"><b>${esc(p.title)}</b><span class="mut small">${examText(p)}</span><span class="stages">${stagesHtml(p)}</span></span>${go_}</button>`}).join('')||'<p class="mut">Every module is archived. Bring one back from Settings.</p>'}</div>
  ${old.length?`<p class="mut small gap">${plural(old.length,'archived module')} in Settings</p>`:''}`,home,{tab:'revise'});
  on({review:()=>start(Core.reviewSession(due),home),learn:id=>start(Core.learnSession(packs.find(p=>p.id===id),'all'),home),open:id=>module(id),gotit:()=>{welcome=null;home()}});
@@ -335,11 +374,13 @@ function settings(){
 let touch=0,last=Date.now(),dayNow=Core.day();
 ['pointerdown','keydown','input'].forEach(e=>addEventListener(e,()=>touch=Date.now(),true));
 setInterval(()=>{const now=Date.now(),dt=Math.min(now-last,5000);last=now;if(sess&&!document.hidden&&now-touch<9e4){const d=Core.day();if(d!==dayNow){dayNow=d;Econ.roll(S,d)}Core.today(S,d).ms+=dt;const r=Econ.tick(S,d);if(r){sess.xp+=r.xp;save();goalDone(r)}}},1000);
-document.addEventListener('visibilitychange',()=>{if(document.hidden){save();if(tv)tv.stop()}else{if(!sess&&Core.day()!==dayNow){dayNow=Core.day();openTank()}if(!sess&&view===home)home();else if(tv&&$('#glass'))tv.start()}});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){save();if(tv)tv.stop()}else{if(!sess&&Core.day()!==dayNow){dayNow=Core.day();openTank()}if(S.study){if(tv)tv.start();studyTick()}else if(!sess&&view===home)home();else if(view===studySetup)studySetup();else if(tv&&$('#glass'))tv.start()}});
 addEventListener('resize',()=>fit());
 addEventListener('keydown',e=>{if(e.key==='Enter'&&enter&&!(e.target.closest&&e.target.closest('button'))){e.preventDefault();enter()}else if(/^[1-7]$/.test(e.key)&&choose&&choose.list)choose(choose.list[e.key-1])});
-window.onBack=()=>{if(sess){leave();return true}if(view===tankScreen&&$('#sheet')&&!$('#sheet').hidden){tv.reset();return true}if(view!==home){pending=null;home();return true}return false};
+window.onBack=()=>{if(S.study)return true;if(sess){leave();return true}if(view===tankScreen&&$('#sheet')&&!$('#sheet').hidden){tv.reset();return true}if(view!==home){pending=null;home();return true}return false};
 
-loadState();loadPacks();openTank();home();
+loadState();loadPacks();openTank();
+/* a session survives the phone closing the app while it slept */
+if(S.study)studying();else{if(N&&N.study)N.study(false,false,false);home()}
 if(N)N.ready();
 checkUpdates(false);

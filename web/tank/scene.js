@@ -1,11 +1,44 @@
 /* The Amazon tank. x runs along the long side, z across (front glass is +z), y is up.
    makeScene(growth) plants it: growth.days 0-6 fills the beds in, growth.stems sends plants out of the water,
-   growth.flower opens the lily. The same plant always grows in the same place. */
+   growth.flower opens the lily, growth.size (0 to 4) is which tank it is. The same plant always grows in the same place. */
 const Scene=(()=>{
 const hash=(typeof Models!=='undefined'?Models:require('./models.js')).hash;
-const L=204,W=116,H=100,WATER=86;
-/* a gentle bowl: deepest front of centre, rising to both ends and the back, never quite even */
-const ground=(x,z)=>{const X=Math.abs(x)/(L/2),Z=z/(W/2);return 7+9.5*Math.pow(X,2.1)+7*Math.pow(Math.max(0,-Z),1.6)+2*Math.pow(Math.max(0,Z),3)+.7*Math.sin(x*.07+z*.05)+.5*Math.sin(z*.13-x*.045)};
+/* Five sizes, bought one after another. Each has its own planting and hardscape; they all grow by the same rules.
+   Lists: penny [x,z,radius,height,leaves,day], sword [x,z,blades,height,reach,width,day], chain [x,z,day], tape [x,z,n,low,high,day],
+   scarlet and feather [x,z,n,low,high,spread,day], stem [x,z,height,lean,leaves,size], stone [x,z,a,height,b,colour], float [x,z,n,spread,day], lily [x,z,small,growth,day,flowers] */
+const SIZES=[
+{name:'Small tank',L:120,W:76,H:68,WATER:57,wood:.6,grass:560,chainTop:8,
+ penny:[[-44,-20,9,17,30,1],[46,-9,8,14,26,2],[-49,6,6,11,14,3]],sword:[[-29,-17,8,33,15,2.1,0]],bronze:[[37,-20,7,26,12,1.9,0]],
+ chain:[[-40,18,0],[41,12,0],[-50,27,2],[49,25,3],[6,-26,2]],tape:[[-51,-30,8,22,36,1],[52,-30,8,22,35,2]],
+ scarlet:[[17,-28,8,14,24,5,1],[-52,-6,5,10,16,3,4]],feather:[[-10,-31,5,20,34,4,2],[27,-31,4,18,30,3,3]],
+ stem:[[-39,-31,64,-2,2,7],[31,-32,74,2,4,8],[-20,-32,69,1,2,6]],stone:[[20,3,7,7,6,'#8a8791'],[29,8,4,4,4,'#9a8f86']],
+ pebbles:[[20,8],[28,10],[-14,6],[4,-3]],float:[[-45,-22,4,7,1],[43,-22,4,7,2],[2,-29,3,5,4]],lily:[[-29,-9,3,3,4,1]]},
+{name:'Medium tank',L:156,W:96,H:84,WATER:71,wood:.8,sticks:[[-46,14,.5,26,1.8]],grass:760,chainTop:9,
+ penny:[[-60,-26,12,22,40,1],[-68,3,8,16,20,2],[64,-11,10,17,28,2],[37,-37,9,18,24,1]],sword:[[-45,-17,9,43,20,2.4,0],[15,-34,7,28,13,2,3]],bronze:[[52,-21,8,33,16,2.1,0]],
+ chain:[[-55,22,0],[55,18,0],[-68,33,2],[68,30,2],[39,-6,1],[-38,0,3]],tape:[[-71,-38,9,30,46,1],[71,8,9,26,42,2]],
+ scarlet:[[62,-37,10,18,32,6,1],[-68,-13,6,14,24,4,3]],feather:[[-23,-41,5,28,45,5,2],[47,-41,5,28,43,4,3]],
+ stem:[[-62,-38,80,-3,2,8],[-37,-42,99,3,5,9],[28,-42,90,3,4,10],[68,-40,79,-2,2,7]],stone:[[48,3,9,9,7.5,'#8a8791'],[59,7,5,5,4.6,'#9a8f86'],[-20,-22,5.4,5,5,'#77747f']],slate:[33,9,.8],
+ pebbles:[[47,9],[33,12],[-24,7],[6,-4],[-20,-18],[58,10]],float:[[-61,-28,6,9,1],[62,-30,6,9,1],[-8,-38,4,6,3],[70,14,4,6,3]],lily:[[-38,-10,4,5,3,1]]},
+{name:'Large tank',L:204,W:116,H:100,WATER:86,wood:1,sticks:[[-62,32,.35,34,2.1],[52,-20,2.5,28,1.9]],grass:980,chainTop:9,
+ penny:[[-78,-30,16,27,50,1],[-90,2,10,20,26,2],[-52,-42,12,30,40,2],[88,-8,11,20,28,2],[50,-45,11,24,32,1],[8,-47,8,13,16,4]],sword:[[-62,-17,9,54,25,2.8,0],[24,-40,7,34,15,2.3,3]],bronze:[[68,-25,8,42,20,2.4,0]],
+ chain:[[-72,24,0],[-50,-2,1],[-90,36,2],[-80,44,3],[74,16,0],[90,32,2],[50,-10,1],[82,30,3],[84,46,4],[-96,46,4]],tape:[[-95,20,11,34,54,1],[-94,-48,10,38,60,2],[95,14,11,32,52,1]],
+ scarlet:[[82,-42,12,22,40,7,1],[-88,-14,7,18,30,4,3],[78,-4,6,12,20,4,4]],feather:[[-34,-50,6,36,56,5,2],[64,-50,6,34,54,5,3],[-70,-49,4,30,46,3,4]],
+ stem:[[-84,-44,96,-3,2,9],[-64,-50,104,2,2,8],[-42,-51,122,4,5,10],[38,-51,108,4,4,12],[88,-49,94,-3,2,8],[12,-52,92,3,2,7]],stone:[[63,3,11,11,9,'#8a8791'],[77,8,6,6,5.4,'#9a8f86'],[-26,-28,7,6,6,'#77747f'],[-80,12,5,5,5,'#8f8890']],slate:[43,10,1],dragon:[-60,12],
+ pebbles:[[60,10],[43,14],[-58,20],[74,10],[-30,8],[8,-4],[-26,-24],[-76,16]],float:[[-80,-34,7,10,1],[-88,22,6,8,2],[82,-36,7,10,1],[90,18,5,7,3],[30,-46,5,7,3],[-22,-48,4,6,4]],lily:[[-50,-12,5,6,3,1],[62,-20,4,5,5,0]]},
+{name:'Giant tank',L:264,W:148,H:124,WATER:107,grass:1250,chainTop:11,tree:{x:-4,z:-8,k:.79},sticks:[[-92,26,.3,48,2.8],[70,34,2.7,40,2.4],[52,-34,.6,44,2.6],[-60,-30,2.2,38,2.4],[18,52,.15,30,1.8]],
+ penny:[[-104,-42,19,32,56,1],[-116,8,12,24,30,2],[-34,-56,13,34,40,2],[114,-12,14,25,34,2],[70,-58,13,30,38,1],[22,-60,9,18,20,4],[118,40,9,16,20,3]],sword:[[-88,-10,10,62,29,3,0],[40,-52,9,46,20,2.6,2],[104,-46,9,54,24,2.8,3]],bronze:[[88,-30,9,50,24,2.6,0],[-112,-30,7,36,17,2.2,3]],
+ chain:[[-92,32,0],[-99,44,1],[-118,48,2],[-104,58,3],[94,24,0],[116,42,2],[66,-8,1],[106,56,3],[112,60,4],[-124,60,4],[50,56,4],[-44,58,4],[-66,40,3]],tape:[[-123,24,12,42,68,1],[-122,-62,12,46,76,2],[123,18,12,40,66,1],[-70,-64,9,44,70,3]],
+ scarlet:[[106,-60,13,28,50,8,1],[-116,-12,8,22,36,5,3],[100,2,8,16,26,5,4]],feather:[[-46,-64,7,46,72,6,2],[84,-64,7,44,68,6,3],[-92,-63,5,38,58,4,4],[8,-65,6,42,64,5,3]],
+ stem:[[-108,-56,120,-4,2,11],[-84,-64,132,3,2,10],[-56,-65,150,5,5,12],[50,-65,136,5,4,14],[114,-62,118,-4,2,10],[16,-66,114,4,2,9]],stone:[[82,6,14,14,11,'#8a8791'],[100,12,8,8,7,'#9a8f86'],[-22,-42,8,7,7,'#77747f'],[-104,18,9,9,8,'#8f8890'],[62,20,5,5,5,'#9a8f86'],[-60,-46,12,13,10,'#8a8791'],[112,34,9,8,8,'#77747f'],[-90,24,5,4,5,'#9a8f86'],[34,-34,8,8,7,'#8f8890']],slate:[[56,14,1.2],[-96,-40,.9],[-34,44,.7]],dragon:[[-78,20],[116,-34]],
+ pebbles:[[80,16],[56,20],[-76,28],[98,18],[-40,12],[12,-6],[-24,-34],[-100,22]],float:[[-104,-44,8,13,1],[-114,28,7,10,2],[106,-46,8,13,1],[116,24,6,9,3],[40,-58,6,9,3],[-28,-62,5,8,4]],lily:[[-66,-34,7,7,3,1],[82,-26,6,6,5,0],[-108,0,5,5,6,0]]},
+{name:'River tank',L:348,W:192,H:156,WATER:136,grass:1700,chainTop:13,tree:{x:-6,z:-12,k:1},sticks:[[-124,34,.3,64,3.6],[96,46,2.75,56,3.2],[70,-44,.6,60,3.4],[-84,-38,2.2,52,3],[26,70,.12,42,2.4],[-60,64,2.9,36,2.2],[138,22,1.9,40,2.6]],
+ penny:[[-138,-58,24,40,62,1],[-154,10,15,30,36,2],[-46,-76,17,42,46,2],[152,-16,18,32,40,2],[94,-78,16,38,44,1],[28,-80,12,24,24,4],[156,54,12,20,24,3],[-150,62,11,18,22,3]],sword:[[-116,-12,11,76,34,3.2,0],[52,-68,10,58,25,2.8,2],[136,-60,10,68,30,3,3]],bronze:[[116,-40,10,62,29,2.8,0],[-148,-40,8,46,21,2.4,3]],
+ chain:[[-124,42,0],[-136,56,1],[-156,40,2],[-134,78,3],[124,32,0],[154,34,2],[86,-10,1],[138,74,3],[142,86,4],[-164,82,4],[164,82,4],[64,76,4],[-56,78,4],[-20,82,5],[-88,54,2]],tape:[[-164,30,14,52,84,1],[-162,-82,14,58,96,2],[164,24,14,50,82,1],[-92,-84,11,54,88,3],[72,-86,10,50,80,4]],
+ scarlet:[[140,-78,15,36,62,10,1],[-154,-16,9,28,44,6,3],[132,2,9,20,34,6,4]],feather:[[-60,-84,8,58,90,7,2],[112,-84,8,54,84,7,3],[-122,-82,6,48,72,5,4],[10,-86,7,52,80,6,3]],
+ stem:[[-142,-72,152,-5,2,13],[-112,-84,166,4,2,12],[-74,-85,186,6,5,15],[66,-85,172,6,4,17],[150,-80,150,-5,2,12],[22,-86,146,5,2,11],[160,-50,146,-4,2,12]],stone:[[108,8,18,18,15,'#8a8791'],[132,16,10,10,9,'#9a8f86'],[-28,-56,10,9,9,'#77747f'],[-138,24,8,8,8,'#8f8890'],[82,28,7,7,6,'#9a8f86'],[-100,-46,16,18,13,'#8a8791'],[-84,-54,9,9,8,'#8f8890'],[-126,38,13,12,11,'#77747f'],[-110,46,6,6,6,'#9a8f86'],[146,44,12,11,10,'#8f8890'],[54,-40,12,13,10,'#8a8791'],[100,-12,9,9,8,'#77747f'],[-52,34,6,5,6,'#9a8f86']],slate:[[74,18,1.6],[-126,-52,1.2],[-34,56,1],[118,60,.9]],dragon:[[-104,26],[150,-44],[36,-52]],
+ pebbles:[[106,20],[74,26],[-102,36],[130,24],[-54,16],[16,-8],[-30,-46],[-134,30],[60,40]],float:[[-138,-60,10,17,1],[-152,38,8,13,2],[140,-62,10,17,1],[154,32,8,12,3],[52,-76,7,12,3],[-38,-82,6,10,4]],lily:[[-86,-46,9,8,3,1],[108,-34,8,7,5,0],[-144,2,6,6,6,0],[148,-4,6,6,6,0]]}];
+/* cubes are looked up by one whole number: much quicker than text on a phone */
+const key=(x,y,z)=>((x+512)*1024+y+512)*1024+z+512;
 const PLANTS={
  grass:['Dwarf hairgrass','Eleocharis parvula','A tiny sedge that spreads by runners into a lawn. In the wild it carpets the muddy edges of still water.'],
  penny:['Brazilian pennywort','Hydrocotyle leucocephala','Round leaves on trailing stems. It can root in the bed or float free, and small fish hide beneath it.'],
@@ -23,11 +56,14 @@ const PLANTS={
  slate:['Slate','Layered rock','Splits into flat sheets that make good ledges.'],
  dragon:['Dragon stone','Weathered clay rock','Soft patches wash out and leave the holes that shrimp like to pick over.']};
 function make(growth={}){
+const D=SIZES[growth.size??2]||SIZES[2],{L,W,H,WATER}=D,fx=L/204,fz=W/116;
+/* a gentle bowl: deepest front of centre, rising to both ends and the back, never quite even */
+const deep=(fx+1)/2,ground=(x,z)=>{const X=Math.abs(x)/(L/2),Z=z/(W/2);return 7+9.5*deep*Math.pow(X,2.1)+7*deep*Math.pow(Math.max(0,-Z),1.6)+2*Math.pow(Math.max(0,Z),3)+.7*Math.sin(x*.07+z*.05)+.5*Math.sin(z*.13-x*.045)};
 const days=growth.days??6,stems=growth.stems??true,flower=growth.flower??true,V=new Map();let pid='',base=0;
 let seed=1;const R=()=>{seed=(seed*16807)%2147483647;return seed/2147483647},rr=(a,b)=>a+(b-a)*R();
 /* each cube: x, y, z, colour, how far it sways, which plant it belongs to */
-const put=(x,y,z,c,sway=0)=>{x=Math.round(x);y=Math.round(y);z=Math.round(z);if(y<H+2&&(Math.abs(x)>L/2-3||Math.abs(z)>W/2-3)||y<ground(x,z)-1.6)return;V.set(x+','+y+','+z,[x,y,z,c,sway,pid])};
-const rgb=s=>[1,3,5].map(i=>parseInt(s.slice(i,i+2),16)),mix=(a,b,t)=>{t=Math.max(0,Math.min(1,t));const A=rgb(a),B=rgb(b);return'#'+A.map((v,i)=>Math.round(v+(B[i]-v)*t).toString(16).padStart(2,'0')).join('')};
+const put=(x,y,z,c,sway=0)=>{x=Math.round(x);y=Math.round(y);z=Math.round(z);if(y<H+2&&(Math.abs(x)>L/2-3||Math.abs(z)>W/2-3)||y<ground(x,z)-1.6)return;V.set(key(x,y,z),[x,y,z,c,sway,pid])};
+const seen=new Map(),rgb=s=>{let q=seen.get(s);if(q===undefined)seen.set(s,q=parseInt(s.slice(1),16));return q},mix=(a,b,t)=>{t=Math.max(0,Math.min(1,t));const A=rgb(a),B=rgb(b);let o=0;for(const k of[16,8,0]){const v=A>>k&255;o=o<<8|Math.round(v+((B>>k&255)-v)*t)}return'#'+(o+16777216).toString(16).slice(1)};
 const G=['#128063','#1fa678','#4fc35c','#8fdc62','#bff08c'],sw=(h,k=1)=>k*Math.pow(Math.max(0,h)/58,1.5)*2.7,at=(x,z)=>ground(x,z)-1;
 /* plant(kind, seed, day it first appears, draw): g goes from a small start to 1 as the days pass */
 const plant=(kind,s,from,draw)=>{if(days<from)return;pid=kind;seed=s*7919+13;const g=Math.min(1,.38+.62*(days-from)/Math.max(1,6-from));draw(g)};
@@ -51,37 +87,57 @@ function lily(cx,cz,p,open){for(let u=-p;u<=p;u++)for(let w=-p;w<=p;w++){const d
  if(open)for(let m=0;m<12;m++){const a=m/12*6.28;for(let k=0;k<4;k++)put(cx-p*.2+Math.cos(a)*k*(m%2?1:.6),WATER+1+(m%2?k*.6:k*1.1),cz+Math.sin(a)*k*(m%2?1:.6),m%2?(k>2?'#ffb3cf':'#ffe3ee'):'#ffffff',FL)}}
 const green=['#0e6f5c','#25b886','#1b9d74','#38b56b'],bronze=['#5b2f36','#a8574a','#8a4744','#d98a62'],light=['#3f9a45','#a6e06a','#7cc955','#a6e06a'];
 /* the lawn thickens up the slopes and thins to bare sand in the hollow */
-plant('grass',3,0,g=>{const N=Math.round(980*g);for(let i=0;i<N;i++){const x=rr(-98,98),z=rr(-54,46),X=Math.abs(x)/102,want=Math.pow(X,1.7)*1.05+Math.pow(Math.max(0,-z/58),1.3)*.8-(z>14?.34*(1-X):0);if(R()>want)continue;const h=rr(3,8.5)*(.6+.4*g),lx=rr(-1.6,1.6),y0=at(x,z);for(let k=0;k<h;k+=.7)put(x+lx*(k/h)**2,y0+k,z,mix(G[1],G[4],k/h*.8+rr(0,.15)),sw(k,2.2))}});
-[[-78,-30,16,27,50,1],[-90,2,10,20,26,2],[-52,-42,12,30,40,2],[88,-8,11,20,28,2],[50,-45,11,24,32,1],[8,-47,8,13,16,4]].forEach(([x,z,r,h,n,d],i)=>plant('penny',20+i,d,g=>bush(x,z,r,h,n,g)));
-plant('sword',31,0,g=>sword(-62,-17,9,54,25,2.8,green,g));plant('sword',32,3,g=>sword(24,-40,7,34,15,2.3,green,g));
-plant('bronze',33,0,g=>sword(68,-25,8,42,20,2.4,bronze,g));
-[[-72,24,0],[-50,-2,1],[-90,36,2],[-80,44,3],[74,16,0],[90,32,2],[50,-10,1],[82,30,3],[84,46,4],[-96,46,4]].forEach(([x,z,d],i)=>plant('chain',40+i,d,g=>sword(x,z,10,9+i%3,7,.8,light,g)));
-[[-95,20,11,34,54,1],[-94,-48,10,38,60,2],[95,14,11,32,52,1]].forEach(([x,z,n,a,b,d],i)=>plant('tape',60+i,d,g=>straps(x,z,n,a,b,6,g)));
-plant('scarlet',70,1,g=>redstem(82,-42,12,22,40,7,'#7c5a34','#ff5a4e',g));plant('scarlet',71,3,g=>redstem(-88,-14,7,18,30,4,'#6d6a38','#ff8a5c',g));plant('scarlet',72,4,g=>redstem(78,-4,6,12,20,4,'#7c5a34','#ff6f6a',g));
-plant('cabomba',80,2,g=>feather(-34,-50,6,36,56,5,g));plant('cabomba',81,3,g=>feather(64,-50,6,34,54,5,g));plant('cabomba',82,4,g=>feather(-70,-49,4,30,46,3,g));
-[[-84,-44,96,-3,2,9],[-64,-50,104,2,2,8],[-42,-51,122,4,5,10],[38,-51,108,4,4,12],[88,-49,94,-3,2,8],[12,-52,92,3,2,7]].forEach(([x,z,h,l,n,s],i)=>plant('aninga',90+i,i%3+1,g=>stem(x,z,h,l,n,s,g)));
-/* driftwood: a leaning trunk with one branch, half sunk in the sand */
-const tg=t=>[-32+72*t,3-13*t+3*Math.sin(t*5)],trunk=t=>{const[x,z]=tg(t);return{x,z,y:ground(-32,3)+2.4+17*t+3*Math.sin(t*3.14),r:5.4-2*t}},b0=trunk(.56),branch=t=>({x:b0.x+18*t,y:b0.y+26*t,z:b0.z-12*t,r:3-1.8*t});
+plant('grass',3,0,g=>{const N=Math.round(D.grass*g);for(let i=0;i<N;i++){const x=rr(-98,98)*fx,z=rr(-54,46)*fz,X=Math.abs(x)/(102*fx),want=Math.pow(X,1.7)*1.05+Math.pow(Math.max(0,-z/(58*fz)),1.3)*.8-(z>14*fz?.34*(1-X):0);if(R()>want)continue;const h=rr(3,8.5)*(.6+.4*g),lx=rr(-1.6,1.6),y0=at(x,z);for(let k=0;k<h;k+=.7)put(x+lx*(k/h)**2,y0+k,z,mix(G[1],G[4],k/h*.8+rr(0,.15)),sw(k,2.2))}});
+D.penny.forEach(([x,z,r,h,n,d],i)=>plant('penny',20+i,d,g=>bush(x,z,r,h,n,g)));
+D.sword.forEach(([x,z,n,h,q,w,d],i)=>plant('sword',31+i,d,g=>sword(x,z,n,h,q,w,green,g)));
+D.bronze.forEach(([x,z,n,h,q,w,d],i)=>plant('bronze',33+i,d,g=>sword(x,z,n,h,q,w,bronze,g)));
+D.chain.forEach(([x,z,d],i)=>plant('chain',40+i,d,g=>sword(x,z,10,D.chainTop+i%3,7,.8,light,g)));
+D.tape.forEach(([x,z,n,a,b,d],i)=>plant('tape',60+i,d,g=>straps(x,z,n,a,b,6*Math.min(1,fx+.15),g)));
+D.scarlet.forEach(([x,z,n,a,b,q,d],i)=>plant('scarlet',70+i,d,g=>redstem(x,z,n,a,b,q,...[['#7c5a34','#ff5a4e'],['#6d6a38','#ff8a5c'],['#7c5a34','#ff6f6a']][i%3],g)));
+D.feather.forEach(([x,z,n,a,b,q,d],i)=>plant('cabomba',80+i,d,g=>feather(x,z,n,a,b,q,g)));
+D.stem.forEach(([x,z,h,l,n,q],i)=>plant('aninga',90+i,i%3+1,g=>stem(x,z,h,l,n,q,g)));
+/* driftwood: a leaning trunk with one branch, half sunk in the sand. The two largest tanks have the stump of a drowned tree instead, standing in the middle and breaking the surface */
+const k=D.wood||1,Tr=D.tree,tg=t=>[k*(-32+72*t),k*(3-13*t+3*Math.sin(t*5))],trunk=t=>{if(Tr)return root0(t*.74);const[x,z]=tg(t);return{x,z,y:ground(-32*k,3*k)+k*(2.4+17*t+3*Math.sin(t*3.14)),r:k*(5.4-2*t)}},b0=Tr?null:trunk(.56),branch=t=>({x:b0.x+18*k*t,y:b0.y+26*k*t,z:b0.z-12*k*t,r:k*(3-1.8*t)});
 pid='wood';const bark=['#6b4a35','#5a3d2c','#7d5940','#4c3326'];
-for(const[f,n]of[[trunk,90],[branch,44]])for(let i=0;i<=n;i++){const c=f(i/n),q=Math.ceil(c.r);for(let a=-q;a<=q;a++)for(let b=-q;b<=q;b++)for(let e=-1;e<=1;e++)if(a*a+b*b<=c.r*c.r+.3)put(c.x+e*.5,c.y+a,c.z+b,a>c.r*.55&&hash(i>>2,b,5)>.95-.33*days/6?'#5f8f4e':bark[Math.floor(hash(i>>2,Math.round(Math.atan2(a,b)*3),1)*4)])}
+/* the stump: thick roots gripping the sand, a hollow broken top above the water, a few snapped boughs. trunk() is its longest root, which animals climb */
+const limb=(p,q,r0,r1,lift=0)=>t=>({x:p.x+(q[0]-p.x)*t,y:p.y+(q[1]-p.y)*t+lift*Math.sin(t*Math.PI),z:p.z+(q[2]-p.z)*t+1.5*Math.sin(t*7),r:r0+(r1-r0)*t}),core=[];
+const parts=[];let root0=null;if(Tr){const q=Tr.k,base=ground(Tr.x,Tr.z),mid=y=>[Tr.x+q*2.5*Math.sin(y*.03),Tr.z+q*2*Math.cos(y*.025)],girth=y=>{const t=(y-base)/(WATER-base);return q*(13.5+9*Math.exp(-t*7)-2.5*t)};
+ for(const[a,l]of[[3.5,82],[.3,70],[.85,52],[1.4,58],[2.05,50],[2.65,66],[4.2,46],[4.95,44],[5.65,60]]){const x=Tr.x+Math.cos(a)*l*q,z=Tr.z+Math.sin(a)*l*.72*q,far=[x,ground(x,z)+1.5,z],f=limb({x:far[0],y:far[1],z:far[2]},[Tr.x,base+27*q,Tr.z],2.6*q,8*q,-6*q);if(!root0)root0=f;parts.push([f,Math.round(l*1.7*q)]);
+  /* each root splits part of the way along */
+  if(f!==root0){const p=f(.42),b=a+(Math.sin(a*9)>0?.62:-.62),m=l*.52*q,u=p.x+Math.cos(b)*m,v=p.z+Math.sin(b)*m*.8;parts.push([limb(p,[u,ground(u,v)-1,v],3.4*q,1.2*q,3*q),Math.round(l*.95*q)])}}
+ for(const[h,a,l,up]of[[.36,.5,40,15],[.55,2.7,34,17],[.72,5.6,30,13]]){const y=base+(WATER-base)*h,[x,z]=mid(y),e=[x+Math.cos(a)*l*q,y+up*q,z+Math.sin(a)*l*.8*q],f=limb({x,y,z},e,5*q,2.4*q,3*q);parts.push([f,Math.round(66*q)]);const p=f(.68);parts.push([limb(p,[p.x+Math.cos(a+.9)*13*q,p.y+12*q,p.z+Math.sin(a+.9)*11*q],2*q,.9*q),Math.round(30*q)])}
+ pid='wood';const bk=['#6b4a35','#5a3d2c','#7d5940','#4c3326'],top0=WATER+15*q;
+ for(let y=Math.floor(base-2);y<=top0+9*q;y++){const[mx,mz]=mid(y),g=girth(y),n=Math.ceil(g+3);for(let a=-n;a<=n;a++)for(let b=-n;b<=n;b++){const d=Math.hypot(a,b),w=Math.atan2(b,a),ridge=g+1.3*q*Math.sin(w*7+y*.045)+.8*q*Math.sin(w*13-y*.07);if(d>ridge)continue;
+   /* the top snapped off unevenly, and the heart has rotted away */
+   if(y>top0+q*(7*Math.sin(w*2+1)+4*Math.sin(w*5)+2.5*hash(Math.round(w*9),3,7)))continue;const open=y>WATER-20*q,shell=ridge-(open?4.2*q:2.4);if(d<shell){if(!open)core.push([mx+a,y,mz+b]);continue}
+   const inside=open&&d<shell+1.2,damp=.985-.035*days/6;put(mx+a,y,mz+b,inside?'#33221a':hash(Math.round(mx+a),y,Math.round(mz+b)+9)>damp?'#5d6340':bk[Math.floor(hash(Math.round(w*8),y>>4,1)*4)])}}
+ core.push(...Array.from({length:Math.ceil(24*q)},(_,i)=>[mid(WATER)[0],WATER-i,mid(WATER)[1]]))}else parts.push([trunk,90],[branch,44]);
+/* fallen branches lying on the sand, each with a side twig */
+for(const[x,z,a,l,w]of D.sticks||[]){const e=[x+Math.cos(a)*l,z+Math.sin(a)*l*.5],y=ground(x,z)+w*.6,f=limb({x,y,z},[e[0],ground(...e)+w*.8+l*.12,e[1]],w,w*.5,l*.05);parts.push([f,Math.ceil(l*1.7)]);const p=f(.52);parts.push([limb(p,[p.x+Math.cos(a-1)*l*.36,p.y+l*.24,p.z+Math.sin(a-1)*l*.3],w*.7,w*.35),Math.ceil(l*.7)])}
+for(const[f,n]of parts)for(let i=0;i<=n;i++){const c=f(i/n),q=Math.ceil(c.r);for(let a=-q;a<=q;a++)for(let b=-q;b<=q;b++)for(let e=-1;e<=1;e++)if(a*a+b*b<=c.r*c.r+.3&&(c.r<5.5||a*a+b*b>(c.r-2.4)**2))put(c.x+e*.5,c.y+a,c.z+b,(Tr?a>0&&hash(Math.round(c.x+e*.5),Math.round(c.y+a),Math.round(c.z+b))>.97:a>c.r*.55&&hash(i>>2,b,5)>.95-.33*days/6)?(Tr?'#5d6340':'#5f8f4e'):bark[Math.floor(hash(i>>2,Math.round(Math.atan2(a,b)*3),1)*4)])}
 pid='granite';const granite=(cx,cz,a,h,b,c)=>{const y0=at(cx,cz)-1;for(let x=-a;x<=a;x++)for(let y=-2;y<=h;y++)for(let z=-b;z<=b;z++)if((x/a)**2+(y/h)**2+(z/b)**2<=1){const q=hash(cx+x|0,y,cz+z|0);put(cx+x,y0+y,cz+z,q>.9?'#5f5c66':q>.8?'#d6cfcb':mix(c,'#c9c3c4',y/h*.45+q*.12))}};
-granite(63,3,11,11,9,'#8a8791');granite(77,8,6,6,5.4,'#9a8f86');granite(-26,-28,7,6,6,'#77747f');granite(-80,12,5,5,5,'#8f8890');
-pid='slate';[[0,0,12,6.4],[1.5,-.6,10,5.8],[-1,.5,9.4,5.2],[1,0,7.4,4.6],[-.6,.3,5,3.6]].forEach(([dx,dz,a,b],n)=>{for(let x=-a;x<=a;x++)for(let z=-b;z<=b;z++){if(Math.abs(x)/a+Math.abs(z)/b>1.62+hash(x,n,z)*.2)continue;for(let y=n?0:-2;y<2;y++)put(43+dx+x,at(43,10)+n*2+y,10+dz+z,y===1?mix('#4d5668','#7a869a',hash(x>>1,n,z>>1)):'#3a4152')}});
-pid='dragon';for(let x=-11;x<=11;x++)for(let y=-2;y<=18;y++)for(let z=-7;z<=7;z++){const e=hash(Math.floor((x+21)/3),Math.floor((y+3)/3),Math.floor((z+20)/3)),q=(x/10)**2+(z/6.6)**2+(Math.max(0,y)/(17-Math.abs(x+2)*.7))**2;if(q>.72+e*.42)continue;if(e<.2&&q>.42)continue;put(-60+x,at(-60,12)+y,12+z,mix(e>.6?'#c08a52':'#a87040','#e6b67a',y/18*.5+hash(x,y,z)*.22))}
+for(const q of D.stone)granite(...q);
+for(const[sx,sz,k]of D.slate?(Array.isArray(D.slate[0])?D.slate:[D.slate]):[]){pid='slate';[[0,0,12,6.4],[1.5,-.6,10,5.8],[-1,.5,9.4,5.2],[1,0,7.4,4.6],[-.6,.3,5,3.6]].forEach(([dx,dz,a,b],n)=>{a*=k;b*=k;for(let x=-a;x<=a;x++)for(let z=-b;z<=b;z++){if(Math.abs(x)/a+Math.abs(z)/b>1.62+hash(x,n,z)*.2)continue;for(let y=n?0:-2;y<2;y++)put(sx+dx+x,at(sx,sz)+n*2+y,sz+dz+z,y===1?mix('#4d5668','#7a869a',hash(x>>1,n,z>>1)):'#3a4152')}});
+}
+for(const[dx,dz]of D.dragon?(Array.isArray(D.dragon[0])?D.dragon:[D.dragon]):[]){pid='dragon';for(let x=-11;x<=11;x++)for(let y=-2;y<=18;y++)for(let z=-7;z<=7;z++){const e=hash(Math.floor((x+21)/3),Math.floor((y+3)/3),Math.floor((z+20)/3)),q=(x/10)**2+(z/6.6)**2+(Math.max(0,y)/(17-Math.abs(x+2)*.7))**2;if(q>.72+e*.42)continue;if(e<.2&&q>.42)continue;put(dx+x,at(dx,dz)+y,dz+z,mix(e>.6?'#c08a52':'#a87040','#e6b67a',y/18*.5+hash(x,y,z)*.22))}
+}
 /* pebbles gather in the hollows round the bigger pieces */
-pid='granite';seed=4321;for(let i=0;i<110;i++){const[bx,bz]=[[60,10],[43,14],[-58,20],[74,10],[-30,8],[8,-4],[-26,-24],[-76,16]][i%8],x=bx+rr(-13,13),z=bz+rr(-6,7),p=rr(.8,2),c=['#b9a99a','#8f8890','#d9c7ae','#74707c','#a98a70'][i%5];if(z>26)continue;for(let u=-2;u<=2;u++)for(let w=-2;w<=2;w++)if(Math.hypot(u,w)<=p){const y=ground(x,z);put(x+u,y,z+w,c);if(p>1.5&&Math.hypot(u,w)<.8)put(x+u,y+1,z+w,mix(c,'#ffffff',.18))}}
-[[-80,-34,7,10,1],[-88,22,6,8,2],[82,-36,7,10,1],[90,18,5,7,3],[30,-46,5,7,3],[-22,-48,4,6,4]].forEach(([x,z,n,s,d],i)=>plant('frogbit',110+i,d,g=>frogbit(x,z,n,s,g)));
-plant('lily',120,3,g=>lily(-50,-12,Math.round(5+6*g),flower));plant('lily',121,5,g=>lily(62,-20,Math.round(4+5*g),false));
+pid='granite';seed=4321;for(let i=0;i<110*fx;i++){const[bx,bz]=D.pebbles[i%D.pebbles.length],x=bx+rr(-13,13)*fx,z=bz+rr(-6,7)*fz,p=rr(.8,2),c=['#b9a99a','#8f8890','#d9c7ae','#74707c','#a98a70'][i%5];if(z>26*fz)continue;for(let u=-2;u<=2;u++)for(let w=-2;w<=2;w++)if(Math.hypot(u,w)<=p){const y=ground(x,z);put(x+u,y,z+w,c);if(p>1.5&&Math.hypot(u,w)<.8)put(x+u,y+1,z+w,mix(c,'#ffffff',.18))}}
+D.float.forEach(([x,z,n,q,d],i)=>plant('frogbit',110+i,d,g=>frogbit(x,z,n,q,g)));
+D.lily.forEach(([x,z,a,b,d,open],i)=>plant('lily',120+i,d,g=>lily(x,z,Math.round(a+b*g),open?flower:false)));
 /* room(x,y,z): distance to the nearest leaf, wood or stone, up to 10. Swaying leaves count over their whole swing. */
-const C=2,Y0=6,nx=L/C,ny=44,nz=W/C,F=new Float32Array(nx*ny*nz).fill(10),solid=new Set();
-for(const[x,y,z,,w]of V.values())for(const k of w>.6?[-w,0,w]:[0]){const i=Math.floor((x+k+L/2)/C),j=Math.floor((y-Y0)/C),l=Math.floor((z+k*.6+W/2)/C);if(j<ny&&i>=0&&j>=0&&l>=0&&i<nx&&l<nz)solid.add(i+nx*(j+ny*l))}
+const C=2,Y0=6,nx=L/C,ny=Math.max(44,Math.ceil((WATER+2)/2)),nz=W/C,F=new Float32Array(nx*ny*nz).fill(10),solid=new Set();
+for(const[x,y,z,,w]of[...V.values(),...core])for(const k of w>.6?[-w,0,w]:[0]){const i=Math.floor((x+k+L/2)/C),j=Math.floor((y-Y0)/C),l=Math.floor((z+k*.6+W/2)/C);if(j<ny&&i>=0&&j>=0&&l>=0&&i<nx&&l<nz)solid.add(i+nx*(j+ny*l))}
 {const near=[];for(let a=-5;a<=5;a++)for(let b=-5;b<=5;b++)for(let c=-5;c<=5;c++){const d=Math.hypot(a,b,c)*C;if(d<=10)near.push([a,b,c,d])}
  for(const q of solid){const i=q%nx,j=Math.floor(q/nx)%ny,l=Math.floor(q/nx/ny);for(const[a,b,c,d]of near){const x=i+a,y=j+b,z=l+c;if(x<0||y<0||z<0||x>=nx||y>=ny||z>=nz)continue;const n=x+nx*(y+ny*z);if(d<F[n])F[n]=d}}}
 const room=(x,y,z)=>{const c=(v,n)=>Math.max(0,Math.min(n-1.001,v)),a=c((x+L/2)/C-.5,nx),b=c((y-Y0)/C-.5,ny),d=c((z+W/2)/C-.5,nz),i=a|0,j=b|0,k=d|0,u=a-i,v=b-j,w=d-k,g=(p,q,r)=>F[i+p+nx*(j+q+ny*(k+r))];
  return(1-w)*((1-v)*((1-u)*g(0,0,0)+u*g(1,0,0))+v*((1-u)*g(0,1,0)+u*g(1,1,0)))+w*((1-v)*((1-u)*g(0,0,1)+u*g(1,0,1))+v*((1-u)*g(0,1,1)+u*g(1,1,1)))};
+/* cover(x,z): how high the low things stand above the sand here, for the stingray to clear. Tall stems do not count: it brushes past those */
+const lowest=new Uint8Array((L+1)*(W+1));for(const[x,y,z,,w]of V.values())if(w<.89){const h=y-ground(x,z);if(h>0&&h<20){const i=x+L/2+(L+1)*(z+W/2);if(h+1>lowest[i])lowest[i]=h+1}}
+const cover=(x,z)=>{const a=Math.round(x+L/2),b=Math.round(z+W/2);return a<0||b<0||a>L||b>W?0:lowest[a+(L+1)*b]};
 /* top of the leafy mounds, for shrimp to graze over */
-const top=(x,z)=>{for(let y=60;y>5;y--){const q=V.get(Math.round(x)+','+y+','+Math.round(z));if(q)return q[5]==='penny'||q[5]==='dragon'||q[5]==='slate'||q[5]==='granite'?y+.5:0}return 0};
-return{L,W,H,WATER,ground,room,top,trunk,vox:[...V.values()],map:V,PLANTS}}
-return{make,PLANTS,L,W,H,WATER,ground};
+const top=(x,z)=>{for(let y=60;y>5;y--){const q=V.get(key(Math.round(x),y,Math.round(z)));if(q)return q[5]==='penny'||q[5]==='dragon'||q[5]==='slate'||q[5]==='granite'?y+.5:0}return 0};
+return{L,W,H,WATER,size:growth.size??2,ground,room,top,cover,trunk,trunkLen:Tr?62*Tr.k:76*fx,vox:[...V.values()],map:V,PLANTS}}
+return{make,PLANTS,SIZES,key};
 })();
 if(typeof module!=='undefined')module.exports=Scene;

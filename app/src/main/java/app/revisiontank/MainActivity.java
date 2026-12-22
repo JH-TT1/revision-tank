@@ -2,15 +2,23 @@ package app.revisiontank;
 
 import android.annotation.SuppressLint;
 import android.app.Activity;
+import android.app.NotificationManager;
+import android.content.BroadcastReceiver;
+import android.content.Context;
 import android.content.Intent;
+import android.content.IntentFilter;
+import android.content.pm.ActivityInfo;
 import android.content.SharedPreferences;
 import android.content.res.Configuration;
 import android.graphics.Color;
 import android.graphics.drawable.ColorDrawable;
 import android.net.Uri;
+import android.os.PowerManager;
 import android.os.Bundle;
+import android.provider.Settings;
 import android.util.AtomicFile;
 import android.view.View;
+import android.view.WindowManager;
 import android.webkit.JavascriptInterface;
 import android.webkit.RenderProcessGoneDetail;
 import android.webkit.WebResourceRequest;
@@ -83,6 +91,67 @@ public class MainActivity extends Activity {
         setContentView(web);
         paint();
         web.loadUrl(HOME);
+        registerReceiver(screenOff, new IntentFilter(Intent.ACTION_SCREEN_OFF));
+    }
+
+    // ---------- study mode ----------
+    // The timer itself is a finishing time kept by the screens, so a sleeping phone cannot stop it.
+    // The phone's part: turn sideways, pin the app, quieten notifications, and notice time spent in other apps.
+
+    /** Going to sleep also stops the activity, sometimes just before the screen counts as off. That is not leaving. */
+    private final BroadcastReceiver screenOff = new BroadcastReceiver() {
+        @Override
+        public void onReceive(Context c, Intent i) {
+            if (System.currentTimeMillis() - prefs.getLong("leftAt", 0) < 3000) prefs.edit().putLong("leftAt", 0).apply();
+        }
+    };
+
+    @Override
+    protected void onStop() {
+        super.onStop();
+        if (prefs.getBoolean("study", false) && getSystemService(PowerManager.class).isInteractive()) prefs.edit().putLong("leftAt", System.currentTimeMillis()).commit();
+    }
+
+    @Override
+    protected void onStart() {
+        super.onStart();
+        noteAway();
+    }
+
+    private void noteAway() {
+        long left = prefs.getLong("leftAt", 0);
+        if (left == 0) return;
+        long away = Math.max(0, System.currentTimeMillis() - left);
+        prefs.edit().putLong("leftAt", 0).putLong("away", Math.max(away, prefs.getLong("away", 0))).commit();
+    }
+
+    /** Music keeps playing: the app never asks for the sound, and Do Not Disturb is set to priority, which leaves media alone. */
+    private void study(boolean on, boolean quiet, boolean awake) {
+        boolean was = prefs.getBoolean("study", false);
+        SharedPreferences.Editor e = prefs.edit().putBoolean("study", on);
+        if (on && !was) e.putLong("leftAt", 0).putLong("away", 0);
+        NotificationManager n = getSystemService(NotificationManager.class);
+        try {
+            if (n.isNotificationPolicyAccessGranted()) {
+                int before = prefs.getInt("quietBefore", 0);
+                if (on && quiet && before == 0 && n.getCurrentInterruptionFilter() == NotificationManager.INTERRUPTION_FILTER_ALL) {
+                    e.putInt("quietBefore", NotificationManager.INTERRUPTION_FILTER_ALL);
+                    n.setInterruptionFilter(NotificationManager.INTERRUPTION_FILTER_PRIORITY);
+                } else if (!on && before != 0) {
+                    e.putInt("quietBefore", 0);
+                    n.setInterruptionFilter(before);
+                }
+            }
+        } catch (SecurityException ignored) { }
+        e.commit();
+        setRequestedOrientation(on ? ActivityInfo.SCREEN_ORIENTATION_SENSOR_LANDSCAPE : ActivityInfo.SCREEN_ORIENTATION_UNSPECIFIED);
+        if (on && awake) getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
+        else getWindow().clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
+        try {
+            if (on && !was) startLockTask(); // Android asks first, and always offers a way out
+            else if (!on && was) stopLockTask();
+        } catch (RuntimeException ignored) { }
+        paint();
     }
 
     /** Colours the status bar (top) and navigation bar (bottom) to match the screens. light = a light bar, so its icons are dark. */
@@ -96,6 +165,8 @@ public class MainActivity extends Activity {
         int f = v.getSystemUiVisibility() & ~(View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR | View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR);
         if (prefs.getBoolean("lightTop", false)) f |= View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR;
         if (prefs.getBoolean("lightBottom", false)) f |= View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR;
+        int full = View.SYSTEM_UI_FLAG_FULLSCREEN | View.SYSTEM_UI_FLAG_HIDE_NAVIGATION | View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY;
+        f = prefs.getBoolean("study", false) ? f | full : f & ~full;
         v.setSystemUiVisibility(f);
     }
 
@@ -216,6 +287,7 @@ public class MainActivity extends Activity {
 
     @Override
     protected void onDestroy() {
+        unregisterReceiver(screenOff);
         web.destroy();
         super.onDestroy();
     }
@@ -277,6 +349,31 @@ public class MainActivity extends Activity {
                 return;
             }
             runOnUiThread(MainActivity.this::paint);
+        }
+
+        @JavascriptInterface
+        public void study(boolean on, boolean quiet, boolean awake) {
+            runOnUiThread(() -> MainActivity.this.study(on, quiet, awake));
+        }
+
+        /** Seconds of the longest visit to other apps since study mode began. */
+        @JavascriptInterface
+        public int away() {
+            return (int) (prefs.getLong("away", 0) / 1000);
+        }
+
+        @JavascriptInterface
+        public boolean canQuiet() {
+            return getSystemService(NotificationManager.class).isNotificationPolicyAccessGranted();
+        }
+
+        @JavascriptInterface
+        public void askQuiet() {
+            runOnUiThread(() -> {
+                try {
+                    startActivity(new Intent(Settings.ACTION_NOTIFICATION_POLICY_ACCESS_SETTINGS));
+                } catch (Exception ignored) { }
+            });
         }
 
         @JavascriptInterface

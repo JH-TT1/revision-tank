@@ -126,3 +126,12 @@ summary{cursor:pointer;list-style:none;display:flex;justify-content:space-betwee
 input[type=date]{min-height:48px;padding:8px 12px;background:var(--page);border:1.5px solid var(--line);border-radius:10px}
 #toast{position:fixed;left:18px;right:18px;top:14px;max-width:584px;margin:auto;padding:14px 16px;border-radius:12px;background:var(--ink);color:var(--page);font-weight:600;display:none;z-index:6}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+/* tanks and the study timer */
+.up{display:grid;gap:10px;padding:16px;margin-bottom:20px;border:1.5px solid var(--line);border-radius:14px}
+.over.top>span{font-weight:600;color:#a9e6ee}.over.pick{top:52px;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;pointer-events:auto}.over.pick button{flex:none;min-height:40px;padding:6px 13px;border:1.5px solid #75677c;border-radius:20px;background:var(--dusk)}.over.pick [aria-pressed=true]{border-color:#a9e6ee;color:#a9e6ee;font-weight:600}
+#glass.filling:after{content:"Filling the tank";position:absolute;inset:0;display:grid;place-items:center;color:#d3c7d5}#glass.filling canvas{visibility:hidden}
+.timer{margin-top:14px}.timer>.i{color:var(--accent)}
+.tick{display:flex;gap:14px;align-items:center;min-height:56px;padding:10px 14px;border:1.5px solid var(--line);border-radius:12px}.tick span{display:grid}.tick input{width:22px;height:22px;flex:none;accent-color:var(--accent)}
+body.studying{overflow:hidden;background:var(--dusk)}body.studying #glass.full{inset:0}
+.clock{position:fixed;left:24px;top:14px;font:600 34px/1.2 var(--serif);font-variant-numeric:tabular-nums;color:#f6f0f7;pointer-events:none}
+#end{position:fixed;right:18px;top:12px;min-height:48px;padding:8px 16px;border:0;border-radius:24px;background:linear-gradient(#8b7c92,#8b7c92) no-repeat left/0 100%,#4b4053;color:#d3c7d5;font-size:14.5px;user-select:none;-webkit-user-select:none;touch-action:none}#end.held{background-size:100% 100%,auto;transition:background-size 1.8s linear}
