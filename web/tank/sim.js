@@ -1,6 +1,6 @@
 /* How the animals move. Sim.make(scene, stock) where stock is [{kind, form, n}]. No drawing here, so it can be tested on its own. */
 const Sim=(()=>{
-const M=(typeof Models!=='undefined'?Models:require('./models.js')).out;
+const MODELS=typeof Models!=='undefined'?Models:require('./models.js'),M=MODELS.out;
 const rnd=(a,b)=>a+(b-a)*Math.random(),cl=(v,a,b)=>v<a?a:v>b?b:v,wrap=a=>Math.atan2(Math.sin(a),Math.cos(a));
 /* y: preferred height, 0 at the sand to 1 at the surface. cruise: speed. turn: how sharply it can turn. pause: how often it hangs still.
    gap: space between shoal mates in body lengths. plants: how much it likes cover. Shoals follow a leader nobody can see. */
@@ -46,7 +46,10 @@ function goal(f,first){const h=f.h,m=f.room*(f.ghost?.45:1)+2.5;let best=null,bs
  return best||{x:cl(f.x+rnd(-20,20)*fx,-80*fx,80*fx),y:h.floor?f.y:cl(f.y+rnd(0,8),20,WATER-f.hh-1),z:cl(f.z+rnd(-4,16)*fz,-40*fz,40*fz)}}
 function aim(f){f.goal=goal(f);f.t=rnd(18,36);f.way=clearPath(f,f.goal)?[f.goal]:route(f,f.goal)||[f.goal]}
 const mover=(kind,o)=>({kind,h:HAB[kind],yaw:rnd(0,6.28),om:0,vy:0,pitch:0,sp:0,rest:rnd(0,3),still:false,energy:1,t:rnd(4,12),ph:rnd(0,6),amp:.6,hit:0,seed:rnd(0,99),bad:[],way:[],mark:[0,0,0],markT:rnd(2,5),off:0,...o});
-const want={};for(const q of stock)for(let i=0;i<q.n;i++)(want[q.kind]=want[q.kind]||[]).push(M[q.kind].all[q.form||0]||M[q.kind]);
+/* no two of a species are quite the same size, and each keeps its size from day to day: small fish run from 16 percent under to 14 over,
+   mostly near the middle. The big ones only come smaller, because the scenery leaves room for the full size and no more */
+const GIANTS=['arowana','oscar','knife','piranha','axolotl','ray'],sized=(m,form,i)=>{const h=n=>MODELS.hash(i*7+n,form*13+m.vox.length,n+3),t=(h(1)+h(2)+h(3))/3,k=GIANTS.includes(m.id)?(m.id==='ray'?1:.88+.12*t):Math.max(.84,Math.min(1.14,1+(t-.5)*.62));return{...m,base:m,k,s:m.s*k,len:m.len*k,hh:m.hh*k,hw:m.hw*k,zw:m.zw*k}};
+const want={};for(const q of stock)for(let i=0;i<q.n;i++)(want[q.kind]=want[q.kind]||[]).push(sized(M[q.kind].all[q.form||0]||M[q.kind],q.form||0,i));
 const rad=(kind,m)=>Math.max(m.hw,m.len*.17,['axolotl','hatchet','crayfish'].includes(kind)?m.zw*.85:0)+.35;
 for(const kind of ORDER){const list=want[kind]||[],h=HAB[kind],M0=M[kind];if(!list.length)continue;const extra=kind==='shrimp'?list.splice(0,Math.ceil(list.length*.65)):[];
  const body=m=>({m,hh:m.hh,room:m.len/2,rad:rad(kind,m)});

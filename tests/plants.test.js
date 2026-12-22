@@ -4,3 +4,6 @@ test('floating plants, lilies and tall stems are never in loose pieces',()=>{for
 test('nothing stands outside the glass or hangs below the sand',()=>{for(const size of[0,1,2,3,4]){const T=S.make({size});for(const[x,y,z]of T.vox){if(y<T.H+2)A.ok(Math.abs(x)<=T.L/2-3&&Math.abs(z)<=T.W/2-3);A.ok(y>=T.ground(x,z)-1.7)}for(const v of T.vox)A.ok(S.PLANTS[v[5]],v[5])}});
 
 test('short-finned fighting fish are smaller than long-finned ones, and sizes name real forms',()=>{const M=require('../web/tank/models.js').out,B=require('../web/tank/bios.js'),L=Object.fromEntries(M.betta.all.map(m=>[m.form,m.len]));A.ok(L['Wild type']<L['Koi plakat']&&L['Koi plakat']<L['Royal blue']);A.ok(L['Wild type']>M.neon.len*1.4);for(const k in B)for(const f in B[k].sizes||{})A.ok(M[k].all.some(m=>m.form===f),k+' '+f)});
+
+test('animals of one species differ in size, but keep their own from one visit to the next',()=>{const T=S.make({size:2}),I=require('../web/tank/sim.js'),stock=[{kind:'neon',form:0,n:20},{kind:'arowana',form:0,n:3}],k=()=>I.make(T,stock).all.map(f=>[f.kind,f.m.k]),a=k(),n=a.filter(q=>q[0]==='neon').map(q=>q[1]);
+ A.deepEqual(a,k());A.ok(Math.max(...n)-Math.min(...n)>.12,'spread '+(Math.max(...n)-Math.min(...n)));A.ok(Math.min(...n)>=.84&&Math.max(...n)<=1.14);A.ok(new Set(n.map(x=>x.toFixed(3))).size>12);A.ok(a.filter(q=>q[0]==='arowana').every(q=>q[1]<=1))});
