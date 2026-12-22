@@ -11,12 +11,17 @@ One file per module: `content/packs/<id>.json`. Look at `s2.json` for a full exa
 | `intro` | One sentence about the formula sheet |
 | `tiers` | Optional names for the tiers, e.g. `{"Q": "Standard results"}` |
 
-Each card: `id`, `topic`, `tier`, `q`, `a`, `accept`, `wrong`, `note`.
+Each card: `id`, `topic`, `tier`, `q`, `a`, `accept`, `wrong`, `note`, `about`, and sometimes `near`, `mode` or `order`.
 
 - **`id`** is `<pack id>-<number>` and is what progress is attached to. Never reuse, renumber or change one. Rewording a card is safe; give a genuinely different question a new ID.
 - **`tier`**: `K` must know (not on the formula sheet), `Q` on the sheet but quicker to know, `S` how to use the sheet (multiple choice only).
-- **`accept`**: other ways to type the answer. Case, spaces, `*` and full stops are ignored, Greek letters match their names, and `½`, `1/2` and `0.5` match. Write a time derivative as `thetadot`. An empty list makes the card multiple choice only.
+- **`accept`**: other ways to type the answer. Case, spaces, `*` and full stops are ignored, Greek letters match their names, and `½`, `1/2` and `0.5` match. Write a time derivative as `thetadot`. An empty list makes the card multiple choice only. So does an answer that is long or mostly words.
 - **`wrong`**: exactly three plausible distractors, all different from the answer.
 - **`note`**: one or two sentences on why, or the usual slip.
+- **`about`**: one to three plain sentences shown the first time: what the idea is for, what the symbols mean, when to use it. One idea per card; split a card that teaches two.
+- **`near`**: about three wrong answers that differ from the right one in a single sign, power, index or word. Needed for every card that is chosen rather than typed. Check that none is also correct, and give every option the same form, so that the right one does not stand out.
+- **`mode`**: `type` or `choose`, only to overrule the automatic choice. **`order`**: a number, only if the card should come somewhere other than its place in the file.
+
+Write formulas as plain text, e.g. `ω_n = (nπ/L)² √(EI/ρA)`, `∂u/∂y`, `[a b; c d]` for a matrix. They are typeset automatically: `M_n1`, `p₀₂` and `C_p` get subscripts, and `a/b` becomes a fraction, with everything touching the slash on each side. Look at new cards in the app before releasing them.
 
 Then run `node tools/build.js` and `node --test tests/*.test.js`, commit everything including `content/`, and push to `main`. Phones pick it up within about six hours, or at once from Settings > Check for updates.

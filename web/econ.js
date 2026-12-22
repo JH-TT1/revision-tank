@@ -11,7 +11,7 @@ const MILES=[[7,'stems','Plants grow up out of the water'],[14,'shrimp','Your sh
 const RARE={ray:{2:60}};
 const key=(k,f)=>k+':'+(f||0);
 function ready(S,d){if(S.tank)return false;let xp=0;for(const q of Object.values(S.days))xp+=(q.right||0)*4+(q.mastered||0)*10;for(const m of Object.values(S.modules))for(const k in m.stages||{})xp+=STAGE_XP[k]||0;
- S.tank={v:1,gained:xp,spent:0,unlocked:{neon:d},used:0,own:{'neon:0':6},show:{'neon:0':6},goal:15,streak:0,best:0,grown:0,freezes:2,checked:d,gifts:{}};return xp}
+ S.tank={v:1,gained:xp,spent:0,unlocked:{neon:d},used:0,own:{'neon:0':10},show:{'neon:0':10},goal:15,streak:0,best:0,grown:0,freezes:2,checked:d,gifts:{}};return xp}
 const balance=S=>S.tank.gained-S.tank.spent;
 const boost=S=>1+Math.min(20,S.tank.streak)*.02;
 const give=(S,n)=>{const x=Math.round(n*boost(S));S.tank.gained+=x;return x};

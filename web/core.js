@@ -81,7 +81,7 @@ const dueCards=(S,packs,d)=>packs.filter(p=>!mod(S,p.id).archived).flatMap(p=>p.
  learn : new cards are fed in a few at a time until the deck is mastered
  review: each queued card is asked once from memory; misses are drilled back up */
 const learnSession=(p,tier,only)=>({kind:'learn',cards:p.cards.map((c,i)=>[c,i]).filter(([c])=>(tier==='all'||c.tier===tier)&&(!only||only(c))).sort((a,b)=>ORDER[a[0].tier]-ORDER[b[0].tier]||(a[0].order??a[1])-(b[0].order??b[1])).map(x=>x[0]),cur:null,asked:0,right:0});
-const reviewSession=cards=>({kind:'review',cards,queue:shuffle(cards.map(c=>c.id)),relearn:[],t:0,due:{},cur:null,asked:0,right:0,total:cards.length});
+const reviewSession=cards=>({kind:'review',cards,queue:shuffle(cards.map(c=>c.id)),relearn:[],t:0,due:{},cur:null,asked:0,right:0,first:0,total:cards.length});
 
 function pick(S,s){
  const prev=s.cur;let id=null,review=false;
@@ -107,11 +107,11 @@ const level=(S,s)=>s.isReview?3:Math.min(3,card(S,s.cur).lv);
 
 function answer(S,s,p,ok,d){
  const id=s.cur,m=mod(S,p.id),x={...card(S,id)},log=today(S,d),exam=examOf(S,p),was=x.lv;
- s.undo={id,x:S.cards[id]?{...S.cards[id]}:null,t:m.t,log:{...log},stages:{...m.stages},s:{t:s.t,asked:s.asked,right:s.right,relearn:s.relearn&&s.relearn.slice(),due:s.due&&{...s.due}},isReview:s.isReview};
+ s.undo={id,x:S.cards[id]?{...S.cards[id]}:null,t:m.t,log:{...log},stages:{...m.stages},s:{t:s.t,asked:s.asked,right:s.right,first:s.first,relearn:s.relearn&&s.relearn.slice(),due:s.due&&{...s.due}},isReview:s.isReview};
  m.t++;x.seen=true;x.last=d;
  if(s.isReview){
   s.t++;s.asked++;log.reviews++;
-  if(ok){s.right++;log.right++;const early=x.next&&x.next>d;x.step=early?(x.step||0):Math.min((x.step||0)+1,STEPS.length-1);x.next=nextDate(x.step,d,exam)}
+  if(ok){s.first++;s.right++;log.right++;const early=x.next&&x.next>d;x.step=early?(x.step||0):Math.min((x.step||0)+1,STEPS.length-1);x.next=nextDate(x.step,d,exam)}
   else{log.wrong++;x.lv=2;x.step=0;x.due=m.t+2;delete x.next;s.relearn.push(id);s.due[id]=s.t+2}
  }else{
   if(was>0){s.asked++;if(ok){s.right++;log.right++}else log.wrong++}
