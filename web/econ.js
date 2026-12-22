@@ -4,7 +4,7 @@ const Econ=(()=>{
 const C=typeof Core!=='undefined'?Core:require('./core.js');
 /* price in XP, room taken in the tank */
 const SHOP={neon:[15,1],cardinal:[25,1],shrimp:[20,.5],snail:[20,.5],hatchet:[35,1],cory:[40,1.5],ram:[50,1.5],puffer:[100,2],pleco:[100,3],angelfish:[110,3],archer:[120,3],discus:[170,4],axolotl:[260,5],ray:[420,7],
- guppy:[25,1],rummy:[30,1],pencil:[30,1],apisto:[60,1.5],gourami:[70,2],betta:[80,2],loach:[90,2],crayfish:[130,2],piranha:[180,4],knife:[220,4],oscar:[300,6],arowana:[500,8]};
+ guppy:[25,1],rummy:[30,1],pencil:[30,1],apisto:[60,1.5],gourami:[70,2],kuhli:[45,1],betta:[80,2],loach:[90,2],crayfish:[130,2],piranha:[180,4],knife:[220,4],oscar:[300,6],arowana:[500,8]};
 const ROOM=75,GOALS=[5,15,45],GOAL_XP={5:25,15:70,45:200},STAGE_XP={see:50,practise:120,master:250};
 const XP={see:1,spot:3,choose:4,type:7,knowChoose:6,knowType:10,reviewChoose:5,reviewType:8,mastered:10};
 /* streak rewards. They are kept for good once reached */

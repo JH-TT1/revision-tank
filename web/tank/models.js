@@ -165,6 +165,11 @@ S.loach={name:'Clown loach',latin:'Chromobotia macracanthus',does:'Noses over th
  fins:[{p:[[5,1.8],[1,5.4],[-1,5.4],[1.4,0],[-1,-5.4],[1,-5.4],[5,-1.6]],c:(x,y)=>x<1?'#ff5a34':'#f0401f'},{p:[[15,3.8],[11,8.2],[9,7.6],[9.6,3]],c:(x,y)=>y>6?'#ff7a4a':'#1a1613'},{p:[[20,-2.6],[16,-4.8],[15,-2.6]],c:'#f0401f'},{p:[[11,-2.4],[8,-4.8],[7,-2.2]],c:'#f0401f'},{p:[[20,2],[16,5],[15,3.6],[17,2]],flat:-2,c:'#f0401f'}],
  extra:(set)=>{for(const s of[1,-1]){set(24,-3,s,'#f0b070');set(25,-3,s,'#f0b070');set(25,-3,s*2,'#f0b070')}},
  eye:{x:21,y:2,r:.6,ring:'#1a1613',pupil:'#e8d8a0'}};
+S.kuhli={name:'Kuhli loach',latin:'Pangio kuhlii',does:'Wriggles through the plants and under the wood like a tiny eel',up:[[2,1],[8,1.9],[24,2.3],[30,1.9],[33.6,.2]],lo:[[2,-1],[8,-1.7],[24,-1.9],[30,-1.7],[33.6,-1]],w:2,
+ col:(x,y,z,v)=>v<-.45?'#ffcf8a':[29.6,25.4,21,16.6,12.2,7.8].some(b=>Math.abs(x-b)<1.25+(v>.3?.5:0))?'#3a2219':v>.6?'#e8913a':'#f7ab52',
+ fins:[{p:[[3,1],[0,2.6],[-1.6,2],[-1.6,-2],[0,-2.6],[3,-1]],c:(x)=>x>1?'#3a2219':'#f3c48a'},{p:[[13,2],[11,4],[9.6,3.4],[10.4,1.8]],c:'#f3c48a'},{p:[[8.6,-1.6],[7,-3],[6.2,-1.6]],c:'#f3c48a'},{p:[[29,1.6],[26.6,3.4],[26,2]],flat:-1,c:'#f3c48a'}],
+ extra:(set)=>{for(const s of[1,-1]){set(34,-1,s,'#d98a4a');set(35,-2,s*2,'#d98a4a');set(33,-2,s*2,'#d98a4a')}},
+ eye:{x:31,y:1,r:.5,ring:'#17110e',pupil:'#17110e'}};
 {const up=[[4,1.8],[9,5.6],[14,7.6],[19,6.8],[23,4],[25.8,.8]],lo=[[4,-1.8],[9,-5],[14,-6.8],[19,-6.2],[23,-3.8],[25.8,-1.4]];
 S.piranha={name:'Red-bellied piranha',latin:'Pygocentrus nattereri',does:'Cruises in a wary group',up,lo,w:3,
  col:(x,y,z,v)=>v<-.3?(x>12?'#e2341f':hash(x,y,1)>.6?'#d85a3a':'#b9907c'):v>.6?'#4a555c':hash(x,y,z)>.8?'#f3e9b0':hash(x,y,z)<.2?'#5d6a72':'#8b99a0',
@@ -195,7 +200,7 @@ S.arowana={name:'Silver arowana',latin:'Osteoglossum bicirrhosum',does:'Glides j
    for(let x=24;x<=31;x++)for(let z=0;z<=3;z++)for(let y=2;y<=4;y++){if(x>27&&(z===1||z===2&&x>29))continue;if(x===31&&z===3||x===24&&z!==1&&z!==2)continue;set(x,y,s*(4+z),y===4?q.l:x>29?q.tip:q.a)}}}});
 S.crayfish={name:'Everglades crayfish',latin:'Procambarus alleni',does:'Marches over the sand with its claws up',w:1,forms:{'Electric blue':cray({a:'#1f6fe0',d:'#154aa8',l:'#58a8ff',tip:'#ff9a5a'}),'Bright orange':cray({a:'#ff7a26',d:'#cf4f12',l:'#ffb070',tip:'#ffe0b8'}),'Snow white':cray({a:'#eef0f2',d:'#c6ccd3',l:'#ffffff',tip:'#ffd2c0'})}};}
 const CM={neon:2.8,cardinal:3.6,hatchet:5,shrimp:3,snail:2.6,cory:6.5,ram:6.5,puffer:8,archer:13,angelfish:7.6,discus:11.5,pleco:12,axolotl:22,ray:34,
- rummy:3.6,pencil:3,guppy:4,betta:7.5,gourami:7,apisto:6.5,loach:11,crayfish:9,piranha:14,knife:22,oscar:19,arowana:34};
+ rummy:3.6,pencil:3,guppy:4,betta:7.5,gourami:7,apisto:6.5,loach:11,kuhli:10,crayfish:9,piranha:14,knife:22,oscar:19,arowana:34};
 const out={};for(const k in S){const d=S[k],F=d.forms||{'':{}},L=Object.entries(F).map(([form,f])=>({...build({id:k,s:1,...d,...f}),form})),t=1.78*Math.pow(CM[k],.72);
  L.forEach(m=>{const q=t*(m.rel||1)/m.len;m.s=q;for(const p of['len','hh','hw','zw'])m[p]*=q});out[k]=L[0];out[k].all=L}
 return{out,hash,at};

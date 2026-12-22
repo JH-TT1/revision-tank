@@ -14,10 +14,10 @@ const HAB={
  rummy:{y:[.22,.66],plants:.7,cruise:6.6,turn:2.7,gap:1.25,flat:.6},pencil:{y:[.4,.86],plants:1,cruise:3.6,turn:2,gap:1.7,flat:.4,pause:.5},
  guppy:{y:[.55,.9],plants:.7,cruise:4.8,turn:2.8,gap:1.7,flat:.4,pause:.15},betta:{y:[.4,.84],plants:1,cruise:3,turn:1.5,pause:.5},
  gourami:{y:[.4,.82],plants:1,cruise:3.4,turn:1.4,pause:.45},apisto:{y:[.06,.22],plants:1,cruise:3.6,turn:1.7,pause:.5},
- loach:{floor:1,plants:.2,cruise:4.6,turn:1.8,gap:1.4,flat:0,pause:.4},crayfish:{floor:1,plants:.3,cruise:2.2,turn:1.1,pause:.5},
+ loach:{floor:1,plants:.2,cruise:4.6,turn:1.8,gap:1.4,flat:0,pause:.4},kuhli:{floor:1,plants:.35,cruise:4,turn:2.6,pause:.45},crayfish:{floor:1,plants:.3,cruise:2.2,turn:1.1,pause:.5},
  piranha:{y:[.26,.6],plants:.4,cruise:4.8,turn:1.1,gap:1.6,flat:.3,pause:.25},knife:{y:[.2,.5],plants:.1,cruise:4,turn:1,pause:.3},
  oscar:{y:[.22,.6],plants:.2,cruise:3.6,turn:.8,pause:.4},arowana:{y:[.8,.86],plants:0,cruise:5.4,turn:.7,pause:.1}};
-const ORDER=['arowana','oscar','knife','hatchet','archer','piranha','neon','rummy','discus','angelfish','betta','gourami','guppy','puffer','cardinal','pencil','ram','apisto','cory','loach','axolotl','crayfish','shrimp'];
+const ORDER=['arowana','oscar','knife','hatchet','archer','piranha','neon','rummy','discus','angelfish','betta','gourami','guppy','puffer','cardinal','pencil','ram','apisto','cory','loach','kuhli','axolotl','crayfish','shrimp'];
 function make(T,stock){
 const{L,W,WATER,ground,trunk,room:space,top}=T,all=[],leaders=[],movers=[],groups=[];
 const high=(h,x,z)=>{const g=ground(x,z);return g+h*(WATER-g)};
