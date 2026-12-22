@@ -4,6 +4,9 @@ Stage 1 (built): three decks, see/practise/master stages, spaced reviews, backup
 
 ## Stage 2: XP and the tank
 
+### Question screens
+- Take Tassomai as the example for layout: a progress bar for each topic, and colour coding for strong and weak questions. Original design, not a copy. Keep typed answers wherever they are reasonable, because typing helps things stick.
+
 ### Cards: do these first
 Requested after testing stage 1. Show sample cards for approval before converting them all.
 - **Properly typeset maths everywhere**: questions, answers, options, notes, hints and the card list. Bundle KaTeX (script, styles and only the fonts used) inside `web/index.html` so it works offline. The content security policy already allows `data:` fonts.
@@ -23,6 +26,11 @@ Requested after testing stage 1. Show sample cards for approval before convertin
   - For matrices, a good alternative at the top level is filling one or two blanked entries from options.
 
 ### Tank
+**The user likes the moving mock-up in `web/tank3d/`. Use that code in the app so the tank behaves the same: do not redraw it.**
+- `models.js` species and colour forms, `scene.js` tank and plants, `sim.js` movement, `view.js` WebGL2 drawing and touch control, `test.js` clipping and pushing checks (`node web/tank3d/test.js`). `index.html` is only the mock-up page.
+- To wire in: animals come from what the user owns and has on show, with a chosen colour form each. Colour forms are shop items. Low-power care: pause when hidden, cap the pixel ratio.
+- Sizes are true adult lengths, compressed by a power law so a stingray fits beside a tetra. Shoals follow an unseen leader; everything looks ahead to steer round others. Occasional light fin contact is fine, visible bouncing is not.
+
 - Year 2 has two tanks, one per term, matched to modules by the pack's `year` and `term`:
   - **Term 1: natural Amazon tank** (the first one built).
   - **Term 2: a larger reef tank**, because term 2 has more exams. Marine species, corals and rockwork, with a higher stocking limit.
