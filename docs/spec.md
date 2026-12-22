@@ -27,7 +27,7 @@ Stage 1 (built): three decks, see/practise/master stages, spaced reviews, backup
 - An eye at the top of the tank page hides everything but the tank. Animals can still be tapped, and it stays that way until the eye or the back button is pressed.
 - The fish count on the tank page opens a list of who lives there; a row finds one of them. An animal's card can be folded down to its name and stays folded for the next.
 - Learning happens in short sessions (`Core.shortSession`): 15 steps, about 4 to 5 minutes, one bar segment for each, then stop. New ideas (at most 4) alternate with half-learned cards and due reviews, and each card comes back later in the same session. Cards need not be mastered in one sitting. Reviews come 12 at a time.
-- Unlock tokens: one for every 15 cards mastered (`Econ.EVERY`), one for each module stage, one for every 7 days of a streak.
+- Unlock tokens: one for every 15 cards mastered (`Econ.EVERY`), one for every 2 hours of finished study timer sessions (`Econ.HOURS`), one for each module stage, one for every 7 days of a streak.
 - Symbols stand in for words where they are familiar (back, close, reset, streak, count). Anything that could be unclear keeps its words, and every symbol has a spoken label.
 - Pace: 45 minutes a day (cards and timer) earns about 900 XP. The medium tank comes in days, the large one in weeks, the giant one in about two months and the river tank after several. A mastered card asked before it is due earns 2 XP. Simulate before changing prices.
 - XP is weighted towards recall. A daily goal of 5, 15 or 45 minutes pays XP and adds a streak day.

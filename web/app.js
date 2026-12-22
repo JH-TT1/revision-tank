@@ -120,7 +120,7 @@ const keyText=t=>KINDS.filter(([k])=>t[k]).map(([k,n])=>`<span class="k ${k}">${
 function ring(t,size,w,mid=''){const R=(size-w)/2,C=2*Math.PI*R;let at=0;const parts=KINDS.slice(0,3).filter(([k])=>t[k]).map(([k])=>{const n=t[k]/t.total*C,o=`<circle class="${k}" cx="${size/2}" cy="${size/2}" r="${R}" stroke-dasharray="${Math.max(1,n-(n<C-1?1.5:0))} ${C}" stroke-dashoffset="${-at}"/>`;at+=n;return o}).join('');
  return `<span class="ring" style="width:${size}px;height:${size}px"><svg viewBox="0 0 ${size} ${size}" role="img" aria-label="${KINDS.map(([k,n])=>t[k]+' '+n).join(', ')}"><g fill="none" stroke-width="${w}"><circle class="new" cx="${size/2}" cy="${size/2}" r="${R}"/><g transform="rotate(-90 ${size/2} ${size/2})">${parts}</g></g></svg>${mid?`<span class="mid">${mid}</span>`:''}</span>`}
 const purse=()=>`<span class="purse">${num(Econ.balance(S))} XP</span>`,held=()=>`<span class="end purses"><span class="purse" aria-label="${plural(Econ.tokens(S),'unlock token')}">${Econ.tokens(S)}${icon('key')}</span>${purse()}</span>`;
-const HOW=`You get one for every ${Econ.EVERY} cards you master, each module stage and every ${Econ.WEEK} days of a streak.`;
+const HOW=`You get one for every ${Econ.EVERY} cards you master, every ${Econ.HOURS/60} hours of study timer, each module stage and every ${Econ.WEEK} days of a streak.`;
 
 /* ---------- the tank ---------- one canvas, moved to whichever screen shows it */
 let tv=null,tvCanvas=null,tvKey='',tvFull=false,noGl=false;
@@ -207,6 +207,7 @@ function species(k,f){
 
 /* ---------- study timer ---------- */
 let quietPref=true,awakePref=false,mins=25,studyT=0;
+const toToken=()=>`${(S.tank.studied||0)%Econ.HOURS} of ${Econ.HOURS} minutes to your next token`;
 function studySetup(){
  const ok=!!(N&&N.study),can=ok&&N.canQuiet();if(S.settings.study)[mins,quietPref,awakePref]=S.settings.study;
  show(`<div class="bar"><button class="ib back" data-a="home" aria-label="Back">${icon('back')}</button></div><div class="stack wide"><div><h1>Study timer</h1><p class="mut">For work away from the app, such as past papers. Put the phone down and the tank keeps you company.</p></div>
@@ -215,7 +216,8 @@ function studySetup(){
  <div class="stack"><label class="tick"><input type="checkbox" id="quiet" ${quietPref&&can?'checked':''} ${ok?'':'disabled'}><span><b>Do Not Disturb</b><span class="mut small">Hides notifications. Music keeps playing.</span></span></label>
  <label class="tick"><input type="checkbox" id="awake" ${awakePref?'checked':''} ${ok?'':'disabled'}><span><b>Keep the screen on</b><span class="mut small">Otherwise the phone sleeps as usual and the timer carries on.</span></span></label></div>
  ${ok?'':`<div class="note"><p>Turning sideways, pinning the app and Do Not Disturb need version 1.6 of the app. The timer works without them.</p></div>`}
- <div class="stack"><button class="btn" data-a="begin">Start ${mins} minutes</button><p class="mut small">Finishing earns ${num(Math.round(mins*Econ.PER_MIN*Econ.boost(S)))} XP and counts towards your daily goal. Leaving for other apps for more than a minute, or stopping early, earns nothing.</p></div></div>`,studySetup,{tab:'revise'});
+ <div class="stack"><button class="btn" data-a="begin">Start ${mins} minutes</button><p class="mut small">Finishing earns ${num(Math.round(mins*Econ.PER_MIN*Econ.boost(S)))} XP and counts towards your daily goal. Leaving for other apps for more than a minute, or stopping early, earns nothing.</p></div>
+ <div class="tokens">${icon('key')}<span class="grow"><b>${toToken()}</b><span class="meter"><i style="width:${(S.tank.studied||0)%Econ.HOURS/Econ.HOURS*100}%"></i></span></span></div></div>`,studySetup,{tab:'revise'});
  const keep=()=>{quietPref=$('#quiet').checked;awakePref=$('#awake').checked;S.settings.study=[mins,quietPref,awakePref];save()};
  $('#awake').onchange=keep;$('#quiet').onchange=e=>{keep();if(e.target.checked&&ok&&!N.canQuiet()){toast('Allow Revision Tank in the list, then come back.');N.askQuiet()}};
  on({mins:n=>{mins=+n;S.settings.study=[mins,quietPref,awakePref];save();studySetup()},visit:i=>{Econ.visit(S,+i);save();studySetup()},begin:()=>{keep();Econ.begin(S,mins,Date.now());save();studying()}});
@@ -235,7 +237,7 @@ function studyTick(){
 }
 function studyEnd(r){
  clearInterval(studyT);if(N&&N.study)N.study(false,false,false);
- show(`<div class="stack wide sum"><div><h1>${r.done?'Study session done':'Session ended'}</h1><p>${r.done?`${plural(r.mins,'minute')} of proper work.`:r.why==='left'?'You were in other apps for more than a minute, so this one earns no XP.':'Stopped early, so this one earns no XP. Your streak and tank are unchanged.'}</p></div>${r.done?`<p class="won">+${num(r.xp)} XP</p>`:''}${goalBar()}</div><div class="foot"><button class="btn" data-a="home">Done</button><button class="btn quiet" data-a="study">Start another</button></div>`,home,{drill:true,cls:'done'});
+ show(`<div class="stack wide sum"><div><h1>${r.done?'Study session done':'Session ended'}</h1><p>${r.done?`${plural(r.mins,'minute')} of proper work.`:r.why==='left'?'You were in other apps for more than a minute, so this one earns no XP.':'Stopped early, so this one earns no XP. Your streak and tank are unchanged.'}</p></div>${r.done?`<p class="won">+${num(r.xp)} XP</p><p>${r.token?'You earned an unlock token.':toToken()+'.'}</p>`:''}${goalBar()}</div><div class="foot"><button class="btn" data-a="home">Done</button><button class="btn quiet" data-a="study">Start another</button></div>`,home,{drill:true,cls:'done'});
  view=home;on({});if(r.goal)goalDone(r.goal);
 }
 
