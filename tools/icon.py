@@ -18,8 +18,7 @@ const rgb=s=>[1,3,5].map(i=>parseInt(s.slice(i,i+2),16)),mix=(a,b,t)=>'#'+rgb(a)
 const sword=(cx,cz,n,h,reach,wide,lo,hi)=>{const y0=ground(cx,cz)-1;for(let i=0;i<n;i++){const a=i/n*6.283+.35,hh=h*(i%2?1:.62),px=-Math.sin(a),pz=Math.cos(a);for(let s=0;s<=1;s+=.02){const o=reach*Math.pow(s,1.5),w=s<.25?.3:wide*Math.sin(Math.PI*Math.min(1,(s-.25)/.75*.9+.1));for(let j=-w;j<=w;j+=.5)put(cx+Math.cos(a)*o+px*j,y0+hh*Math.sin(s*1.8)/.98,cz+Math.sin(a)*o+pz*j,mix(lo,hi,s*.95))}}};
 /* an upright stem with pairs of leaves; the tall one leaves the water */
 const stem=(cx,cz,h,lo,hi)=>{const y0=ground(cx,cz)-1;for(let k=0;k<=h;k++){put(cx,y0+k,cz,mix(lo,hi,k/h));if(k%4===2)for(const d of[1,-1])for(let j=1;j<=3;j++){const c=mix(lo,hi,k/h+j*.1);if(k%8===2){put(cx+d*j,y0+k+(j>1),cz,c);if(j===2)put(cx+d*j,y0+k+1,cz+1,c)}else{put(cx,y0+k+(j>1),cz+d*j,c);if(j===2)put(cx+1,y0+k+1,cz+d*j,c)}}}};
-sword(-11,-13,9,25,9,1.9,'#0e7f62','#4fd08a');stem(8,-15,24,'#4fae4f','#bff08c');stem(13,-13,18,'#4fae4f','#a6e06a');stem(-15,8,17,'#8a4a34','#ff6a5a');stem(-12,12,12,'#8a4a34','#ff8a6c');
-for(const[x,z,h]of[[2,-15,4],[5,-12,3],[-4,-15,5],[-16,1,4],[-15,-3,3],[15,-6,4],[16,-3,3],[-6,16,3],[-3,15,4],[15,14,3],[13,15,4]])for(let k=0;k<h;k++)put(x,ground(x,z)+k,z,mix('#4fae4f','#bff08c',k/h));
+sword(-11,-13,9,25,9,1.9,'#0e7f62','#4fd08a');stem(12,-14,20,'#4fae4f','#bff08c');
 for(let x=-6;x<=6;x++)for(let y=-1;y<=5;y++)for(let z=-5;z<=5;z++)if((x/5.4)**2+(y/4.8)**2+(z/4.4)**2<=1)put(12+x,ground(12,4)+y,4+z,mix('#74707c','#c3bcc0',y/5+.12*((x*7+z*3)&1)));
 const base=Models.out.neon,size=(len)=>{const k=len/base.len;return{...base,s:base.s*k,len:base.len*k,hh:base.hh*k,hw:base.hw*k,zw:base.zw*k}};
 const fish=(x,y,z,yaw,len,ph)=>({m:size(len),x,y,z,yaw:yaw*Math.PI/180,pitch:0,ph,amp:.25});
