@@ -135,7 +135,7 @@ function mount(slot,full){
   try{tv=View.tank(tvCanvas,{insets:()=>tvFull?{t:S.tank.tanks.length>1?104:56,b:$('#sheet')&&!$('#sheet').hidden?6:clear?20:64}:{t:26,b:4},onSelect:s=>{if(view===tankScreen)sheet(s)},onMove:a=>{const b=$('#reset');if(b)b.hidden=!a}})}catch(e){tv=null}
   if(!tv){noGl=true;return mount(slot,full)}
  }
- slot.appendChild(tvCanvas);tvCanvas.style.pointerEvents=full?'auto':'none';if(!full)tv.reset();
+ tv.light(light);slot.appendChild(tvCanvas);tvCanvas.style.pointerEvents=full?'auto':'none';if(!full)tv.reset();
  const g=Econ.growth(S),st=Econ.stock(S),bed=Econ.bed(S),key=JSON.stringify([g,st,bed]);
  const go=()=>{if(!tv||!slot.isConnected)return;slot.classList.remove('filling');if(key!==tvKey){const T=Scene.make(g),q=Sim.make(T,st);for(let i=0;i<60;i++)q.step(1/30);tv.load(T,q,bed);if($('#study'))tv.study(true);tvKey=key}tv.start()};
  if(tv.study)tv.study(!!$('#study'));if(key===tvKey)go();else{tv.stop();slot.classList.add('filling');setTimeout(go,S.tank.at>2?350:90)}
