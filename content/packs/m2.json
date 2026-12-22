@@ -2,76 +2,1261 @@
  "kind": "revision-pack",
  "format": 1,
  "id": "m2",
- "version": 1,
+ "version": 2,
  "title": "Maths 2 Paper 1",
  "year": 2,
  "term": 1,
  "exam": "2027-01-06",
  "intro": "The datasheet only covers vector algebra and standard integrals.",
  "cards": [
-  {"id":"m2-001","topic":"Vectors","tier":"K","q":"Parallelogram law","a":"‖x+y‖² + ‖x−y‖² = 2‖x‖² + 2‖y‖²","accept":["2|x|^2+2|y|^2"],"wrong":["‖x+y‖² − ‖x−y‖² = 2‖x‖² + 2‖y‖²","‖x+y‖² + ‖x−y‖² = ‖x‖² + ‖y‖²","‖x+y‖ + ‖x−y‖ = 2‖x‖ + 2‖y‖"],"note":"Add the two expansions ‖a ± b‖² = ‖a‖² ± 2a·b + ‖b‖²."},
-  {"id":"m2-002","topic":"Vectors","tier":"K","q":"Polarisation identity","a":"‖x+y‖² − ‖x−y‖² = 4 x·y","accept":["4x.y","4xy"],"wrong":["‖x+y‖² − ‖x−y‖² = 2 x·y","‖x+y‖² + ‖x−y‖² = 4 x·y","‖x+y‖ − ‖x−y‖ = 4 x·y"],"note":"Subtract the two expansions."},
-  {"id":"m2-003","topic":"Vectors","tier":"K","q":"Cauchy–Schwarz inequality","a":"|a·b| ≤ ‖a‖‖b‖","accept":["|a.b|<=|a||b|","|ab|<=|a||b|"],"wrong":["|a·b| ≥ ‖a‖‖b‖","‖a+b‖ ≤ ‖a‖ + ‖b‖","|a·b| ≤ ‖a‖² + ‖b‖²"],"note":"Equality only for parallel vectors."},
-  {"id":"m2-004","topic":"Vectors","tier":"K","q":"How is the triangle inequality proved?","a":"square both sides; bound 2a·b with Cauchy–Schwarz","accept":["cauchyschwarz","squareandcauchyschwarz"],"wrong":["use 2xy ≤ x² + y² only","use the parallelogram law","expand in components and compare"],"note":"Then ‖x+y+z‖ ≤ ‖x+y‖ + ‖z‖ ≤ … for three vectors."},
-  {"id":"m2-005","topic":"Vectors","tier":"K","q":"Inequality that turns a product of norms into a sum","a":"2pq ≤ p² + q²","accept":["2pq<=p^2+q^2","2xy<=x^2+y^2"],"wrong":["pq ≤ p² + q²","2pq ≥ p² + q²","pq ≤ (p + q)/2"],"note":"From (p − q)² ≥ 0. Key step in 2026 Q1(a)(ii) and PS1 Q1(b)."},
-  {"id":"m2-006","topic":"Vectors","tier":"K","q":"Lagrange’s identity: ‖a × b‖² = …","a":"‖a‖²‖b‖² − (a·b)²","accept":["|a|^2|b|^2-(a.b)^2","|a|^2|b|^2-(ab)^2"],"wrong":["‖a‖²‖b‖² + (a·b)²","(a·b)² − ‖a‖²‖b‖²","‖a‖‖b‖ − a·b"],"note":"sin²θ = 1 − cos²θ. 2026 Q1(a)(i)."},
-  {"id":"m2-007","topic":"Vectors","tier":"K","q":"Area of triangle ABC","a":"½‖(B − A) × (C − A)‖","accept":["1/2|(b-a)x(c-a)|","0.5|(b-a)x(c-a)|"],"wrong":["‖(B − A) × (C − A)‖","½|(B − A)·(C − A)|","½‖B × C‖"],"note":"‖a × b‖ alone is the parallelogram."},
-  {"id":"m2-008","topic":"Vectors","tier":"K","q":"Spherical coordinates in this course (θ azimuth, φ from the z-axis)","a":"x = r cosθ sinφ, y = r sinθ sinφ, z = r cosφ","accept":["rcosthetasinphi,rsinthetasinphi,rcosphi"],"wrong":["x = r sinθ cosφ, y = r sinθ sinφ, z = r cosθ","x = r cosφ sinθ, y = r sinφ sinθ, z = r cosθ","x = r cosθ, y = r sinθ, z = r cosφ"],"note":"Volume element r² sinφ dr dφ dθ."},
-  {"id":"m2-009","topic":"Curves","tier":"K","q":"Velocity and speed of c(t)","a":"c′(t) and ‖c′(t)‖","accept":["c'(t),|c'(t)|"],"wrong":["c(t)/t and ‖c(t)‖","c″(t) and ‖c″(t)‖","‖c(t)‖ and ‖c′(t)‖²"],"note":"Acceleration c″(t)."},
-  {"id":"m2-010","topic":"Curves","tier":"K","q":"Curve with |t| or |t − 1|: first step","a":"split the interval where the inside changes sign","accept":["split","splitintopieces","splitattheabsolutevalues"],"wrong":["square everything","ignore the bars for t > 0","differentiate the bars as sign(t)"],"note":"Each piece is then a straight line (billiard ball, 2026 Q1(c))."},
-  {"id":"m2-011","topic":"Gradient","tier":"K","q":"Gradient of f(x, y, z)","a":"∇f = (f_x, f_y, f_z)","accept":["(fx,fy,fz)","(df/dx,df/dy,df/dz)"],"wrong":["∇f = f_x + f_y + f_z","∇f = (f_xx, f_yy, f_zz)","∇f = f_x i − f_y j + f_z k"],"note":"Points uphill, magnitude = steepest slope."},
-  {"id":"m2-012","topic":"Gradient","tier":"K","q":"Directional derivative along b","a":"∇f · b/‖b‖","accept":["delf.b/|b|","gradf.bhat","delf.bhat"],"wrong":["∇f · b","∇f × b","‖∇f‖ ‖b‖"],"note":"Normalise the direction first."},
-  {"id":"m2-013","topic":"Gradient","tier":"K","q":"∇f relative to the level surface f = c","a":"normal to it","accept":["normal","perpendicular","orthogonal"],"wrong":["tangent to it","parallel to the z-axis","zero on it"],"note":"Unit normal ∇f/‖∇f‖. Used for normals to cones, spheres."},
-  {"id":"m2-014","topic":"Gradient","tier":"K","q":"Tangent plane to z = f(x, y) at (x0, y0, z0)","a":"z = z0 + f_x(x − x0) + f_y(y − y0)","accept":["z=z0+fx(x-x0)+fy(y-y0)"],"wrong":["z = z0 + f_x x + f_y y","z = f_x(x − x0)·f_y(y − y0)","z = z0 − f_x(x − x0) − f_y(y − y0)"],"note":"Normal (f_x, f_y, −1), or (−f_x, −f_y, 1) upward."},
-  {"id":"m2-015","topic":"Gradient","tier":"K","q":"Laplacian of f","a":"f_xx + f_yy + f_zz","accept":["fxx+fyy+fzz","div(grad f)","del^2f"],"wrong":["(f_xx, f_yy, f_zz)","f_xy + f_yz + f_zx","f_x + f_y + f_z"],"note":"A scalar. ∇²f = ∇·∇f."},
-  {"id":"m2-016","topic":"Gradient","tier":"K","q":"Jacobian matrix of F: Rⁿ → Rᵐ","a":"row i is ∇F_i (m × n)","accept":["rowiisgradfi"],"wrong":["column i is ∇F_i (n × m)","diagonal of ∂F_i/∂x_i","a scalar det only"],"note":"Its determinant is the area/volume scale factor."},
-  {"id":"m2-017","topic":"Div & curl","tier":"K","q":"Divergence of F","a":"∂F1/∂x + ∂F2/∂y + ∂F3/∂z","accept":["df1/dx+df2/dy+df3/dz"],"wrong":["(∂F1/∂x, ∂F2/∂y, ∂F3/∂z)","∂F3/∂y − ∂F2/∂z","∂F1/∂x · ∂F2/∂y · ∂F3/∂z"],"note":"Scalar: outflow per unit volume."},
-  {"id":"m2-018","topic":"Div & curl","tier":"K","q":"Curl of F: z-component","a":"∂F2/∂x − ∂F1/∂y","accept":["df2/dx-df1/dy"],"wrong":["∂F1/∂y − ∂F2/∂x","∂F2/∂y − ∂F1/∂x","∂F3/∂x − ∂F1/∂z"],"note":"x: ∂F3/∂y − ∂F2/∂z; y: ∂F1/∂z − ∂F3/∂x. Use the determinant with ∂ in the middle row."},
-  {"id":"m2-019","topic":"Div & curl","tier":"K","q":"curl(grad f) = …","a":"0","accept":["0","zero","0vector"],"wrong":["∇²f","∇f","undefined"],"note":"Mixed partials commute."},
-  {"id":"m2-020","topic":"Div & curl","tier":"K","q":"div(curl F) = …","a":"0","accept":["0","zero"],"wrong":["∇²F","curl F","1"],"note":"Terms cancel in pairs."},
-  {"id":"m2-021","topic":"Div & curl","tier":"K","q":"∇·(fF) = …","a":"f ∇·F + F·∇f","accept":["fdiv f+f.gradf","fdel.f+f.delf"],"wrong":["f ∇·F","∇f · ∇·F","f ∇×F + ∇f × F"],"note":"Product rule. (The last option is ∇×(fF).)"},
-  {"id":"m2-022","topic":"Div & curl","tier":"K","q":"∇²(fg) = …","a":"f∇²g + g∇²f + 2∇f·∇g","accept":["fdel^2g+gdel^2f+2delf.delg"],"wrong":["f∇²g + g∇²f","f∇²g + g∇²f + ∇f·∇g","2∇f·∇g"],"note":"Product rule twice per variable (Progress test 1)."},
-  {"id":"m2-023","topic":"Div & curl","tier":"K","q":"curl of (−y, x, 0)","a":"(0, 0, 2)","accept":["(0,0,2)","2k"],"wrong":["(0, 0, 0)","(0, 0, 1)","(−1, 1, 0)"],"note":"Solid-body rotation; divergence 0."},
-  {"id":"m2-024","topic":"Integrals","tier":"K","q":"Area element in polar coordinates","a":"dA = r dr dθ","accept":["rdrdtheta"],"wrong":["dA = dr dθ","dA = r² dr dθ","dA = r sinθ dr dθ"],"note":"Cylindrical dV = r dr dθ dz."},
-  {"id":"m2-025","topic":"Integrals","tier":"K","q":"Volume element in spherical coordinates","a":"dV = r² sinφ dr dφ dθ","accept":["r^2sinphidrdphidtheta"],"wrong":["dV = r sinφ dr dφ dθ","dV = r² dr dφ dθ","dV = r² sinθ dr dφ dθ"],"note":"φ from 0 to π, θ from 0 to 2π: sphere angles give 4π."},
-  {"id":"m2-026","topic":"Integrals","tier":"K","q":"Change of variables in a double integral","a":"dx dy = |det ∂(x,y)/∂(u,v)| du dv","accept":["|det(j)|dudv","|j|dudv"],"wrong":["dx dy = det ∂(u,v)/∂(x,y) du dv","dx dy = du dv always","dx dy = (x_u + y_v) du dv"],"note":"Absolute value. If u, v are given in terms of x, y: |J| = 1/|det ∂(u,v)/∂(x,y)|."},
-  {"id":"m2-027","topic":"Integrals","tier":"K","q":"Parallelogram between y = 2x + a, y = 2x + b, y = x + c, y = x + d with x = u − v, y = 2u − v: what are u and v?","a":"u = y − x, v = y − 2x","accept":["u=y-x,v=y-2x"],"wrong":["u = y − 2x, v = y − x","u = x + y, v = x − y","u = 2x − y, v = x − y"],"note":"Lines become u = const, v = const: a rectangle. |J| = 1 (2026 Q1b)."},
-  {"id":"m2-028","topic":"Integrals","tier":"K","q":"Inner integral has no antiderivative (e.g. e^(y²) dy). What do you do?","a":"swap the order of integration","accept":["swaporder","reverseorder","changeorder"],"wrong":["use polar coordinates","integrate by parts","give up the exact form"],"note":"Redraw the region and describe it the other way (PS2 Q4)."},
-  {"id":"m2-029","topic":"Integrals","tier":"K","q":"Centre of mass of a lamina","a":"x̄ = (1/M)∬ xρ dA","accept":["1/m intxrhoda"],"wrong":["x̄ = ∬ xρ dA","x̄ = (1/M)∬ ρ dA","x̄ = M∬ x dA"],"note":"M = ∬ ρ dA."},
-  {"id":"m2-030","topic":"Line integrals","tier":"K","q":"Scalar line integral","a":"∫ f(c(t)) ‖c′(t)‖ dt","accept":["intf(c(t))|c'(t)|dt","intf|c'|dt"],"wrong":["∫ f(c(t)) · c′(t) dt","∫ f(c(t)) dt","∫ f(c(t)) ‖c(t)‖ dt"],"note":"Independent of parametrisation and direction. f = 1 gives arc length."},
-  {"id":"m2-031","topic":"Line integrals","tier":"K","q":"Vector line integral (work)","a":"∫ F(c(t)) · c′(t) dt","accept":["intf(c(t)).c'(t)dt","intf.c'dt"],"wrong":["∫ F(c(t)) ‖c′(t)‖ dt","∫ F(c(t)) × c′(t) dt","∫ ‖F‖ dt"],"note":"Changes sign if the direction is reversed."},
-  {"id":"m2-032","topic":"Line integrals","tier":"K","q":"Arc length of y = f(x), a ≤ x ≤ b","a":"∫ √(1 + f′(x)²) dx","accept":["intsqrt(1+f'^2)dx"],"wrong":["∫ (1 + f′(x)) dx","∫ √(1 + f(x)²) dx","∫ f′(x) dx"],"note":"Parametrise c(x) = (x, f(x))."},
-  {"id":"m2-033","topic":"Line integrals","tier":"K","q":"Positive orientation of a closed plane curve","a":"anticlockwise (region on the left)","accept":["anticlockwise","counterclockwise","ccw"],"wrong":["clockwise","either","towards increasing y"],"note":"Required for Green’s theorem."},
-  {"id":"m2-034","topic":"Line integrals","tier":"K","q":"∫ v ds along a path where v = ‖c′‖","a":"∫ ‖c′(t)‖² dt","accept":["int|c'|^2dt","intv^2dt"],"wrong":["∫ ‖c′(t)‖ dt","∫ ‖c(t)‖ dt","∫ c′·c″ dt"],"note":"Because ds = v dt (2025 Q1c)."},
-  {"id":"m2-035","topic":"Conservative","tier":"K","q":"Fundamental theorem for line integrals","a":"∫_c ∇f · ds = f(end) − f(start)","accept":["f(b)-f(a)","f(end)-f(start)"],"wrong":["= f(start) − f(end)","= 0 always","= ∫ f ds"],"note":"Path independent; zero round any closed curve."},
-  {"id":"m2-036","topic":"Conservative","tier":"K","q":"Test for a conservative field (domain without holes)","a":"∇ × F = 0","accept":["curlf=0","curl=0","delxf=0"],"wrong":["∇ · F = 0","∇²F = 0","F · ds = 0 along one path"],"note":"2-D: ∂F2/∂x = ∂F1/∂y."},
-  {"id":"m2-037","topic":"Conservative","tier":"K","q":"The zero-curl field that is NOT conservative","a":"(−y, x)/(x² + y²)","accept":["(-y,x)/(x^2+y^2)"],"wrong":["(−y, x)","(x, y)/(x² + y²)","(y, x)"],"note":"Circulation 2π round the origin (the hole)."},
-  {"id":"m2-038","topic":"Conservative","tier":"K","q":"Finding a potential f for F","a":"integrate F1 in x (+ g(y,z)), match F2 then F3","accept":["integratef1inx"],"wrong":["integrate F1 + F2 + F3 in x","take the curl of F","set f = F · r"],"note":"e.g. (y, z cos yz + x, y cos yz) → xy + sin yz."},
-  {"id":"m2-039","topic":"Conservative","tier":"K","q":"Sign that an exam path integral is meant to be done with a potential","a":"ugly parametrisation but simple F with zero curl","accept":["zerocurl"],"wrong":["F has a large divergence","the curve is a circle","F is not continuous"],"note":"2024 Q2b, 2025 Q1b, Progress test 2d."},
-  {"id":"m2-040","topic":"Surfaces","tier":"K","q":"Normal vector of a parametrised surface r(u, v)","a":"N = T_u × T_v","accept":["tuxtv","n=tuxtv","r_uxr_v"],"wrong":["N = T_u · T_v","N = T_v × T_u (always)","N = T_u + T_v"],"note":"Order matters: right-hand rule from u to v."},
-  {"id":"m2-041","topic":"Surfaces","tier":"K","q":"Surface area element","a":"dA = ‖T_u × T_v‖ du dv","accept":["|tuxtv|dudv"],"wrong":["dA = du dv","dA = ‖T_u‖‖T_v‖ du dv","dA = (T_u × T_v) du dv"],"note":"Area = ∬ ‖T_u × T_v‖ du dv."},
-  {"id":"m2-042","topic":"Surfaces","tier":"K","q":"Area element of a graph z = g(x, y)","a":"√(1 + g_x² + g_y²) dx dy","accept":["sqrt(1+gx^2+gy^2)dxdy"],"wrong":["(1 + g_x² + g_y²) dx dy","√(g_x² + g_y²) dx dy","√(1 − g_x² − g_y²) dx dy"],"note":"Derivation asked in 2024 Q1(b). Normal (−g_x, −g_y, 1)."},
-  {"id":"m2-043","topic":"Surfaces","tier":"K","q":"Flux of F through r(u, v)","a":"∬ F(r(u,v)) · (T_u × T_v) du dv","accept":["intf.(tuxtv)dudv"],"wrong":["∬ F · ‖T_u × T_v‖ du dv","∬ ‖F‖ dA","∬ F × N du dv"],"note":"No need to normalise: the ‖N‖ cancels."},
-  {"id":"m2-044","topic":"Surfaces","tier":"K","q":"Flux through z = h(x, y), upward normal","a":"∬ (−F1 h_x − F2 h_y + F3) dx dy","accept":["int(-f1hx-f2hy+f3)dxdy"],"wrong":["∬ (F1 h_x + F2 h_y + F3) dx dy","∬ F3 dx dy","∬ (F1 + F2 + F3) dx dy"],"note":"From N = (−h_x, −h_y, 1)."},
-  {"id":"m2-045","topic":"Surfaces","tier":"K","q":"(u cosv, u sinv, ku): what surface?","a":"cone x² + y² = (z/k)²","accept":["cone"],"wrong":["paraboloid","cylinder","helicoid"],"note":"(u cosv, u sinv, ±u²) is a paraboloid; (cosu, sinu, v) a cylinder."},
-  {"id":"m2-046","topic":"Surfaces","tier":"K","q":"Outward unit normal on the sphere of radius a","a":"(x, y, z)/a","accept":["(x,y,z)/a","r/a"],"wrong":["(x, y, z)","(x, y, 0)/a","(−x, −y, −z)/a"],"note":"So (x,y,z)·n = a: flux of r through it = a·4πa²."},
-  {"id":"m2-047","topic":"Theorems","tier":"K","q":"Green’s theorem","a":"∮ P dx + Q dy = ∬ (Q_x − P_y) dA","accept":["qx-py","intint(qx-py)da"],"wrong":["∬ (P_x − Q_y) dA","∬ (P_y − Q_x) dA","∬ (P_x + Q_y) dA"],"note":"Boundary anticlockwise."},
-  {"id":"m2-048","topic":"Theorems","tier":"K","q":"Area inside a closed curve (Green)","a":"½ ∮ (x dy − y dx) = ½ ∮ r² dθ","accept":["1/2int(xdy-ydx)","1/2intr^2dtheta"],"wrong":["∮ (x dy + y dx)","½ ∮ (y dx − x dy)","∮ r dθ"],"note":"Four-leaf rose r = cos2t: π/2 (2024 Q2c)."},
-  {"id":"m2-049","topic":"Theorems","tier":"K","q":"Stokes’ theorem","a":"∮_∂S F · ds = ∬_S (∇ × F) · dS","accept":["intcurlf.ds"],"wrong":["∮ F · ds = ∭ ∇·F dV","∮ F · ds = ∬ F · dS","∮ F · ds = ∬ ∇·F dA"],"note":"Any surface with the same boundary gives the same answer."},
-  {"id":"m2-050","topic":"Theorems","tier":"K","q":"∬ (∇ × F) · dS over a closed surface","a":"0","accept":["0","zero"],"wrong":["4π","∭ ∇·F dV","undefined"],"note":"No boundary."},
-  {"id":"m2-051","topic":"Theorems","tier":"K","q":"Gauss’s divergence theorem","a":"∬_∂Ω F · n dA = ∭_Ω ∇ · F dV","accept":["intdivfdv","tripleintdivf"],"wrong":["∬ F · n dA = ∭ ∇ × F dV","∬ F · n dA = ∭ ∇²F dV","∬ F · n dA = ∬ ∇ · F dA"],"note":"Outward normal. Constant divergence k: flux = k × volume."},
-  {"id":"m2-052","topic":"Theorems","tier":"K","q":"Heat flux F = −k∇T with T = x² + y² + z², unit sphere: total outward flux","a":"−8πk","accept":["-8pik"],"wrong":["8πk","−4πk","−6πk"],"note":"∇·F = −6k times volume 4π/3 (2026 Q2b)."},
-  {"id":"m2-053","topic":"Theorems","tier":"K","q":"Right-hand rule linking normal and boundary in Stokes","a":"upward normal ↔ anticlockwise boundary seen from above","accept":["anticlockwise"],"wrong":["upward normal ↔ clockwise seen from above","no link","outward normal ↔ any direction"],"note":"Flip the normal and the line integral flips sign."},
-  {"id":"m2-054","topic":"Theorems","tier":"K","q":"Physical meaning of (∇ × F)·n","a":"circulation per unit area","accept":["circulationperunitarea","localcirculationperunitarea"],"wrong":["flux per unit volume","work per unit length","rate of change of F"],"note":"From Stokes on a small surface. ∇·F = outward flux per unit volume (from Gauss)."},
-  {"id":"m2-055","topic":"Theorems","tier":"K","q":"Continuity equation (derived with the divergence theorem)","a":"∂ρ/∂t + ∇·(ρu) = 0","accept":["drho/dt+div(rhou)=0","drho/dt+del.(rhou)=0"],"wrong":["∂ρ/∂t = ∇·(ρu)","∇×(ρu) = 0","∂ρ/∂t + u·∇ρ = 1"],"note":"Mass balance on any Ω, divergence theorem, Ω arbitrary ⇒ integrand zero. Heat: ∂T/∂t = μ∇²T, μ = k/(ρc_v)."},
-  {"id":"m2-056","topic":"Surfaces","tier":"K","q":"Tangent plane to a parametrised surface at r0","a":"N·(x − r0) = 0 with N = T_u × T_v at r0","accept":["n.(x-r0)=0"],"wrong":["T_u·(x − r0) = 0","N × (x − r0) = 0","x = r0 + N"],"note":"Cone (u cosv, u sinv, u) at (1,0,1): z = x."},
-  {"id":"m2-057","topic":"Datasheet","tier":"Q","q":"Dot product","a":"a·b = a1b1 + a2b2 + a3b3 = ‖a‖‖b‖cosθ","accept":["a1b1+a2b2+a3b3"],"wrong":["a·b = ‖a‖‖b‖sinθ","a·b = a1b2 − a2b1","a·b = (a1b1, a2b2, a3b3)"],"note":"In the formula booklet (section 1.1). Scalar."},
-  {"id":"m2-058","topic":"Datasheet","tier":"Q","q":"Cross product components","a":"(a2b3 − a3b2, a3b1 − a1b3, a1b2 − a2b1)","accept":["(a2b3-a3b2,a3b1-a1b3,a1b2-a2b1)"],"wrong":["(a2b3 + a3b2, a3b1 + a1b3, a1b2 + a2b1)","(a1b1, a2b2, a3b3)","(a3b2 − a2b3, a1b3 − a3b1, a2b1 − a1b2)"],"note":"In the booklet as a determinant. Length ‖a‖‖b‖sinθ."},
-  {"id":"m2-059","topic":"Datasheet","tier":"Q","q":"Vector triple product a × (b × c)","a":"(a·c)b − (a·b)c","accept":["(a.c)b-(a.b)c"],"wrong":["(a·b)c − (a·c)b","(a×b)×c","(a·b)(a·c)"],"note":"“BAC − CAB”. In the booklet."},
-  {"id":"m2-060","topic":"Datasheet","tier":"Q","q":"Scalar triple product a·(b × c) is …","a":"the volume of the parallelepiped (a determinant)","accept":["volume","det"],"wrong":["the area of a parallelogram","always zero","a vector"],"note":"In the booklet. Zero if the vectors are coplanar."},
-  {"id":"m2-061","topic":"Using the booklet","tier":"S","q":"∫₀¹ √(1 + 4u²) du (arc length of a parabola)","a":"substitute 2u = sinh t; the booklet gives sinh⁻¹x = ln(x + √(1 + x²))","accept":[],"wrong":["by parts with dv = du","polar coordinates","it has no closed form"],"note":"= √5/2 + ¼ sinh⁻¹2 ≈ 1.479. Much more common in exams: ∫u√(1 + 4u²) du = (1 + 4u²)^(3/2)/12, a plain substitution."},
-  {"id":"m2-062","topic":"Using the booklet","tier":"S","q":"∫₀^{2π} cos²t dt and ∫₀^{2π} sin²t cos²t dt","a":"product-to-sum identity in the booklet: 2cos a cos b = cos(a − b) + cos(a + b)","accept":[],"wrong":["integrate by parts twice","spherical coordinates","numerical estimate"],"note":"With a = b: cos²t = ½(1 + cos2t). Answers π and π/4 (sin t cos t = ½ sin2t). Needed for Green areas and fluxes."},
-  {"id":"m2-063","topic":"Integrals","tier":"K","q":"∫ x eˣ dx (by parts, not in the booklet)","a":"(x − 1)eˣ","accept":["(x-1)e^x","xe^x-e^x"],"wrong":["x eˣ","(x + 1)eˣ","½x²eˣ"],"note":"Also ∫x sin x dx = sin x − x cos x. Centre-of-mass questions."},
-  {"id":"m2-064","topic":"Theorems","tier":"K","q":"Volume of a ball and surface area of a sphere (not in the booklet)","a":"4πR³/3 and 4πR²","accept":["4pir^3/3,4pir^2","4/3pir^3,4pir^2"],"wrong":["4πR²/3 and 2πR²","πR³ and 4πR²","4πR³ and πR²"],"note":"Constant divergence k: flux = k × volume. Cylinder πR²h."}
+  {
+   "id": "m2-001",
+   "topic": "Vectors",
+   "tier": "K",
+   "q": "Parallelogram law",
+   "a": "‖x+y‖² + ‖x−y‖² = 2‖x‖² + 2‖y‖²",
+   "accept": [
+    "2|x|^2+2|y|^2"
+   ],
+   "wrong": [
+    "‖x+y‖² − ‖x−y‖² = 2‖x‖² + 2‖y‖²",
+    "‖x+y‖² + ‖x−y‖² = ‖x‖² + ‖y‖²",
+    "‖x+y‖ + ‖x−y‖ = 2‖x‖ + 2‖y‖"
+   ],
+   "note": "Add the two expansions ‖a ± b‖² = ‖a‖² ± 2a·b + ‖b‖².",
+   "about": "Relates the sides of a parallelogram to its diagonals. x and y are vectors and ‖x‖ is a length. Usually asked as a short proof."
+  },
+  {
+   "id": "m2-002",
+   "topic": "Vectors",
+   "tier": "K",
+   "q": "Polarisation identity",
+   "a": "‖x+y‖² − ‖x−y‖² = 4 x·y",
+   "accept": [
+    "4x.y",
+    "4xy"
+   ],
+   "wrong": [
+    "‖x+y‖² − ‖x−y‖² = 2 x·y",
+    "‖x+y‖² + ‖x−y‖² = 4 x·y",
+    "‖x+y‖ − ‖x−y‖ = 4 x·y"
+   ],
+   "note": "Subtract the two expansions.",
+   "about": "Gets a dot product from lengths alone. A short proof question that pairs with the parallelogram law."
+  },
+  {
+   "id": "m2-003",
+   "topic": "Vectors",
+   "tier": "K",
+   "q": "Cauchy–Schwarz inequality",
+   "a": "|a·b| ≤ ‖a‖‖b‖",
+   "accept": [
+    "|a.b|<=|a||b|",
+    "|ab|<=|a||b|"
+   ],
+   "wrong": [
+    "|a·b| ≥ ‖a‖‖b‖",
+    "‖a+b‖ ≤ ‖a‖ + ‖b‖",
+    "|a·b| ≤ ‖a‖² + ‖b‖²"
+   ],
+   "note": "Equality only for parallel vectors.",
+   "about": "The dot product can never be bigger than the product of the lengths. It is the tool behind most vector inequality proofs."
+  },
+  {
+   "id": "m2-004",
+   "topic": "Vectors",
+   "tier": "K",
+   "q": "How is the triangle inequality proved?",
+   "a": "square both sides; bound 2a·b with Cauchy–Schwarz",
+   "accept": [
+    "cauchyschwarz",
+    "squareandcauchyschwarz"
+   ],
+   "wrong": [
+    "use 2xy ≤ x² + y² only",
+    "use the parallelogram law",
+    "expand in components and compare"
+   ],
+   "note": "Then ‖x+y+z‖ ≤ ‖x+y‖ + ‖z‖ ≤ … for three vectors.",
+   "near": [
+    "square both sides; bound 2a·b with Lagrange’s identity",
+    "square both sides; set 2a·b = 0",
+    "leave both sides alone; bound a·b by zero"
+   ],
+   "about": "Shows that going direct is never longer than a detour. The question is about the method, since proofs like this are examined."
+  },
+  {
+   "id": "m2-005",
+   "topic": "Vectors",
+   "tier": "K",
+   "q": "Inequality that turns a product of norms into a sum",
+   "a": "2pq ≤ p² + q²",
+   "accept": [
+    "2pq<=p^2+q^2",
+    "2xy<=x^2+y^2"
+   ],
+   "wrong": [
+    "pq ≤ p² + q²",
+    "2pq ≥ p² + q²",
+    "pq ≤ (p + q)/2"
+   ],
+   "note": "From (p − q)² ≥ 0. Key step in 2026 Q1(a)(ii) and PS1 Q1(b).",
+   "about": "Replaces something hard to handle, a product, with a sum. Look for it when a proof has a product of lengths left over."
+  },
+  {
+   "id": "m2-006",
+   "topic": "Vectors",
+   "tier": "K",
+   "q": "Lagrange’s identity: ‖a × b‖² = …",
+   "a": "‖a‖²‖b‖² − (a·b)²",
+   "accept": [
+    "|a|^2|b|^2-(a.b)^2",
+    "|a|^2|b|^2-(ab)^2"
+   ],
+   "wrong": [
+    "‖a‖²‖b‖² + (a·b)²",
+    "(a·b)² − ‖a‖²‖b‖²",
+    "‖a‖‖b‖ − a·b"
+   ],
+   "note": "sin²θ = 1 − cos²θ. 2026 Q1(a)(i).",
+   "about": "Links the cross product to the dot product. It is sin²θ + cos²θ = 1 in disguise."
+  },
+  {
+   "id": "m2-007",
+   "topic": "Vectors",
+   "tier": "K",
+   "q": "Area of triangle ABC",
+   "a": "½‖(B − A) × (C − A)‖",
+   "accept": [
+    "1/2|(b-a)x(c-a)|",
+    "0.5|(b-a)x(c-a)|"
+   ],
+   "wrong": [
+    "‖(B − A) × (C − A)‖",
+    "½|(B − A)·(C − A)|",
+    "½‖B × C‖"
+   ],
+   "note": "‖a × b‖ alone is the parallelogram.",
+   "about": "Gives an area in 3-D without finding any angles. A, B and C are the corners."
+  },
+  {
+   "id": "m2-008",
+   "topic": "Vectors",
+   "tier": "K",
+   "q": "Spherical coordinates in this course (θ azimuth, φ from the z-axis)",
+   "a": "x = r cosθ sinφ, y = r sinθ sinφ, z = r cosφ",
+   "accept": [
+    "rcosthetasinphi,rsinthetasinphi,rcosphi"
+   ],
+   "wrong": [
+    "x = r sinθ cosφ, y = r sinθ sinφ, z = r cosθ",
+    "x = r cosφ sinθ, y = r sinφ sinθ, z = r cosθ",
+    "x = r cosθ, y = r sinθ, z = r cosφ"
+   ],
+   "note": "Volume element r² sinφ dr dφ dθ.",
+   "near": [
+    "x = r cosθ cosφ, y = r sinθ cosφ, z = r sinφ",
+    "x = r sinθ sinφ, y = r cosθ sinφ, z = r cosφ",
+    "x = r cosθ sinφ, y = r sinθ cosφ, z = r cosφ"
+   ],
+   "about": "Describes a point by its distance and two angles. Best for spheres and cones. Other books swap θ and φ, so learn this course’s version."
+  },
+  {
+   "id": "m2-009",
+   "topic": "Curves",
+   "tier": "K",
+   "q": "Velocity of a path c(t)",
+   "a": "c′(t)",
+   "accept": [
+    "dc/dt",
+    "c'"
+   ],
+   "wrong": [
+    "c(t)/t",
+    "c″(t)",
+    "‖c′(t)‖"
+   ],
+   "note": "A vector, tangent to the path. The acceleration is c″(t).",
+   "about": "How fast and in which direction a point moves as t changes. c(t) is its position."
+  },
+  {
+   "id": "m2-065",
+   "topic": "Curves",
+   "tier": "K",
+   "q": "Speed along a path c(t)",
+   "a": "‖c′(t)‖",
+   "accept": [
+    "|c'|",
+    "|dc/dt|"
+   ],
+   "wrong": [
+    "c′(t)",
+    "‖c(t)‖",
+    "‖c″(t)‖"
+   ],
+   "note": "A number, never negative. Integrate it to get arc length.",
+   "about": "How fast the point moves, ignoring direction. It turns up in every scalar line integral."
+  },
+  {
+   "id": "m2-010",
+   "topic": "Curves",
+   "tier": "K",
+   "q": "Curve with |t| or |t − 1|: first step",
+   "a": "split the interval where the inside changes sign",
+   "accept": [
+    "split",
+    "splitintopieces",
+    "splitattheabsolutevalues"
+   ],
+   "wrong": [
+    "square everything",
+    "ignore the bars for t > 0",
+    "differentiate the bars as sign(t)"
+   ],
+   "note": "Each piece is then a straight line (billiard ball, 2026 Q1(c)).",
+   "near": [
+    "split the interval at its midpoint",
+    "split the interval where the curve crosses an axis",
+    "split the interval where the inside has a turning point"
+   ],
+   "about": "How to start when a path has a modulus sign in it. The path has a corner there, so treat each side on its own."
+  },
+  {
+   "id": "m2-011",
+   "topic": "Gradient",
+   "tier": "K",
+   "q": "Gradient of f(x, y, z)",
+   "a": "∇f = (f_x, f_y, f_z)",
+   "accept": [
+    "(fx,fy,fz)",
+    "(df/dx,df/dy,df/dz)"
+   ],
+   "wrong": [
+    "∇f = f_x + f_y + f_z",
+    "∇f = (f_xx, f_yy, f_zz)",
+    "∇f = f_x i − f_y j + f_z k"
+   ],
+   "note": "Points uphill, magnitude = steepest slope.",
+   "about": "Points in the direction in which f rises fastest. f_x means the derivative with respect to x. The basis of slopes, normals and potentials."
+  },
+  {
+   "id": "m2-012",
+   "topic": "Gradient",
+   "tier": "K",
+   "q": "Directional derivative along b",
+   "a": "∇f · b/‖b‖",
+   "accept": [
+    "delf.b/|b|",
+    "gradf.bhat",
+    "delf.bhat"
+   ],
+   "wrong": [
+    "∇f · b",
+    "∇f × b",
+    "‖∇f‖ ‖b‖"
+   ],
+   "note": "Normalise the direction first.",
+   "about": "The slope you would feel walking in the direction of b."
+  },
+  {
+   "id": "m2-013",
+   "topic": "Gradient",
+   "tier": "K",
+   "q": "∇f relative to the level surface f = c",
+   "a": "normal to it",
+   "accept": [
+    "normal",
+    "perpendicular",
+    "orthogonal"
+   ],
+   "wrong": [
+    "tangent to it",
+    "parallel to the z-axis",
+    "zero on it"
+   ],
+   "note": "Unit normal ∇f/‖∇f‖. Used for normals to cones, spheres.",
+   "about": "A quick way to get a normal vector to any surface written as f = constant."
+  },
+  {
+   "id": "m2-014",
+   "topic": "Gradient",
+   "tier": "K",
+   "q": "Tangent plane to z = f(x, y) at (x0, y0, z0)",
+   "a": "z = z0 + f_x(x − x0) + f_y(y − y0)",
+   "accept": [
+    "z=z0+fx(x-x0)+fy(y-y0)"
+   ],
+   "wrong": [
+    "z = z0 + f_x x + f_y y",
+    "z = f_x(x − x0)·f_y(y − y0)",
+    "z = z0 − f_x(x − x0) − f_y(y − y0)"
+   ],
+   "note": "Normal (f_x, f_y, −1), or (−f_x, −f_y, 1) upward.",
+   "near": [
+    "z = z₀ + f_y(x − x₀) + f_x(y − y₀)",
+    "z = f_x(x − x₀) + f_y(y − y₀)",
+    "z = z₀ + f_x(x + x₀) + f_y(y + y₀)"
+   ],
+   "about": "The flat surface that just touches z = f(x, y) at one point. It is also the best straight-line approximation nearby."
+  },
+  {
+   "id": "m2-015",
+   "topic": "Gradient",
+   "tier": "K",
+   "q": "Laplacian of f",
+   "a": "f_xx + f_yy + f_zz",
+   "accept": [
+    "fxx+fyy+fzz",
+    "div(grad f)",
+    "del^2f"
+   ],
+   "wrong": [
+    "(f_xx, f_yy, f_zz)",
+    "f_xy + f_yz + f_zx",
+    "f_x + f_y + f_z"
+   ],
+   "note": "A scalar. ∇²f = ∇·∇f.",
+   "about": "Measures how f at a point compares with its surroundings. Appears in heat flow and potential flow."
+  },
+  {
+   "id": "m2-016",
+   "topic": "Gradient",
+   "tier": "K",
+   "q": "Jacobian matrix of F: Rⁿ → Rᵐ",
+   "a": "row i is ∇F_i (m × n)",
+   "accept": [
+    "rowiisgradfi"
+   ],
+   "wrong": [
+    "column i is ∇F_i (n × m)",
+    "diagonal of ∂F_i/∂x_i",
+    "a scalar det only"
+   ],
+   "note": "Its determinant is the area/volume scale factor.",
+   "about": "All the first derivatives of a vector function in one table. You need its determinant to change variables in an integral."
+  },
+  {
+   "id": "m2-017",
+   "topic": "Div & curl",
+   "tier": "K",
+   "q": "Divergence of F",
+   "a": "∂F1/∂x + ∂F2/∂y + ∂F3/∂z",
+   "accept": [
+    "df1/dx+df2/dy+df3/dz"
+   ],
+   "wrong": [
+    "(∂F1/∂x, ∂F2/∂y, ∂F3/∂z)",
+    "∂F3/∂y − ∂F2/∂z",
+    "∂F1/∂x · ∂F2/∂y · ∂F3/∂z"
+   ],
+   "note": "Scalar: outflow per unit volume.",
+   "about": "Tells you whether a flow is spreading out from a point or closing in on it. F₁, F₂ and F₃ are the components of F."
+  },
+  {
+   "id": "m2-018",
+   "topic": "Div & curl",
+   "tier": "K",
+   "q": "Curl of F: z-component",
+   "a": "∂F2/∂x − ∂F1/∂y",
+   "accept": [
+    "df2/dx-df1/dy"
+   ],
+   "wrong": [
+    "∂F1/∂y − ∂F2/∂x",
+    "∂F2/∂y − ∂F1/∂x",
+    "∂F3/∂x − ∂F1/∂z"
+   ],
+   "note": "x: ∂F3/∂y − ∂F2/∂z; y: ∂F1/∂z − ∂F3/∂x. Use the determinant with ∂ in the middle row.",
+   "about": "Measures how much a field swirls about the z-axis. The full curl is a vector with one such part for each axis."
+  },
+  {
+   "id": "m2-019",
+   "topic": "Div & curl",
+   "tier": "K",
+   "q": "curl(grad f) = …",
+   "a": "0",
+   "accept": [
+    "0",
+    "zero",
+    "0vector"
+   ],
+   "wrong": [
+    "∇²f",
+    "∇f",
+    "undefined"
+   ],
+   "note": "Mixed partials commute.",
+   "about": "A slope field never swirls. This is why zero curl is the test for a potential."
+  },
+  {
+   "id": "m2-020",
+   "topic": "Div & curl",
+   "tier": "K",
+   "q": "div(curl F) = …",
+   "a": "0",
+   "accept": [
+    "0",
+    "zero"
+   ],
+   "wrong": [
+    "∇²F",
+    "curl F",
+    "1"
+   ],
+   "note": "Terms cancel in pairs.",
+   "about": "A swirl field never spreads out. Use it to make a flux through a closed surface vanish at once."
+  },
+  {
+   "id": "m2-021",
+   "topic": "Div & curl",
+   "tier": "K",
+   "q": "∇·(fF) = …",
+   "a": "f ∇·F + F·∇f",
+   "accept": [
+    "fdiv f+f.gradf",
+    "fdel.f+f.delf"
+   ],
+   "wrong": [
+    "f ∇·F",
+    "∇f · ∇·F",
+    "f ∇×F + ∇f × F"
+   ],
+   "note": "Product rule. (The last option is ∇×(fF).)",
+   "about": "The product rule for a number field f times a vector field F."
+  },
+  {
+   "id": "m2-022",
+   "topic": "Div & curl",
+   "tier": "K",
+   "q": "∇²(fg) = …",
+   "a": "f∇²g + g∇²f + 2∇f·∇g",
+   "accept": [
+    "fdel^2g+gdel^2f+2delf.delg"
+   ],
+   "wrong": [
+    "f∇²g + g∇²f",
+    "f∇²g + g∇²f + ∇f·∇g",
+    "2∇f·∇g"
+   ],
+   "note": "Product rule twice per variable (Progress test 1).",
+   "near": [
+    "f∇²g + g∇²f − 2∇f·∇g",
+    "f∇²g + g∇²f + 2fg",
+    "g∇²g + f∇²f + 2∇f·∇g"
+   ],
+   "about": "The product rule for the Laplacian. The cross term at the end is the bit people forget."
+  },
+  {
+   "id": "m2-023",
+   "topic": "Div & curl",
+   "tier": "K",
+   "q": "curl of (−y, x, 0)",
+   "a": "(0, 0, 2)",
+   "accept": [
+    "(0,0,2)",
+    "2k"
+   ],
+   "wrong": [
+    "(0, 0, 0)",
+    "(0, 0, 1)",
+    "(−1, 1, 0)"
+   ],
+   "note": "Solid-body rotation; divergence 0.",
+   "about": "A field like a spinning disc. Worth knowing, because curl is twice the rate of rotation."
+  },
+  {
+   "id": "m2-024",
+   "topic": "Integrals",
+   "tier": "K",
+   "q": "Area element in polar coordinates",
+   "a": "dA = r dr dθ",
+   "accept": [
+    "rdrdtheta"
+   ],
+   "wrong": [
+    "dA = dr dθ",
+    "dA = r² dr dθ",
+    "dA = r sinθ dr dθ"
+   ],
+   "note": "Cylindrical dV = r dr dθ dz.",
+   "about": "The size of a small patch when you use r and θ. Patches further out are wider, which is where the extra r comes from."
+  },
+  {
+   "id": "m2-025",
+   "topic": "Integrals",
+   "tier": "K",
+   "q": "Volume element in spherical coordinates",
+   "a": "dV = r² sinφ dr dφ dθ",
+   "accept": [
+    "r^2sinphidrdphidtheta"
+   ],
+   "wrong": [
+    "dV = r sinφ dr dφ dθ",
+    "dV = r² dr dφ dθ",
+    "dV = r² sinθ dr dφ dθ"
+   ],
+   "note": "φ from 0 to π, θ from 0 to 2π: sphere angles give 4π.",
+   "near": [
+    "dV = r² cosφ dr dφ dθ",
+    "dV = r sin²φ dr dφ dθ",
+    "dV = r² sin²φ dr dφ dθ"
+   ],
+   "about": "The size of a small block in spherical coordinates. Leaving out part of it is the most common slip in sphere questions."
+  },
+  {
+   "id": "m2-026",
+   "topic": "Integrals",
+   "tier": "K",
+   "q": "Change of variables in a double integral",
+   "a": "dx dy = |det ∂(x,y)/∂(u,v)| du dv",
+   "accept": [
+    "|det(j)|dudv",
+    "|j|dudv"
+   ],
+   "wrong": [
+    "dx dy = det ∂(u,v)/∂(x,y) du dv",
+    "dx dy = du dv always",
+    "dx dy = (x_u + y_v) du dv"
+   ],
+   "note": "Absolute value. If u, v are given in terms of x, y: |J| = 1/|det ∂(u,v)/∂(x,y)|.",
+   "about": "How to integrate over an awkward region by changing to coordinates that make it a rectangle. The determinant is the area scale factor."
+  },
+  {
+   "id": "m2-027",
+   "topic": "Integrals",
+   "tier": "K",
+   "q": "Parallelogram between y = 2x + a, y = 2x + b, y = x + c, y = x + d with x = u − v, y = 2u − v: what are u and v?",
+   "a": "u = y − x, v = y − 2x",
+   "accept": [
+    "u=y-x,v=y-2x"
+   ],
+   "wrong": [
+    "u = y − 2x, v = y − x",
+    "u = x + y, v = x − y",
+    "u = 2x − y, v = x − y"
+   ],
+   "note": "Lines become u = const, v = const: a rectangle. |J| = 1 (2026 Q1b).",
+   "about": "An example of choosing new variables so that slanted sides become straight ones."
+  },
+  {
+   "id": "m2-028",
+   "topic": "Integrals",
+   "tier": "K",
+   "q": "Inner integral has no antiderivative (e.g. e^(y²) dy). What do you do?",
+   "a": "swap the order of integration",
+   "accept": [
+    "swaporder",
+    "reverseorder",
+    "changeorder"
+   ],
+   "wrong": [
+    "use polar coordinates",
+    "integrate by parts",
+    "give up the exact form"
+   ],
+   "note": "Redraw the region and describe it the other way (PS2 Q4).",
+   "near": [
+    "swap x and y in the integrand only",
+    "substitute u for the exponent",
+    "change to spherical coordinates"
+   ],
+   "about": "A way out when an integral looks impossible in the order given. Sketch the region first."
+  },
+  {
+   "id": "m2-029",
+   "topic": "Integrals",
+   "tier": "K",
+   "q": "Centre of mass of a lamina",
+   "a": "x̄ = (1/M)∬ xρ dA",
+   "accept": [
+    "1/m intxrhoda"
+   ],
+   "wrong": [
+    "x̄ = ∬ xρ dA",
+    "x̄ = (1/M)∬ ρ dA",
+    "x̄ = M∬ x dA"
+   ],
+   "note": "M = ∬ ρ dA.",
+   "about": "The balance point of a flat plate. ρ is the mass per unit area and M the total mass."
+  },
+  {
+   "id": "m2-030",
+   "topic": "Line integrals",
+   "tier": "K",
+   "q": "Scalar line integral",
+   "a": "∫ f(c(t)) ‖c′(t)‖ dt",
+   "accept": [
+    "intf(c(t))|c'(t)|dt",
+    "intf|c'|dt"
+   ],
+   "wrong": [
+    "∫ f(c(t)) · c′(t) dt",
+    "∫ f(c(t)) dt",
+    "∫ f(c(t)) ‖c(t)‖ dt"
+   ],
+   "note": "Independent of parametrisation and direction. f = 1 gives arc length.",
+   "about": "Adds up a quantity along a curve, such as the mass of a wire. c(t) runs along the curve."
+  },
+  {
+   "id": "m2-031",
+   "topic": "Line integrals",
+   "tier": "K",
+   "q": "Vector line integral (work)",
+   "a": "∫ F(c(t)) · c′(t) dt",
+   "accept": [
+    "intf(c(t)).c'(t)dt",
+    "intf.c'dt"
+   ],
+   "wrong": [
+    "∫ F(c(t)) ‖c′(t)‖ dt",
+    "∫ F(c(t)) × c′(t) dt",
+    "∫ ‖F‖ dt"
+   ],
+   "note": "Changes sign if the direction is reversed.",
+   "about": "Adds up how much a field pushes along a path. In mechanics this is the work done."
+  },
+  {
+   "id": "m2-032",
+   "topic": "Line integrals",
+   "tier": "K",
+   "q": "Arc length of y = f(x), a ≤ x ≤ b",
+   "a": "∫ √(1 + f′(x)²) dx",
+   "accept": [
+    "intsqrt(1+f'^2)dx"
+   ],
+   "wrong": [
+    "∫ (1 + f′(x)) dx",
+    "∫ √(1 + f(x)²) dx",
+    "∫ f′(x) dx"
+   ],
+   "note": "Parametrise c(x) = (x, f(x)).",
+   "about": "The length of a curve given as a graph. A special case of integrating the speed."
+  },
+  {
+   "id": "m2-033",
+   "topic": "Line integrals",
+   "tier": "K",
+   "q": "Positive orientation of a closed plane curve",
+   "a": "anticlockwise (region on the left)",
+   "accept": [
+    "anticlockwise",
+    "counterclockwise",
+    "ccw"
+   ],
+   "wrong": [
+    "clockwise",
+    "either",
+    "towards increasing y"
+   ],
+   "note": "Required for Green’s theorem.",
+   "about": "The direction in which you must go round for the big theorems to have the right sign."
+  },
+  {
+   "id": "m2-034",
+   "topic": "Line integrals",
+   "tier": "K",
+   "q": "∫ v ds along a path where v = ‖c′‖",
+   "a": "∫ ‖c′(t)‖² dt",
+   "accept": [
+    "int|c'|^2dt",
+    "intv^2dt"
+   ],
+   "wrong": [
+    "∫ ‖c′(t)‖ dt",
+    "∫ ‖c(t)‖ dt",
+    "∫ c′·c″ dt"
+   ],
+   "note": "Because ds = v dt (2025 Q1c).",
+   "about": "What you get when the quantity being added up is the speed itself. Read the definition of ds carefully."
+  },
+  {
+   "id": "m2-035",
+   "topic": "Conservative",
+   "tier": "K",
+   "q": "Fundamental theorem for line integrals",
+   "a": "∫_c ∇f · ds = f(end) − f(start)",
+   "accept": [
+    "f(b)-f(a)",
+    "f(end)-f(start)"
+   ],
+   "wrong": [
+    "∫_c ∇f · ds = f(start) − f(end)",
+    "∫_c ∇f · ds = 0 always",
+    "∫_c ∇f · ds = ∫ f ds"
+   ],
+   "note": "Path independent; zero round any closed curve.",
+   "about": "If a field is the slope of something, only the end points matter. It saves doing the integral at all."
+  },
+  {
+   "id": "m2-036",
+   "topic": "Conservative",
+   "tier": "K",
+   "q": "Test for a conservative field (domain without holes)",
+   "a": "∇ × F = 0",
+   "accept": [
+    "curlf=0",
+    "curl=0",
+    "delxf=0"
+   ],
+   "wrong": [
+    "∇ · F = 0",
+    "∇²F = 0",
+    "F · ds = 0 along one path"
+   ],
+   "note": "2-D: ∂F2/∂x = ∂F1/∂y.",
+   "about": "Checks whether a potential exists, so that you may use the short cut with end points."
+  },
+  {
+   "id": "m2-037",
+   "topic": "Conservative",
+   "tier": "K",
+   "q": "The zero-curl field that is NOT conservative",
+   "a": "(−y, x)/(x² + y²)",
+   "accept": [
+    "(-y,x)/(x^2+y^2)"
+   ],
+   "wrong": [
+    "(−y, x)",
+    "(x, y)/(x² + y²)",
+    "(y, x)"
+   ],
+   "note": "Circulation 2π round the origin (the hole).",
+   "about": "The standard counterexample. It shows why the region must not have a hole in it."
+  },
+  {
+   "id": "m2-038",
+   "topic": "Conservative",
+   "tier": "K",
+   "q": "Finding a potential f for F",
+   "a": "integrate F1 in x (+ g(y,z)), match F2 then F3",
+   "accept": [
+    "integratef1inx"
+   ],
+   "wrong": [
+    "integrate F1 + F2 + F3 in x",
+    "take the curl of F",
+    "set f = F · r"
+   ],
+   "note": "e.g. (y, z cos yz + x, y cos yz) → xy + sin yz.",
+   "near": [
+    "integrate F₁ in x (+ C only), match F₂ then F₃",
+    "integrate F₁ in y (+ g(x,z)), match F₂ then F₃",
+    "differentiate F₁ in x, match F₂ then F₃"
+   ],
+   "about": "How to build the potential once you know it exists. The function g is the constant of integration, which may still depend on the other variables."
+  },
+  {
+   "id": "m2-039",
+   "topic": "Conservative",
+   "tier": "K",
+   "q": "Sign that an exam path integral is meant to be done with a potential",
+   "a": "ugly parametrisation but simple F with zero curl",
+   "accept": [
+    "zerocurl"
+   ],
+   "wrong": [
+    "F has a large divergence",
+    "the curve is a circle",
+    "F is not continuous"
+   ],
+   "note": "2024 Q2b, 2025 Q1b, Progress test 2d.",
+   "near": [
+    "ugly parametrisation and F with zero divergence",
+    "ugly parametrisation but simple F with constant curl",
+    "simple parametrisation but F with non-zero curl"
+   ],
+   "about": "How to spot in an exam that the long way is a trap."
+  },
+  {
+   "id": "m2-040",
+   "topic": "Surfaces",
+   "tier": "K",
+   "q": "Normal vector of a parametrised surface r(u, v)",
+   "a": "N = T_u × T_v",
+   "accept": [
+    "tuxtv",
+    "n=tuxtv",
+    "r_uxr_v"
+   ],
+   "wrong": [
+    "N = T_u · T_v",
+    "N = T_v × T_u (always)",
+    "N = T_u + T_v"
+   ],
+   "note": "Order matters: right-hand rule from u to v.",
+   "about": "Gives a vector at right angles to a surface described by two parameters. T_u and T_v are the derivatives of r with respect to u and v."
+  },
+  {
+   "id": "m2-041",
+   "topic": "Surfaces",
+   "tier": "K",
+   "q": "Surface area element",
+   "a": "dA = ‖T_u × T_v‖ du dv",
+   "accept": [
+    "|tuxtv|dudv"
+   ],
+   "wrong": [
+    "dA = du dv",
+    "dA = ‖T_u‖‖T_v‖ du dv",
+    "dA = (T_u × T_v) du dv"
+   ],
+   "note": "Area = ∬ ‖T_u × T_v‖ du dv.",
+   "about": "The size of a small patch of a curved surface. Use it for areas and for averages over surfaces."
+  },
+  {
+   "id": "m2-042",
+   "topic": "Surfaces",
+   "tier": "K",
+   "q": "Area element of a graph z = g(x, y)",
+   "a": "√(1 + g_x² + g_y²) dx dy",
+   "accept": [
+    "sqrt(1+gx^2+gy^2)dxdy"
+   ],
+   "wrong": [
+    "(1 + g_x² + g_y²) dx dy",
+    "√(g_x² + g_y²) dx dy",
+    "√(1 − g_x² − g_y²) dx dy"
+   ],
+   "note": "Derivation asked in 2024 Q1(b). Normal (−g_x, −g_y, 1).",
+   "near": [
+    "√(1 + g_x + g_y) dx dy",
+    "√(1 + (g_x + g_y)²) dx dy",
+    "√(1 + g_xx² + g_yy²) dx dy"
+   ],
+   "about": "The same patch when the surface is a graph. It is always bigger than the shadow dx dy below it."
+  },
+  {
+   "id": "m2-043",
+   "topic": "Surfaces",
+   "tier": "K",
+   "q": "Flux of F through r(u, v)",
+   "a": "∬ F(r(u,v)) · (T_u × T_v) du dv",
+   "accept": [
+    "intf.(tuxtv)dudv"
+   ],
+   "wrong": [
+    "∬ F · ‖T_u × T_v‖ du dv",
+    "∬ ‖F‖ dA",
+    "∬ F × N du dv"
+   ],
+   "note": "No need to normalise: the ‖N‖ cancels.",
+   "about": "How much of a flow passes through a surface. Only the part at right angles counts."
+  },
+  {
+   "id": "m2-044",
+   "topic": "Surfaces",
+   "tier": "K",
+   "q": "Flux through z = h(x, y), upward normal",
+   "a": "∬ (−F1 h_x − F2 h_y + F3) dx dy",
+   "accept": [
+    "int(-f1hx-f2hy+f3)dxdy"
+   ],
+   "wrong": [
+    "∬ (F1 h_x + F2 h_y + F3) dx dy",
+    "∬ F3 dx dy",
+    "∬ (F1 + F2 + F3) dx dy"
+   ],
+   "note": "From N = (−h_x, −h_y, 1).",
+   "near": [
+    "∬ (−F₁ h_x − F₂ h_y − F₃) dx dy",
+    "∬ (F₁ h_x + F₂ h_y − F₃) dx dy",
+    "∬ (−F₁ h_y − F₂ h_x + F₃) dx dy"
+   ],
+   "about": "The ready-made version for a graph, which saves working out the normal."
+  },
+  {
+   "id": "m2-045",
+   "topic": "Surfaces",
+   "tier": "K",
+   "q": "(u cosv, u sinv, ku): what surface?",
+   "a": "cone x² + y² = (z/k)²",
+   "accept": [
+    "cone"
+   ],
+   "wrong": [
+    "paraboloid",
+    "cylinder",
+    "helicoid"
+   ],
+   "note": "(u cosv, u sinv, ±u²) is a paraboloid; (cosu, sinu, v) a cylinder.",
+   "about": "Practice at recognising a surface from its formula. Remove u and v to see what x, y and z satisfy."
+  },
+  {
+   "id": "m2-046",
+   "topic": "Surfaces",
+   "tier": "K",
+   "q": "Outward unit normal on the sphere of radius a",
+   "a": "(x, y, z)/a",
+   "accept": [
+    "(x,y,z)/a",
+    "r/a"
+   ],
+   "wrong": [
+    "(x, y, z)",
+    "(x, y, 0)/a",
+    "(−x, −y, −z)/a"
+   ],
+   "note": "So (x,y,z)·n = a: flux of r through it = a·4πa².",
+   "about": "On a sphere the normal is just the position scaled to length 1. It makes sphere questions very short."
+  },
+  {
+   "id": "m2-047",
+   "topic": "Theorems",
+   "tier": "K",
+   "q": "Green’s theorem",
+   "a": "∮ P dx + Q dy = ∬ (Q_x − P_y) dA",
+   "accept": [
+    "qx-py",
+    "intint(qx-py)da"
+   ],
+   "wrong": [
+    "∮ P dx + Q dy = ∬ (P_y − Q_x) dA",
+    "∮ P dx + Q dy = ∬ (P_x − Q_y) dA",
+    "∮ P dx + Q dy = ∬ (P_x + Q_y) dA"
+   ],
+   "note": "Boundary anticlockwise.",
+   "about": "Swaps a path integral round a closed curve for a double integral inside it, or the other way. P and Q are the two components of the field."
+  },
+  {
+   "id": "m2-048",
+   "topic": "Theorems",
+   "tier": "K",
+   "q": "Area inside a closed curve (Green)",
+   "a": "½ ∮ (x dy − y dx) = ½ ∮ r² dθ",
+   "accept": [
+    "1/2int(xdy-ydx)",
+    "1/2intr^2dtheta"
+   ],
+   "wrong": [
+    "∮ (x dy + y dx)",
+    "½ ∮ (y dx − x dy)",
+    "∮ r dθ"
+   ],
+   "note": "Four-leaf rose r = cos2t: π/2 (2024 Q2c).",
+   "about": "Finds an area by going round its edge. Good for curves given in polar or parametric form."
+  },
+  {
+   "id": "m2-049",
+   "topic": "Theorems",
+   "tier": "K",
+   "q": "Stokes’ theorem",
+   "a": "∮_∂S F · ds = ∬_S (∇ × F) · dS",
+   "accept": [
+    "intcurlf.ds"
+   ],
+   "wrong": [
+    "∮ F · ds = ∭ ∇·F dV",
+    "∮ F · ds = ∬ F · dS",
+    "∮ F · ds = ∬ ∇·F dA"
+   ],
+   "note": "Any surface with the same boundary gives the same answer.",
+   "about": "Swaps a path integral round an edge in 3-D for the swirl through any surface with that edge. S is the surface and ∂S its boundary."
+  },
+  {
+   "id": "m2-050",
+   "topic": "Theorems",
+   "tier": "K",
+   "q": "∬ (∇ × F) · dS over a closed surface",
+   "a": "0",
+   "accept": [
+    "0",
+    "zero"
+   ],
+   "wrong": [
+    "4π",
+    "∭ ∇·F dV",
+    "undefined"
+   ],
+   "note": "No boundary.",
+   "about": "A closed surface has no edge, so there is nothing to go round. Spot it and write the answer straight down."
+  },
+  {
+   "id": "m2-051",
+   "topic": "Theorems",
+   "tier": "K",
+   "q": "Gauss’s divergence theorem",
+   "a": "∬_∂Ω F · n dA = ∭_Ω ∇ · F dV",
+   "accept": [
+    "intdivfdv",
+    "tripleintdivf"
+   ],
+   "wrong": [
+    "∬ F · n dA = ∭ ∇ × F dV",
+    "∬ F · n dA = ∭ ∇²F dV",
+    "∬ F · n dA = ∬ ∇ · F dA"
+   ],
+   "note": "Outward normal. Constant divergence k: flux = k × volume.",
+   "about": "Swaps the flow out through a closed surface for a volume integral, which is usually far easier. Ω is the volume inside."
+  },
+  {
+   "id": "m2-052",
+   "topic": "Theorems",
+   "tier": "K",
+   "q": "Heat flux F = −k∇T with T = x² + y² + z², unit sphere: total outward flux",
+   "a": "−8πk",
+   "accept": [
+    "-8pik"
+   ],
+   "wrong": [
+    "8πk",
+    "−4πk",
+    "−6πk"
+   ],
+   "note": "∇·F = −6k times volume 4π/3 (2026 Q2b).",
+   "about": "A worked example of the divergence theorem. T is temperature and k the conductivity. Heat flows inwards here, which gives the sign."
+  },
+  {
+   "id": "m2-053",
+   "topic": "Theorems",
+   "tier": "K",
+   "q": "Right-hand rule linking normal and boundary in Stokes",
+   "a": "upward normal ↔ anticlockwise boundary seen from above",
+   "accept": [
+    "anticlockwise"
+   ],
+   "wrong": [
+    "upward normal ↔ clockwise seen from above",
+    "no link",
+    "outward normal ↔ any direction"
+   ],
+   "note": "Flip the normal and the line integral flips sign.",
+   "near": [
+    "upward normal ↔ anticlockwise boundary seen from below",
+    "downward normal ↔ anticlockwise boundary seen from above",
+    "upward normal ↔ either direction, as long as you say which"
+   ],
+   "about": "Keeps the signs right in Stokes’ theorem. Curl the fingers of your right hand along the boundary and your thumb is the normal."
+  },
+  {
+   "id": "m2-054",
+   "topic": "Theorems",
+   "tier": "K",
+   "q": "Physical meaning of (∇ × F)·n",
+   "a": "circulation per unit area",
+   "accept": [
+    "circulationperunitarea",
+    "localcirculationperunitarea"
+   ],
+   "wrong": [
+    "flux per unit volume",
+    "work per unit length",
+    "rate of change of F"
+   ],
+   "note": "From Stokes on a small surface. ∇·F = outward flux per unit volume (from Gauss).",
+   "near": [
+    "circulation per unit volume",
+    "circulation per unit length",
+    "flux per unit area"
+   ],
+   "about": "What curl means in a real flow: how strongly it turns a tiny paddle wheel facing along n."
+  },
+  {
+   "id": "m2-055",
+   "topic": "Theorems",
+   "tier": "K",
+   "q": "Continuity equation (derived with the divergence theorem)",
+   "a": "∂ρ/∂t + ∇·(ρu) = 0",
+   "accept": [
+    "drho/dt+div(rhou)=0",
+    "drho/dt+del.(rhou)=0"
+   ],
+   "wrong": [
+    "∂ρ/∂t = ∇·(ρu)",
+    "∇×(ρu) = 0",
+    "∂ρ/∂t + u·∇ρ = 1"
+   ],
+   "note": "Mass balance on any Ω, divergence theorem, Ω arbitrary ⇒ integrand zero. Heat: ∂T/∂t = μ∇²T, μ = k/(ρc_v).",
+   "about": "Says that mass is neither made nor lost. ρ is density and u velocity. The derivation is a standard exam question."
+  },
+  {
+   "id": "m2-056",
+   "topic": "Surfaces",
+   "tier": "K",
+   "q": "Tangent plane to a parametrised surface at r0",
+   "a": "N·(x − r0) = 0 with N = T_u × T_v at r0",
+   "accept": [
+    "n.(x-r0)=0"
+   ],
+   "wrong": [
+    "T_u·(x − r0) = 0",
+    "N × (x − r0) = 0",
+    "x = r0 + N"
+   ],
+   "note": "Cone (u cosv, u sinv, u) at (1,0,1): z = x.",
+   "about": "The flat surface touching a parametrised surface. Find the normal at the point first."
+  },
+  {
+   "id": "m2-057",
+   "topic": "Datasheet",
+   "tier": "Q",
+   "q": "Dot product",
+   "a": "a·b = a1b1 + a2b2 + a3b3 = ‖a‖‖b‖cosθ",
+   "accept": [
+    "a1b1+a2b2+a3b3"
+   ],
+   "wrong": [
+    "a·b = ‖a‖‖b‖sinθ",
+    "a·b = a1b2 − a2b1",
+    "a·b = (a1b1, a2b2, a3b3)"
+   ],
+   "note": "In the formula booklet (section 1.1). Scalar.",
+   "about": "Multiplies two vectors to give a number. Zero means they are at right angles."
+  },
+  {
+   "id": "m2-058",
+   "topic": "Datasheet",
+   "tier": "Q",
+   "q": "Cross product components",
+   "a": "(a2b3 − a3b2, a3b1 − a1b3, a1b2 − a2b1)",
+   "accept": [
+    "(a2b3-a3b2,a3b1-a1b3,a1b2-a2b1)"
+   ],
+   "wrong": [
+    "(a2b3 + a3b2, a3b1 + a1b3, a1b2 + a2b1)",
+    "(a1b1, a2b2, a3b3)",
+    "(a3b2 − a2b3, a1b3 − a3b1, a2b1 − a1b2)"
+   ],
+   "note": "In the booklet as a determinant. Length ‖a‖‖b‖sinθ.",
+   "near": [
+    "(a2b3 − a3b2, a1b3 − a3b1, a1b2 − a2b1)",
+    "(a2b3 − a3b2, a3b1 − a1b3, a2b1 − a1b2)",
+    "(a1b2 − a2b1, a3b1 − a1b3, a2b3 − a3b2)"
+   ],
+   "about": "Multiplies two vectors to give a third at right angles to both. Go round the indices in order: 1, 2, 3, 1."
+  },
+  {
+   "id": "m2-059",
+   "topic": "Datasheet",
+   "tier": "Q",
+   "q": "Vector triple product a × (b × c)",
+   "a": "(a·c)b − (a·b)c",
+   "accept": [
+    "(a.c)b-(a.b)c"
+   ],
+   "wrong": [
+    "(a·b)c − (a·c)b",
+    "(a×b)×c",
+    "(a·b)(a·c)"
+   ],
+   "note": "“BAC − CAB”. In the booklet.",
+   "about": "Gets rid of a double cross product. The phrase to remember is in the note."
+  },
+  {
+   "id": "m2-060",
+   "topic": "Datasheet",
+   "tier": "Q",
+   "q": "Scalar triple product a·(b × c) is …",
+   "a": "the volume of the parallelepiped (a determinant)",
+   "accept": [
+    "volume",
+    "det"
+   ],
+   "wrong": [
+    "the area of a parallelogram",
+    "always zero",
+    "a vector"
+   ],
+   "note": "In the booklet. Zero if the vectors are coplanar.",
+   "near": [
+    "half the volume of the parallelepiped",
+    "the volume of the tetrahedron (a determinant)",
+    "the surface area of the parallelepiped"
+   ],
+   "about": "Gives a volume from three edges, and a test for whether they lie in one plane."
+  },
+  {
+   "id": "m2-061",
+   "topic": "Using the booklet",
+   "tier": "S",
+   "q": "∫₀¹ √(1 + 4u²) du (arc length of a parabola)",
+   "a": "substitute 2u = sinh t; the booklet gives sinh⁻¹x = ln(x + √(1 + x²))",
+   "accept": [],
+   "wrong": [
+    "by parts with dv = du",
+    "polar coordinates",
+    "it has no closed form"
+   ],
+   "note": "= √5/2 + ¼ sinh⁻¹2 ≈ 1.479. Much more common in exams: ∫u√(1 + 4u²) du = (1 + 4u²)^(3/2)/12, a plain substitution.",
+   "near": [
+    "substitute 2u = sin t; use 1 + sin²t = cos²t",
+    "substitute 2u = cosh t; use 1 + cosh²t = sinh²t",
+    "substitute 1 + 4u² = w; it becomes a plain power of w"
+   ],
+   "about": "An integral that appears when you work out the length of a parabola. Knowing which substitution to make is the hard part."
+  },
+  {
+   "id": "m2-062",
+   "topic": "Using the booklet",
+   "tier": "S",
+   "q": "∫₀^{2π} cos²t dt and ∫₀^{2π} sin²t cos²t dt",
+   "a": "product-to-sum identity in the booklet: 2cos a cos b = cos(a − b) + cos(a + b)",
+   "accept": [],
+   "wrong": [
+    "integrate by parts twice",
+    "spherical coordinates",
+    "numerical estimate"
+   ],
+   "note": "With a = b: cos²t = ½(1 + cos2t). Answers π and π/4 (sin t cos t = ½ sin2t). Needed for Green areas and fluxes.",
+   "near": [
+    "product-to-sum identity in the booklet: 2cos a cos b = cos(a − b) − cos(a + b)",
+    "product-to-sum identity in the booklet: 2cos a cos b = sin(a − b) + sin(a + b)",
+    "double-angle identity in the booklet: cos²t = ½(1 − cos2t)"
+   ],
+   "about": "Integrals of squares of sine and cosine come up in nearly every circle or sphere question."
+  },
+  {
+   "id": "m2-063",
+   "topic": "Integrals",
+   "tier": "K",
+   "q": "∫ x eˣ dx (by parts, not in the booklet)",
+   "a": "(x − 1)eˣ",
+   "accept": [
+    "(x-1)e^x",
+    "xe^x-e^x"
+   ],
+   "wrong": [
+    "x eˣ",
+    "(x + 1)eˣ",
+    "½x²eˣ"
+   ],
+   "note": "Also ∫x sin x dx = sin x − x cos x. Centre-of-mass questions.",
+   "about": "A standard result from integration by parts, useful inside longer questions."
+  },
+  {
+   "id": "m2-064",
+   "topic": "Theorems",
+   "tier": "K",
+   "q": "Volume of a ball of radius R (not in the booklet)",
+   "a": "4πR³/3",
+   "accept": [
+    "4/3pir^3",
+    "4/3*pir^3",
+    "(4/3)pir^3"
+   ],
+   "wrong": [
+    "4πR²/3",
+    "4πR³",
+    "πR³"
+   ],
+   "note": "Constant divergence k: flux = k × volume. Cylinder πR²h.",
+   "about": "Needed with the divergence theorem, and you are expected to know it."
+  },
+  {
+   "id": "m2-066",
+   "topic": "Theorems",
+   "tier": "K",
+   "q": "Surface area of a sphere of radius R (not in the booklet)",
+   "a": "4πR²",
+   "accept": [
+    "4pir^2"
+   ],
+   "wrong": [
+    "2πR²",
+    "πR²",
+    "4πR³/3"
+   ],
+   "note": "It is the derivative of the volume with respect to R.",
+   "about": "Needed for flux through a sphere, and you are expected to know it."
+  }
  ]
 }

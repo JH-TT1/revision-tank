@@ -23,7 +23,14 @@ const bare=s=>s.replace(/[()\[\]{}]/g,'');
 const accepts=(card,v)=>{const n=norm(v);if(!n)return false;const al=[card.a,...card.accept].map(norm);return al.includes(n)||al.some(a=>a.length>3&&bare(n)===bare(a))};
 const mask=a=>{let k=0;return [...a].map((c,j)=>/[A-Za-z0-9α-ωΑ-Ω]/.test(c)?((k++%2===0||j===0)?c:'_'):c).join('')};
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
-const choiceOnly=c=>c.tier==='S'||!c.accept.length;
+/* typed only when the answer is reasonable to type on a phone; otherwise options at every level */
+const LONG=20;
+const wordy=a=>a.split(/[\s;,]+/).filter(w=>/^[A-Za-z’'-]{3,}$/.test(w)&&!/^(sin|cos|tan|sinh|cosh|det|curl|grad|div)$/.test(w)).length>2;
+const mode=c=>c.mode||(c.tier==='S'||wordy(c.a)||!c.accept.length||Math.min(...c.accept.map(a=>a.length))>LONG?'choose':'type');
+const choiceOnly=c=>mode(c)==='choose';
+/* options for a level: four at first, then more and closer ones. Returns indexes: 0 is right, 1-3 are c.wrong, 4+ are c.near */
+function options(c,l){const near=(c.near||[]).map((_,i)=>i+4),wrong=[1,2,3];if(l<=1||!near.length)return shuffle([0,...wrong]);const n=l===2?5:7,pool=l===2?[...near.slice(0,2),...wrong]:[...near,...shuffle(wrong)];return shuffle([0,...pool.slice(0,n-1)])}
+const optionText=(c,i)=>i===0?c.a:i<4?c.wrong[i-1]:c.near[i-4];
 
 /* ---------- packs ---------- */
 function checkPack(p){
@@ -34,7 +41,7 @@ function checkPack(p){
  for(const c of p.cards){
   if(!c||typeof c.id!=='string'||!c.id.startsWith(p.id+'-')||ids.has(c.id))return 'Card IDs must be unique and start with "'+p.id+'-".';
   ids.add(c.id);
-  if(!c.q||!c.a||!c.topic||!TIERS[c.tier]||!Array.isArray(c.accept)||!Array.isArray(c.wrong)||c.wrong.length!==3||new Set([c.a,...c.wrong]).size!==4)return 'Card '+c.id+' is incomplete.';
+  if(!c.q||!c.a||!c.topic||!TIERS[c.tier]||!Array.isArray(c.accept)||!Array.isArray(c.wrong)||c.wrong.length!==3||new Set([c.a,...c.wrong,...(c.near||[])]).size!==4+(c.near||[]).length||c.mode&&!['type','choose'].includes(c.mode)||c.mode==='type'&&!c.accept.length)return 'Card '+c.id+' is incomplete.';
  }
  return '';
 }
@@ -64,12 +71,16 @@ function markStages(S,p,d){
  for(const [k] of STAGES)if(!m.stages[k]&&n[k]===n.total){m.stages[k]=d;got.push(k)}
  return got;
 }
+/* how well a card is known, for the colour coding */
+const strength=x=>!x||!x.seen?'new':x.bad&&x.lv<4?'weak':x.lv>=4?'strong':'learning';
+function tally(S,cards){const r={new:0,weak:0,learning:0,strong:0,total:cards.length};for(const c of cards)r[strength(S.cards[c.id])]++;return r}
+const weakCards=(S,cards)=>cards.filter(c=>strength(S.cards[c.id])==='weak');
 const dueCards=(S,packs,d)=>packs.filter(p=>!mod(S,p.id).archived).flatMap(p=>p.cards.filter(c=>{const x=S.cards[c.id];return x&&x.lv>=4&&x.next<=d}));
 
 /* ---------- sessions ----------
  learn : new cards are fed in a few at a time until the deck is mastered
  review: each queued card is asked once from memory; misses are drilled back up */
-const learnSession=(p,tier)=>({kind:'learn',cards:p.cards.map((c,i)=>[c,i]).filter(([c])=>tier==='all'||c.tier===tier).sort((a,b)=>ORDER[a[0].tier]-ORDER[b[0].tier]||a[1]-b[1]).map(x=>x[0]),cur:null,asked:0,right:0});
+const learnSession=(p,tier,only)=>({kind:'learn',cards:p.cards.map((c,i)=>[c,i]).filter(([c])=>(tier==='all'||c.tier===tier)&&(!only||only(c))).sort((a,b)=>ORDER[a[0].tier]-ORDER[b[0].tier]||(a[0].order??a[1])-(b[0].order??b[1])).map(x=>x[0]),cur:null,asked:0,right:0});
 const reviewSession=cards=>({kind:'review',cards,queue:shuffle(cards.map(c=>c.id)),relearn:[],t:0,due:{},cur:null,asked:0,right:0,total:cards.length});
 
 function pick(S,s){
@@ -109,6 +120,7 @@ function answer(S,s,p,ok,d){
   if(s.kind==='review'){s.t++;s.due[id]=s.t+gap;if(x.lv>=4)s.relearn=s.relearn.filter(i=>i!==id)}
   if(x.lv>=4){x.step=0;x.next=nextDate(0,d,exam);if((x.best||0)<4)log.mastered++}
  }
+ if(!ok)x.bad=true;else if(x.lv>=3)delete x.bad;
  x.best=Math.max(x.best||0,x.lv);
  S.cards[id]=x;
  return markStages(S,p,d);
@@ -121,6 +133,6 @@ function overturn(S,s,p,d){
  return answer(S,s,p,true,d);
 }
 const setExam=(S,p,exam,d)=>{mod(S,p.id).exam=exam;for(const c of p.cards){const x=S.cards[c.id];if(x&&x.lv>=4&&x.next>d){const n=nextDate(x.step||0,x.last||d,exam);x.next=n>d?n:addDays(d,1)}}};
-return {LEVELS,TIERS,STAGES,STEPS,day,addDays,daysBetween,norm,accepts,mask,shuffle,choiceOnly,checkPack,freshState,checkState,mod,card,today,examOf,nextDate,counts,markStages,dueCards,learnSession,reviewSession,pick,level,answer,overturn,setExam,modOf};
+return {LEVELS,TIERS,STAGES,STEPS,day,addDays,daysBetween,norm,accepts,mask,shuffle,mode,choiceOnly,options,optionText,strength,tally,weakCards,checkPack,freshState,checkState,mod,card,today,examOf,nextDate,counts,markStages,dueCards,learnSession,reviewSession,pick,level,answer,overturn,setExam,modOf};
 })();
 if(typeof module!=='undefined')module.exports=Core;
