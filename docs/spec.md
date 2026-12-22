@@ -16,7 +16,7 @@ Stage 1 (built): three decks, see/practise/master stages, spaced reviews, backup
 - `Scene.room(x,y,z)` is the distance to the nearest leaf, wood or stone, rebuilt whenever the planting changes. Animals steer by it, plan a route when they are stuck, and give way to bigger ones. Shoals follow an unseen leader. The stingray moves over the sand and up the front glass.
 - Tap an animal or plant to follow it and read about it. Drag turns, pinch zooms. One canvas is shared by the home and tank screens, and nothing opaque may overlap it. It stops when it is not on screen, and is rebuilt if the phone drops the graphics.
 - Sizes are true adult lengths, compressed by a power law so a stingray fits beside a tetra. Real-life compatibility does not matter.
-- Art: smooth straight glass lines, dusky purple background, small cubes for the animals and plants, original models only.
+- Art: smooth straight glass lines, dusky purple background (pale grey in light mode, `View.ROOM`), small cubes for the animals and plants, original models only.
 
 ### Rewards (`web/econ.js`)
 - `S.tank` in the progress file holds XP, tokens, animals, goal and streak. Older backups do not have it; `Econ.ready` creates it and turns earlier revision into XP.
@@ -24,6 +24,7 @@ Stage 1 (built): three decks, see/practise/master stages, spaced reviews, backup
 - **Five tanks**, small to river, bought in order with XP (`Econ.TANKS`, layouts in `Scene.SIZES`). Buying one moves the animals up, and every tank bought stays, to be stocked and changed at any time, so small fish can have a small home. An animal lives in one tank or rests. `Econ.NEED` is the smallest tank a species can live in: discus, oscars, piranhas and the knifefish wait for the large tank, rays and arowanas for the giant one, where they are also drawn nearer their real size.
 - Each tank is more detailed than the one before, in the same style. The two largest are wide and shallow, built round the upright, broken stump of a drowned tree with spreading roots. Keep moss on it to a few muted flecks. The large tank is the original design.
 - Each tank's bed can be river gravel, fine pale sand or black volcanic sand (`View.BEDS`), free to change. Carpets of baby tears and java moss, and large jagged rocks (`crag`), grow in number with the tank. `tests/plants.test.js` checks that floating plants are joined to their roots.
+- The tank page has a "Hide buttons" view with nothing but the tank; any tap or the back button ends it.
 - XP is weighted towards recall. A daily goal of 5, 15 or 45 minutes pays XP and adds a streak day.
 - **Plants follow the streak**: one step for each day the goal is met, fully grown at 7. Freezes cover missed days for the streak and the plants. With none left, each missed day takes the plants back one step. Animals are never affected.
 - Every 7 streak days earns an unlock token, on top of the module stages. Shrimp breed at 14 days, the lily flowers at 30, the albino stingray arrives at 60.

@@ -77,11 +77,12 @@ function updateNote(){
 }
 
 /* ---------- light and dark ---------- */
-const BAR={light:['#ffffff','#0b6b7c'],dark:['#12191d','#0f4a56']},DUSK='#3f3546';
+const BAR={light:['#ffffff','#0b6b7c'],dark:['#12191d','#0f4a56']};let light=null;
 function theme(){
- const m=S.settings.theme||'auto',dark=m==='dark'||m==='auto'&&(N&&N.night?N.night():matchMedia('(prefers-color-scheme: dark)').matches),k=dark?'dark':'light',c=document.body.classList;document.documentElement.dataset.theme=k;
+ const m=S.settings.theme||'auto',dark=m==='dark'||m==='auto'&&(N&&N.night?N.night():matchMedia('(prefers-color-scheme: dark)').matches),k=dark?'dark':'light',room=View.ROOM[+!dark],c=document.body.classList;document.documentElement.dataset.theme=k;
  /* the phone's own bars take the colour of the page behind them */
- if(N&&N.bars){const[page,head]=BAR[k],top=c.contains('drill')&&!c.contains('done')?head:c.contains('tankpage')||c.contains('studying')?DUSK:page;N.bars(top,c.contains('studying')?DUSK:page,top==='#ffffff',!dark)}
+ if(N&&N.bars){const[page,head]=BAR[k],top=c.contains('drill')&&!c.contains('done')?head:c.contains('tankpage')||c.contains('studying')?room:page;N.bars(top,c.contains('studying')||c.contains('bare')?room:page,!dark&&top!==head,!dark)}
+ if(light!==!dark){const first=light===null;light=!dark;if(!first)pictures()}if(tv)tv.light(light)
 }
 window.onNight=()=>theme();
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>theme());
@@ -104,7 +105,7 @@ function hint(a){
 function fit(){app.querySelectorAll('.fit').forEach(e=>{e.style.fontSize='';const w=e.scrollWidth,c=e.clientWidth;if(w>c+1){const z=parseFloat(getComputedStyle(e).fontSize);e.style.fontSize=Math.max(z*.66,z*c/w*.98)+'px'}})}
 
 /* ---------- shared bits ---------- */
-function toast(t){const e=$('#toast');e.textContent=t;e.style.display='block';clearTimeout(toastT);toastT=setTimeout(()=>e.style.display='none',5000)}
+function toast(t,ms=5000){const e=$('#toast');e.textContent=t;e.style.display='block';clearTimeout(toastT);toastT=setTimeout(()=>e.style.display='none',ms)}
 const ICON={revise:'M11 6C9 4.4 6 4 3 4.4V17c3-.4 6 0 8 1.6 2-1.6 5-2 8-1.6V4.400C16 4 13 4.400 11 6zM11 6v12.600',tank:'M2.500 11C5 7.200 8 6 11 6c3 0 5 2 6.500 4l3-2.600v7.200l-3-2.600c-1.500 2-3.500 4-6.500 4-3 0-6-1.200-8.500-5zM7 10h.01',shop:'M4 8h14l-1 10.500H5zM7.500 8V6.500a3.500 3.500 0 0 1 7 0V8',gear:'M3 6h9M16 6h3M3 11h3M10 11h9M3 16h8M15 16h4M14 4v4M8 9v4M13 14v4',close:'M5 5l12 12M17 5L5 17',back:'M13 5l-6 6 6 6',play:'M8.500 6.500v9l7-4.500z',clock:'M11 3a8 8 0 1 0 .01 0zM11 6.500V11l3 2'};
 const icon=(k,c='')=>`<svg class="i ${c}" viewBox="0 0 22 22" aria-hidden="true"><path d="${ICON[k]}"/></svg>`,go_='<span class="play">'+icon('play')+'</span>';
 function nav(tab){$('#nav').hidden=!tab;$('#nav').innerHTML=tab?[['revise','Revise'],['tank','Tank'],['shop','Shop']].map(([k,n])=>`<button data-n="${k}" ${k===tab?'aria-current="page"':''}>${icon(k)}${n}</button>`).join(''):'';$('#nav').querySelectorAll('button').forEach(b=>b.onclick=()=>({revise:home,tank:tankScreen,shop:shop})[b.dataset.n]())}
@@ -131,7 +132,7 @@ function mount(slot,full){
  if(!tv||!tvCanvas){
   tvCanvas=document.createElement('canvas');tvCanvas.setAttribute('role','img');tvCanvas.setAttribute('aria-label','Your aquarium');
   tvCanvas.addEventListener('webglcontextlost',e=>{e.preventDefault();if(tv)tv.stop();tv=tvCanvas=null;tvKey='';setTimeout(()=>{const s=$('#glass');if(s&&!document.hidden){s.innerHTML='';mount(s,tvFull)}},400)});
-  try{tv=View.tank(tvCanvas,{insets:()=>tvFull?{t:S.tank.tanks.length>1?104:56,b:$('#sheet')&&!$('#sheet').hidden?6:64}:{t:26,b:4},onSelect:s=>{if(view===tankScreen)sheet(s)},onMove:a=>{const b=$('#reset');if(b)b.hidden=!a}})}catch(e){tv=null}
+  try{tv=View.tank(tvCanvas,{insets:()=>tvFull?{t:S.tank.tanks.length>1?104:56,b:document.body.classList.contains('bare')?20:$('#sheet')&&!$('#sheet').hidden?6:64}:{t:26,b:4},onSelect:s=>{if(view===tankScreen)sheet(s)},onTap:()=>bare(false),onMove:a=>{const b=$('#reset');if(b)b.hidden=!a}})}catch(e){tv=null}
   if(!tv){noGl=true;return mount(slot,full)}
  }
  slot.appendChild(tvCanvas);tvCanvas.style.pointerEvents=full?'auto':'none';if(!full)tv.reset();
@@ -142,13 +143,16 @@ function mount(slot,full){
 function tankScreen(){
  sess=null;const st=Econ.stock(S),n=st.reduce((a,q)=>a+q.n,0);
  show(`<div id="glass" class="full"></div><div class="over top"><h1>${tankName()}</h1><span>${plural(n,'animal')}</span></div>${S.tank.tanks.length>1?`<div class="over pick">${tankChips()}</div>`:''}
- <div class="over low"><button class="btn quiet" id="reset" hidden>Whole tank</button><p class="mut small" id="tapme">Tap an animal or a plant to meet it. Drag to turn, pinch to zoom.</p><button class="btn quiet" id="bedb">Change the sand</button></div><section id="sheet" hidden aria-live="polite"></section>`,tankScreen,{tab:'tank',full:true,cls:'tankpage'});
- $('#bedb').onclick=()=>{const e=$('#sheet');$('#tapme').hidden=$('#bedb').hidden=true;e.hidden=false;e.innerHTML=`<div class="sh"><h2>Sand in the ${tankName().toLowerCase()}</h2><button class="txt" id="shut">Done</button></div><div class="beds">${View.BEDS.map((b,i)=>`<button data-b="${i}" aria-pressed="${i===Econ.bed(S)}"><i style="background:${b.top}"></i>${b.name}</button>`).join('')}</div>`;$('#glass').style.bottom=innerHeight-e.offsetTop+'px';$('#shut').onclick=()=>tankScreen();
+ <div class="over low"><button class="btn quiet" id="reset" hidden>Whole tank</button><p class="mut small" id="tapme">Tap an animal or a plant to meet it. Drag to turn, pinch to zoom.</p><div class="acts" id="acts"><button class="btn quiet" id="bedb">Change the sand</button><button class="btn quiet" id="hideb">Hide buttons</button></div></div><section id="sheet" hidden aria-live="polite"></section>`,tankScreen,{tab:'tank',full:true,cls:'tankpage'});
+ $('#bedb').onclick=()=>{const e=$('#sheet');$('#tapme').hidden=$('#acts').hidden=true;e.hidden=false;e.innerHTML=`<div class="sh"><h2>Sand in the ${tankName().toLowerCase()}</h2><button class="txt" id="shut">Done</button></div><div class="beds">${View.BEDS.map((b,i)=>`<button data-b="${i}" aria-pressed="${i===Econ.bed(S)}"><i style="background:${b.top}"></i>${b.name}</button>`).join('')}</div>`;$('#glass').style.bottom=innerHeight-e.offsetTop+'px';$('#shut').onclick=()=>tankScreen();
   e.querySelectorAll('[data-b]').forEach(q=>q.onclick=()=>{Econ.setBed(S,+q.dataset.b);save();e.querySelectorAll('[data-b]').forEach(x=>x.setAttribute('aria-pressed',x===q));mount($('#glass'),true)})};
+ $('#hideb').onclick=()=>{bare(true);toast('Tap the tank to bring the buttons back.',2500)};
  $('#reset').onclick=()=>{tv&&tv.reset();$('#reset').hidden=true};on({visit:i=>{Econ.visit(S,+i);save();tankScreen()}});
 }
+/* only the tank on the screen. Says whether anything changed, so that the tap which ends it does nothing else */
+function bare(on){const c=document.body.classList;if(c.contains('bare')===on)return false;c.toggle('bare',on);if(!on)$('#toast').style.display='none';theme();return true}
 function sheet(s){
- const e=$('#sheet');if(!e)return;$('#tapme').hidden=$('#bedb').hidden=!!s;$('.over.top').hidden=!!s;if($('.over.pick'))$('.over.pick').hidden=!!s;$('#reset').hidden=!s;e.hidden=!s;const g=$('#glass');g.style.bottom='';if(!s)return;
+ const e=$('#sheet');if(!e)return;$('#tapme').hidden=$('#acts').hidden=!!s;$('.over.top').hidden=!!s;if($('.over.pick'))$('.over.pick').hidden=!!s;$('#reset').hidden=!s;e.hidden=!s;const g=$('#glass');g.style.bottom='';if(!s)return;
  if(s.animal){const m=s.animal.m,k=m.id,b=Bios[k];e.innerHTML=`<div class="sh"><div><h2>${esc(m.name)}</h2><p class="mut"><i>${esc(m.latin)}</i>${m.form?', '+esc(m.form.toLowerCase()):''}</p></div><button class="txt" id="shut">Close</button></div><p>${esc(b.text)}</p>${facts(b)}<button class="btn quiet" id="more">Colours and numbers</button>`;$('#more').onclick=()=>species(k,Models.out[k].all.findIndex(q=>q.form===m.form))}
  else{const p=Scene.PLANTS[s.plant];e.innerHTML=`<div class="sh"><div><h2>${esc(p[0])}</h2><p class="mut"><i>${esc(p[1])}</i></p></div><button class="txt" id="shut">Close</button></div><p>${esc(p[2])}</p>`}
  $('#shut').onclick=()=>tv.reset();e.scrollTop=0;/* the canvas ends where the card starts */
@@ -157,8 +161,8 @@ function sheet(s){
 const tankName=(i=S.tank.at)=>Scene.SIZES[i].name,tankChips=(a='visit')=>S.tank.tanks.map((_,i)=>`<button data-a="${a}" data-v="${i}" aria-pressed="${i===S.tank.at}">${tankName(i).replace(' tank','')}</button>`).join('');
 const facts=b=>`<dl class="facts"><dt>Home</dt><dd>${esc(b.home)}</dd><dt>Size</dt><dd>${esc(b.size)}</dd><dt>Lives</dt><dd>${esc(b.life)}</dd><dt>Eats</dt><dd>${esc(b.eats)}</dd></dl>`;
 /* still pictures, drawn a few at a time so that scrolling stays smooth */
-let picT;function pictures(){clearTimeout(picT);const l=[...app.querySelectorAll('canvas[data-k]')];const go=()=>{const c=l.shift();if(!c)return;if(c.isConnected&&!noGl)try{View.thumb(Models.out[c.dataset.k].all[+c.dataset.f],c)}catch(e){}picT=setTimeout(go,8)};go()}
-const pic=(k,f,w,h,cls='')=>`<canvas class="pic ${cls}" data-k="${k}" data-f="${f||0}" width="${w*2}" height="${h*2}" style="width:${w}px;height:${h}px" data-bg="${DUSK}" aria-hidden="true"></canvas>`;
+let picT;function pictures(){clearTimeout(picT);const l=[...app.querySelectorAll('canvas[data-k]')];const go=()=>{const c=l.shift();if(!c)return;if(c.isConnected&&!noGl)try{View.thumb(Models.out[c.dataset.k].all[+c.dataset.f],c,.45,light)}catch(e){}picT=setTimeout(go,8)};go()}
+const pic=(k,f,w,h,cls='')=>`<canvas class="pic ${cls}" data-k="${k}" data-f="${f||0}" width="${w*2}" height="${h*2}" style="width:${w}px;height:${h}px" aria-hidden="true"></canvas>`;
 
 /* ---------- shop ---------- */
 const kinds=()=>Object.keys(Econ.SHOP),formsOf=k=>Models.out[k].all;
@@ -379,7 +383,7 @@ setInterval(()=>{const now=Date.now(),dt=Math.min(now-last,5000);last=now;if(ses
 document.addEventListener('visibilitychange',()=>{if(document.hidden){save();if(tv)tv.stop()}else{if(!sess&&Core.day()!==dayNow){dayNow=Core.day();openTank()}if(S.study){if(tv)tv.start();studyTick()}else if(!sess&&view===home)home();else if(view===studySetup)studySetup();else if(tv&&$('#glass'))tv.start()}});
 addEventListener('resize',()=>fit());
 addEventListener('keydown',e=>{if(e.key==='Enter'&&enter&&!(e.target.closest&&e.target.closest('button'))){e.preventDefault();enter()}else if(/^[1-7]$/.test(e.key)&&choose&&choose.list)choose(choose.list[e.key-1])});
-window.onBack=()=>{if(S.study)return true;if(sess){leave();return true}if(view===tankScreen&&$('#sheet')&&!$('#sheet').hidden){tankScreen();return true}if(view!==home){pending=null;home();return true}return false};
+window.onBack=()=>{if(S.study||bare(false))return true;if(sess){leave();return true}if(view===tankScreen&&$('#sheet')&&!$('#sheet').hidden){tankScreen();return true}if(view!==home){pending=null;home();return true}return false};
 
 loadState();loadPacks();openTank();
 /* a session survives the phone closing the app while it slept */

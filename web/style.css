@@ -1,6 +1,6 @@
 /* Titles, questions and card text are set in a serif that sits well beside the formulas; everything you press is in a plain sans. */
-:root{color-scheme:light;--page:#fff;--soft:#f3f6f7;--ink:#1c2a31;--mut:#5a6a72;--line:#d3dce0;--accent:#0b6b7c;--on:#fff;--head:#0b6b7c;--strong:#4a9a2c;--learning:#e09a12;--weak:#cf3a4b;--none:#dde4e7;--good:#e9f5e3;--bad:#fbe9eb;--dusk:#3f3546;--nav:62px;--serif:Source,Georgia,serif;--sans:Sans,Roboto,system-ui,sans-serif}
-:root[data-theme=dark]{color-scheme:dark;--page:#12191d;--soft:#1b2529;--ink:#e7eef0;--mut:#9db0b7;--line:#37474e;--accent:#58c4d2;--on:#06262c;--head:#0f4a56;--strong:#7cc656;--learning:#eeb04c;--weak:#f07482;--none:#34444b;--good:#1f3420;--bad:#3b2228}
+:root{color-scheme:light;--page:#fff;--soft:#f3f6f7;--ink:#1c2a31;--mut:#5a6a72;--line:#d3dce0;--accent:#0b6b7c;--on:#fff;--head:#0b6b7c;--strong:#4a9a2c;--learning:#e09a12;--weak:#cf3a4b;--none:#dde4e7;--good:#e9f5e3;--bad:#fbe9eb;--room:#dfe1e6;--roomink:#1c2a31;--roommut:#4c5a62;--roomacc:#085767;--roomline:#8b979e;--nav:62px;--serif:Source,Georgia,serif;--sans:Sans,Roboto,system-ui,sans-serif}
+:root[data-theme=dark]{color-scheme:dark;--page:#12191d;--soft:#1b2529;--ink:#e7eef0;--mut:#9db0b7;--line:#37474e;--accent:#58c4d2;--on:#06262c;--head:#0f4a56;--strong:#7cc656;--learning:#eeb04c;--weak:#f07482;--none:#34444b;--good:#1f3420;--bad:#3b2228;--room:#3f3546;--roomink:#f6f0f7;--roommut:#d3c7d5;--roomacc:#a9e6ee;--roomline:#8b7c92}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;background:var(--page);color:var(--ink);font:400 16.5px/1.5 var(--sans)}
 body{min-height:100vh;-webkit-text-size-adjust:100%}
@@ -30,10 +30,10 @@ button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid
 #nav button{flex:1;max-width:200px;min-height:var(--nav);background:none;border:0;color:var(--mut);font-size:13.5px;display:grid;justify-items:center;align-content:center;gap:2px}
 #nav button[aria-current]{color:var(--accent);font-weight:600}#nav button[aria-current] .i{stroke-width:2.1}
 /* home */
-.window{position:relative;height:min(38vh,300px);min-height:210px;border-radius:16px;overflow:hidden;background:var(--dusk)}
+.window{position:relative;height:min(38vh,300px);min-height:210px;border-radius:16px;overflow:hidden;background:var(--room)}
 .window #glass,.window #glass canvas{position:absolute;inset:0;width:100%;height:100%}
 .enter{position:absolute;inset:0;width:100%;background:none;border:0}
-.nogl{padding:70px 30px;text-align:center;color:#d9cfda}
+.nogl{padding:70px 30px;text-align:center;color:var(--roommut)}
 .meter{display:block;height:8px;border-radius:4px;background:var(--none);overflow:hidden}.meter i{display:block;height:100%;border-radius:4px;background:var(--accent);transition:width .3s}
 .goal{display:grid;gap:8px;width:100%;padding:16px 0 18px;background:none;border:0;text-align:left}.streak{color:var(--strong);font-weight:600}
 .today{display:grid;gap:12px;margin:4px 0 0}
@@ -62,19 +62,19 @@ button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chips button{min-height:44px;padding:8px 15px;background:none;border:1.5px solid var(--line);border-radius:22px}
 .chips button[aria-pressed=true]{border-color:var(--accent);color:var(--accent);background:var(--soft);font-weight:600}
-/* tank: the water keeps its own dusky room in both modes */
-body.tankpage{overflow:hidden;background:var(--dusk)}
-#glass.full{position:fixed;inset:0 0 var(--nav);background:var(--dusk)}#glass.full canvas{display:block;width:100%;height:100%;touch-action:none}
-.over{position:fixed;left:18px;right:18px;z-index:2;pointer-events:none;color:#f6f0f7}.over button{pointer-events:auto}.over .mut{color:#d3c7d5}.over .purse{color:#a9e6ee}
+/* tank: the room behind the glass is dusky in dark mode and a pale grey in light mode */
+body.tankpage{overflow:hidden;background:var(--room)}
+#glass.full{position:fixed;inset:0 0 var(--nav);background:var(--room)}#glass.full canvas{display:block;width:100%;height:100%;touch-action:none}
+.over{position:fixed;left:18px;right:18px;z-index:2;pointer-events:none;color:var(--roomink)}.over button{pointer-events:auto}.over .mut{color:var(--roommut)}.over .purse{color:var(--roomacc)}
 .over.top{top:12px;display:flex;justify-content:space-between;align-items:center;text-align:left}.over.top h1{font-size:22px}
-.over.low{bottom:calc(var(--nav) + 12px);display:grid;justify-items:center;text-align:center}.over.low .btn{width:auto;color:#f6f0f7;background:var(--dusk);box-shadow:inset 0 0 0 1.5px #8b7c92}
+.over.low{bottom:calc(var(--nav) + 12px);display:grid;justify-items:center;text-align:center}.over.low .btn{width:auto;color:var(--roomink);background:var(--room);box-shadow:inset 0 0 0 1.5px var(--roomline)}
 #sheet{position:fixed;left:0;right:0;bottom:var(--nav);z-index:3;max-width:620px;max-height:46vh;overflow-y:auto;margin:auto;padding:16px 18px 18px;background:var(--page);display:grid;gap:12px}
 .sh{display:flex;justify-content:space-between;align-items:start}.sh .txt{padding-top:0}
 .facts{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;margin:0;font-size:15.5px}.facts dt{color:var(--mut)}.facts dd{margin:0}
 /* shop */
-.pic{display:block;background:var(--dusk);border-radius:10px;max-width:100%}.pic.big{width:100%!important;height:auto!important;border-radius:16px;margin-bottom:18px}
+.pic{display:block;background:var(--room);border-radius:10px;max-width:100%}.pic.big{width:100%!important;height:auto!important;border-radius:16px;margin-bottom:18px}
 .items{display:grid}.item{display:grid;grid-template-columns:92px 1fr auto;gap:14px;align-items:center;width:100%;padding:9px 0;background:none;border:0;border-bottom:1px solid var(--line);text-align:left}
-.item>span:nth-child(2){display:grid}.item.shut .pic{filter:grayscale(.75) brightness(.8)}
+.item>span:nth-child(2){display:grid}.item.shut .pic{filter:grayscale(.75) opacity(.6)}
 .cost{color:var(--accent);font-weight:600;white-space:nowrap}.item.shut .cost{color:var(--mut);font-weight:400}
 .roomy{display:grid;gap:6px;margin-bottom:14px}.tokens{color:var(--mut);margin-bottom:14px}.tokens.has{color:var(--ink);padding:12px 14px;background:var(--good);border-radius:10px}
 .step{display:grid;grid-template-columns:1fr 54px 54px;gap:8px;align-items:center}.step button{height:52px;font-size:24px;background:none;border:1.5px solid var(--line);border-radius:10px}.step button:disabled{opacity:.4}
@@ -128,11 +128,14 @@ input[type=date]{min-height:48px;padding:8px 12px;background:var(--page);border:
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 /* tanks and the study timer */
 .up{display:grid;gap:10px;padding:16px;margin-bottom:20px;border:1.5px solid var(--line);border-radius:14px}
-.over.top>span{font-weight:600;color:#a9e6ee}.over.pick{top:52px;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;pointer-events:auto}.over.pick button{flex:none;min-height:40px;padding:6px 13px;border:1.5px solid #75677c;border-radius:20px;background:var(--dusk)}.over.pick [aria-pressed=true]{border-color:#a9e6ee;color:#a9e6ee;font-weight:600}
-#glass.filling:after{content:"Filling the tank";position:absolute;inset:0;display:grid;place-items:center;color:#d3c7d5}#glass.filling canvas{visibility:hidden}
+.over.top>span{font-weight:600;color:var(--roomacc)}.over.pick{top:52px;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;pointer-events:auto}.over.pick button{flex:none;min-height:40px;padding:6px 13px;border:1.5px solid var(--roomline);border-radius:20px;background:var(--room)}.over.pick [aria-pressed=true]{border-color:var(--roomacc);color:var(--roomacc);font-weight:600}
+#glass.filling:after{content:"Filling the tank";position:absolute;inset:0;display:grid;place-items:center;color:var(--roommut)}#glass.filling canvas{visibility:hidden}
 .timer{margin-top:14px}.timer>.i{color:var(--accent)}
 .tick{display:flex;gap:14px;align-items:center;min-height:56px;padding:10px 14px;border:1.5px solid var(--line);border-radius:12px}.tick span{display:grid}.tick input{width:22px;height:22px;flex:none;accent-color:var(--accent)}
-body.studying{overflow:hidden;background:var(--dusk)}body.studying #glass.full{inset:0}
-.clock{position:fixed;left:24px;top:14px;font:600 34px/1.2 var(--serif);font-variant-numeric:tabular-nums;color:#f6f0f7;pointer-events:none}
-#end{position:fixed;right:18px;top:12px;min-height:48px;padding:8px 16px;border:0;border-radius:24px;background:linear-gradient(#8b7c92,#8b7c92) no-repeat left/0 100%,#4b4053;color:#d3c7d5;font-size:14.5px;user-select:none;-webkit-user-select:none;touch-action:none}#end.held{background-size:100% 100%,auto;transition:background-size 1.8s linear}
+body.studying{overflow:hidden;background:var(--room)}body.studying #glass.full{inset:0}
+.clock{position:fixed;left:24px;top:14px;font:600 34px/1.2 var(--serif);font-variant-numeric:tabular-nums;color:var(--roomink);pointer-events:none}
+#end{position:fixed;right:18px;top:12px;min-height:48px;padding:8px 16px;border:0;border-radius:24px;background:linear-gradient(var(--roomline),var(--roomline)) no-repeat left/0 100%,color-mix(in srgb,var(--room),var(--roomink) 9%);color:var(--roommut);font-size:14.5px;user-select:none;-webkit-user-select:none;touch-action:none}#end.held{background-size:100% 100%,auto;transition:background-size 1.8s linear}
 .beds{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.beds button{display:grid;gap:8px;justify-items:center;padding:10px 6px;background:none;border:1.5px solid var(--line);border-radius:12px;font-size:14.5px}.beds i{width:100%;height:44px;border-radius:8px}.beds [aria-pressed=true]{border-color:var(--accent);color:var(--accent);font-weight:600}
+.acts{display:flex;justify-content:center;gap:10px;margin-top:10px}.over.low .acts .btn{padding:12px 16px}
+/* a clear view: only the tank, until the next tap */
+body.bare .over,body.bare #nav{display:none}body.bare #glass.full{bottom:0}
