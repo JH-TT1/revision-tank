@@ -17,15 +17,15 @@ const HAB={
  stick:{cruise:2},halfbeak:{y:[.93,.955],plants:.3,cruise:4,turn:1.8,gap:1.6,flat:0,pause:.45},glass:{y:[.3,.6],plants:.8,cruise:3.4,turn:1.7,gap:1.4,flat:.6,pause:.6},
  loach:{floor:1,plants:.2,cruise:4.6,turn:1.8,gap:1.4,flat:0,pause:.4},kuhli:{floor:1,plants:.1,cruise:4,turn:2.6,pause:.45},crayfish:{floor:1,plants:.3,cruise:2.2,turn:1.1,pause:.5},
  piranha:{y:[.26,.6],plants:.4,cruise:4.8,turn:1.1,gap:1.6,flat:.3,pause:.25},knife:{y:[.2,.5],plants:.1,cruise:4,turn:1,pause:.3},
- oscar:{y:[.22,.6],plants:.2,cruise:3.6,turn:.8,pause:.4},arowana:{y:[.8,.86],plants:0,cruise:5.4,turn:.7,pause:.1}};
+ oscar:{y:[.22,.6],plants:.2,cruise:3.6,turn:.8,pause:.4},arowana:{y:[.78,.85],plants:0,cruise:5.8,turn:.95,pause:.1}};
 const ORDER=['arowana','oscar','knife','hatchet','halfbeak','archer','piranha','neon','rummy','discus','angelfish','betta','gourami','guppy','puffer','cardinal','glass','pencil','ram','apisto','cory','loach','kuhli','axolotl','crayfish','shrimp'];
 function make(T,stock){
 const{L,W,WATER,ground,trunk,room:space,top}=T,all=[],leaders=[],movers=[],groups=[];
 const fx=L/204,fz=W/116; /* how much smaller this tank is than the largest */
 const high=(h,x,z)=>{const g=ground(x,z);return g+h*(WATER-g)};
 /* points along an animal that must stay clear of leaves, and how much space each needs */
-const probes=f=>{if(f.ghost)return[[0,0]];const l=f.m.len*.36,h=f.hh;return h>4?[[l,0],[0,h*.55],[0,-h*.55],[-l*.5,h*.95],[-l*.5,-h*.95],[0,0],[-l*1.2,0]]:[[l,0],[0,0],[-l,0]]};
-const need=f=>f.ghost?2.4+f.size*.24+(f.h.floor?1.5:0):Math.min(f.m.hw,3)+(f.kind==='kuhli'?2.5:1.4);
+const probes=f=>{if(f.ghost)return[[0,0]];const l=f.m.len*.36,h=f.hh;if(f.kind==='arowana')return[[l*1.3,0],[l*.65,0],[0,0],[-l*.65,0],[-l*1.3,0]];return h>4?[[l,0],[0,h*.55],[0,-h*.55],[-l*.5,h*.95],[-l*.5,-h*.95],[0,0],[-l*1.2,0]]:[[l,0],[0,0],[-l,0]]};
+const need=f=>f.ghost?2.4+f.size*.24+(f.h.floor?1.5:0):Math.min(f.m.hw,3)+(f.kind==='kuhli'?2.5:f.kind==='arowana'?4.5:1.4);
 const fits=(f,x,y,z,yaw=0)=>{const c=Math.cos(yaw),s=Math.sin(yaw),n=need(f);let m=99;for(const[a,h]of probes(f))m=Math.min(m,space(x+c*a,y+h,z+s*a)-n);return m};
 const floorY=(f,x,z)=>ground(x,z)+f.hh+.35;
 const clearPath=(f,g)=>{const dx=g.x-f.x,dy=g.y-f.y,dz=g.z-f.z,n=Math.ceil(Math.hypot(dx,dy,dz)/3)||1,yaw=Math.atan2(dz,dx);for(let i=1;i<=n;i++){const x=f.x+dx*i/n,z=f.z+dz*i/n,y=f.h.floor?floorY(f,x,z):f.y+dy*i/n;if(!f.h.floor&&y<ground(x,z)+f.hh||fits(f,x,y,z,yaw)<.2)return false}return true};

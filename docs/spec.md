@@ -20,7 +20,9 @@ Stage 1 (built): three decks, see/practise/master stages, spaced reviews, backup
 
 ### Rewards (`web/econ.js`)
 - `S.tank` in the progress file holds XP, tokens, animals, goal and streak. Older backups do not have it; `Econ.ready` creates it and turns earlier revision into XP.
-- Each stage of a module gives one unlock token for any species, and a bonus. XP buys as many as wanted, in any colour form. The tank has a limit; the rest wait in the collection. Neon tetras are free.
+- Each stage of a module gives one unlock token for any species, and a bonus. XP buys as many as wanted, in any colour form. Neon tetras are free.
+- **Five tanks**, small to river, bought in order with XP (`Econ.TANKS`, layouts in `Scene.SIZES`). Buying one moves the animals up, and every tank bought stays, to be stocked and changed at any time, so small fish can have a small home. An animal lives in one tank or rests. `Econ.NEED` is the smallest tank a species can live in: discus, oscars, piranhas and the knifefish wait for the large tank, rays and arowanas for the giant one, where they are also drawn nearer their real size.
+- Each tank is more detailed than the one before, in the same style. The two largest are wide and shallow, built round the upright, broken stump of a drowned tree with spreading roots. Keep moss on it to a few muted flecks. The large tank is the original design.
 - XP is weighted towards recall. A daily goal of 5, 15 or 45 minutes pays XP and adds a streak day.
 - **Plants follow the streak**: one step for each day the goal is met, fully grown at 7. Freezes cover missed days for the streak and the plants. With none left, each missed day takes the plants back one step. Animals are never affected.
 - Every 7 streak days earns an unlock token, on top of the module stages. Shrimp breed at 14 days, the lily flowers at 30, the albino stingray arrives at 60.
@@ -35,9 +37,12 @@ Stage 1 (built): three decks, see/practise/master stages, spaced reviews, backup
 
 ## Next stage: the rest of year 2 (Easter exams) - agreed, not started
 - Add the remaining year 2 modules, written from the material the user sends.
-- Later ideas, not agreed in detail: a website with the study notes in the same style, and a weekly planner that reads the user's calendars and deadlines. Neither may put personal data or lecture material in this public repository.
 
-## Stage 3: focus
-- Watch tank: pins the app to the screen for a chosen time and turns on Do Not Disturb (with permission, calls allowed by default). Leaving early always works but forfeits the reward.
-- **Spotify or other music must keep playing during watch tank and study sessions.** Never request audio focus, keep any app sound off by default and mixed under other audio, and set Do Not Disturb so that media is still allowed. If an allowed way to change the track is possible while pinned, offer it.
+### Study timer
+- For work away from the app. The phone turns sideways and shows the whole chosen tank, with nothing to touch except holding a button to stop early. 15 to 90 minutes, 3 XP a minute, and the time counts towards the daily goal.
+- `S.study` holds the finishing time, so sleep, a restart or a closed app changes nothing. More than a minute in other apps, or stopping early, forfeits the reward and nothing else.
+- The shell (from version code 7) pins the app, turns on Do Not Disturb if allowed and puts it back afterwards, and measures time in other apps, ignoring sleep. **Music must keep playing**: never request audio focus.
+
+## Later
 - Timed boss rounds on the weakest cards.
+- Later ideas, not agreed in detail: a website with the study notes in the same style, and a weekly planner that reads the user's calendars and deadlines. Neither may put personal data or lecture material in this public repository.

@@ -25,18 +25,20 @@ const SIZES=[
  scarlet:[[82,-42,12,22,40,7,1],[-88,-14,7,18,30,4,3],[78,-4,6,12,20,4,4]],feather:[[-34,-50,6,36,56,5,2],[64,-50,6,34,54,5,3],[-70,-49,4,30,46,3,4]],
  stem:[[-84,-44,96,-3,2,9],[-64,-50,104,2,2,8],[-42,-51,122,4,5,10],[38,-51,108,4,4,12],[88,-49,94,-3,2,8],[12,-52,92,3,2,7]],stone:[[63,3,11,11,9,'#8a8791'],[77,8,6,6,5.4,'#9a8f86'],[-26,-28,7,6,6,'#77747f'],[-80,12,5,5,5,'#8f8890']],slate:[43,10,1],dragon:[-60,12],
  pebbles:[[60,10],[43,14],[-58,20],[74,10],[-30,8],[8,-4],[-26,-24],[-76,16]],float:[[-80,-34,7,10,1],[-88,22,6,8,2],[82,-36,7,10,1],[90,18,5,7,3],[30,-46,5,7,3],[-22,-48,4,6,4]],lily:[[-50,-12,5,6,3,1],[62,-20,4,5,5,0]]},
-{name:'Giant tank',L:264,W:148,H:124,WATER:107,grass:1250,chainTop:11,tree:{x:-4,z:-8,k:.79},sticks:[[-92,26,.3,48,2.8],[70,34,2.7,40,2.4],[52,-34,.6,44,2.6],[-60,-30,2.2,38,2.4],[18,52,.15,30,1.8]],
- penny:[[-104,-42,19,32,56,1],[-116,8,12,24,30,2],[-34,-56,13,34,40,2],[114,-12,14,25,34,2],[70,-58,13,30,38,1],[22,-60,9,18,20,4],[118,40,9,16,20,3]],sword:[[-88,-10,10,62,29,3,0],[40,-52,9,46,20,2.6,2],[104,-46,9,54,24,2.8,3]],bronze:[[88,-30,9,50,24,2.6,0],[-112,-30,7,36,17,2.2,3]],
- chain:[[-92,32,0],[-99,44,1],[-118,48,2],[-104,58,3],[94,24,0],[116,42,2],[66,-8,1],[106,56,3],[112,60,4],[-124,60,4],[50,56,4],[-44,58,4],[-66,40,3]],tape:[[-123,24,12,42,68,1],[-122,-62,12,46,76,2],[123,18,12,40,66,1],[-70,-64,9,44,70,3]],
- scarlet:[[106,-60,13,28,50,8,1],[-116,-12,8,22,36,5,3],[100,2,8,16,26,5,4]],feather:[[-46,-64,7,46,72,6,2],[84,-64,7,44,68,6,3],[-92,-63,5,38,58,4,4],[8,-65,6,42,64,5,3]],
- stem:[[-108,-56,120,-4,2,11],[-84,-64,132,3,2,10],[-56,-65,150,5,5,12],[50,-65,136,5,4,14],[114,-62,118,-4,2,10],[16,-66,114,4,2,9]],stone:[[82,6,14,14,11,'#8a8791'],[100,12,8,8,7,'#9a8f86'],[-22,-42,8,7,7,'#77747f'],[-104,18,9,9,8,'#8f8890'],[62,20,5,5,5,'#9a8f86'],[-60,-46,12,13,10,'#8a8791'],[112,34,9,8,8,'#77747f'],[-90,24,5,4,5,'#9a8f86'],[34,-34,8,8,7,'#8f8890']],slate:[[56,14,1.2],[-96,-40,.9],[-34,44,.7]],dragon:[[-78,20],[116,-34]],
- pebbles:[[80,16],[56,20],[-76,28],[98,18],[-40,12],[12,-6],[-24,-34],[-100,22]],float:[[-104,-44,8,13,1],[-114,28,7,10,2],[106,-46,8,13,1],[116,24,6,9,3],[40,-58,6,9,3],[-28,-62,5,8,4]],lily:[[-66,-34,7,7,3,1],[82,-26,6,6,5,0],[-108,0,5,5,6,0]]},
-{name:'River tank',L:348,W:192,H:156,WATER:136,grass:1700,chainTop:13,tree:{x:-6,z:-12,k:1},sticks:[[-124,34,.3,64,3.6],[96,46,2.75,56,3.2],[70,-44,.6,60,3.4],[-84,-38,2.2,52,3],[26,70,.12,42,2.4],[-60,64,2.9,36,2.2],[138,22,1.9,40,2.6]],
- penny:[[-138,-58,24,40,62,1],[-154,10,15,30,36,2],[-46,-76,17,42,46,2],[152,-16,18,32,40,2],[94,-78,16,38,44,1],[28,-80,12,24,24,4],[156,54,12,20,24,3],[-150,62,11,18,22,3]],sword:[[-116,-12,11,76,34,3.2,0],[52,-68,10,58,25,2.8,2],[136,-60,10,68,30,3,3]],bronze:[[116,-40,10,62,29,2.8,0],[-148,-40,8,46,21,2.4,3]],
- chain:[[-124,42,0],[-136,56,1],[-156,40,2],[-134,78,3],[124,32,0],[154,34,2],[86,-10,1],[138,74,3],[142,86,4],[-164,82,4],[164,82,4],[64,76,4],[-56,78,4],[-20,82,5],[-88,54,2]],tape:[[-164,30,14,52,84,1],[-162,-82,14,58,96,2],[164,24,14,50,82,1],[-92,-84,11,54,88,3],[72,-86,10,50,80,4]],
- scarlet:[[140,-78,15,36,62,10,1],[-154,-16,9,28,44,6,3],[132,2,9,20,34,6,4]],feather:[[-60,-84,8,58,90,7,2],[112,-84,8,54,84,7,3],[-122,-82,6,48,72,5,4],[10,-86,7,52,80,6,3]],
- stem:[[-142,-72,152,-5,2,13],[-112,-84,166,4,2,12],[-74,-85,186,6,5,15],[66,-85,172,6,4,17],[150,-80,150,-5,2,12],[22,-86,146,5,2,11],[160,-50,146,-4,2,12]],stone:[[108,8,18,18,15,'#8a8791'],[132,16,10,10,9,'#9a8f86'],[-28,-56,10,9,9,'#77747f'],[-138,24,8,8,8,'#8f8890'],[82,28,7,7,6,'#9a8f86'],[-100,-46,16,18,13,'#8a8791'],[-84,-54,9,9,8,'#8f8890'],[-126,38,13,12,11,'#77747f'],[-110,46,6,6,6,'#9a8f86'],[146,44,12,11,10,'#8f8890'],[54,-40,12,13,10,'#8a8791'],[100,-12,9,9,8,'#77747f'],[-52,34,6,5,6,'#9a8f86']],slate:[[74,18,1.6],[-126,-52,1.2],[-34,56,1],[118,60,.9]],dragon:[[-104,26],[150,-44],[36,-52]],
- pebbles:[[106,20],[74,26],[-102,36],[130,24],[-54,16],[16,-8],[-30,-46],[-134,30],[60,40]],float:[[-138,-60,10,17,1],[-152,38,8,13,2],[140,-62,10,17,1],[154,32,8,12,3],[52,-76,7,12,3],[-38,-82,6,10,4]],lily:[[-86,-46,9,8,3,1],[108,-34,8,7,5,0],[-144,2,6,6,6,0],[148,-4,6,6,6,0]]}];
+{name:'Giant tank',L:288,W:176,H:108,WATER:92,grass:1500,chainTop:11,tree:{x:-4,z:-10,k:0.84},
+ sticks:[[-100,31,0.3,48,2.8],[76,40,2.7,40,2.4],[57,-40,0.6,44,2.6],[-65,-36,2.2,38,2.4],[20,62,0.15,30,1.8]],
+ penny:[[-113,-50,21,28,62,1],[-127,10,13,21,33,2],[-37,-67,14,29,44,2],[124,-14,15,21,37,2],[76,-69,14,26,42,1],[24,-71,10,15,22,4],[129,48,10,14,22,3]],sword:[[-96,-12,10,53,29,3,0],[44,-62,9,40,20,2.6,2],[113,-55,9,46,24,2.8,3]],bronze:[[96,-36,9,43,24,2.6,0],[-122,-36,7,31,17,2.2,3]],
+ chain:[[-100,38,0],[-108,52,1],[-129,57,2],[-113,69,3],[103,29,0],[127,50,2],[72,-10,1],[116,67,3],[122,71,4],[-135,71,4],[55,67,4],[-48,69,4],[-72,48,3]],tape:[[-134,29,14,36,58,1],[-133,-74,14,40,65,2],[134,21,14,34,57,1],[-76,-76,11,38,60,3]],
+ scarlet:[[116,-71,14,24,43,8,1],[-127,-14,9,19,31,5,3],[109,2,9,14,22,5,4]],feather:[[-50,-76,8,40,62,6,2],[92,-76,8,38,58,6,3],[-100,-75,6,33,50,4,4],[9,-77,7,36,55,5,3]],
+ stem:[[-118,-67,105,-4,2,11],[-92,-76,113,3,2,10],[-61,-77,129,5,5,12],[55,-77,117,5,4,14],[124,-74,105,-4,2,10],[17,-78,105,4,2,9]],stone:[[89,7,14,14,11,'#8a8791'],[109,14,8,8,7,'#9a8f86'],[-24,-50,8,7,7,'#77747f'],[-113,21,9,9,8,'#8f8890'],[68,24,5,5,5,'#9a8f86'],[-65,-55,12,13,10,'#8a8791'],[122,40,9,8,8,'#77747f'],[-98,29,5,4,5,'#9a8f86'],[37,-40,8,8,7,'#8f8890']],
+ slate:[[61,17,1.2],[-105,-48,0.9],[-37,52,0.7]],dragon:[[-85,24],[127,-40]],pebbles:[[87,19],[61,24],[-83,33],[107,21],[-44,14],[13,-7],[-26,-40],[-109,26]],float:[[-113,-52,8,13,1],[-124,33,7,10,2],[116,-55,8,13,1],[127,29,6,9,3],[44,-69,6,9,3],[-31,-74,5,8,4]],lily:[[-72,-40,7,7,3,1],[89,-31,6,6,5,0],[-118,0,5,5,6,0]]},
+{name:'River tank',L:384,W:232,H:124,WATER:106,grass:2150,chainTop:13,tree:{x:-6,z:-10,k:1.02},
+ sticks:[[-137,41,0.3,64,3.6],[106,56,2.75,56,3.2],[77,-53,0.6,60,3.4],[-93,-46,2.2,52,3],[29,85,0.12,42,2.4],[-66,77,2.9,36,2.2],[152,27,1.9,40,2.6]],
+ penny:[[-152,-70,26,31,68,1],[-170,12,16,23,40,2],[-51,-92,18,33,51,2],[168,-19,19,25,44,2],[104,-94,17,30,48,1],[31,-97,13,19,26,4],[172,65,13,16,26,3],[-166,75,12,14,24,3]],sword:[[-128,-14,11,59,34,3.2,0],[57,-82,10,45,25,2.8,2],[150,-72,10,53,30,3,3]],bronze:[[128,-48,10,48,29,2.8,0],[-163,-48,8,36,21,2.4,3]],
+ chain:[[-137,51,0],[-150,68,1],[-172,48,2],[-148,94,3],[137,39,0],[170,41,2],[95,-12,1],[152,89,3],[157,104,4],[-181,99,4],[181,99,4],[71,92,4],[-62,94,4],[-22,99,5],[-97,65,2]],tape:[[-181,36,16,41,65,1],[-179,-99,16,45,75,2],[181,29,16,39,64,1],[-102,-101,13,42,69,3],[79,-104,12,39,62,4]],
+ scarlet:[[154,-94,16,28,48,10,1],[-170,-19,10,22,34,6,3],[146,2,10,16,27,6,4]],feather:[[-66,-101,9,45,70,7,2],[124,-101,9,42,65,7,3],[-135,-99,7,37,56,5,4],[11,-104,8,41,62,6,3]],
+ stem:[[-157,-87,119,-5,2,13],[-124,-101,129,4,2,12],[-82,-103,145,6,5,15],[73,-103,134,6,4,17],[166,-97,119,-5,2,12],[24,-104,119,5,2,11],[177,-60,119,-4,2,12]],stone:[[119,10,18,18,15,'#8a8791'],[146,19,10,10,9,'#9a8f86'],[-31,-68,10,9,9,'#77747f'],[-152,29,8,8,8,'#8f8890'],[90,34,7,7,6,'#9a8f86'],[-110,-56,16,18,13,'#8a8791'],[-93,-65,9,9,8,'#8f8890'],[-139,46,13,12,11,'#77747f'],[-121,56,6,6,6,'#9a8f86'],[161,53,12,11,10,'#8f8890'],[60,-48,12,13,10,'#8a8791'],[110,-14,9,9,8,'#77747f'],[-57,41,6,5,6,'#9a8f86']],
+ slate:[[82,22,1.6],[-139,-63,1.2],[-38,68,1],[130,73,0.9]],dragon:[[-115,31],[166,-53],[40,-63]],pebbles:[[117,24],[82,31],[-113,44],[143,29],[-60,19],[18,-10],[-33,-56],[-148,36],[66,48]],float:[[-152,-72,10,17,1],[-168,46,8,13,2],[154,-75,10,17,1],[170,39,8,12,3],[57,-92,7,12,3],[-42,-99,6,10,4]],lily:[[-95,-56,9,8,3,1],[119,-41,8,7,5,0],[-159,2,6,6,6,0],[163,-5,6,6,6,0]]}];
 /* cubes are looked up by one whole number: much quicker than text on a phone */
 const key=(x,y,z)=>((x+512)*1024+y+512)*1024+z+512;
 const PLANTS={
@@ -62,7 +64,9 @@ const deep=(fx+1)/2,ground=(x,z)=>{const X=Math.abs(x)/(L/2),Z=z/(W/2);return 7+
 const days=growth.days??6,stems=growth.stems??true,flower=growth.flower??true,V=new Map();let pid='',base=0;
 let seed=1;const R=()=>{seed=(seed*16807)%2147483647;return seed/2147483647},rr=(a,b)=>a+(b-a)*R();
 /* each cube: x, y, z, colour, how far it sways, which plant it belongs to */
-const put=(x,y,z,c,sway=0)=>{x=Math.round(x);y=Math.round(y);z=Math.round(z);if(y<H+2&&(Math.abs(x)>L/2-3||Math.abs(z)>W/2-3)||y<ground(x,z)-1.6)return;V.set(key(x,y,z),[x,y,z,c,sway,pid])};
+/* the sand height under each whole column, worked out once */
+const GW=L+81,col=new Float32Array(GW*(W+81)).fill(NaN),sand=(x,z)=>{const i=x+GW/2-.5+GW*(z+W/2+40);if(!(i>=0&&i<col.length))return ground(x,z);const g=col[i];return g===g?g:col[i]=ground(x,z)};
+const put=(x,y,z,c,sway=0)=>{x=Math.round(x);y=Math.round(y);z=Math.round(z);if(y<H+2&&(Math.abs(x)>L/2-3||Math.abs(z)>W/2-3)||y<sand(x,z)-1.6)return;V.set(key(x,y,z),[x,y,z,c,sway,pid])};
 const seen=new Map(),rgb=s=>{let q=seen.get(s);if(q===undefined)seen.set(s,q=parseInt(s.slice(1),16));return q},mix=(a,b,t)=>{t=Math.max(0,Math.min(1,t));const A=rgb(a),B=rgb(b);let o=0;for(const k of[16,8,0]){const v=A>>k&255;o=o<<8|Math.round(v+((B>>k&255)-v)*t)}return'#'+(o+16777216).toString(16).slice(1)};
 const G=['#128063','#1fa678','#4fc35c','#8fdc62','#bff08c'],sw=(h,k=1)=>k*Math.pow(Math.max(0,h)/58,1.5)*2.7,at=(x,z)=>ground(x,z)-1;
 /* plant(kind, seed, day it first appears, draw): g goes from a small start to 1 as the days pass */
@@ -97,12 +101,12 @@ D.scarlet.forEach(([x,z,n,a,b,q,d],i)=>plant('scarlet',70+i,d,g=>redstem(x,z,n,a
 D.feather.forEach(([x,z,n,a,b,q,d],i)=>plant('cabomba',80+i,d,g=>feather(x,z,n,a,b,q,g)));
 D.stem.forEach(([x,z,h,l,n,q],i)=>plant('aninga',90+i,i%3+1,g=>stem(x,z,h,l,n,q,g)));
 /* driftwood: a leaning trunk with one branch, half sunk in the sand. The two largest tanks have the stump of a drowned tree instead, standing in the middle and breaking the surface */
-const k=D.wood||1,Tr=D.tree,tg=t=>[k*(-32+72*t),k*(3-13*t+3*Math.sin(t*5))],trunk=t=>{if(Tr)return root0(t*.74);const[x,z]=tg(t);return{x,z,y:ground(-32*k,3*k)+k*(2.4+17*t+3*Math.sin(t*3.14)),r:k*(5.4-2*t)}},b0=Tr?null:trunk(.56),branch=t=>({x:b0.x+18*k*t,y:b0.y+26*k*t,z:b0.z-12*k*t,r:k*(3-1.8*t)});
+const k=D.wood||1,Tr=D.tree,tg=t=>[k*(-32+72*t),k*(3-13*t+3*Math.sin(t*5))],trunk=t=>{if(Tr)return root0(t*.66);const[x,z]=tg(t);return{x,z,y:ground(-32*k,3*k)+k*(2.4+17*t+3*Math.sin(t*3.14)),r:k*(5.4-2*t)}},b0=Tr?null:trunk(.56),branch=t=>({x:b0.x+18*k*t,y:b0.y+26*k*t,z:b0.z-12*k*t,r:k*(3-1.8*t)});
 pid='wood';const bark=['#6b4a35','#5a3d2c','#7d5940','#4c3326'];
 /* the stump: thick roots gripping the sand, a hollow broken top above the water, a few snapped boughs. trunk() is its longest root, which animals climb */
 const limb=(p,q,r0,r1,lift=0)=>t=>({x:p.x+(q[0]-p.x)*t,y:p.y+(q[1]-p.y)*t+lift*Math.sin(t*Math.PI),z:p.z+(q[2]-p.z)*t+1.5*Math.sin(t*7),r:r0+(r1-r0)*t}),core=[];
-const parts=[];let root0=null;if(Tr){const q=Tr.k,base=ground(Tr.x,Tr.z),mid=y=>[Tr.x+q*2.5*Math.sin(y*.03),Tr.z+q*2*Math.cos(y*.025)],girth=y=>{const t=(y-base)/(WATER-base);return q*(13.5+9*Math.exp(-t*7)-2.5*t)};
- for(const[a,l]of[[3.5,82],[.3,70],[.85,52],[1.4,58],[2.05,50],[2.65,66],[4.2,46],[4.95,44],[5.65,60]]){const x=Tr.x+Math.cos(a)*l*q,z=Tr.z+Math.sin(a)*l*.72*q,far=[x,ground(x,z)+1.5,z],f=limb({x:far[0],y:far[1],z:far[2]},[Tr.x,base+27*q,Tr.z],2.6*q,8*q,-6*q);if(!root0)root0=f;parts.push([f,Math.round(l*1.7*q)]);
+const parts=[];let root0=null;if(Tr){const q=Tr.k,base=ground(Tr.x,Tr.z),mid=y=>[Tr.x+q*2.5*Math.sin(y*.03),Tr.z+q*2*Math.cos(y*.025)],girth=y=>{const t=(y-base)/(WATER-base);return q*(20+12*Math.exp(-t*6)-3.5*t)};
+ for(const[a,l]of[[3.5,82],[.3,70],[.85,52],[1.4,58],[2.05,50],[2.65,66],[4.2,46],[4.95,44],[5.65,60]]){const x=Tr.x+Math.cos(a)*l*q,z=Tr.z+Math.sin(a)*l*.72*q,far=[x,ground(x,z)+1.5,z],f=limb({x:far[0],y:far[1],z:far[2]},[Tr.x,base+27*q,Tr.z],3*q,9.5*q,-6*q);if(!root0)root0=f;parts.push([f,Math.round(l*1.7*q)]);
   /* each root splits part of the way along */
   if(f!==root0){const p=f(.42),b=a+(Math.sin(a*9)>0?.62:-.62),m=l*.52*q,u=p.x+Math.cos(b)*m,v=p.z+Math.sin(b)*m*.8;parts.push([limb(p,[u,ground(u,v)-1,v],3.4*q,1.2*q,3*q),Math.round(l*.95*q)])}}
  for(const[h,a,l,up]of[[.36,.5,40,15],[.55,2.7,34,17],[.72,5.6,30,13]]){const y=base+(WATER-base)*h,[x,z]=mid(y),e=[x+Math.cos(a)*l*q,y+up*q,z+Math.sin(a)*l*.8*q],f=limb({x,y,z},e,5*q,2.4*q,3*q);parts.push([f,Math.round(66*q)]);const p=f(.68);parts.push([limb(p,[p.x+Math.cos(a+.9)*13*q,p.y+12*q,p.z+Math.sin(a+.9)*11*q],2*q,.9*q),Math.round(30*q)])}
@@ -128,16 +132,18 @@ D.lily.forEach(([x,z,a,b,d,open],i)=>plant('lily',120+i,d,g=>lily(x,z,Math.round
 /* room(x,y,z): distance to the nearest leaf, wood or stone, up to 10. Swaying leaves count over their whole swing. */
 const C=2,Y0=6,nx=L/C,ny=Math.max(44,Math.ceil((WATER+2)/2)),nz=W/C,F=new Float32Array(nx*ny*nz).fill(10),solid=new Set();
 for(const[x,y,z,,w]of[...V.values(),...core])for(const k of w>.6?[-w,0,w]:[0]){const i=Math.floor((x+k+L/2)/C),j=Math.floor((y-Y0)/C),l=Math.floor((z+k*.6+W/2)/C);if(j<ny&&i>=0&&j>=0&&l>=0&&i<nx&&l<nz)solid.add(i+nx*(j+ny*l))}
-{const near=[];for(let a=-5;a<=5;a++)for(let b=-5;b<=5;b++)for(let c=-5;c<=5;c++){const d=Math.hypot(a,b,c)*C;if(d<=10)near.push([a,b,c,d])}
- for(const q of solid){const i=q%nx,j=Math.floor(q/nx)%ny,l=Math.floor(q/nx/ny);for(const[a,b,c,d]of near){const x=i+a,y=j+b,z=l+c;if(x<0||y<0||z<0||x>=nx||y>=ny||z>=nz)continue;const n=x+nx*(y+ny*z);if(d<F[n])F[n]=d}}}
+/* squared distance in cells, one direction after another, up to five cells away */
+{const SQ=[0,1,4,9,16,25],n=F.length;let A=new Uint8Array(n).fill(99),B=new Uint8Array(n);for(const q of solid)A[q]=0;
+ for(const[step,len]of[[1,nx],[nx,ny],[nx*ny,nz]]){for(let q=0;q<n;q++){const p=Math.floor(q/step)%len;let m=A[q];for(let k=1;k<6;k++){const d=SQ[k];if(d>=m)break;if(p>=k&&A[q-k*step]+d<m)m=A[q-k*step]+d;if(p+k<len&&A[q+k*step]+d<m)m=A[q+k*step]+d}B[q]=m}[A,B]=[B,A]}
+ for(let q=0;q<n;q++)if(A[q]<=25)F[q]=Math.sqrt(A[q])*C}
 const room=(x,y,z)=>{const c=(v,n)=>Math.max(0,Math.min(n-1.001,v)),a=c((x+L/2)/C-.5,nx),b=c((y-Y0)/C-.5,ny),d=c((z+W/2)/C-.5,nz),i=a|0,j=b|0,k=d|0,u=a-i,v=b-j,w=d-k,g=(p,q,r)=>F[i+p+nx*(j+q+ny*(k+r))];
  return(1-w)*((1-v)*((1-u)*g(0,0,0)+u*g(1,0,0))+v*((1-u)*g(0,1,0)+u*g(1,1,0)))+w*((1-v)*((1-u)*g(0,0,1)+u*g(1,0,1))+v*((1-u)*g(0,1,1)+u*g(1,1,1)))};
 /* cover(x,z): how high the low things stand above the sand here, for the stingray to clear. Tall stems do not count: it brushes past those */
-const lowest=new Uint8Array((L+1)*(W+1));for(const[x,y,z,,w]of V.values())if(w<.89){const h=y-ground(x,z);if(h>0&&h<20){const i=x+L/2+(L+1)*(z+W/2);if(h+1>lowest[i])lowest[i]=h+1}}
+const lowest=new Uint8Array((L+1)*(W+1));for(const[x,y,z,,w]of V.values())if(w<.89){const h=y-sand(x,z);if(h>0&&h<20){const i=x+L/2+(L+1)*(z+W/2);if(h+1>lowest[i])lowest[i]=h+1}}
 const cover=(x,z)=>{const a=Math.round(x+L/2),b=Math.round(z+W/2);return a<0||b<0||a>L||b>W?0:lowest[a+(L+1)*b]};
 /* top of the leafy mounds, for shrimp to graze over */
 const top=(x,z)=>{for(let y=60;y>5;y--){const q=V.get(key(Math.round(x),y,Math.round(z)));if(q)return q[5]==='penny'||q[5]==='dragon'||q[5]==='slate'||q[5]==='granite'?y+.5:0}return 0};
-return{L,W,H,WATER,size:growth.size??2,ground,room,top,cover,trunk,trunkLen:Tr?62*Tr.k:76*fx,vox:[...V.values()],map:V,PLANTS}}
+return{L,W,H,WATER,size:growth.size??2,ground,room,top,cover,trunk,trunkLen:Tr?66*Tr.k:76*fx,vox:[...V.values()],map:V,PLANTS}}
 return{make,PLANTS,SIZES,key};
 })();
 if(typeof module!=='undefined')module.exports=Scene;
