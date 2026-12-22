@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Revision Tank</string>
+    <color name="dusk">#3F3546</color>
+    <style name="Tank" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/dusk</item>
+        <item name="android:statusBarColor">@color/dusk</item>
+        <item name="android:navigationBarColor">@color/dusk</item>
+        <item name="android:colorAccent">#86F2DA</item>
+    </style>
+</resources>

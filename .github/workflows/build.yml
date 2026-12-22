@@ -1,0 +1,55 @@
+name: Build APK
+on:
+  push:
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: build-${{ github.ref }}
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+      KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Test the revision engine and content
+        run: node --test tests/*.test.js && node tools/build.js --check
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 17 }
+      - uses: gradle/actions/setup-gradle@v4
+        with: { gradle-version: '8.9' }
+      - name: Build
+        run: gradle --no-daemon :app:assembleRelease :app:lintVitalRelease
+      - name: Sign and publish
+        if: github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          CODE=$(grep -oP 'versionCode \K\d+' app/build.gradle)
+          NAME=$(grep -oP "versionName '\K[^']+" app/build.gradle)
+          if [ -z "$KEYSTORE_BASE64" ] || [ -z "$KEYSTORE_PASSWORD" ]; then
+            echo "::warning::The app builds, but the signing key is not in the repository secrets yet, so no APK was published."
+            exit 0
+          fi
+          if gh release view "v$CODE" >/dev/null 2>&1; then
+            echo "Version $CODE is already published. Raise versionCode to publish a new APK."
+            exit 0
+          fi
+          BT=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
+          umask 077
+          printf '%s' "$KEYSTORE_BASE64" | tr -d '[:space:]' | base64 -d > "$RUNNER_TEMP/key.p12"
+          "$BT/zipalign" -f -p 4 app/build/outputs/apk/release/app-release-unsigned.apk aligned.apk
+          "$BT/apksigner" sign --ks "$RUNNER_TEMP/key.p12" --ks-type PKCS12 --ks-key-alias revisiontank --ks-pass env:KEYSTORE_PASSWORD --out revision-tank.apk aligned.apk
+          rm "$RUNNER_TEMP/key.p12"
+          GOT=$("$BT/apksigner" verify --print-certs revision-tank.apk | grep -i 'certificate SHA-256 digest' | head -1 | awk '{print $NF}')
+          WANT=$(tr -d '[:space:]' < docs/signing-certificate.sha256)
+          if [ "$GOT" != "$WANT" ]; then
+            echo "::error::This is not the app's signing key. Phones would refuse the update, so nothing was published."
+            exit 1
+          fi
+          gh release create "v$CODE" revision-tank.apk --title "Revision Tank $NAME" --notes "Tap revision-tank.apk to download it. Installing over the old version keeps your progress." --target "$GITHUB_SHA"

@@ -1,0 +1,28 @@
+{
+ "web": {
+  "version": 1,
+  "minShell": 1,
+  "path": "web/index.html",
+  "sha256": "5b1ab5aa2a10264bc4f6f2d1a0e780cf374183d8282054bcbafe52166b320ede"
+ },
+ "packs": [
+  {
+   "id": "a2",
+   "version": 1,
+   "path": "packs/a2.json",
+   "sha256": "b6fd157c1ab8741d6ed754d0b77617a0fae450e326ab483664c3554267ded4d9"
+  },
+  {
+   "id": "m2",
+   "version": 1,
+   "path": "packs/m2.json",
+   "sha256": "da173cf20b68f604f8d926816e1bdc40e3b5aab303d2877cbe4ab5fe26f0c36f"
+  },
+  {
+   "id": "s2",
+   "version": 1,
+   "path": "packs/s2.json",
+   "sha256": "bc0af354a72511611f1b0c88df46bbb37d618f1e7ec083b141b4e94cbcde1822"
+  }
+ ]
+}
