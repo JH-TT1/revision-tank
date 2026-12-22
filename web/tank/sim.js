@@ -90,15 +90,18 @@ const clearRun=(a,b)=>{const n=Math.ceil(Math.hypot(b[0]-a[0],b[1]-a[1])/2.5)||1
 function road(a,b){const near=p=>{const q=rid(...p);if(open_[q])return q;let m=1e9,o=-1;for(const r of roads){const c=cellAt(r),d=Math.hypot(c[0]-p[0],c[1]-p[1]);if(d<m){m=d;o=r}}return o},s0=near(a),e0=near(b);if(s0<0)return[b];
  const dist=new Float32Array(open_.length).fill(1e9),from=new Int32Array(open_.length).fill(-1);let ring=[s0];dist[s0]=0;while(ring.length){const next=[];for(const p of ring)for(let i=-1;i<2;i++)for(let k=-1;k<2;k++){if(!i&&!k)continue;const x=p%rnx+i,o=p+i+k*rnx;if(x<0||x>=rnx||!open_[o]||i&&k&&(!open_[p+i]||!open_[p+k*rnx]))continue;const d=dist[p]+(i&&k?1.414:1);if(d<dist[o]-1e-3){dist[o]=d;from[o]=p;next.push(o)}}ring=next}
  if(dist[e0]>1e8)return[cellAt(s0)];const full=[b];for(let q=e0;q!==s0;q=from[q])full.unshift(cellAt(q));const out=[];let at=a,i=0;while(i<full.length){let j=full.length-1;while(j>i&&!clearRun(at,full[j]))j--;out.push(full[j]);at=full[j];i=j+1}return out}
+/* its outline from tail to snout, for finding room to lie down */
+const SHAPE=(()=>{const h=new Map();for(const v of M.ray.vox){const x=Math.round((v[0]-M.ray.cx)*M.ray.s/1.5)*1.5;h.set(x,Math.max(h.get(x)||0,(Math.abs(v[2])+.5)*M.ray.s))}return[...h]})();
 (want.ray||[]).forEach((m,i)=>{let p=[0,ZC-5];if(bed.length){let far=-1;for(let k=0;k<14;k++){const c=cellAt(bed[Math.floor(Math.random()*bed.length)]),d=Math.min(200,...all.filter(q=>q.ray).map(q=>Math.hypot(q.u-c[0],q.s-c[1])));if(d>far){far=d;p=c}}}
- const f={kind:'ray',m,h:HAB.ray,p:{},ray:1,hh:m.hh,rad:m.zw,room:m.len/2,t:0,u:p[0],s:p[1],want:rnd(-3,3),om:0,sp:0,ph:rnd(0,6),amp:.1,lift:0,yaw:0,x:p[0],y:14,z:p[1],way:[],mode:'rest',nap:rnd(2,18),glass:rnd(40,140)+i*60,up:false,late:0};all.push(f);groups.push(f)});
+ const f={kind:'ray',m,h:HAB.ray,p:{},ray:1,hh:m.hh,rad:m.zw,room:m.len/2,t:0,u:p[0],s:p[1],want:rnd(-3,3),om:0,sp:0,ph:rnd(0,6),amp:.1,lift:0,yaw:0,x:p[0],y:14,z:p[1],way:[],mode:'rest',nap:rnd(2,18),glass:rnd(40,140)+i*60,up:false,late:0};
+ for(let k=0;k<160&&bed.length&&!bare(f);k++){[f.u,f.s]=cellAt(bed[Math.floor(Math.random()*bed.length)]);f.want=rnd(-3,3)}all.push(f);groups.push(f)});
 const sheet=(u,s,up)=>{if(!up||s<ZC)return[u,ground(u,s)+1.1,s];const y=ground(u,ZC)+1.1,a=Math.min(1.5708,(s-ZC)/RAD),e=Math.max(0,s-ZC-RAD*1.5708);return[u,y+RAD*(1-Math.cos(a))+e,ZC+RAD*Math.sin(a)]};
 /* where the middle of the ray is when its snout just breaks the surface */
 const brim=u=>ZC+RAD*1.5708+WATER+3.2-RL*.5-(ground(u,ZC)+1.1+RAD);
 const sub=(a,b)=>a.map((v,i)=>v-b[i]),cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],unit=a=>{const n=Math.hypot(...a)||1;return a.map(v=>v/n)};
 /* what next: a rest, somewhere else on the floor, or the glass */
 /* room to lie down where it would come to rest, from snout to tail */
-function bare(f){const c=Math.cos(f.want),s=Math.sin(f.want),u=f.u+c*f.sp*.3,z=f.s+s*f.sp*.3;if(under(u,z)>3)return false;for(let a=RW-1;a<=RL*.5+1;a+=1.5)for(const q of[1,-1])for(let b=-6;b<=6;b+=2){if(q<0&&Math.abs(b)>2)continue;const x=u+c*a*q-s*b,y=z+s*a*q+c*b;if(Math.max(T.cover(x,y),T.tall(x,y))>4)return false}return true}
+function bare(f){const c=Math.cos(f.want),s=Math.sin(f.want),u=f.u+c*f.sp*.3,z=f.s+s*f.sp*.3;for(const[a,w]of SHAPE)for(let b=-w-.7;b<=w+.7;b+=Math.max(.9,w/6)){const x=u+c*a-s*b,y=z+s*a+c*b;if(T.cover(x,y)>3||T.tall(x,y)>0)return false}return true}
 function plan(f){const rays=all.filter(q=>q.ray&&q!==f);f.late=0;
  if(f.mode==='roam'&&(f.tired||Math.random()<.85)&&!(f.tired=!bare(f))){f.mode='rest';f.nap=rnd(35,100);return}
  if(f.mode==='down'){f.up=false;f.glass=rnd(110,260)}
