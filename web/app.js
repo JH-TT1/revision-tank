@@ -106,7 +106,7 @@ function fit(){app.querySelectorAll('.fit').forEach(e=>{e.style.fontSize='';cons
 
 /* ---------- shared bits ---------- */
 function toast(t){const e=$('#toast');e.textContent=t;e.style.display='block';clearTimeout(toastT);toastT=setTimeout(()=>e.style.display='none',5000)}
-const ICON={revise:'M11 6C9 4.4 6 4 3 4.4V17c3-.4 6 0 8 1.6 2-1.6 5-2 8-1.6V4.400C16 4 13 4.400 11 6zM11 6v12.600',tank:'M2.500 11C5 7.200 8 6 11 6c3 0 5 2 6.500 4l3-2.600v7.200l-3-2.600c-1.500 2-3.500 4-6.500 4-3 0-6-1.200-8.500-5zM7 10h.01',shop:'M4 8h14l-1 10.500H5zM7.500 8V6.500a3.500 3.500 0 0 1 7 0V8',gear:'M3 6h9M16 6h3M3 11h3M10 11h9M3 16h8M15 16h4M14 4v4M8 9v4M13 14v4',close:'M5 5l12 12M17 5L5 17',back:'M13 5l-6 6 6 6',eye:'M2 11c2.400-4 5.400-6 9-6s6.600 2 9 6c-2.400 4-5.400 6-9 6s-6.600-2-9-6zM11 8.200a2.800 2.800 0 1 0 .01 0z',eyeoff:'M2 9c2.400 4 5.400 6 9 6s6.600-2 9-6M11 15v3.200M5.800 13.500L4 16.200M16.200 13.500L18 16.200',play:'M8.500 6.500v9l7-4.500z',clock:'M11 3a8 8 0 1 0 .01 0zM11 6.500V11l3 2'};
+const ICON={revise:'M11 6C9 4.4 6 4 3 4.4V17c3-.4 6 0 8 1.6 2-1.6 5-2 8-1.6V4.400C16 4 13 4.400 11 6zM11 6v12.600',tank:'M2.500 11C5 7.200 8 6 11 6c3 0 5 2 6.500 4l3-2.600v7.200l-3-2.600c-1.500 2-3.500 4-6.500 4-3 0-6-1.200-8.500-5zM7 10h.01',shop:'M4 8h14l-1 10.500H5zM7.500 8V6.500a3.500 3.500 0 0 1 7 0V8',gear:'M3 6h9M16 6h3M3 11h3M10 11h9M3 16h8M15 16h4M14 4v4M8 9v4M13 14v4',close:'M5 5l12 12M17 5L5 17',back:'M13 5l-6 6 6 6',eye:'M2 11c2.400-4 5.400-6 9-6s6.600 2 9 6c-2.400 4-5.400 6-9 6s-6.600-2-9-6zM11 8.200a2.800 2.800 0 1 0 .01 0z',eyeoff:'M2 9c2.400 4 5.400 6 9 6s6.600-2 9-6M11 15v3.200M5.800 13.500L4 16.200M16.200 13.500L18 16.200',down:'M5 8.500l6 6 6-6',up:'M5 13.500l6-6 6 6',play:'M8.500 6.500v9l7-4.500z',clock:'M11 3a8 8 0 1 0 .01 0zM11 6.500V11l3 2'};
 const icon=(k,c='')=>`<svg class="i ${c}" viewBox="0 0 22 22" aria-hidden="true"><path d="${ICON[k]}"/></svg>`,go_='<span class="play">'+icon('play')+'</span>';
 function nav(tab){$('#nav').hidden=!tab;$('#nav').innerHTML=tab?[['revise','Revise'],['tank','Tank'],['shop','Shop']].map(([k,n])=>`<button data-n="${k}" ${k===tab?'aria-current="page"':''}>${icon(k)}${n}</button>`).join(''):'';$('#nav').querySelectorAll('button').forEach(b=>b.onclick=()=>({revise:home,tank:tankScreen,shop:shop})[b.dataset.n]())}
 function show(html,fn,o={}){document.body.className=(o.drill?'drill ':'')+(o.cls||'');app.innerHTML=html;theme();view=o.drill?view:fn;nav(o.tab);const slot=$('#glass');if(slot)mount(slot,!!o.full);else if(tv)tv.stop();window.scrollTo(0,0);fit();pictures()}
@@ -142,23 +142,32 @@ function mount(slot,full){
 }
 function tankScreen(){
  sess=null;const st=Econ.stock(S),n=st.reduce((a,q)=>a+q.n,0);
- show(`<div id="glass" class="full"></div><div class="over top"><h1>${tankName()}</h1><span>${plural(n,'animal')}</span></div>${S.tank.tanks.length>1?`<div class="over pick">${tankChips()}</div>`:''}
- <div class="over low"><button class="btn quiet" id="reset" hidden>Whole tank</button><p class="mut small" id="tapme">Tap an animal or a plant to meet it. Drag to turn, pinch to zoom.</p><div class="acts" id="acts"><button class="btn quiet" id="bedb">Change the sand</button></div></div><button class="ib" id="eye"></button><section id="sheet" hidden aria-live="polite"></section>`,tankScreen,{tab:'tank',full:true,cls:'tankpage'});
- $('#bedb').onclick=()=>{const e=$('#sheet');$('#tapme').hidden=$('#acts').hidden=true;e.hidden=false;e.innerHTML=`<div class="sh"><h2>Sand in the ${tankName().toLowerCase()}</h2><button class="txt" id="shut">Done</button></div><div class="beds">${View.BEDS.map((b,i)=>`<button data-b="${i}" aria-pressed="${i===Econ.bed(S)}"><i style="background:${b.top}"></i>${b.name}</button>`).join('')}</div>`;$('#glass').style.bottom=innerHeight-e.offsetTop+'px';$('#shut').onclick=()=>tankScreen();
+ show(`<div id="glass" class="full"></div><div class="over top"><h1>${tankName()}</h1><button class="count" id="count" aria-expanded="false" aria-controls="list" aria-label="${plural(n,'animal')}, show the list">${n}${icon('tank')}</button></div>${S.tank.tanks.length>1?`<div class="over pick">${tankChips()}</div>`:''}
+ <div class="over low"><button class="btn quiet" id="reset" hidden>Whole tank</button><p class="mut small" id="tapme">Tap an animal or a plant to meet it. Drag to turn, pinch to zoom.</p><div class="acts" id="acts"><button class="btn quiet" id="bedb">Change the sand</button></div></div><button class="ib" id="eye"></button><section id="list" hidden aria-label="In this tank"></section><section id="sheet" hidden aria-live="polite"></section>`,tankScreen,{tab:'tank',full:true,cls:'tankpage'});
+ $('#bedb').onclick=()=>{const e=$('#sheet');roster(false);e.classList.remove('mini');$('#tapme').hidden=$('#acts').hidden=true;e.hidden=false;e.innerHTML=`<div class="sh"><h2>Sand in the ${tankName().toLowerCase()}</h2><button class="txt" id="shut">Done</button></div><div class="beds">${View.BEDS.map((b,i)=>`<button data-b="${i}" aria-pressed="${i===Econ.bed(S)}"><i style="background:${b.top}"></i>${b.name}</button>`).join('')}</div>`;$('#glass').style.bottom=innerHeight-e.offsetTop+'px';$('#shut').onclick=()=>tankScreen();
   e.querySelectorAll('[data-b]').forEach(q=>q.onclick=()=>{Econ.setBed(S,+q.dataset.b);save();e.querySelectorAll('[data-b]').forEach(x=>x.setAttribute('aria-pressed',x===q));mount($('#glass'),true)})};
+ $('#count').onclick=()=>roster($('#list').hidden);$('#glass').addEventListener('pointerdown',e=>{if(roster(false))e.stopPropagation()},true);
  eye();$('#eye').onclick=()=>bare(!clear);
  $('#reset').onclick=()=>{tv&&tv.reset();$('#reset').hidden=true};on({visit:i=>{Econ.visit(S,+i);save();tankScreen()}});
 }
+/* who lives here: one row for each species. Pressing a row goes and finds one of them */
+function roster(open){
+ const e=$('#list');if(!e||e.hidden===!open)return false;e.hidden=!open;$('#count').setAttribute('aria-expanded',open);if(!open)return true;
+ const by={};for(const q of Econ.stock(S))(by[q.kind]=by[q.kind]||[]).push(q);const sum=l=>l.reduce((a,q)=>a+q.n,0),rows=Object.entries(by).sort((a,b)=>sum(b[1])-sum(a[1]));
+ e.innerHTML=rows.length?rows.map(([k,l])=>`<button class="lives" data-k2="${k}">${pic(k,l[0].form,64,44)}<span><b>${esc(Models.out[k].name)}</b>${formsOf(k).length>1?`<span class="mut small">${esc(l.map(q=>`${l.length>1?q.n+' ':''}${(formsOf(k)[q.form].form||'').toLowerCase()}`).join(', '))}</span>`:''}</span><b class="n">${sum(l)}</b></button>`).join(''):'<p class="mut">Nobody lives here yet. You can move animals in from the shop.</p>';
+ e.querySelectorAll('[data-k2]').forEach(b=>b.onclick=()=>{const l=tv&&tv.sim?tv.sim.all.filter(f=>f.kind===b.dataset.k2):[];roster(false);if(l.length)tv.select({animal:l[Math.floor(Math.random()*l.length)]})});pictures();return true}
 /* only the tank on the screen. It stays that way while you meet the animals, until the eye is pressed again */
 let clear=false;
-function bare(on){if(view!==tankScreen||clear===on)return false;clear=on;eye();const e=$('#sheet');if(!e.hidden)$('#glass').style.bottom=innerHeight-e.offsetTop+'px';return true}
+function bare(on){if(view!==tankScreen||clear===on)return false;clear=on;roster(false);eye();const e=$('#sheet');if(!e.hidden)$('#glass').style.bottom=innerHeight-e.offsetTop+'px';return true}
 function eye(){document.body.classList.toggle('bare',clear);const b=$('#eye');b.innerHTML=icon(clear?'eyeoff':'eye');b.setAttribute('aria-label',clear?'Show buttons':'Hide buttons');theme()}
+/* a card can be folded down to its name, and stays folded for the next animal */
+let folded=false;
+function fold(){const e=$('#sheet'),b=$('#mini');e.classList.toggle('mini',folded);b.innerHTML=icon(folded?'up':'down');b.setAttribute('aria-label',folded?'Show the description':'Hide the description');b.onclick=()=>{folded=!folded;fold()};e.scrollTop=0;/* the canvas ends where the card starts */$('#glass').style.bottom=innerHeight-e.offsetTop+'px'}
 function sheet(s){
- const e=$('#sheet');if(!e)return;$('#tapme').hidden=$('#acts').hidden=!!s;$('.over.top').hidden=!!s;if($('.over.pick'))$('.over.pick').hidden=!!s;$('#reset').hidden=!s;e.hidden=!s;const g=$('#glass');g.style.bottom='';if(!s)return;
- if(s.animal){const m=s.animal.m,k=m.id,b=Bios[k];e.innerHTML=`<div class="sh"><div><h2>${esc(m.name)}</h2><p class="mut"><i>${esc(m.latin)}</i>${m.form?', '+esc(m.form.toLowerCase()):''}</p></div><button class="txt" id="shut">Close</button></div><p>${esc(b.text)}</p>${facts(b)}<button class="btn quiet" id="more">Colours and numbers</button>`;$('#more').onclick=()=>species(k,Models.out[k].all.findIndex(q=>q.form===m.form))}
- else{const p=Scene.PLANTS[s.plant];e.innerHTML=`<div class="sh"><div><h2>${esc(p[0])}</h2><p class="mut"><i>${esc(p[1])}</i></p></div><button class="txt" id="shut">Close</button></div><p>${esc(p[2])}</p>`}
- $('#shut').onclick=()=>tv.reset();e.scrollTop=0;/* the canvas ends where the card starts */
- g.style.bottom=innerHeight-e.offsetTop+'px';
+ const e=$('#sheet');if(!e)return;$('#tapme').hidden=$('#acts').hidden=!!s;$('.over.top').hidden=!!s;if($('.over.pick'))$('.over.pick').hidden=!!s;$('#reset').hidden=!s;e.hidden=!s;roster(false);const g=$('#glass');g.style.bottom='';if(!s)return;
+ if(s.animal){const m=s.animal.m,k=m.id,b=Bios[k];e.innerHTML=`<div class="sh"><div><h2>${esc(m.name)}</h2><p class="mut"><i>${esc(m.latin)}</i>${m.form?', '+esc(m.form.toLowerCase()):''}</p></div><span class="end"><button class="ib" id="mini"></button><button class="txt" id="shut">Close</button></span></div><p>${esc(b.text)}</p>${facts(b)}<button class="btn quiet" id="more">Colours and numbers</button>`;$('#more').onclick=()=>species(k,Models.out[k].all.findIndex(q=>q.form===m.form))}
+ else{const p=Scene.PLANTS[s.plant];e.innerHTML=`<div class="sh"><div><h2>${esc(p[0])}</h2><p class="mut"><i>${esc(p[1])}</i></p></div><span class="end"><button class="ib" id="mini"></button><button class="txt" id="shut">Close</button></span></div><p>${esc(p[2])}</p>`}
+ $('#shut').onclick=()=>tv.reset();fold();
 }
 const tankName=(i=S.tank.at)=>Scene.SIZES[i].name,tankChips=(a='visit')=>S.tank.tanks.map((_,i)=>`<button data-a="${a}" data-v="${i}" aria-pressed="${i===S.tank.at}">${tankName(i).replace(' tank','')}</button>`).join('');
 const facts=b=>`<dl class="facts"><dt>Home</dt><dd>${esc(b.home)}</dd><dt>Size</dt><dd>${esc(b.size)}</dd><dt>Lives</dt><dd>${esc(b.life)}</dd><dt>Eats</dt><dd>${esc(b.eats)}</dd></dl>`;
@@ -385,7 +394,7 @@ setInterval(()=>{const now=Date.now(),dt=Math.min(now-last,5000);last=now;if(ses
 document.addEventListener('visibilitychange',()=>{if(document.hidden){save();if(tv)tv.stop()}else{if(!sess&&Core.day()!==dayNow){dayNow=Core.day();openTank()}if(S.study){if(tv)tv.start();studyTick()}else if(!sess&&view===home)home();else if(view===studySetup)studySetup();else if(tv&&$('#glass'))tv.start()}});
 addEventListener('resize',()=>fit());
 addEventListener('keydown',e=>{if(e.key==='Enter'&&enter&&!(e.target.closest&&e.target.closest('button'))){e.preventDefault();enter()}else if(/^[1-7]$/.test(e.key)&&choose&&choose.list)choose(choose.list[e.key-1])});
-window.onBack=()=>{if(S.study)return true;if(sess){leave();return true}if(view===tankScreen&&$('#sheet')&&!$('#sheet').hidden){tankScreen();return true}if(bare(false))return true;if(view!==home){pending=null;home();return true}return false};
+window.onBack=()=>{if(S.study)return true;if(sess){leave();return true}if(view===tankScreen&&$('#sheet')&&!$('#sheet').hidden){tankScreen();return true}if(view===tankScreen&&(roster(false)||bare(false)))return true;if(view!==home){pending=null;home();return true}return false};
 
 loadState();loadPacks();openTank();
 /* a session survives the phone closing the app while it slept */

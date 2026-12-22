@@ -25,6 +25,7 @@ Stage 1 (built): three decks, see/practise/master stages, spaced reviews, backup
 - Each tank is more detailed than the one before, in the same style. The two largest are wide and shallow, built round the upright, broken stump of a drowned tree with spreading roots. Keep moss on it to a few muted flecks. The large tank is the original design.
 - Each tank's bed can be river gravel, fine pale sand or black volcanic sand (`View.BEDS`), free to change. Carpets of baby tears and java moss, and large jagged rocks (`crag`), grow in number with the tank. `tests/plants.test.js` checks that floating plants are joined to their roots.
 - An eye at the top of the tank page hides everything but the tank. Animals can still be tapped, and it stays that way until the eye or the back button is pressed.
+- The fish count on the tank page opens a list of who lives there; a row finds one of them. An animal's card can be folded down to its name and stays folded for the next.
 - XP is weighted towards recall. A daily goal of 5, 15 or 45 minutes pays XP and adds a streak day.
 - **Plants follow the streak**: one step for each day the goal is met, fully grown at 7. Freezes cover missed days for the streak and the plants. With none left, each missed day takes the plants back one step. Animals are never affected.
 - Every 7 streak days earns an unlock token, on top of the module stages. Shrimp breed at 14 days, the lily flowers at 30, the albino stingray arrives at 60.

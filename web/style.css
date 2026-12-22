@@ -128,7 +128,7 @@ input[type=date]{min-height:48px;padding:8px 12px;background:var(--page);border:
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 /* tanks and the study timer */
 .up{display:grid;gap:10px;padding:16px;margin-bottom:20px;border:1.5px solid var(--line);border-radius:14px}
-.over.top>span{font-weight:600;color:var(--roomacc)}.over.pick{top:52px;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;pointer-events:auto}.over.pick button{flex:none;min-height:40px;padding:6px 13px;border:1.5px solid var(--roomline);border-radius:20px;background:var(--room)}.over.pick [aria-pressed=true]{border-color:var(--roomacc);color:var(--roomacc);font-weight:600}
+.over.pick{top:52px;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;pointer-events:auto}.over.pick button{flex:none;min-height:40px;padding:6px 13px;border:1.5px solid var(--roomline);border-radius:20px;background:var(--room)}.over.pick [aria-pressed=true]{border-color:var(--roomacc);color:var(--roomacc);font-weight:600}
 #glass.filling:after{content:"Filling the tank";position:absolute;inset:0;display:grid;place-items:center;color:var(--roommut)}#glass.filling canvas{visibility:hidden}
 .timer{margin-top:14px}.timer>.i{color:var(--accent)}
 .tick{display:flex;gap:14px;align-items:center;min-height:56px;padding:10px 14px;border:1.5px solid var(--line);border-radius:12px}.tick span{display:grid}.tick input{width:22px;height:22px;flex:none;accent-color:var(--accent)}
@@ -140,3 +140,8 @@ body.studying{overflow:hidden;background:var(--room)}body.studying #glass.full{i
 /* a clear view: only the tank, until the next tap */
 body.bare .over,body.bare #nav{display:none}body.bare #glass.full,body.bare #sheet{bottom:0}
 #eye{position:fixed;right:8px;top:2px;z-index:3;margin:0;color:var(--roomink)}body.tankpage .over.top{right:58px}body.bare #eye{opacity:.6}
+.count{margin:-8px 0;display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:4px 6px;background:none;border:0;color:var(--roomacc);font-weight:600}
+#list{position:fixed;top:54px;left:0;right:0;z-index:4;width:calc(100% - 24px);max-width:596px;max-height:62vh;margin:auto;bottom:auto;overflow-y:auto;padding:4px 14px;background:var(--page);border:1.5px solid var(--line);border-radius:14px}#list>p{padding:12px 0}
+.lives{display:grid;grid-template-columns:64px 1fr auto;gap:12px;align-items:center;width:100%;padding:8px 0;background:none;border:0;border-bottom:1px solid var(--line);text-align:left}.lives:last-child{border:0}.lives>span{display:grid}.lives .n{font-size:18px;padding-right:4px}
+/* a folded card */
+.sh .ib{margin:-10px 0 0}.sh .txt{margin:0}#sheet.mini{padding:12px 18px 2px}#sheet.mini>:not(.sh),#sheet.mini .sh p{display:none}
