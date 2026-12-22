@@ -25,7 +25,7 @@ const fx=L/204,fz=W/116; /* how much smaller this tank is than the largest */
 const high=(h,x,z)=>{const g=ground(x,z);return g+h*(WATER-g)};
 /* points along an animal that must stay clear of leaves, and how much space each needs */
 const probes=f=>{if(f.ghost)return[[0,0]];const l=f.m.len*.36,h=f.hh;if(f.kind==='arowana')return[[l*1.3,0],[l*.65,0],[0,0],[-l*.65,0],[-l*1.3,0]];return h>4?[[l,0],[0,h*.55],[0,-h*.55],[-l*.5,h*.95],[-l*.5,-h*.95],[0,0],[-l*1.2,0]]:[[l,0],[0,0],[-l,0]]};
-const need=f=>f.ghost?2.4+f.size*.24+(f.h.floor?1.5:0):Math.min(f.m.hw,3)+(f.kind==='kuhli'?2.5:f.kind==='arowana'?4.5:1.4);
+const need=f=>f.ghost?2.4+f.size*.24+(f.h.floor?1.5:0):Math.min(f.m.hw,3)+(f.kind==='kuhli'?(L<150?1.7:2.5):f.kind==='arowana'?4.5:1.4);
 const fits=(f,x,y,z,yaw=0)=>{const c=Math.cos(yaw),s=Math.sin(yaw),n=need(f);let m=99;for(const[a,h]of probes(f))m=Math.min(m,space(x+c*a,y+h,z+s*a)-n);return m};
 const floorY=(f,x,z)=>ground(x,z)+f.hh+.35;
 const clearPath=(f,g)=>{const dx=g.x-f.x,dy=g.y-f.y,dz=g.z-f.z,n=Math.ceil(Math.hypot(dx,dy,dz)/3)||1,yaw=Math.atan2(dz,dx);for(let i=1;i<=n;i++){const x=f.x+dx*i/n,z=f.z+dz*i/n,y=f.h.floor?floorY(f,x,z):f.y+dy*i/n;if(!f.h.floor&&y<ground(x,z)+f.hh||fits(f,x,y,z,yaw)<.2)return false}return true};

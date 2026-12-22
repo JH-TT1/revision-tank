@@ -35,7 +35,7 @@ function tank(cv,opt){const K=kit(cv);if(!K)return null;const{gl,solid,soft,Mesh
  const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
  let big=1; /* the view closes in on smaller tanks, so they fill the screen too */
  const HOME={yaw:Math.PI/4,tilt:Math.PI/6,zoom:1,x:0,y:58,z:0},cam={...HOME},aim={...HOME};
- function load(scene,sim){T=scene;S=sim;big=(T.L+T.W)/320;HOME.y=.58*T.H;aim.y=cam.y=HOME.y;follow=null;spot=null;if(scenery){scenery.free();box.free()}const sc=Mesh();cubes(sc,T.vox);scenery=sc.done();
+ function load(scene,sim){T=scene;S=sim;big=(T.L+T.W)/320;if(big<1)big=Math.pow(big,.82); /* the small ones still look a little smaller */HOME.y=.58*T.H;aim.y=cam.y=HOME.y;follow=null;spot=null;if(scenery){scenery.free();box.free()}const sc=Mesh();cubes(sc,T.vox);scenery=sc.done();
   const{L,W,H,WATER,ground}=T,x=L/2,z=W/2,b=Mesh(),sand=hex('#bda283'),lit=(a,c)=>{const nx=-(ground(a+1.5,c)-ground(a-1.5,c))/3,nz=-(ground(a,c+1.5)-ground(a,c-1.5))/3,n=Math.hypot(nx,1,nz),l=.62+.42*Math.max(0,(nx*.35+1*.75+nz*.56)/n);return sand.map(v=>v*l)};
   for(let a=-x;a<x;a+=2)for(let c=-z;c<z;c+=2)b.quad([[a,c+2],[a+2,c+2],[a+2,c],[a,c]].map(([p,q])=>[p,ground(p,q),q]),[[a,c+2],[a+2,c+2],[a+2,c],[a,c]].map(([p,q])=>lit(p,q)),7);
   const soil=hex('#7b675c'),dark=hex('#6b594f'),side=(p,q,c)=>b.quad([[p[0],0,p[1]],[q[0],0,q[1]],[q[0],ground(...q),q[1]],[p[0],ground(...p),p[1]]],c,8);
