@@ -7,8 +7,13 @@ Stage 1 (built): three decks, see/practise/master stages, spaced reviews, backup
   - **Term 1: natural Amazon tank** (the first one built).
   - **Term 2: a larger reef tank**, because term 2 has more exams. Marine species, corals and rockwork, with a higher stocking limit.
 - Tanks for later years are undecided. Keep tanks as data (size, scenery, species list, stocking limit) so new ones can be added without touching old ones.
-- Art: original isometric pixel art. Glass box drawn as thin light-blue edges, open top, dusky purple background, sandy substrate with a darker cut edge, dense layered plants with some growing out above the water, shells, bubbles, surface ripples, small bright fish with shadows. The tank is 3D (isometric).
-- Fish style: **simple, chunky pixel art, in the spirit of Minecraft's tropical fish**: few big blocks, flat colours, side-on sprites. Each species keeps its real colours and a clear outline, so it is recognisable at a glance. Original sprites only, never copied textures. The discus in `tools/icon.py` is the reference sprite. Behaviour stays true to life (tetras shoal mid-water, corydoras forage on the bottom). Zoom scales the blocks up crisply rather than adding detail.
+- Art: original and isometric. Glass box drawn as thin light-blue edges, open top, dusky purple background, sandy substrate with a darker cut edge, dense layered plants with some growing out above the water, shells, bubbles, surface ripples, small bright fish with shadows. The tank is 3D (isometric).
+- Style approved by the user: see `tools/icon.py`, which draws the launcher icon.
+  - Tank: smooth geometry with clean, straight, thin glass lines and sharp corners. Not pixelated. Front corner off-centre.
+  - Fish: built from small cubes in the tank's own perspective, in the spirit of Minecraft's tropical fish: few blocks, flat colours with a lighter top and darker far side. They turn and swim in any direction. Each species keeps its real colours and a clear outline. Original models only.
+  - Every fish stays fully inside the water and every plant stands on the sand without clipping. Keep the checks that enforce this.
+  - Behaviour true to life (tetras shoal mid-water, corydoras forage on the bottom).
+- Show the user new tank and fish designs, and get approval, before pushing them.
 - Pinch to zoom, drag to look around, tap a fish to follow it and read its bio (habitat, adult size, lifespan, diet, a fact). Check facts against a source such as FishBase. Show real origins, e.g. the figure 8 puffer and archer fish are from Southeast Asia.
 - XP weighted towards recall, not easy taps. `days` in the progress file already records answers, reviews and minutes, so earlier work can count.
 - Each stage of a module (see, practise, master) gives one unlock token. `modules[id].stages` holds the date each was reached and is never removed. A token unlocks any species in the store; XP then buys as many of that fish as wanted.
