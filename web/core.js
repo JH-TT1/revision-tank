@@ -21,6 +21,8 @@ const GR=[[/⁻([⁰¹²³⁴⁵⁶⁷⁸⁹])/g,(_,c)=>'^-'+SUP.indexOf(c)],[/[
 const norm=s=>{s=String(s).normalize('NFD').replace(/\.(?=\^|²)/g,'dot').replace(/⁻(?=[^⁰¹²³⁴⁵⁶⁷⁸⁹])/g,'-');for(const [a,b] of GR)s=s.replace(a,b);return s.toLowerCase().replace(/0\.5/g,'½').replace(/\*\*/g,'^').replace(/[\s*._]/g,'').replace(/^(the|a)(?=[a-z])/,'')};
 const bare=s=>s.replace(/[()\[\]{}]/g,'');
 const accepts=(card,v)=>{const n=norm(v);if(!n)return false;const al=[card.a,...card.accept].map(norm);return al.includes(n)||al.some(a=>a.length>3&&bare(n)===bare(a))};
+/* only the hidden symbols of a hint, in order. Commas, spaces and "and" between them are fine, and a symbol hidden twice may be typed once */
+const fills=(gaps,v)=>{if(!gaps.length)return false;const n=norm('='+String(v).replace(/[,;]|\band\b/gi,' '));return n===norm('='+gaps.join(' '))||n===norm('='+[...new Set(gaps)].join(' '))};
 const mask=a=>{let k=0;return [...a].map((c,j)=>/[A-Za-z0-9α-ωΑ-Ω]/.test(c)?((k++%2===0||j===0)?c:'_'):c).join('')};
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 /* typed only when the answer is reasonable to type on a phone; otherwise options at every level */
@@ -133,6 +135,6 @@ function overturn(S,s,p,d){
  return answer(S,s,p,true,d);
 }
 const setExam=(S,p,exam,d)=>{mod(S,p.id).exam=exam;for(const c of p.cards){const x=S.cards[c.id];if(x&&x.lv>=4&&x.next>d){const n=nextDate(x.step||0,x.last||d,exam);x.next=n>d?n:addDays(d,1)}}};
-return {LEVELS,TIERS,STAGES,STEPS,day,addDays,daysBetween,norm,accepts,mask,shuffle,mode,choiceOnly,options,optionText,strength,tally,weakCards,checkPack,freshState,checkState,mod,card,today,examOf,nextDate,counts,markStages,dueCards,learnSession,reviewSession,pick,level,answer,overturn,setExam,modOf};
+return {LEVELS,TIERS,STAGES,STEPS,day,addDays,daysBetween,norm,accepts,fills,mask,shuffle,mode,choiceOnly,options,optionText,strength,tally,weakCards,checkPack,freshState,checkState,mod,card,today,examOf,nextDate,counts,markStages,dueCards,learnSession,reviewSession,pick,level,answer,overturn,setExam,modOf};
 })();
 if(typeof module!=='undefined')module.exports=Core;

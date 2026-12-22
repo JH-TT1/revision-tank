@@ -75,5 +75,12 @@ function mixed(s){if(!s)return'';s=s.replace(/c_pT/g,'c_p T').replace(/\)Ae\b/g,
   let[o,c]=bal();while(c>0&&/[)\]]$/.test(run)){post=run.slice(-1)+post;run=run.slice(0,-1);[o,c]=bal()}while(o>0&&/^[(\[]/.test(run)){pre+=run[0];run=run.slice(1);[o,c]=bal()}while(m=/^[“‘"]/.exec(run)){pre+=m[0];run=run.slice(1)}while(m=/[.,;:?!]$/.exec(run)){post=m[0]+post;run=run.slice(0,-1)}
   run=run.replace(/\$/g,'');out.push(pre+(run?'$'+expr(run)+'$':'')+post);i=j+1}
  return out.join(' ').replace(/ {2,}/g,' ')}
-return{maths:s=>expr(String(s)),mixed}})();
+/* the hint: every other symbol becomes an empty box, and a number counts as one symbol unless it is the whole answer. gaps holds what was hidden, in reading order, and is left empty when words are part of the hint */
+const LETTERS='alpha|beta|gamma|delta|varepsilon|theta|lambda|mu|nu|xi|pi|rho|sigma|tau|varphi|psi|omega|Gamma|Delta|Phi|Omega|ell|infty';
+const PIECE=new RegExp('\\\\(?:mathrm|operatorname|text|begin|end)\\{[^}]*\\}|\\\\mathsf T|\\\\(?:'+LETTERS+')(?![a-zA-Z])|\\\\[a-zA-Z]+|\\d+(?:\\.\\d+)?|[A-Za-z]','g'),ALONE=new RegExp('^\\\\(?:'+LETTERS+')$');
+const TYPED={varepsilon:'ε',varphi:'φ',ell:'ℓ',infty:'∞'};
+function gaps(a,mask){const src=mixed(a),digits=!/[A-Za-z]/.test(src.replace(/\\[a-zA-Z]+/g,'')),one=(src.replace(/\\[a-zA-Z]+/g,'x').match(/[A-Za-z0-9]/g)||[]).length<2,out=[];let k=0,words=false;
+ const shown=src.split(/(\$[^$]*\$)/).map(q=>q[0]==='$'?q.replace(digits?/\\[a-zA-Z]+|\d/g:PIECE,m=>{if(!(m.length===1||/^\d/.test(m)||ALONE.test(m))||!(k++%2===1||one))return m;const n=m.replace('\\','');out.push(TYPED[n]||n);return'{\\square}'}):/[A-Za-z]{3}/.test(q)?(words=true,mask(q)):q).join('');
+ return{src:shown,gaps:words?[]:out}}
+return{maths:s=>expr(String(s)),mixed,gaps}})();
 if(typeof module!=='undefined')module.exports=Tex;

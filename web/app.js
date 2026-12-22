@@ -91,16 +91,12 @@ matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>theme()
 const mathCache=new Map();
 function ktex(t,big){try{return katex.renderToString((big?'\\displaystyle ':'')+t,{throwOnError:false,strict:false})}catch(e){return null}}
 /* words stay as words; the formulas inside them are typeset */
-function setMath(src,big,hide){
- return src.split(/(\$[^$]*\$[.,;:?!)]*)/).map(q=>{if(!q.startsWith('$'))return esc(hide?hide.text(q):q);const m=/^\$([^$]*)\$(.*)$/.exec(q),t=hide?hide.tex(m[1]):m[1],h=ktex(t,big);if(h===null)return esc(m[1]+m[2]);return m[2]&&t.length<60?`<span class="keep">${h}${esc(m[2])}</span>`:h+esc(m[2])}).join('');
+function setMath(src,big){
+ return src.split(/(\$[^$]*\$[.,;:?!)]*)/).map(q=>{if(!q.startsWith('$'))return esc(q);const m=/^\$([^$]*)\$(.*)$/.exec(q),t=m[1],h=ktex(t,big);if(h===null)return esc(m[1]+m[2]);return m[2]&&t.length<60?`<span class="keep">${h}${esc(m[2])}</span>`:h+esc(m[2])}).join('');
 }
 function M(t,big){t=String(t||'');const k=(big?'!':'')+t;let h=mathCache.get(k);if(h===undefined){try{h=setMath(Tex.mixed(t),big)}catch(e){h=esc(t)}mathCache.set(k,h)}return h}
-/* the hint: every other symbol is a blank box */
-function hint(a){
- let k=0;const src=Tex.mixed(a),one=(src.replace(/\\[a-zA-Z]+/g,'x').match(/[A-Za-z0-9]/g)||[]).length<2;
- const RX=/\\(?:mathrm|operatorname|text|begin|end)\{[^}]*\}|\\mathsf T|\\(?:alpha|beta|gamma|delta|varepsilon|theta|lambda|mu|nu|xi|pi|rho|sigma|tau|varphi|psi|omega|Gamma|Delta|Phi|Omega|ell|infty)(?![a-zA-Z])|\\[a-zA-Z]+|[A-Za-z0-9]/g,GR=/^\\(?:alpha|beta|gamma|delta|varepsilon|theta|lambda|mu|nu|xi|pi|rho|sigma|tau|varphi|psi|omega|Gamma|Delta|Phi|Omega|ell|infty)$/;
- return setMath(src,true,{text:t=>/[A-Za-z]{3}/.test(t)?Core.mask(t):t,tex:t=>t.replace(RX,m=>m.length===1||GR.test(m)?(k++%2===1||one?'{\\square}':m):m)});
-}
+/* the hint, with some symbols left as empty boxes */
+const hint=a=>setMath(Tex.gaps(a,Core.mask).src,true);
 /* long formulas shrink a little to fit, then scroll sideways */
 function fit(){app.querySelectorAll('.fit').forEach(e=>{e.style.fontSize='';const w=e.scrollWidth,c=e.clientWidth;if(w>c+1){const z=parseFloat(getComputedStyle(e).fontSize);e.style.fontSize=Math.max(z*.66,z*c/w*.98)+'px'}})}
 
@@ -325,10 +321,11 @@ function step(){
   choose=b=>{if(!b||bs[0].disabled)return;const ok=b.dataset.i==='0';bs.forEach(x=>{x.disabled=true;const k=x.dataset.i==='0'?'right':x===b?'wrong':'dim';x.classList.add(k);if(k!=='dim')x.insertAdjacentHTML('beforeend',`<svg class="badge" viewBox="0 0 22 22" aria-label="${k}"><path d="${k==='right'?'M6 11.500l3.500 3.500L16 8':'M7 7l8 8M15 7l-8 8'}"/></svg>`)});verdict(ok,c,false,l)};
   bs.forEach(b=>b.onclick=()=>choose(b));choose.list=bs;
  }else{
-  show(head+ask+(l===2?`<div class="hint fit" aria-label="Hint: some symbols are hidden">${hint(c.a)}</div>`:'')+`<div class="type dock" id="dock"><input class="in" id="in" aria-label="Your answer" placeholder="Type the answer" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done"><div class="live" id="live"><span class="mut small">Names work too, such as rho or theta.</span></div><div id="out" aria-live="polite"></div><div class="foot" id="foot"><div class="two"><button class="btn quiet" id="idk">Show me</button><button class="btn" id="ck">Check</button></div><div id="sym"></div></div></div>`,null,o);
+  const gaps=l===2?Tex.gaps(c.a,Core.mask).gaps:[];
+  show(head+ask+(l===2?`<div class="hint fit" aria-label="Hint: some symbols are hidden">${hint(c.a)}</div>`:'')+`<div class="type dock" id="dock"><input class="in" id="in" aria-label="Your answer" placeholder="${gaps.length?gaps.length>1?'Fill the gaps, or type it all':'Fill the gap, or type it all':'Type the answer'}" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done"><div class="live" id="live"><span class="mut small">Names work too, such as rho or theta.</span></div><div id="out" aria-live="polite"></div><div class="foot" id="foot"><div class="two"><button class="btn quiet" id="idk">Show me</button><button class="btn" id="ck">Check</button></div><div id="sym"></div></div></div>`,null,o);
   const i=$('#in'),live=()=>{const v=i.value.trim(),h=v&&ktex(preview(v),false);$('#live').innerHTML=h||'<span class="mut small">Names work too, such as rho or theta.</span>'};i.oninput=live;i.focus();
   symbols(i,live);
-  const check=give=>{if(i.disabled)return;if(!give&&!i.value.trim()){i.focus();return}const ok=!give&&Core.accepts(c,i.value);i.disabled=true;i.blur();if(give)$('#live').remove();verdict(ok,c,true,l,give)};
+  const check=give=>{if(i.disabled)return;if(!give&&!i.value.trim()){i.focus();return}const ok=!give&&(Core.accepts(c,i.value)||Core.fills(gaps,i.value));i.disabled=true;i.blur();if(give)$('#live').remove();verdict(ok,c,true,l,give)};
   $('#ck').onclick=()=>check(false);$('#idk').onclick=()=>check(true);enter=()=>check(false);
  }
  on({leave});
