@@ -9,7 +9,7 @@ const MIN_SHELL=1; /* raise this when the screens need a feature that only a new
 const files=fs.readdirSync(path.join(root,'content/packs')).filter(f=>f.endsWith('.json')).sort();
 const packs=files.map(f=>{const t=R('content/packs/'+f),p=JSON.parse(t),e=Core.checkPack(p);if(e||f!==p.id+'.json')throw Error(f+': '+(e||'file name must match the pack id'));return {f,t,p}});
 const font=(n,f,w,r)=>`@font-face{font-family:${n};font-weight:${w};src:url(data:font/woff2;base64,${R('web/'+f,'base64')}) format("woff2")${r?';unicode-range:'+r:''}}`;
-const fonts=font('Jersey','jersey.woff2',400)+font('Mono','mono-latin.woff2',500)+font('Mono','mono-greek.woff2',500,'U+0370-03FF');
+const fonts=font('Source','serif-400.woff2',400)+font('Source','serif-600.woff2',600)+font('Source','serif-italic.woff2',400).replace('font-weight','font-style:italic;font-weight')+font('Sans','sans-400.woff2',400)+font('Sans','sans-600.woff2',600)+font('Mono','mono-latin.woff2',500)+font('Mono','mono-greek.woff2',500,'U+0370-03FF');
 /* KaTeX sets the formulas. Only the fonts the cards use are kept, and they go inside the page because the app works offline */
 const katexCss=R('web/vendor/katex/katex.min.css').replace(/@font-face\{[^}]*\}/g,m=>{const f=/KaTeX_[A-Za-z0-9]+-[A-Za-z]+(?=\.woff2)/.exec(m)[0],p='web/vendor/katex/fonts/'+f+'.woff2';return fs.existsSync(path.join(root,p))?m.replace(/src:[^}]*/,`src:url(data:font/woff2;base64,${R(p,'base64')}) format("woff2")`):''});
 const TANK=['models','scene','sim','view','bios'].map(f=>R('web/tank/'+f+'.js')).join('\n');

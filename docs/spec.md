@@ -21,21 +21,21 @@ Stage 1 (built): three decks, see/practise/master stages, spaced reviews, backup
 ### Rewards (`web/econ.js`)
 - `S.tank` in the progress file holds XP, tokens, animals, goal and streak. Older backups do not have it; `Econ.ready` creates it and turns earlier revision into XP.
 - Each stage of a module gives one unlock token for any species, and a bonus. XP buys as many as wanted, in any colour form. The tank has a limit; the rest wait in the collection. Neon tetras are free.
-- XP is weighted towards recall. A daily goal of 5, 15 or 45 minutes pays XP and adds a streak day. Plants grow each day the goal is met: full planting at 6, stems out of the water at 7, shrimp breed at 14, the lily flowers at 30, the albino stingray at 60. Freezes cover missed days. **A missed day never takes anything away.**
+- XP is weighted towards recall. A daily goal of 5, 15 or 45 minutes pays XP and adds a streak day.
+- **Plants follow the streak**: one step for each day the goal is met, fully grown at 7. Freezes cover missed days for the streak and the plants. With none left, each missed day takes the plants back one step. Animals are never affected.
+- Every 7 streak days earns an unlock token, on top of the module stages. Shrimp breed at 14 days, the lily flowers at 30, the albino stingray arrives at 60.
+
+### Look
+- Light and dark, matching the phone unless set in Settings. Source Serif for titles, questions and card text, because it sits well beside the formulas; Source Sans for everything that is pressed. One teal accent. The tank keeps its dusky background in both modes.
+- Module page: a progress ring in the four colours, then topics as outlined rows with a play button. Questions: a coloured header with the topic, dots for the session, outlined answers with a tick or cross badge.
+- The shell colours the phone's status and navigation bars (`Native.bars`, `Native.night`, from version code 7). Older shells still work and keep dusky bars.
 
 ### Later years
 - **One Amazon tank for the whole of year 2.** There is no separate reef tank. Tanks for later years are undecided. Keep tanks as data so new ones do not touch old ones, and show the user new designs before releasing them.
 
 ## Next stage: the rest of year 2 (Easter exams) - agreed, not started
 - Add the remaining year 2 modules, written from the material the user sends.
-- **Plants follow the streak**: one step for each day the goal is met, fully grown at 7 days. A missed day moves them back one step and never resets them. A streak freeze protects them. Animals are never affected.
-- More species, and unlock tokens for streak days as well as for module stages, so there is still something to unlock once every stage is complete. Suggested: one token every 7 streak days.
-- **Light and dark mode.**
-- **A cleaner interface with academic-looking text** in place of the blocky pixel font and game look. Tassomai is the reference for layout. Original design, not a copy. The tank itself keeps its style.
-  - From the user's reference screenshots: white page, plenty of space, a plain humanist sans-serif, one accent colour, thin grey outlines with rounded corners.
-  - Module page: a large progress ring with the number in the middle, then a list of topics as outlined rows, each with its counts and a round play button.
-  - Question page: topic name in a coloured header, a row of dots for the session (green right, red wrong, grey to come), the question as plain text, then full-width outlined answers with centred text. The right one gets a green outline and a small tick badge instead of a filled block.
-  - Bottom bar with icons only as heavy as they need to be. Keep typed answers, the symbol bar and the strong/learning/weak colours. Design both light and dark versions, and show the user before releasing.
+- Later ideas, not agreed in detail: a website with the study notes in the same style, and a weekly planner that reads the user's calendars and deadlines. Neither may put personal data or lecture material in this public repository.
 
 ## Stage 3: focus
 - Watch tank: pins the app to the screen for a chosen time and turns on Do Not Disturb (with permission, calls allowed by default). Leaving early always works but forfeits the reward.

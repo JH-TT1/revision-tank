@@ -4,9 +4,13 @@ import android.annotation.SuppressLint;
 import android.app.Activity;
 import android.content.Intent;
 import android.content.SharedPreferences;
+import android.content.res.Configuration;
+import android.graphics.Color;
+import android.graphics.drawable.ColorDrawable;
 import android.net.Uri;
 import android.os.Bundle;
 import android.util.AtomicFile;
+import android.view.View;
 import android.webkit.JavascriptInterface;
 import android.webkit.RenderProcessGoneDetail;
 import android.webkit.WebResourceRequest;
@@ -14,7 +18,6 @@ import android.webkit.WebResourceResponse;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
-
 import org.json.JSONObject;
 
 import java.io.ByteArrayInputStream;
@@ -78,7 +81,28 @@ public class MainActivity extends Activity {
             }
         });
         setContentView(web);
+        paint();
         web.loadUrl(HOME);
+    }
+
+    /** Colours the status bar (top) and navigation bar (bottom) to match the screens. light = a light bar, so its icons are dark. */
+    private void paint() {
+        int dusk = getColor(R.color.dusk), top = prefs.getInt("barTop", dusk), bottom = prefs.getInt("barBottom", dusk);
+        getWindow().setBackgroundDrawable(new ColorDrawable(bottom));
+        getWindow().setStatusBarColor(top);
+        getWindow().setNavigationBarColor(bottom);
+        web.setBackgroundColor(bottom);
+        View v = getWindow().getDecorView();
+        int f = v.getSystemUiVisibility() & ~(View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR | View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR);
+        if (prefs.getBoolean("lightTop", false)) f |= View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR;
+        if (prefs.getBoolean("lightBottom", false)) f |= View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR;
+        v.setSystemUiVisibility(f);
+    }
+
+    @Override
+    public void onConfigurationChanged(Configuration c) {
+        super.onConfigurationChanged(c);
+        js("window.onNight&&onNight()"); // the phone switched between light and dark
     }
 
     /** Uses downloaded screens when they are newer than the ones in the APK. Drops them if they failed to start three times. */
@@ -237,6 +261,22 @@ public class MainActivity extends Activity {
             } catch (Exception e) {
                 return false;
             }
+        }
+
+        @JavascriptInterface
+        public boolean night() {
+            return (getResources().getConfiguration().uiMode & Configuration.UI_MODE_NIGHT_MASK) == Configuration.UI_MODE_NIGHT_YES;
+        }
+
+        @JavascriptInterface
+        public void bars(String top, String bottom, boolean lightTop, boolean lightBottom) {
+            try {
+                prefs.edit().putInt("barTop", Color.parseColor(top)).putInt("barBottom", Color.parseColor(bottom))
+                    .putBoolean("lightTop", lightTop).putBoolean("lightBottom", lightBottom).apply();
+            } catch (IllegalArgumentException e) {
+                return;
+            }
+            runOnUiThread(MainActivity.this::paint);
         }
 
         @JavascriptInterface

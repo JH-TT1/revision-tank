@@ -10,8 +10,14 @@ const HAB={
  angelfish:{y:[.3,.74],plants:.6,cruise:3.5,turn:.9,gap:1.7,flat:.12,pause:.45},archer:{y:[.78,.86],plants:.4,cruise:5.4,turn:1.2,pause:.25},
  puffer:{y:[.1,.7],plants:1,cruise:3.4,turn:1.6,pause:.4},ram:{y:[.1,.3],plants:1,cruise:3.8,turn:1.5,gap:2,flat:.2,pause:.45},
  cory:{floor:1,plants:0,cruise:4.8,turn:2.2,gap:1.5,flat:0,pause:.5},axolotl:{amble:1,y:[.02,.05],cruise:2.6,turn:.7,pause:.35,plants:.4},
- shrimp:{floor:1,plants:.8,cruise:1.9,turn:2,pause:.6},ray:{cruise:4.6},pleco:{cruise:4},snail:{cruise:.6}};
-const ORDER=['hatchet','archer','neon','discus','angelfish','puffer','cardinal','ram','cory','axolotl','shrimp'];
+ shrimp:{floor:1,plants:.8,cruise:1.9,turn:2,pause:.6},ray:{cruise:4.6},pleco:{cruise:4},snail:{cruise:.6},
+ rummy:{y:[.22,.66],plants:.7,cruise:6.6,turn:2.7,gap:1.25,flat:.6},pencil:{y:[.4,.86],plants:1,cruise:3.6,turn:2,gap:1.7,flat:.4,pause:.5},
+ guppy:{y:[.55,.9],plants:.7,cruise:4.8,turn:2.8,gap:1.7,flat:.4,pause:.15},betta:{y:[.4,.84],plants:1,cruise:3,turn:1.5,pause:.5},
+ gourami:{y:[.4,.82],plants:1,cruise:3.4,turn:1.4,pause:.45},apisto:{y:[.06,.22],plants:1,cruise:3.6,turn:1.7,pause:.5},
+ loach:{floor:1,plants:.2,cruise:4.6,turn:1.8,gap:1.4,flat:0,pause:.4},crayfish:{floor:1,plants:.3,cruise:2.2,turn:1.1,pause:.5},
+ piranha:{y:[.26,.6],plants:.4,cruise:4.8,turn:1.1,gap:1.6,flat:.3,pause:.25},knife:{y:[.2,.5],plants:.1,cruise:4,turn:1,pause:.3},
+ oscar:{y:[.22,.6],plants:.2,cruise:3.6,turn:.8,pause:.4},arowana:{y:[.8,.86],plants:0,cruise:5.4,turn:.7,pause:.1}};
+const ORDER=['arowana','oscar','knife','hatchet','archer','piranha','neon','rummy','discus','angelfish','betta','gourami','guppy','puffer','cardinal','pencil','ram','apisto','cory','loach','axolotl','crayfish','shrimp'];
 function make(T,stock){
 const{L,W,WATER,ground,trunk,room:space,top}=T,all=[],leaders=[],movers=[],groups=[];
 const high=(h,x,z)=>{const g=ground(x,z);return g+h*(WATER-g)};
@@ -39,7 +45,7 @@ function goal(f,first){const h=f.h,m=f.room*(f.ghost?.45:1)+2.5;let best=null,bs
 function aim(f){f.goal=goal(f);f.t=rnd(18,36);f.way=clearPath(f,f.goal)?[f.goal]:route(f,f.goal)||[f.goal]}
 const mover=(kind,o)=>({kind,h:HAB[kind],yaw:rnd(0,6.28),om:0,vy:0,pitch:0,sp:0,rest:rnd(0,3),still:false,energy:1,t:rnd(4,12),ph:rnd(0,6),amp:.6,hit:0,seed:rnd(0,99),bad:[],way:[],mark:[0,0,0],markT:rnd(2,5),off:0,...o});
 const want={};for(const q of stock)for(let i=0;i<q.n;i++)(want[q.kind]=want[q.kind]||[]).push(M[q.kind].all[q.form||0]||M[q.kind]);
-const rad=(kind,m)=>Math.max(m.hw,m.len*.17,['axolotl','hatchet'].includes(kind)?m.zw*.85:0)+.35;
+const rad=(kind,m)=>Math.max(m.hw,m.len*.17,['axolotl','hatchet','crayfish'].includes(kind)?m.zw*.85:0)+.35;
 for(const kind of ORDER){const list=want[kind]||[],h=HAB[kind],M0=M[kind];if(!list.length)continue;const extra=kind==='shrimp'?list.splice(0,Math.ceil(list.length*.65)):[];
  const body=m=>({m,hh:m.hh,room:m.len/2,rad:rad(kind,m)});
  if(h.gap&&list.length>1){const g=h.gap*M0.len,R=g*Math.sqrt(list.length)*.62,l=mover(kind,{x:0,y:30,z:20,hh:M0.hh+(h.flat?g*h.flat*.4:0),room:R*.85,rad:R*.7,ghost:true,size:M0.len});Object.assign(l,goal(l,1));aim(l);leaders.push(l);groups.push(l);

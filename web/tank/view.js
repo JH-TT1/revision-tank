@@ -28,7 +28,7 @@ void main(){vec3 c=vC;if(vK>6.5){vec2 q=vK>7.5?floor(vec2(vP.x-vP.z,vP.y)):floor
  const cubes=(m,vox)=>{const K=new Set(vox.map(v=>v[0]+','+v[1]+','+v[2]));for(const v of vox){const j=.955+Models.hash(v[0]+7,v[1]+3,v[2]+5)*.09,c=hex(v[3]).map(q=>q*j);for(let k=0;k<6;k++){const d=DIR[k];if(K.has((v[0]+d[0])+','+(v[1]+d[1])+','+(v[2]+d[2])))continue;m.quad(QUAD[k].map(q=>[v[0]+q[0],v[1]+q[1],v[2]+q[2]]),c,k,v[4])}}};
  const cache=new Map(),meshOf=m=>{let q=cache.get(m);if(!q){const a=Mesh();cubes(a,m.vox);cache.set(m,q=a.done())}return q};
  const part=(m,o,B,s)=>{const U=solid.u;gl.uniform3fv(U.uO,o);gl.uniformMatrix3fv(U.uB,false,B);gl.uniform1f(U.uS,s);gl.bindVertexArray(m.v);gl.drawElements(gl.TRIANGLES,m.n,gl.UNSIGNED_INT,0)};
- const animal=(m,o,B,ph,amp,foot)=>{const k=m.id,U=solid.u,stiff=k==='ray'||k==='snail'||k==='shrimp',s=m.s;gl.uniform1f(U.uPh,ph);gl.uniform1f(U.uAmp,stiff?0:amp*(k==='axolotl'?3.4:k==='pleco'?2:k==='puffer'?1.4:2.4)*(m.len/s/24));gl.uniform1f(U.uLen,m.len/s);gl.uniform1f(U.uHead,m.x1);gl.uniform1f(U.uRipple,k==='ray'?3.2:0);const c=[m.cx,foot?m.y0:m.cy];part(meshOf(m),[0,1,2].map(i=>o[i]-(B[i]*c[0]+B[3+i]*c[1])*s),B,s)};
+ const animal=(m,o,B,ph,amp,foot)=>{const k=m.id,U=solid.u,stiff=k==='ray'||k==='snail'||k==='shrimp'||k==='crayfish',s=m.s;gl.uniform1f(U.uPh,ph);gl.uniform1f(U.uAmp,stiff?0:amp*(k==='axolotl'?3.4:k==='knife'?1.8:k==='arowana'?3:k==='pleco'?2:k==='puffer'?1.4:2.4)*(m.len/s/24));gl.uniform1f(U.uLen,m.len/s);gl.uniform1f(U.uHead,m.x1);gl.uniform1f(U.uRipple,k==='ray'?3.2:0);const c=[m.cx,foot?m.y0:m.cy];part(meshOf(m),[0,1,2].map(i=>o[i]-(B[i]*c[0]+B[3+i]*c[1])*s),B,s)};
  return{gl,solid,soft,Mesh,cubes,part,animal}}
 /* ---------- the moving tank ---------- */
 function tank(cv,opt){const K=kit(cv);if(!K)return null;const{gl,solid,soft,Mesh,cubes,part,animal}=K;let raf=0,T=null,S=null,scenery=null,box=null,bubbles=[],run=false,time=0,last=0,follow=null,moved=false,spot=null;
@@ -75,7 +75,7 @@ function tank(cv,opt){const K=kit(cv);if(!K)return null;const{gl,solid,soft,Mesh
 let studio=null;
 function thumb(m,out,a=.45){if(studio&&studio.k&&studio.k.gl.isContextLost())studio=null;if(!studio){const c=document.createElement('canvas');c.width=320;c.height=220;c.keep=1;studio={c,k:kit(c)}}const{c,k}=studio;if(!k)return;const{gl,solid,animal}=k,U=solid.u,w=out.width/2,h=out.height/2;if(c.width!==out.width||c.height!==out.height){c.width=out.width;c.height=out.height}
  gl.viewport(0,0,c.width,c.height);const bg=opt=>hex(opt).map(v=>v/255);gl.clearColor(...bg(out.dataset.bg||'#3f3546'),1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.enable(gl.DEPTH_TEST);gl.useProgram(solid.p);gl.uniform1f(U.uPlant,-1);gl.uniform1f(U.uT,0);
- const s=Math.min(w*.86/m.len,h*.86/(m.hh*2),h*.9/(m.zw*1.5+m.hh)),e=m.id==='ray'?.62:m.id==='pleco'||m.id==='axolotl'?.42:.22,se=Math.sin(e),ce=Math.cos(e),C=Math.cos(a),q=Math.sin(a),sx=2*s/w,sy=2*s/h;gl.uniformMatrix4fv(U.uV,false,new Float32Array([-sx,0,0,0,0,ce*sy,-se/90,0,0,-se*sy,-ce/90,0,0,0,0,1]));
+ const s=Math.min(w*.86/m.len,h*.86/(m.hh*2),h*.9/(m.zw*1.5+m.hh)),e=m.id==='ray'?.62:m.id==='pleco'||m.id==='axolotl'||m.id==='crayfish'?.42:.22,se=Math.sin(e),ce=Math.cos(e),C=Math.cos(a),q=Math.sin(a),sx=2*s/w,sy=2*s/h;gl.uniformMatrix4fv(U.uV,false,new Float32Array([-sx,0,0,0,0,ce*sy,-se/90,0,0,-se*sy,-ce/90,0,0,0,0,1]));
  animal(m,[0,0,0],[C,0,q,0,1,0,-q,0,C],1,.5,false);out.getContext('2d').drawImage(c,0,0)}
 return{tank,thumb};
 })();
