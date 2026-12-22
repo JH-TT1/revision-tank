@@ -32,6 +32,10 @@ Stage 1 (built): three decks, see/practise/master stages, spaced reviews, backup
 - More species, and unlock tokens for streak days as well as for module stages, so there is still something to unlock once every stage is complete. Suggested: one token every 7 streak days.
 - **Light and dark mode.**
 - **A cleaner interface with academic-looking text** in place of the blocky pixel font and game look. Tassomai is the reference for layout. Original design, not a copy. The tank itself keeps its style.
+  - From the user's reference screenshots: white page, plenty of space, a plain humanist sans-serif, one accent colour, thin grey outlines with rounded corners.
+  - Module page: a large progress ring with the number in the middle, then a list of topics as outlined rows, each with its counts and a round play button.
+  - Question page: topic name in a coloured header, a row of dots for the session (green right, red wrong, grey to come), the question as plain text, then full-width outlined answers with centred text. The right one gets a green outline and a small tick badge instead of a filled block.
+  - Bottom bar with icons only as heavy as they need to be. Keep typed answers, the symbol bar and the strong/learning/weak colours. Design both light and dark versions, and show the user before releasing.
 
 ## Stage 3: focus
 - Watch tank: pins the app to the screen for a chosen time and turns on Do Not Disturb (with permission, calls allowed by default). Leaving early always works but forfeits the reward.
