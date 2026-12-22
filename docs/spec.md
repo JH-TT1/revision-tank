@@ -3,6 +3,20 @@
 Stage 1 (built): three decks, see/practise/master stages, spaced reviews, backup, archive, updates.
 
 ## Stage 2: XP and the tank
+
+### Cards: do these first
+Requested after testing stage 1. Show sample cards for approval before converting them all.
+- **Properly typeset maths everywhere**: questions, answers, options, notes, hints and the card list. Bundle KaTeX (script, styles and only the fonts used) inside `web/index.html` so it works offline. The content security policy already allows `data:` fonts.
+  - Give cards optional typeset fields beside the plain ones (`$...$` for maths), and fall back to plain text. Keep `a`, `accept` and `wrong` as plain text, because marking uses them.
+  - Multiple choice currently compares button text with the answer. Compare by index once options are typeset.
+  - Hints need masking inside the typeset formula, not in its source. Show a live typeset preview of what is being typed.
+  - Check every converted formula against the original, and test long ones at 360px wide.
+- **One concept per card, properly introduced at See it**: name, formula, one or two plain sentences on what it is and what it is for, what each symbol means, and when to use it in an exam question. Later levels stay short.
+  - Split cards that teach several things at once, e.g. `s2-001` (stiffness, flexibility and their inverse relation), `s2-023`, `s2-034`, `s2-061`, `a2-024`, `a2-044`, `a2-045`, `a2-047`, `a2-052`, `a2-061`, `m2-009`, `m2-064`. Review the rest for more.
+  - Order cards so that a concept comes before anything that uses it.
+  - Split parts get new IDs. Keep the old ID only if the card still asks the same question. Stages already reached stay reached.
+
+### Tank
 - Year 2 has two tanks, one per term, matched to modules by the pack's `year` and `term`:
   - **Term 1: natural Amazon tank** (the first one built).
   - **Term 2: a larger reef tank**, because term 2 has more exams. Marine species, corals and rockwork, with a higher stocking limit.
