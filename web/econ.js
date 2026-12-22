@@ -45,6 +45,9 @@ const stock=(S,i=S.tank.at)=>Object.keys(S.tank.tanks[i]).map(q=>{const[k,f]=q.s
 const nextTank=S=>TANKS[size(S)+1]?{i:size(S)+1,...TANKS[size(S)+1]}:null;
 /* the animals move into the new tank together. The old one stays, empty and ready to be stocked again */
 function upgrade(S){const n=nextTank(S);if(!n)return'most';if(balance(S)<n.price)return'xp';S.tank.spent+=n.price;const old=size(S);S.tank.tanks.push(S.tank.tanks[old]);S.tank.tanks[old]={};S.tank.at=n.i;return''}
+/* what each tank's bed is made of: a free choice, by number, see View.BEDS */
+const bed=(S,i=S.tank.at)=>(S.tank.beds||[])[i]||0;
+function setBed(S,n,i=S.tank.at){if(!Array.isArray(S.tank.beds))S.tank.beds=[];for(let k=0;k<=i;k++)S.tank.beds[k]=S.tank.beds[k]||0;S.tank.beds[i]=n}
 function visit(S,i){if(S.tank.tanks[i])S.tank.at=i}
 /* ---------- study timer ----------
    It runs on the clock, not on the screen, so a sleeping phone changes nothing. Leaving for other apps for longer than GRACE ends it unpaid */
@@ -70,6 +73,6 @@ function mend(S,d){const t=S.tank;for(const k of['gained','spent','used','streak
  if(!Array.isArray(t.tanks)||!t.tanks.length)t.tanks=[t.show&&typeof t.show==='object'?t.show:{}];delete t.show;t.tanks=t.tanks.slice(0,TANKS.length).map(q=>q&&typeof q==='object'?q:{});if(!t.tanks[t.at])t.at=0;
  const used={};t.tanks.forEach((q,i)=>{let r=0;for(const id of Object.keys(q)){const[k,f]=id.split(':');if(!SHOP[k]){delete q[id];continue}let n=Math.min(Math.max(0,Math.floor(q[id])||0),owned(S,k,+f)-(used[id]||0));if(need(k)>i)n=0;n=Math.min(n,Math.floor((TANKS[i].room-r)/SHOP[k][1]));q[id]=n;used[id]=(used[id]||0)+n;r+=n*SHOP[k][1]}});
  if(S.study&&!(S.study.to>S.study.from&&S.study.mins>0))delete S.study;t.grown=Math.min(FULL,t.grown);if(!GOALS.includes(t.goal))t.goal=15;if(!/^\d{4}-\d\d-\d\d$/.test(t.checked||''))t.checked=d;t.unlocked.neon=t.unlocked.neon||d}
-return{SHOP,TANKS,NEED,GOALS,GOAL_XP,STAGE_XP,MILES,FULL,WEEK,XP,STUDY,GRACE,PER_MIN,ready,mend,balance,boost,give,worth,earned,tokens,unlock,price,locked,owned,shown,swimming,resting,need,size,room,fits,buy,display,stock,nextTank,upgrade,visit,begin,left,check,stop,tick,roll,growth,next};
+return{SHOP,TANKS,NEED,GOALS,GOAL_XP,STAGE_XP,MILES,FULL,WEEK,XP,STUDY,GRACE,PER_MIN,ready,mend,balance,boost,give,worth,earned,tokens,unlock,price,locked,owned,shown,swimming,resting,need,size,room,fits,buy,display,stock,nextTank,upgrade,visit,bed,setBed,begin,left,check,stop,tick,roll,growth,next};
 })();
 if(typeof module!=='undefined')module.exports=Econ;
