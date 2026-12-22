@@ -1,79 +1,39 @@
-"""Draws the launcher icon: blocky neon tetras in a clean-lined 3D tank.
-Glass, sand and water are smooth shapes with sharp corners. The fish are built from small cubes
-in the tank's own perspective. Units are 108 across; phones crop to a circle of radius 36.
-Tank space: u along the long side (left corner to front), v towards the back right, h up.
-python3 tools/icon.py  (needs Pillow) writes app/src/main/res/drawable-nodpi/ic_tank.png"""
-import os
-from PIL import Image, ImageChops, ImageDraw
-OUT=864; SS=3; K=OUT*SS/108
-LU,LV,LH=39.4,23.3,32.0                       # tank size
-SAND,WATER=5.4,26.9
-def P(u,v,h): return (25+.901*u+.901*v, 68+.353*u-.352*v-h)
-px=lambda pts:[(x*K,y*K) for x,y in pts]
-im=Image.new('RGBA',(OUT*SS,OUT*SS),(63,53,70,255))
-def rgba(s,a=255,f=1): return tuple(min(255,round(int(s[i:i+2],16)*f)) for i in (1,3,5))+(a,)
-def poly(pts,c,a=255,f=1):
-    global im
-    if a==255: ImageDraw.Draw(im).polygon(px(pts),fill=rgba(c,a,f)); return
-    o=Image.new('RGBA',im.size,rgba(c,0)); ImageDraw.Draw(o).polygon(px(pts),fill=rgba(c,a)); im=Image.alpha_composite(im,o)
-floor=lambda h:[P(0,0,h),P(LU,0,h),P(LU,LV,h),P(0,LV,h)]
-left=lambda a,b:[P(0,0,a),P(LU,0,a),P(LU,0,b),P(0,0,b)]
-right=lambda a,b:[P(LU,0,a),P(LU,LV,a),P(LU,LV,b),P(LU,0,b)]
-glass='#8fc7ff'
-# back of the tank
-poly([P(0,0,SAND),P(0,0,WATER),P(0,LV,WATER),P(LU,LV,WATER),P(LU,LV,SAND),P(0,LV,SAND)],'#46616c')
-poly(left(0,SAND),'#79655a'); poly(right(0,SAND),'#64534a'); poly(floor(SAND),'#b89f7d')
-poly([(P(0,LV,SAND)[0]-.45,P(0,LV,SAND)[1]),(P(0,LV,SAND)[0]+.45,P(0,LV,SAND)[1]),(P(0,LV,LH)[0]+.45,P(0,LV,LH)[1]),(P(0,LV,LH)[0]-.45,P(0,LV,LH)[1])],'#6187b8')
-# plants: u, v, height. Each stands on the sand and stays inside the glass.
-PLANTS=[(4,18,21,'#5fcf62'),(17,20,15,'#2f9a62'),(3,7,13,'#2f9a62'),(30,21,19,'#5fcf62'),(23.5,7,10,'#5fcf62')]
-# cube fish, facing left: O back, B blue stripe, R red, W belly, K eye, T fins and tail
-SPRITE="""
-....OOO.....
-.OBBBBBBO..T
-OKBBBBBRRRTT
-.WWWRRRRRRTT
-...W...R...T
-""".split()
-COL=dict(O='#2d5f6b',B='#38dcff',R='#ff4338',W='#e9f1f3',K='#17131c',T='#f3cfca')
-assert len({len(r) for r in SPRITE})==1
-NL,NH,ZF=len(SPRITE[0]),len(SPRITE),.92
-def cube(u,v,h,c):
-    z=ZF; poly([P(u,v,h+z),P(u+z,v,h+z),P(u+z,v+z,h+z),P(u,v+z,h+z)],c,f=1.12)
-    poly([P(u,v,h),P(u+z,v,h),P(u+z,v,h+z),P(u,v,h+z)],c); poly([P(u+z,v,h),P(u+z,v+z,h),P(u+z,v+z,h+z),P(u+z,v,h+z)],c,f=.82)
-def fish(u,v,h,axis,sign):                    # centre, the axis it swims along, and which way
-    cubes=[]
-    for j,row in enumerate(SPRITE):
-        for i,c in enumerate(row):
-            if c=='.': continue
-            thin=c=='T' or j in (0,NH-1)
-            for w in ((1,) if thin else (0,1,2)):
-                k='O' if c=='K' and w==1 else c
-                a=(i if sign<0 else NL-1-i)-NL/2; b=w-1.5; y=(NH-1-j)-NH/2
-                q=(u+(a if axis=='u' else b)*ZF, v+(b if axis=='u' else a)*ZF, h+y*ZF)
-                assert .8<=q[0]<=LU-.8-ZF and .8<=q[1]<=LV-.8-ZF and SAND+.5<=q[2]<=WATER-.5-ZF,('fish outside the water',u,v,h,q)
-                cubes.append((q,COL[k]))
-    for q,c in sorted(cubes,key=lambda t:(round(t[0][0]-t[0][1],3),t[0][2])): cube(*q,c)
-FISH=[(10.5,20,23.4,'u',1),(14,6,14.2,'u',-1),(33.5,14.6,12.4,'v',-1)]
-things=[(u-v,'p',(u,v,h,c)) for u,v,h,c in PLANTS]+[(f[0]-f[1],'f',f) for f in FISH]
-for _,kind,t in sorted(things,key=lambda t:t[0]):
-    if kind=='f': fish(*t); continue
-    u,v,h,c=t; assert 1<=u<=LU-3 and 1<=v<=LV-1 and SAND+h<LH+4,('plant is not on the sand',u,v)
-    x,y=P(u,v,SAND); poly([(x-1.1,y),(x+1.1,y),(x+1.1,y-h),(x-1.1,y-h)],c)
-# water and front glass over everything
-poly(floor(WATER),'#86f2da',50); poly(left(SAND,WATER),'#86f2da',16); poly(right(SAND,WATER),'#86f2da',34)
-def offset(pts,r):                            # grow a convex loop by r, keeping corners sharp
-    n=len(pts); area=sum(p[0]*q[1]-q[0]*p[1] for p,q in zip(pts,pts[1:]+pts[:1])); r=r if area>0 else -r; out=[]
-    for i in range(n):
-        (ax,ay),(bx,by),(cx,cy)=pts[i-1],pts[i],pts[(i+1)%n]
-        l1,l2=((bx-ax)**2+(by-ay)**2)**.5,((cx-bx)**2+(cy-by)**2)**.5
-        n1,n2=((by-ay)/l1,(ax-bx)/l1),((cy-by)/l2,(bx-cx)/l2); k=r/(1+n1[0]*n2[0]+n1[1]*n2[1])
-        out.append((bx+(n1[0]+n2[0])*k,by+(n1[1]+n2[1])*k))
-    return out
-def frame(pts,w):
-    m=Image.new('L',im.size,0); q=ImageDraw.Draw(m); q.polygon(px(offset(pts,w/2)),fill=255); q.polygon(px(offset(pts,-w/2)),fill=0); return m
-E=1.4; edge=[P(0,0,LH),P(0,LV,LH),P(LU,LV,LH),P(LU,LV,0),P(LU,0,0),P(0,0,0)]
-clip=Image.new('L',im.size,0); ImageDraw.Draw(clip).polygon(px(offset(edge,E/2)),fill=255)
-def paint(m,c): im.paste(Image.new('RGBA',im.size,rgba(c)),(0,0),ImageChops.darker(m,clip))
-w=Image.new('L',im.size,0); ImageDraw.Draw(w).line(px([P(0,0,WATER),P(LU,0,WATER),P(LU,LV,WATER)]),fill=255,width=round(.8*K),joint='curve'); paint(w,'#86f2da')
-paint(ImageChops.lighter(frame(edge,E),ImageChops.lighter(frame(left(0,LH),E),frame(right(0,LH),E))),glass)
-im.resize((OUT,OUT),Image.LANCZOS).save(os.path.join(os.path.dirname(os.path.abspath(__file__)),'../app/src/main/res/drawable-nodpi/ic_tank.png'))
+"""Draws the launcher icon: a small cube of the app's own tank, with its neon tetras and a few plants.
+It uses the real models and drawing code from web/tank/, so the icon always matches the app.
+Phones crop the 108-unit picture to a circle of radius 36; everything stays inside radius 33.
+python3 tools/icon.py  (needs Playwright with Chromium, and Pillow) writes app/src/main/res/drawable-nodpi/ic_tank.png"""
+import io,os
+from PIL import Image
+from playwright.sync_api import sync_playwright
+ROOT=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..')
+read=lambda f:open(os.path.join(ROOT,'web/tank',f),encoding='utf8').read()
+view=read('view.js')
+for a,b in (("e=.5;for(const y of[0,H])","e=.55;for(const y of[0,H])"),("w=.24;beam","w=.3;beam"),("bubbles=[...Array(18)].map(()=>({x:(Math.random()-.5)*160,z:(Math.random()-.5)*80,y:20+Math.random()*60,r:.5+Math.random()*1.4","bubbles=[[-3,14,22,.9],[1,15,26,.6],[15,-8,25,.8],[17,2,12,.6]].map(([x,z,y,r])=>({x,z,y,r")):   # bolder lines: this is seen at a few millimetres
+    assert a in view,a; view=view.replace(a,b)
+SCENE="""
+const L=40,W=40,H=36,WATER=31,ground=(x,z)=>5.5+.5*Math.sin(x*.22+z*.1)+1.6*Math.max(0,-z/20)+1.2*Math.max(0,-x/20);
+const V=new Map(),put=(x,y,z,c)=>{x=Math.round(x);y=Math.round(y);z=Math.round(z);if(y<H&&(Math.abs(x)>18||Math.abs(z)>18))return;V.set([x,y,z]+'',[x,y,z,c,0,'p'])};
+const rgb=s=>[1,3,5].map(i=>parseInt(s.slice(i,i+2),16)),mix=(a,b,t)=>'#'+rgb(a).map((v,i)=>Math.round(v+(rgb(b)[i]-v)*Math.max(0,Math.min(1,t))).toString(16).padStart(2,'0')).join('');
+/* a rosette of blades */
+const sword=(cx,cz,n,h,reach,wide,lo,hi)=>{const y0=ground(cx,cz)-1;for(let i=0;i<n;i++){const a=i/n*6.283+.35,hh=h*(i%2?1:.62),px=-Math.sin(a),pz=Math.cos(a);for(let s=0;s<=1;s+=.02){const o=reach*Math.pow(s,1.5),w=s<.25?.3:wide*Math.sin(Math.PI*Math.min(1,(s-.25)/.75*.9+.1));for(let j=-w;j<=w;j+=.5)put(cx+Math.cos(a)*o+px*j,y0+hh*Math.sin(s*1.8)/.98,cz+Math.sin(a)*o+pz*j,mix(lo,hi,s*.95))}}};
+/* an upright stem with pairs of leaves; the tall one leaves the water */
+const stem=(cx,cz,h,lo,hi)=>{const y0=ground(cx,cz)-1;for(let k=0;k<=h;k++){put(cx,y0+k,cz,mix(lo,hi,k/h));if(k%4===2)for(const d of[1,-1])for(let j=1;j<=3;j++){const c=mix(lo,hi,k/h+j*.1);if(k%8===2){put(cx+d*j,y0+k+(j>1),cz,c);if(j===2)put(cx+d*j,y0+k+1,cz+1,c)}else{put(cx,y0+k+(j>1),cz+d*j,c);if(j===2)put(cx+1,y0+k+1,cz+d*j,c)}}}};
+sword(-11,-13,9,25,9,1.9,'#0e7f62','#4fd08a');stem(8,-15,24,'#4fae4f','#bff08c');stem(13,-13,18,'#4fae4f','#a6e06a');stem(-15,8,17,'#8a4a34','#ff6a5a');stem(-12,12,12,'#8a4a34','#ff8a6c');
+for(const[x,z,h]of[[2,-15,4],[5,-12,3],[-4,-15,5],[-16,1,4],[-15,-3,3],[15,-6,4],[16,-3,3],[-6,16,3],[-3,15,4],[15,14,3],[13,15,4]])for(let k=0;k<h;k++)put(x,ground(x,z)+k,z,mix('#4fae4f','#bff08c',k/h));
+for(let x=-6;x<=6;x++)for(let y=-1;y<=5;y++)for(let z=-5;z<=5;z++)if((x/5.4)**2+(y/4.8)**2+(z/4.4)**2<=1)put(12+x,ground(12,4)+y,4+z,mix('#74707c','#c3bcc0',y/5+.12*((x*7+z*3)&1)));
+const base=Models.out.neon,size=(len)=>{const k=len/base.len;return{...base,s:base.s*k,len:base.len*k,hh:base.hh*k,hw:base.hw*k,zw:base.zw*k}};
+const fish=(x,y,z,yaw,len,ph)=>({m:size(len),x,y,z,yaw:yaw*Math.PI/180,pitch:0,ph,amp:.25});
+/* across the picture, towards the viewer, height, heading: kept clear of the front corner post */
+const TURN=.49,place=(a,d,y,yaw,len,ph)=>fish(a*Math.cos(TURN)+d*Math.sin(TURN),y,-a*Math.sin(TURN)+d*Math.cos(TURN),yaw,len,ph);
+const all=[place(-6.5,0,17.6,160,20,0),place(-5.5,10,11,-36,19,2),place(16.2,-1,16.5,172,12.5,4)];
+const basis=f=>{const c=Math.cos(f.yaw),s=Math.sin(f.yaw);return[[c,0,s],[0,1,0],[-s,0,c]]};
+const v=View.tank(document.getElementById('c'),{});v.load({L,W,H,WATER,ground,room:()=>10,vox:[...V.values()],map:V,PLANTS:{}},{all,basis,step(){}});
+v.sim;Object.assign(v.cam,{yaw:TURN,tilt:Math.PI/6,zoom:2.4,x:0,y:17.6,z:0});window.shoot=()=>v.draw();shoot();"""
+page='<!DOCTYPE html><style>body{margin:0;background:#3f3546}canvas{display:block;width:864px;height:864px}</style><canvas id=c></canvas><script>'+read('models.js')+'\n'+view+'\n'+SCENE+'</script>'
+with sync_playwright() as p:
+    b=p.chromium.launch(args=['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader'])
+    t=b.new_page(viewport={'width':864,'height':864},device_scale_factor=2); t.on('pageerror',lambda e:print('ERROR',e)); t.set_content(page)
+    data=t.evaluate("()=>{shoot();return document.getElementById('c').toDataURL('image/png')}"); b.close()
+import base64
+im=Image.open(io.BytesIO(base64.b64decode(data.split(',')[1]))).convert('RGB').resize((864,864),Image.LANCZOS)
+im.save(os.path.join(ROOT,'app/src/main/res/drawable-nodpi/ic_tank.png'))

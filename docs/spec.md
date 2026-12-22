@@ -23,9 +23,15 @@ Stage 1 (built): three decks, see/practise/master stages, spaced reviews, backup
 - Each stage of a module gives one unlock token for any species, and a bonus. XP buys as many as wanted, in any colour form. The tank has a limit; the rest wait in the collection. Neon tetras are free.
 - XP is weighted towards recall. A daily goal of 5, 15 or 45 minutes pays XP and adds a streak day. Plants grow each day the goal is met: full planting at 6, stems out of the water at 7, shrimp breed at 14, the lily flowers at 30, the albino stingray at 60. Freezes cover missed days. **A missed day never takes anything away.**
 
-### Later tanks
-- Year 2 has two tanks, one per term, matched by the pack's `year` and `term`: the natural Amazon tank for term 1, and **a larger reef tank for term 2** with marine species, corals, rockwork and a higher limit. Build it when the first term 2 module arrives.
-- Tanks for later years are undecided. Keep tanks as data so new ones do not touch old ones, and show the user new designs before releasing them.
+### Later years
+- **One Amazon tank for the whole of year 2.** There is no separate reef tank. Tanks for later years are undecided. Keep tanks as data so new ones do not touch old ones, and show the user new designs before releasing them.
+
+## Next stage: the rest of year 2 (Easter exams) - agreed, not started
+- Add the remaining year 2 modules, written from the material the user sends.
+- **Plants follow the streak**: one step for each day the goal is met, fully grown at 7 days. A missed day moves them back one step and never resets them. A streak freeze protects them. Animals are never affected.
+- More species, and unlock tokens for streak days as well as for module stages, so there is still something to unlock once every stage is complete. Suggested: one token every 7 streak days.
+- **Light and dark mode.**
+- **A cleaner interface with academic-looking text** in place of the blocky pixel font and game look. Tassomai is the reference for layout. Original design, not a copy. The tank itself keeps its style.
 
 ## Stage 3: focus
 - Watch tank: pins the app to the screen for a chosen time and turns on Do Not Disturb (with permission, calls allowed by default). Leaving early always works but forfeits the reward.

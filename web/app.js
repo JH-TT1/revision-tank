@@ -7,7 +7,7 @@ const $=s=>document.querySelector(s),app=$('#app');
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const plural=(n,w)=>n+' '+w+(n===1?'':'s'),num=n=>Number(n).toLocaleString('en-GB');
 const nice=d=>new Date(d+'T12:00').toLocaleDateString('en-GB',{day:'numeric',month:'long'});
-let S,packs=[],view=null,sess=null,sessBack=null,update=null,toastT,welcome=null;
+let S,packs=[],view=null,sess=null,sessBack=null,update=null,fresh=false,toastT,welcome=null;
 
 /* ---------- loading and saving ---------- */
 function loadState(){
@@ -66,15 +66,13 @@ async function checkUpdates(manual){
   S.settings.checked=now;save();
  }catch(e){if(manual)toast('Could not reach GitHub. Check your connection and try again.');return}
  if(N)try{const r=parse(await fetchText('https://api.github.com/repos/'+REPO+'/releases/latest')),v=r&&/^v(\d+)$/.exec(r.tag_name);if(v&&+v[1]>N.shell())update={kind:'apk',name:r.name||r.tag_name,url:'https://github.com/'+REPO+'/releases/latest'}}catch(e){}
- if(web&&!update)update={kind:'web'};
+ if(web)fresh=true; /* new screens are stored and load on the next start, whether or not there is also a new APK */
  if(got.length)loadPacks();
- if(!sess&&(got.length||update)&&view)view();
- if(got.length)toast(got.join('. ')+'.');else if(manual)toast(update?'An update is ready.':'Everything is up to date.');
+ if(!sess&&(got.length||update||fresh)&&view)view();
+ if(got.length)toast(got.join('. ')+'.');else if(manual)toast(update||fresh?'An update is ready.':'Everything is up to date.');
 }
 function updateNote(){
- if(!update)return '';
- return update.kind==='apk'?`<div class="note"><p>${esc(update.name)} is ready. Export a backup first, then download it and tap Update.</p><button class="btn quiet" data-a="backup">Export a backup</button><button class="btn" data-a="apk">Download the update</button></div>`
- :`<div class="note"><p>A small update is ready. Restarting takes a second and keeps your progress.</p><button class="btn" data-a="restart">Restart now</button></div>`;
+ return (fresh?`<div class="note"><p>A small update is ready. Restarting takes a second and keeps your progress.</p><button class="btn" data-a="restart">Restart now</button></div>`:'')+(update?`<div class="note"><p>${esc(update.name)} is ready. Export a backup first, then download it and tap Update.</p><button class="btn quiet" data-a="backup">Export a backup</button><button class="btn" data-a="apk">Download the update</button></div>`:'');
 }
 
 /* ---------- formulas ---------- */
