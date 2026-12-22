@@ -77,7 +77,9 @@ function tank(cv,opt){const K=kit(cv);if(!K)return null;const{gl,solid,soft,Mesh
  cv.onpointerup=cv.onpointercancel=e=>{pts.delete(e.pointerId);gap=0;if(down&&e.type==='pointerup'){const s=pick(...down);if(s)select(s);else if(spot)reset()}down=null};
  cv.onwheel=e=>{e.preventDefault();aim.zoom=Math.max(.8,Math.min(9*Math.max(1,big),aim.zoom*Math.exp(-e.deltaY*.0012)));chg()};
  function study(on){wide=on;follow=null;spot=null;Object.assign(aim,HOME);if(on)Object.assign(aim,{yaw:.3,tilt:.2,y:T?T.H*.63:58});Object.assign(cam,aim);cv.style.pointerEvents=on?'none':''}
- const api={load,light(on){light=on},study,select,reset,cam,aim,pick,away:()=>!!(spot||Math.abs(aim.zoom-1)>.05||moved),start(){if(run)return;run=true;last=performance.now();raf=requestAnimationFrame(frame)},stop(){run=false;cancelAnimationFrame(raf)},get sim(){return S},get scene(){return T},draw};return api}
+ /* other animals in the same tank */
+ function swap(sim){S=sim;follow=null;spot=null}
+ const api={load,swap,light(on){light=on},study,select,reset,cam,aim,pick,away:()=>!!(spot||Math.abs(aim.zoom-1)>.05||moved),start(){if(run)return;run=true;last=performance.now();raf=requestAnimationFrame(frame)},stop(){run=false;cancelAnimationFrame(raf)},get sim(){return S},get scene(){return T},draw};return api}
 /* ---------- still pictures for the shop and species pages ---------- */
 let studio=null;
 function thumb(m,out,a=.45,light=false){if(studio&&studio.k&&studio.k.gl.isContextLost())studio=null;if(!studio){const c=document.createElement('canvas');c.width=320;c.height=220;c.keep=1;studio={c,k:kit(c)}}const{c,k}=studio;if(!k)return;const{gl,solid,animal}=k,U=solid.u,w=out.width/2,h=out.height/2;if(c.width!==out.width||c.height!==out.height){c.width=out.width;c.height=out.height}
