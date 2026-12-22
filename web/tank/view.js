@@ -12,7 +12,7 @@ uniform mat4 uV;uniform mat3 uB;uniform vec3 uO;uniform float uS,uT,uPh,uAmp,uLe
 const vec3 N[6]=vec3[6](vec3(1,0,0),vec3(-1,0,0),vec3(0,1,0),vec3(0,-1,0),vec3(0,0,1),vec3(0,0,-1));
 void main(){vec3 p=aP;int k=int(aC.a*255.+.5);
  if(uPlant>.5){float a=uT*.75+p.x*.045+p.z*.06;p.x+=aW*sin(a);p.z+=aW*.6*sin(a*.83+1.7);}
- else{float t=clamp((uHead-p.x)/uLen,0.,1.);p.z+=uAmp*t*t*sin(uPh-(uHead-p.x)/uLen*3.6);if(uRipple>0.)p.y+=uRipple*aW*(.5+.5*sin(uPh*1.1+p.x*.33));else if(aW>9.)p.x+=(aW-10.)*1.15*sin(uPh*2.1+p.x*1.35+(p.z>0.?0.:2.6));else p.z+=aW*sin(uPh*1.7)*1.6;}
+ else{float t=clamp((uHead-p.x)/uLen,0.,1.);p.z+=uAmp*t*t*sin(uPh-(uHead-p.x)/uLen*3.6);if(uRipple>0.)p.y+=uRipple*aW*(.5+.5*sin(uPh*1.1+p.x*.33));else if(aW>9.)p.x+=(aW-10.)*1.15*sin(uPh*2.1+p.x*1.35+(p.z>0.?0.:2.6));else p.z+=aW*(sin(uPh*mix(1.7,1.,smoothstep(28.,44.,uLen)))*.7+.3)*1.6;}
  vec3 w=uO+uB*(p*uS);vP=w;vK=float(k);float l=1.;if(k<6){vec3 n=uB*N[k];l=.68+.44*max(0.,dot(n,normalize(vec3(.2,.8,.6))));if(uPlant>-.5)l*=mix(.93,1.05,smoothstep(10.,86.,w.y));}
  vC=aC.rgb*l;gl_Position=uV*vec4(w,1);}`,
 `in vec3 vC;in vec3 vP;flat in float vK;uniform float uGrit;uniform vec3 uInk;out vec4 o;float h(vec2 p){return fract(sin(dot(p,vec2(12.98,78.23)))*43758.5);}

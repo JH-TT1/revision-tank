@@ -14,7 +14,7 @@ function build(d){
  for(const f of d.fins||[]){const[a,b,c,e]=box(f.p),C=typeof f.c==='function'?f.c:()=>f.c;
   for(let x=a;x<=b;x++)for(let y=c;y<=e;y++){if(!inside(f.p,x+.01,y+.01))continue;
    if(f.flat!==undefined){for(const s of[1,-1])if(!get(x,f.flat,s*y))set(x,Math.round(f.flat+(f.rise||0)*(y-c)),s*y,C(x,y),(f.flap||0)*(y-c))}
-   else if(f.side!==undefined){const root=f.p[0],dist=Math.hypot(x-root[0],y-root[1]);for(const s of[1,-1]){const z=s*Math.round(f.side+dist*(f.splay||.3));if(!get(x,y,z))set(x,y,z,C(x,y),(f.flap||.12)*dist*s)}}
+   else if(f.side!==undefined){const root=f.p[0],dist=Math.hypot(x-root[0],y-root[1]);for(const s of[1,-1]){const z=s*Math.round(f.side+dist*(f.splay||.3));if(!get(x,y,z))set(x,y,z,C(x,y),(f.flap||.12)*Math.max(0,dist-1.6)*s);if(dist<2.6)for(let k=Math.abs(z)-1;k>=0&&!get(x,y,s*k);k--)if(k===0||get(x,y,0))set(x,y,s*k,C(x,y))}}
    else if(!get(x,y,0))set(x,y,0,C(x,y))}}
  if(d.extra)d.extra(set,get);
  if(d.eye){const{x,y,r=1,ring='#fff',pupil='#111318',top}=d.eye;
@@ -22,6 +22,10 @@ function build(d){
    const c=q<(r>1.2?1.05:.5)?pupil:ring;
    if(top){let k=20;while(k>-20&&!get(x+i,k,s*(top+j)))k--;if(k>-20)set(x+i,k,s*(top+j),c)}
    else{let k=14;while(k>0&&!get(x+i,y+j,s*k))k--;if(get(x+i,y+j,s*k))set(x+i,y+j,s*k,c)}}}
+ /* nothing may float free: a loose piece is joined to the body, inwards if it can be, or else downwards */
+ for(let go=0;go<12;go++){const all=[...V.values()],seen=new Set(),id=v=>v[0]+','+v[1]+','+v[2],parts=[];for(const v of all){if(seen.has(id(v)))continue;const st=[v],p=[];seen.add(id(v));while(st.length){const a=st.pop();p.push(a);for(let i=-1;i<2;i++)for(let j=-1;j<2;j++)for(let l=-1;l<2;l++){if(Math.abs(i)+Math.abs(j)+Math.abs(l)>2)continue;const w=get(a[0]+i,a[1]+j,a[2]+l);if(w&&!seen.has(id(w))){seen.add(id(w));st.push(w)}}}parts.push(p)}
+  if(parts.length<2)break;parts.sort((a,b)=>b.length-a.length);const own=new Set(parts[1].map(id));let best=null;for(const v of parts[1])for(const[dy,dz]of[[0,-Math.sign(v[2])],[-1,-Math.sign(v[2])],[-1,0],[1,-Math.sign(v[2])]]){if(!dy&&!dz)continue;const line=[];for(let k=1;k<9;k++){const q=[v[0],v[1]+dy*k,v[2]+dz*k],w=get(...q);if(w){if(!own.has(id(w))&&(!best||line.length<best.length))best=line.map(q=>[...q,v[3],v[4]]);break}line.push(q)}}
+  if(!best||!best.length)break;for(const q of best)set(...q)}
  const vox=[...V.values()],lim=k=>[Math.min(...vox.map(v=>v[k])),Math.max(...vox.map(v=>v[k]))],X=lim(0),Y=lim(1),Z=lim(2),s=d.s;
  const body=vox.filter(v=>v[4]===0);
  return{...d,vox,cx:(X[0]+X[1])/2,cy:(Y[0]+Y[1])/2,y0:Y[0]-.5,len:(X[1]-X[0]+1)*s,hh:(Y[1]-Y[0]+1)/2*s,hw:Math.max(...body.map(v=>Math.abs(v[2]))) *s+.5*s,zw:(Z[1]+.5)*s,x1:X[1]};
@@ -117,7 +121,7 @@ S.rummy={name:'Rummy-nose tetra',latin:'Petitella bleheri',does:'Keeps the tight
  col:(x,y,z,v)=>x>15.6-(Math.abs(v)>.6?-1:0)?(v>.5?'#d8352f':'#f04a3e'):v>.6?'#8f9d84':v>.1?'#c8d6ce':'#eef4f0',
  fins:[{p:[[5,.9],[1,4.2],[-.8,4.4],[1.4,0],[-.8,-4.4],[1,-4.2],[5,-.9]],c:(x,y)=>Math.abs(y)<.6||Math.round(Math.abs(y)+x*.2)%2===0?'#17181c':'#f7f7f2'},{p:[[13,2.7],[10.6,6],[8.8,5.4],[9.4,2.2]],c:'#cfdcd8'},{p:[[10,-2.2],[7,-5],[5.8,-4.2],[7,-1.6]],c:'#cfdcd8'}],
  eye:{x:17,y:1,r:1,ring:'#ffd9c9'}};
-S.pencil={name:'Coral red pencilfish',latin:'Nannostomus mortenthaleri',does:'Hovers in small groups among the stems',up:[[3,.8],[7,1.7],[13,2],[18,1.6],[21.4,.3]],lo:[[3,-.8],[7,-1.7],[13,-2],[18,-1.5],[21.4,-.3]],w:1.6,
+S.pencil={kin:'Pencilfish',forms:{'Coral red':{},Golden:{name:'Golden pencilfish',latin:'Nannostomus beckfordi',col:(x,y,z,v)=>y===0&&x>3?'#2a2320':y===1&&x>4?'#f2c75a':v>.8?'#8c7440':y===-1&&x<9?'#e2563a':v<-.8?'#fff4dc':'#d9b66a',fins:[{p:[[4,.7],[.6,3.4],[-.8,3.4],[1,0],[-.8,-3.4],[.6,-3.4],[4,-.7]],c:x=>x>1?'#e2563a':'#f1e6cf'},{p:[[12.6,1.8],[10.6,5],[9,4.6],[9.6,1.8]],c:(x,y)=>y>3?'#f4f0e4':'#e8c98a'},{p:[[9.6,-1.6],[7.4,-4],[6.2,-3.6],[7,-1.4]],c:'#e2563a'},{p:[[13,-1.8],[11.4,-3.6],[10.8,-1.8]],c:'#cfe6f2'}]}},name:'Coral red pencilfish',latin:'Nannostomus mortenthaleri',does:'Hovers in small groups among the stems',up:[[3,.8],[7,1.7],[13,2],[18,1.6],[21.4,.3]],lo:[[3,-.8],[7,-1.7],[13,-2],[18,-1.5],[21.4,-.3]],w:1.6,
  col:(x,y,z,v)=>y===1&&x>4||y===-1&&x<19?'#1d1518':y===2?'#c2281f':v<-.8?'#ffe6d2':'#ef3a28',
  fins:[{p:[[4,.7],[.6,3.4],[-.8,3.4],[1,0],[-.8,-3.4],[.6,-3.4],[4,-.7]],c:(x)=>x>2?'#ef3a28':'#f3d9cf'},{p:[[12.6,1.8],[10.6,5],[9,4.6],[9.6,1.8]],c:(x,y)=>y>3?'#f7ece4':'#e2331f'},{p:[[9.6,-1.6],[7.4,-4],[6.2,-3.6],[7,-1.4]],c:'#e2331f'},{p:[[13,-1.8],[11.4,-3.6],[10.8,-1.8]],c:'#e2331f'}],
  eye:{x:18,y:0,r:1,ring:'#f6e7c9'}};
@@ -169,7 +173,7 @@ S.stick={name:'Twig catfish',latin:'Farlowella vittata',does:'Holds on to wood a
  col:(x,y,z,v)=>y<=-1?'#c8b48a':Math.abs(z)===(x>20&&x<34?2:1)?'#3d2d1e':hash(x,y,z)>.8?'#a48a5e':v>.4?'#8a7048':'#745c3a',
  fins:[{p:[[24,1.4],[22.6,6.4],[19.4,5.6],[20,1]],c:(x,y)=>(x+y)%3?'#8a7048':'#5a452c'},{p:[[4,.4],[-1,3.6],[-4,5],[-1,0],[-4,-3.6],[-1,-2.4],[4,-.4]],c:(x)=>(x&1)?'#8a7048':'#5a452c'},{p:[[30,2],[25.6,7],[23.8,6],[26.6,2]],flat:0,c:(x,y)=>(x+y)%3?'#8a7048':'#5a452c'},{p:[[22,1.4],[19.6,4],[18.6,3],[19.6,1.2]],flat:0,c:'#745c3a'}],
  eye:{x:32,top:2,r:.5,ring:'#e2c98a'}};
-S.halfbeak={name:'Wrestling halfbeak',latin:'Dermogenys pusilla',does:'Hangs at the very top, beak just under the surface',up:[[3,.8],[8,1.6],[18,2],[25,1.6],[28.6,.6]],lo:[[3,-.8],[8,-1.5],[18,-1.8],[25,-1.3],[28.6,-.6]],w:1.5,
+S.halfbeak={forms:{'Wild type':{},Gold:{col:(x,y,z,v)=>v>.55?'#e0b04a':y===0?'#fff0b0':v<-.6?'#fff8e6':hash(x,y,6)>.8?'#fff3c4':'#f3cf78',extra:(set)=>{for(let k=0;k<9;k++)set(28+k,-1,0,k>6?'#e2492f':'#e6b95a');set(28,0,0,'#f3cf78');set(29,0,0,'#f3cf78')}}},name:'Wrestling halfbeak',latin:'Dermogenys pusilla',does:'Hangs at the very top, beak just under the surface',up:[[3,.8],[8,1.6],[18,2],[25,1.6],[28.6,.6]],lo:[[3,-.8],[8,-1.5],[18,-1.8],[25,-1.3],[28.6,-.6]],w:1.5,
  col:(x,y,z,v)=>v>.55?'#a7b98a':y===0?'#7fc6d0':v<-.6?'#f3f4ea':hash(x,y,6)>.8?'#e9f0ea':'#cfdcd6',
  fins:[{p:[[4,.7],[0,3.2],[-1.6,2.6],[-1.6,-2.6],[0,-3.2],[4,-.7]],c:(x)=>x<0?'#e8b45a':'#dfe6da'},{p:[[10,1.4],[7,4.4],[4.6,3.4],[6,1.2]],c:(x,y)=>y>3?'#e2492f':'#efe0b0'},{p:[[10,-1.4],[7,-3.8],[4.6,-3],[6,-1.2]],c:'#efe0b0'},{p:[[23,.4],[19.4,3],[18.6,1.4]],side:1.4,splay:.5,flap:.24,c:'#eef3ea'}],
  extra:(set)=>{for(let k=0;k<9;k++)set(28+k,-1,0,k>6?'#e2492f':'#8fa07a');set(28,0,0,'#cfdcd6');set(29,0,0,'#cfdcd6')},
@@ -179,7 +183,7 @@ S.glass={name:'Glass catfish',latin:'Kryptopterus vitreolus',does:'Hovers in a s
  fins:[{p:[[5,.9],[1,4],[-1,4.6],[1.4,0],[-1,-4.6],[1,-4],[5,-.9]],c:(x,y)=>(x+Math.round(y))%2?'#a9c4d0':'#7f9fae'},{p:[[19,-3.2],[12,-4.6],[4,-2.6],[5,-1.2]],c:(x)=>(x&1)?'#a9c4d0':'#7f9fae'},{p:[[20.6,-.4],[17.4,1],[17,-1.4]],side:1.4,splay:.5,flap:.3,c:'#b8d0da'}],
  extra:(set)=>{for(const s of[1,-1])for(let k=0;k<8;k++)set(27+k,Math.round(k*.35),s*(1+(k>>2)),'#dbe9ee',.05*k*s)},
  eye:{x:24,y:0,r:1,ring:'#dfeaf0'}};
-S.kuhli={name:'Kuhli loach',latin:'Pangio kuhlii',does:'Wriggles through the plants and under the wood like a tiny eel',up:[[2,1],[8,1.9],[24,2.3],[30,1.9],[33.6,.2]],lo:[[2,-1],[8,-1.7],[24,-1.9],[30,-1.7],[33.6,-1]],w:2,
+S.kuhli={forms:{Banded:{},Black:{name:'Black kuhli loach',latin:'Pangio oblonga',extra:(set)=>{for(const s of[1,-1]){set(34,-1,s,'#6b4b3c');set(35,-2,s*2,'#6b4b3c');set(33,-2,s*2,'#6b4b3c')}},col:(x,y,z,v)=>v<-.45?'#7a5340':v>.6?'#33221c':hash(x,y,3)>.85?'#5b3c30':'#472f27',fins:[{p:[[3,1],[0,2.6],[-1.6,2],[-1.6,-2],[0,-2.6],[3,-1]],c:'#5d4033'},{p:[[13,2],[11,4],[9.6,3.4],[10.4,1.8]],c:'#6b4b3c'},{p:[[8.6,-1.6],[7,-3],[6.2,-1.6]],c:'#6b4b3c'},{p:[[29,1.6],[26.6,3.4],[26,2]],flat:-1,c:'#6b4b3c'}]}},name:'Kuhli loach',latin:'Pangio kuhlii',does:'Wriggles through the plants and under the wood like a tiny eel',up:[[2,1],[8,1.9],[24,2.3],[30,1.9],[33.6,.2]],lo:[[2,-1],[8,-1.7],[24,-1.9],[30,-1.7],[33.6,-1]],w:2,
  col:(x,y,z,v)=>v<-.45?'#ffcf8a':[29.6,25.4,21,16.6,12.2,7.8].some(b=>Math.abs(x-b)<1.25+(v>.3?.5:0))?'#3a2219':v>.6?'#e8913a':'#f7ab52',
  fins:[{p:[[3,1],[0,2.6],[-1.6,2],[-1.6,-2],[0,-2.6],[3,-1]],c:(x)=>x>1?'#3a2219':'#f3c48a'},{p:[[13,2],[11,4],[9.6,3.4],[10.4,1.8]],c:'#f3c48a'},{p:[[8.6,-1.6],[7,-3],[6.2,-1.6]],c:'#f3c48a'},{p:[[29,1.6],[26.6,3.4],[26,2]],flat:-1,c:'#f3c48a'}],
  extra:(set)=>{for(const s of[1,-1]){set(34,-1,s,'#d98a4a');set(35,-2,s*2,'#d98a4a');set(33,-2,s*2,'#d98a4a')}},
@@ -200,7 +204,17 @@ S.oscar={name:'Oscar',latin:'Astronotus ocellatus',does:'Big, slow and nosy',up,
  'Tiger':osc({k:21,m:.58,a:'#33363a',b:'#ff7a26',back:'#26282c',face:'#3d4044',fin:'#26282c',edge:'#4a4d52'}),
  'Albino':osc({k:21,m:.55,a:'#fff1e4',b:'#ff9440',back:'#ffe6d2',face:'#fff6ee',fin:'#ffe9d8',edge:'#ffffff'}),
  'Lemon':osc({k:25,m:.8,a:'#ffd84a',b:'#ffb52e',back:'#f6c530',face:'#ffe68a',fin:'#ffe07a',edge:'#fff2b8'})}};}
-S.arowana={name:'Silver arowana',latin:'Osteoglossum bicirrhosum',does:'Glides just under the surface, watching for insects',up:[[2,1],[8,2.6],[18,3.6],[30,3.8],[38,3.4],[42.6,2.6]],lo:[[2,-.8],[8,-2.4],[18,-4.4],[30,-5.2],[37,-3.8],[42.6,.6]],w:2.3,wp:[[2,.3],[10,.7],[24,1],[36,.95],[42.6,.5]],
+/* the Asian species is deeper, with a short back fin set far behind and a broad tail */
+const ASIA=[{p:[[15,3.6],[12,8],[7,8.4],[4,5.4],[5,2.4]],n:0},{p:[[20,-4.4],[14,-9.4],[6,-8.6],[3,-4.6],[5,-1.8]],n:0},{p:[[4,2],[-1,5.4],[-4.4,4],[-5.2,0],[-4.4,-4],[-1,-5.4],[4,-2]],n:0},{p:[[36.6,-3],[28,-7.4],[25.6,-6],[32.6,-3]],side:2,splay:.3,flap:.16,n:1}];
+const osteo=(q,o={})=>({col:(x,y,z,v)=>v>.72?q.back:x>36?q.face:(x+(Math.round(y)&1)*2)%4===0?q.rim:v<-.6?q.belly:hash(x,y,5)>.86?q.glint:q.scale,...o});
+const asian=(q,o)=>osteo(q,{name:'Asian arowana',latin:'Scleropages formosus',up:[[2,1.4],[8,3.2],[18,4.6],[30,4.6],[38,3.6],[42.6,2.4]],lo:[[2,-1.2],[8,-3],[18,-5.2],[30,-5.8],[37,-4],[42.6,.4]],fins:ASIA.map(f=>({...f,c:(x,y)=>(x+Math.round(y))&1?q.fin:q.fin2})),...o});
+const south=(a,b)=>[[[21,3.4],[15,6.8],[5,5.4],[1.4,3],[4,1.4]],[[24,-4.6],[17,-8],[5,-5.8],[1.4,-3],[4,-1.2]],[[3.4,1.6],[-.6,2.8],[-1.6,0],[-.6,-2.8],[3.4,-1.4]]].map(p=>({p,c:(x,y)=>Math.abs(y)>5.6?b:(x&1)?a:b})).concat({p:[[36.6,-3],[28,-6.6],[26,-5.6],[32.6,-3]],side:2,splay:.3,flap:.16,c:b});
+S.arowana={kin:'Arowana',forms:{Silver:{},
+ Black:osteo({back:'#2c3444',face:'#4a5568',rim:'#39445a',belly:'#8894a8',glint:'#8fa6d8',scale:'#5b6a86'},{name:'Black arowana',latin:'Osteoglossum ferreirai',fins:south('#2b3040','#a8703c')}),
+ 'Super red':asian({back:'#5a2420',face:'#c8452c',rim:'#8e1f1a',belly:'#f08a5a',glint:'#ff9a5e',scale:'#d8372a',fin:'#c21f1f',fin2:'#e2452f'}),
+ 'Gold crossback':asian({back:'#d9a736',face:'#efc75e',rim:'#a87a22',belly:'#fbe9b4',glint:'#fff2b8',scale:'#e8b843',fin:'#b98a3a',fin2:'#d6a94e'}),
+ Platinum:osteo({back:'#e6e8ea',face:'#f6f4ee',rim:'#d9dde0',belly:'#ffffff',glint:'#ffeef0',scale:'#f1f3f3'},{fins:south('#e4e8ea','#f6f7f7')})},
+ name:'Silver arowana',latin:'Osteoglossum bicirrhosum',does:'Glides just under the surface, watching for insects',up:[[2,1],[8,2.6],[18,3.6],[30,3.8],[38,3.4],[42.6,2.6]],lo:[[2,-.8],[8,-2.4],[18,-4.4],[30,-5.2],[37,-3.8],[42.6,.6]],w:2.3,wp:[[2,.3],[10,.7],[24,1],[36,.95],[42.6,.5]],
  col:(x,y,z,v)=>v>.72?'#7d8a86':(x+(Math.round(y)&1)*2)%4===0?'#93a7ab':v<-.6?'#f2f6f4':hash(x,y,5)>.86?'#f5d6d2':'#d3dfe0',
  fins:[{p:[[21,3.4],[15,6.8],[5,5.4],[1.4,3],[4,1.4]],c:(x,y)=>(x&1)?'#a9b9bb':'#c3d0d0'},{p:[[24,-4.6],[17,-8],[5,-5.8],[1.4,-3],[4,-1.2]],c:(x,y)=>(x&1)?'#a9b9bb':'#c3d0d0'},{p:[[3.4,1.6],[-.6,2.8],[-1.6,0],[-.6,-2.8],[3.4,-1.4]],c:'#a9b9bb'},{p:[[36.6,-3],[28,-6.6],[26,-5.6],[32.6,-3]],side:2,splay:.3,flap:.16,c:'#c9d6d6'}],
  extra:(set)=>{for(const s of[1,-1])for(let k=0;k<4;k++)set(42+k,1+(k>>1),s,'#e8c9b0')},

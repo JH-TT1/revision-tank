@@ -97,7 +97,7 @@ function drive(f,v,speed,wantY,up,dt){const h=f.h;speed+=h.cruise*Math.min(1,f.h
  const s=speed*(1-.55*Math.abs(th)/Math.PI);f.sp+=(s-f.sp)*Math.min(1,dt*(s>f.sp?1.8:1));f.x+=Math.cos(f.yaw)*f.sp*dt;f.z+=Math.sin(f.yaw)*f.sp*dt;
  if(h.floor){const y=floorY(f,f.x,f.z),l=f.room||2,a=ground(f.x+Math.cos(f.yaw)*l,f.z+Math.sin(f.yaw)*l),b=ground(f.x-Math.cos(f.yaw)*l,f.z-Math.sin(f.yaw)*l);f.y=y;f.pitch+=(Math.atan2(a-b,2*l)-f.pitch)*Math.min(1,dt*4)}
  else{const w=cl((wantY-f.y)*.4,-1.3,1.3)*(.5+f.sp*.22)+cl(up,-2.6,2.6);f.vy+=(w-f.vy)*Math.min(1,dt*1.6);f.y+=f.vy*dt;f.pitch+=(cl(f.vy/(f.sp+2.2)*.7,-.32,.32)-f.pitch)*Math.min(1,dt*2)}
- f.ph+=dt*(1.9+f.sp*(f.m&&f.m.len>11?1.2:1.9));f.amp+=(cl(.3+f.sp/h.cruise*.6+Math.abs(f.om)*.2,.2,1.1)-f.amp)*Math.min(1,dt*3)}
+ f.ph+=dt*(1.9+f.sp*(f.m&&f.m.len>11?1.2:1.9))*(f.m&&f.m.len>9?Math.pow(9/f.m.len,.55):1); /* the longer the fish, the slower it beats */f.amp+=(cl(.3+f.sp/h.cruise*.6+Math.abs(f.om)*.2,.2,1.1)-f.amp)*Math.min(1,dt*3)}
 /* every few seconds, notice whether it has been getting anywhere; if not, remember the spot as bad and plan a way out */
 function stuck(f,dt){f.markT-=dt;if(f.markT>0)return false;f.markT=3.2;const d=Math.hypot(f.x-f.mark[0],f.y-f.mark[1],f.z-f.mark[2]),jam=!f.still&&d<f.h.cruise*.75||f.hit>1.3;f.mark=[f.x,f.y,f.z];f.hit=0;f.bad=f.bad.filter(b=>(b.t-=3.2)>0);if(!jam)return false;f.bad.push({x:f.x,y:f.y,z:f.z,t:45});if(f.bad.length>4)f.bad.shift();
  /* the same place twice: slip straight out to the nearest open water */
