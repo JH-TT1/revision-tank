@@ -8,11 +8,11 @@ function kit(cv){
  const sh=(t,s)=>{const o=gl.createShader(t);gl.shaderSource(o,'#version 300 es\nprecision highp float;\n'+s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(o));return o};
  const prog=(v,f)=>{const p=gl.createProgram();gl.attachShader(p,sh(gl.VERTEX_SHADER,v));gl.attachShader(p,sh(gl.FRAGMENT_SHADER,f));gl.linkProgram(p);if(!gl.getProgramParameter(p,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(p));const u={},n=gl.getProgramParameter(p,gl.ACTIVE_UNIFORMS);for(let i=0;i<n;i++){const a=gl.getActiveUniform(p,i).name;u[a]=gl.getUniformLocation(p,a)}return{p,u}};
  const solid=prog(`layout(location=0)in vec3 aP;layout(location=1)in vec4 aC;layout(location=2)in float aW;
-uniform mat4 uV;uniform mat3 uB;uniform vec3 uO;uniform float uS,uT,uPh,uAmp,uLen,uHead,uRipple,uPlant;out vec3 vC;out vec3 vP;flat out float vK;
+uniform mat4 uV;uniform mat3 uB;uniform vec3 uO;uniform float uS,uT,uPh,uAmp,uLen,uHead,uRipple,uPlant,uStep,uFold;out vec3 vC;out vec3 vP;flat out float vK;
 const vec3 N[6]=vec3[6](vec3(1,0,0),vec3(-1,0,0),vec3(0,1,0),vec3(0,-1,0),vec3(0,0,1),vec3(0,0,-1));
 void main(){vec3 p=aP;int k=int(aC.a*255.+.5);
  if(uPlant>.5){float a=uT*.75+p.x*.045+p.z*.06;p.x+=aW*sin(a);p.z+=aW*.6*sin(a*.83+1.7);}
- else{float t=clamp((uHead-p.x)/uLen,0.,1.);p.z+=uAmp*t*t*sin(uPh-(uHead-p.x)/uLen*3.6);if(uRipple>0.)p.y+=uRipple*aW*(.5+.5*sin(uPh*1.1+p.x*.33));else if(aW>9.)p.x+=(aW-10.)*1.15*sin(uPh*2.1+p.x*1.35+(p.z>0.?0.:2.6));else p.z+=aW*(sin(uPh*mix(1.7,1.,smoothstep(28.,44.,uLen)))*.7+.3)*1.6;}
+ else{float t=clamp((uHead-p.x)/uLen,0.,1.);p.z+=uAmp*t*t*sin(uPh-(uHead-p.x)/uLen*3.6);if(uRipple>0.)p.y+=uRipple*aW*(.5+.5*sin(uPh*1.1+p.x*.33));else if(aW>9.)p.x+=(aW-10.)*(1.15*uStep*sin(uPh*.95+p.x*1.35+(p.z>0.?0.:2.6))-2.6*uFold);else p.z+=aW*(sin(uPh*mix(1.7,1.,smoothstep(28.,44.,uLen)))*.7+.3)*1.6;}
  vec3 w=uO+uB*(p*uS);vP=w;vK=float(k);float l=1.;if(k<6){vec3 n=uB*N[k];l=.68+.44*max(0.,dot(n,normalize(vec3(.2,.8,.6))));if(uPlant>-.5)l*=mix(.93,1.05,smoothstep(10.,86.,w.y));}
  vC=aC.rgb*l;gl_Position=uV*vec4(w,1);}`,
 `in vec3 vC;in vec3 vP;flat in float vK;uniform float uGrit;uniform vec3 uInk;out vec4 o;float h(vec2 p){return fract(sin(dot(p,vec2(12.98,78.23)))*43758.5);}
@@ -28,7 +28,7 @@ void main(){vec3 c=vC;if(vK>6.5){vec2 q=vK>7.5?floor(vec2(vP.x-vP.z,vP.y)):floor
  const cubes=(m,vox)=>{const KEY=(x,y,z)=>((x+512)*1024+y+512)*1024+z+512,K=new Set(vox.map(v=>KEY(v[0],v[1],v[2])));for(const v of vox){const j=.955+Models.hash(v[0]+7,v[1]+3,v[2]+5)*.09,c=hex(v[3]).map(q=>q*j);for(let k=0;k<6;k++){const d=DIR[k];if(K.has(KEY(v[0]+d[0],v[1]+d[1],v[2]+d[2])))continue;m.quad(QUAD[k].map(q=>[v[0]+q[0],v[1]+q[1],v[2]+q[2]]),c,k,v[4])}}};
  const cache=new Map(),meshOf=v=>{const m=v.base||v;let q=cache.get(m);if(!q){const a=Mesh();cubes(a,m.vox);cache.set(m,q=a.done())}return q};
  const part=(m,o,B,s)=>{const U=solid.u;gl.uniform3fv(U.uO,o);gl.uniformMatrix3fv(U.uB,false,B);gl.uniform1f(U.uS,s);gl.bindVertexArray(m.v);gl.drawElements(gl.TRIANGLES,m.n,gl.UNSIGNED_INT,0)};
- const animal=(m,o,B,ph,amp,foot)=>{const k=m.id,U=solid.u,stiff=k==='ray'||k==='snail'||k==='shrimp'||k==='crayfish',s=m.s;gl.uniform1f(U.uPh,ph);gl.uniform1f(U.uAmp,stiff?0:amp*(k==='axolotl'?3.4:k==='knife'||k==='kuhli'?1.7:k==='arowana'?3:k==='pleco'?2:k==='stick'?.5:k==='puffer'?1.4:2.4)*(m.len/s/24));gl.uniform1f(U.uLen,m.len/s);gl.uniform1f(U.uHead,m.x1);gl.uniform1f(U.uRipple,k==='ray'?3.2:0);const c=[m.cx,foot?m.y0:m.cy];part(meshOf(m),[0,1,2].map(i=>o[i]-(B[i]*c[0]+B[3+i]*c[1])*s),B,s)};
+ const animal=(m,o,B,ph,amp,foot,step=0,fold=0)=>{const k=m.id,U=solid.u;gl.uniform1f(U.uStep,step);gl.uniform1f(U.uFold,fold);const stiff=k==='ray'||k==='snail'||k==='shrimp'||k==='crayfish',s=m.s;gl.uniform1f(U.uPh,ph);gl.uniform1f(U.uAmp,stiff?0:amp*(k==='axolotl'?3.4:k==='knife'||k==='kuhli'?1.7:k==='arowana'?3:k==='pleco'?2:k==='stick'?.5:k==='puffer'?1.4:2.4)*(m.len/s/24));gl.uniform1f(U.uLen,m.len/s);gl.uniform1f(U.uHead,m.x1);gl.uniform1f(U.uRipple,k==='ray'?(foot?3.2*amp:3.2):0);const c=[m.cx,foot?m.y0:m.cy];part(meshOf(m),[0,1,2].map(i=>o[i]-(B[i]*c[0]+B[3+i]*c[1])*s),B,s)};
  return{gl,solid,soft,Mesh,cubes,part,animal}}
 /* what is behind the glass, in dark and in light mode */
 const ROOM=['#3f3546','#dfe1e6'];
@@ -58,7 +58,7 @@ function tank(cv,opt){const K=kit(cv);if(!K)return null;const{gl,solid,soft,Mesh
  function draw(){if(!T)return;const dpr=Math.min(devicePixelRatio||1,2),pw=Math.round(cv.clientWidth*dpr),ph=Math.round(cv.clientHeight*dpr);if(!pw||!ph)return;if(cv.width!==pw||cv.height!==ph){cv.width=pw;cv.height=ph}
   const{L,W,WATER,ground}=T,x=L/2,z=W/2,V=matrix(),U=solid.u;gl.viewport(0,0,pw,ph);gl.clearColor(...hex(ROOM[+light]).map(v=>v/255),1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.enable(gl.DEPTH_TEST);gl.disable(gl.BLEND);gl.depthMask(true);gl.useProgram(solid.p);gl.uniform1f(U.uT,time);gl.uniform1f(U.uGrit,grit);gl.uniform3fv(U.uInk,light?[.42,.6,.74]:[1,1,1]);gl.uniformMatrix4fv(U.uV,false,V);
   gl.uniform1f(U.uPlant,1);part(scenery,[0,0,0],I3,1);gl.uniform1f(U.uPlant,0);gl.uniform1f(U.uAmp,0);gl.uniform1f(U.uRipple,0);part(box,[0,0,0],I3,1);
-  for(const f of S.all){const B=S.basis(f);animal(f.m,[f.x,f.y,f.z],[...B[0],...B[1],...B[2]],f.ph*2.1,f.amp,!!f.p)}
+  for(const f of S.all){const B=S.basis(f);animal(f.m,[f.x,f.y,f.z],[...B[0],...B[1],...B[2]],f.ph*2.1,f.amp,!!f.p,f.step,f.fold)}
   gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);gl.depthMask(false);gl.useProgram(soft.p);gl.uniformMatrix4fv(soft.u.uV,false,V);gl.uniform1f(soft.u.uT,time);gl.uniform1f(soft.u.uRings,calm[1]);gl.uniform2f(soft.u.uHalf,T.L*.343,T.W*.31);gl.bindVertexArray(vao);gl.bindBuffer(gl.ARRAY_BUFFER,vb);
   const go=(D,k)=>{if(!D.length)return;gl.uniform1f(soft.u.uKind,k);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(D),gl.DYNAMIC_DRAW);gl.drawArrays(gl.TRIANGLES,0,D.length/9)};
   let D=[];for(const f of S.all){if(f.p&&!f.ray||f.ray&&f.Y[1]<.8)continue;const c=Math.cos(f.yaw),s=Math.sin(f.yaw),a=f.m.len*.42,b=Math.max(f.m.hw,f.m.zw*.8)*1.05,al=.34-.22*(f.y-ground(f.x,f.z))/70;if(al>.05)q6(D,UV.map(([u,v])=>{const p=f.x+c*a*u-s*b*v,q=f.z+s*a*u+c*b*v;return[p,T.floor(p,q)+.3,q]}),UV,[.22,.15,.14,al])}go(D,1);

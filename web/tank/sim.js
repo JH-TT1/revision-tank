@@ -44,7 +44,14 @@ function goal(f,first){const h=f.h,m=f.room*(f.ghost?.45:1)+2.5;let best=null,bs
   let near=70;for(const o of groups)if(o!==f){const w=1/(1+Math.abs(o.y-y)/14);near=Math.min(near,Math.hypot(x-o.x,z-o.z)/w,o.goal&&!o.ray?Math.hypot(x-o.goal.x,z-o.goal.z)/w:99)}
   let s=near*.8+Math.min(44,Math.hypot(x-f.x,z-f.z))*.55+(space(x,y,z)-need(f)<6?20*(h.plants||0):0)+rnd(0,16);for(const b of f.bad)s-=Math.max(0,40-Math.hypot(x-b.x,z-b.z,y-b.y))*1.6;if(s>bs){bs=s;best={x,y,z}}}
  return best||{x:cl(f.x+rnd(-20,20)*fx,-80*fx,80*fx),y:h.floor?f.y:cl(f.y+rnd(0,8),20,WATER-f.hh-1),z:cl(f.z+rnd(-4,16)*fz,-40*fz,40*fz)}}
-function aim(f){f.goal=goal(f);f.t=rnd(18,36);f.way=clearPath(f,f.goal)?[f.goal]:route(f,f.goal)||[f.goal]}
+/* the axolotl is a walker. It goes round things on foot, and now and then pushes off and swims over them instead */
+const WALK={...HAB.axolotl,floor:1,amble:0,pause:.6},SWIM=HAB.axolotl;
+const high_=f=>f.y-floorY(f,f.x,f.z);
+function aim(f){if(f.kind==='axolotl'){if(f.h===SWIM&&f.swims&&high_(f)>.6){f.h=WALK;const o=nearest(f,.5);f.h=SWIM;f.goal=o||{x:f.x,y:floorY(f,f.x,f.z),z:f.z};f.way=[f.goal];f.t=9;f.landing=true;return}
+  f.landing=false;f.swims=(f.jam||0)>1||Math.random()<.05;if(f.swims)f.jam=0;f.h=f.swims?SWIM:WALK;f.off=0;
+  /* a hop of a body length or three, to open sand it can see from above */
+  if(f.swims){let best=null,bs=1e9;for(let i=0;i<150;i++){const a=f.yaw+(i<60?rnd(-1.3,1.3):rnd(-3.1,3.1)),r=i<60?rnd(26,64):rnd(22,110),x=f.x+Math.cos(a)*r,z=f.z+Math.sin(a)*r;if(Math.abs(x)>L/2-18||Math.abs(z)>W/2-18)continue;const y=floorY(f,x,z),m=fits(f,x,y,z,a);if(m<(i<100?.8:.2))continue;const v=Math.abs(r-42)-Math.min(6,m)*4;if(v<bs){bs=v;best={x,y,z}}}if(best){f.goal=best;f.way=[best];f.t=26;return}f.swims=false;f.h=WALK}}
+ f.goal=goal(f);f.t=rnd(18,36);f.way=clearPath(f,f.goal)?[f.goal]:route(f,f.goal)||[f.goal]}
 const mover=(kind,o)=>({kind,h:HAB[kind],yaw:rnd(0,6.28),om:0,vy:0,pitch:0,sp:0,rest:rnd(0,3),still:false,energy:1,t:rnd(4,12),ph:rnd(0,6),amp:.6,hit:0,seed:rnd(0,99),bad:[],way:[],mark:[0,0,0],markT:rnd(2,5),off:0,...o});
 /* no two of a species are quite the same size, and each keeps its size from day to day: small fish run from 16 percent under to 14 over,
    mostly near the middle. The big ones only come smaller, because the scenery leaves room for the full size and no more */
@@ -65,19 +72,62 @@ function cling(kind,m,patch,range){const patches={right:{o:[L/2-.8,0,0],n:[-1,0,
 function perch(x,z){const t=top(x,z);return t>floor(x,z)-.2?t:0}
 function grazer(m){let bx=0,bz=0,t=0;for(let i=0;i<500;i++){bx=rnd(-90,90)*fx;bz=rnd(-46,24)*fz;t=perch(bx,bz);if(t>ground(bx,bz)+3&&t<WATER-14)break;t=0}if(!t){const f=mover('shrimp',{m,hh:m.hh,room:m.len/2,rad:rad('shrimp',m),x:0,y:30,z:20});Object.assign(f,goal(f,1));aim(f);groups.push(f);all.push(f);return}
  all.push({kind:'shrimp',m,h:HAB.shrimp,p:{},grazer:1,hh:m.hh,room:m.len/2,rad:1,home:[bx,bz],x:bx,z:bz,y:t,yaw:rnd(0,6),want:0,pitch:0,sp:0,rest:1,still:true,ph:rnd(0,6),amp:0})}
-/* the stingray treats the sand and the front glass as one sheet joined by a curve, so it can glide up the glass and back down */
-const RL=M.ray.len,RAD=RL>25?26:20,ZC=W/2-1.7-RAD,UMAX=L/2-RL*1.15-14,SLO=ZC-W*.11,SMAX=Math.max(ZC+RAD*1.571+8,ZC+RAD*1.571+WATER-9-RAD-RL*.6-6);
-(want.ray||[]).forEach((m,i)=>{const f={kind:'ray',m,h:HAB.ray,p:{},ray:1,hh:m.hh,rad:m.zw,room:m.len/2,t:0,s:SLO+2+(i%2)*RL,u:(i%2?1:-1)*UMAX*(.3+.3*(i>>1)),want:0,om:0,sp:3,ph:rnd(0,6),amp:1,lift:0,wait:0,goal:null,yaw:0,x:0,y:14,z:26};all.push(f);groups.push(f)});
-const sheet=(u,s)=>{if(s<ZC)return[u,ground(u,s)+1.1,s];const y=ground(u,ZC)+1.1,a=Math.min(1.5708,(s-ZC)/RAD),e=Math.max(0,s-ZC-RAD*1.5708);return[u,y+RAD*(1-Math.cos(a))+e,ZC+RAD*Math.sin(a)]};
+/* The stingray roams the whole floor, going round whatever is tall and gliding over whatever is low, and often lies still on open sand.
+   Now and then it swims up the front glass, which it treats as one sheet with the floor, joined by a curve. More rarely still it goes
+   on to the top and holds its snout out of the water, as pet stingrays do when they hope for food */
+const RL=M.ray.len,RW=M.ray.zw,RAD=RL>25?26:20,ZC=W/2-1.7-RAD,EDGE=RL*.5+1.5,ZF=W/2-EDGE,UMAX=L/2-RL*1.15-14,WALL=[ZC+RAD*1.35,Math.max(ZC+RAD*1.571+4,ZC+RAD*1.571+WATER-9-RAD-RL*.6-6)];
+/* the height of whatever lies beneath it there */
+const under=(u,z)=>{const R=RW*1.05;let m=0;for(let a=-R;a<=R;a+=1.8)for(let b=-R;b<=R;b+=1.8)if(a*a+b*b<=R*R)m=Math.max(m,T.cover(u+a,z+b),T.tall(u+a,z+b));return m};
+const TALL=9,rq=5,rnx=Math.floor(L/rq),rnz=Math.floor(W/rq),rx=i=>(i+.5)*rq-L/2,rz=k=>(k+.5)*rq-W/2,rid=(u,s)=>cl(Math.floor((u+L/2)/rq),0,rnx-1)+rnx*cl(Math.floor((s+W/2)/rq),0,rnz-1);
+const open_=new Uint8Array(rnx*rnz),bed=[],roads=[];
+if((want.ray||[]).length){const low=new Float32Array(open_.length);for(let k=0;k<rnz;k++)for(let i=0;i<rnx;i++){const u=rx(i),z=rz(k);if(Math.abs(u)>L/2-EDGE||Math.abs(z)>W/2-EDGE)continue;let n=0,m=0,c=0;for(let a=-RW;a<=RW;a+=1.9)for(let b=-RW;b<=RW;b+=1.9)if(a*a+b*b<=RW*RW){n++;if(T.tall(u+a,z+b)>TALL)m++;c=Math.max(c,T.cover(u+a,z+b))}if(m<=n*.05){open_[i+rnx*k]=1;low[i+rnx*k]=Math.max(c,under(u,z))}}
+ /* only the largest stretch of floor that hangs together */
+ const mark=new Int32Array(open_.length);let id=0,best=0,size=0;for(let q=0;q<open_.length;q++){if(!open_[q]||mark[q])continue;id++;const st=[q];mark[q]=id;let n=0;while(st.length){const p=st.pop();n++;for(const d of[1,-1,rnx,-rnx]){const o=p+d;if(open_[o]&&!mark[o]&&!(Math.abs(d)===1&&Math.floor(o/rnx)!==Math.floor(p/rnx))){mark[o]=id;st.push(o)}}}if(n>size){size=n;best=id}}
+ for(let q=0;q<open_.length;q++){if(mark[q]!==best)open_[q]=0;if(open_[q]){roads.push(q);if(low[q]<=3)bed.push(q)}}}
+const cellAt=q=>[rx(q%rnx),rz(Math.floor(q/rnx))];
+/* the way there along the open floor, with the corners taken off */
+const clearRun=(a,b)=>{const n=Math.ceil(Math.hypot(b[0]-a[0],b[1]-a[1])/2.5)||1;for(let i=1;i<=n;i++)if(!open_[rid(a[0]+(b[0]-a[0])*i/n,a[1]+(b[1]-a[1])*i/n)])return false;return true};
+function road(a,b){const near=p=>{const q=rid(...p);if(open_[q])return q;let m=1e9,o=-1;for(const r of roads){const c=cellAt(r),d=Math.hypot(c[0]-p[0],c[1]-p[1]);if(d<m){m=d;o=r}}return o},s0=near(a),e0=near(b);if(s0<0)return[b];
+ const dist=new Float32Array(open_.length).fill(1e9),from=new Int32Array(open_.length).fill(-1);let ring=[s0];dist[s0]=0;while(ring.length){const next=[];for(const p of ring)for(let i=-1;i<2;i++)for(let k=-1;k<2;k++){if(!i&&!k)continue;const x=p%rnx+i,o=p+i+k*rnx;if(x<0||x>=rnx||!open_[o]||i&&k&&(!open_[p+i]||!open_[p+k*rnx]))continue;const d=dist[p]+(i&&k?1.414:1);if(d<dist[o]-1e-3){dist[o]=d;from[o]=p;next.push(o)}}ring=next}
+ if(dist[e0]>1e8)return[cellAt(s0)];const full=[b];for(let q=e0;q!==s0;q=from[q])full.unshift(cellAt(q));const out=[];let at=a,i=0;while(i<full.length){let j=full.length-1;while(j>i&&!clearRun(at,full[j]))j--;out.push(full[j]);at=full[j];i=j+1}return out}
+(want.ray||[]).forEach((m,i)=>{let p=[0,ZC-5];if(bed.length){let far=-1;for(let k=0;k<14;k++){const c=cellAt(bed[Math.floor(Math.random()*bed.length)]),d=Math.min(200,...all.filter(q=>q.ray).map(q=>Math.hypot(q.u-c[0],q.s-c[1])));if(d>far){far=d;p=c}}}
+ const f={kind:'ray',m,h:HAB.ray,p:{},ray:1,hh:m.hh,rad:m.zw,room:m.len/2,t:0,u:p[0],s:p[1],want:rnd(-3,3),om:0,sp:0,ph:rnd(0,6),amp:.1,lift:0,yaw:0,x:p[0],y:14,z:p[1],way:[],mode:'rest',nap:rnd(2,18),glass:rnd(40,140)+i*60,up:false,late:0};all.push(f);groups.push(f)});
+const sheet=(u,s,up)=>{if(!up||s<ZC)return[u,ground(u,s)+1.1,s];const y=ground(u,ZC)+1.1,a=Math.min(1.5708,(s-ZC)/RAD),e=Math.max(0,s-ZC-RAD*1.5708);return[u,y+RAD*(1-Math.cos(a))+e,ZC+RAD*Math.sin(a)]};
+/* where the middle of the ray is when its snout just breaks the surface */
+const brim=u=>ZC+RAD*1.5708+WATER+3.2-RL*.5-(ground(u,ZC)+1.1+RAD);
 const sub=(a,b)=>a.map((v,i)=>v-b[i]),cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],unit=a=>{const n=Math.hypot(...a)||1;return a.map(v=>v/n)};
-function glide(f,dt){f.wait-=dt;const far=!f.goal||Math.hypot(f.goal[0]-f.u,f.goal[1]-f.s)<9;if(far||f.wait<0){const up=f.s>ZC+RAD;for(let i=0;i<30;i++){const g=[rnd(-UMAX,UMAX),Math.random()<(up?.45:.5)?rnd(ZC+RAD*1.2,SMAX):rnd(SLO,ZC+7)];if(Math.hypot(g[0]-f.u,g[1]-f.s)>34||i>24){f.goal=g;break}}f.wait=rnd(18,34)}
- const v=[f.goal[0]-f.u,f.goal[1]-f.s],d=Math.hypot(...v)||1;v[0]/=d;v[1]/=d;const e=x=>x>0?(x/7)**2*1.8:0;v[0]+=e(-UMAX-f.u)-e(f.u-UMAX);v[1]+=e(SLO+1-f.s)-e(f.s-SMAX+5);
- for(const q of all)if(q.ray&&q!==f){const dx=f.u-q.u,dz=f.s-q.s,D=Math.hypot(dx,dz)||1,w=Math.max(0,1-D/(RL*1.5))*2.4;v[0]+=dx/D*w;v[1]+=dz/D*w}
- const th=wrap(Math.atan2(v[1],v[0])-f.want);f.om+=(cl(th*.9,-.55,.55)-f.om)*Math.min(1,dt*1.6);f.want+=f.om*dt;f.sp+=((4.8+Math.sin(f.ph*.21)*1.2)-f.sp)*dt;f.u=cl(f.u+Math.cos(f.want)*f.sp*dt,-UMAX-9,UMAX+9);f.s=cl(f.s+Math.sin(f.want)*f.sp*dt,SLO-6,SMAX+3);f.ph+=dt*(1.5+f.sp*.42);
+/* what next: a rest, somewhere else on the floor, or the glass */
+/* room to lie down where it would come to rest, from snout to tail */
+function bare(f){const c=Math.cos(f.want),s=Math.sin(f.want),u=f.u+c*f.sp*.3,z=f.s+s*f.sp*.3;if(under(u,z)>3)return false;for(let a=RW-1;a<=RL*.5+1;a+=1.5)for(const q of[1,-1])for(let b=-6;b<=6;b+=2){if(q<0&&Math.abs(b)>2)continue;const x=u+c*a*q-s*b,y=z+s*a*q+c*b;if(Math.max(T.cover(x,y),T.tall(x,y))>4)return false}return true}
+function plan(f){const rays=all.filter(q=>q.ray&&q!==f);f.late=0;
+ if(f.mode==='roam'&&(f.tired||Math.random()<.85)&&!(f.tired=!bare(f))){f.mode='rest';f.nap=rnd(35,100);return}
+ if(f.mode==='down'){f.up=false;f.glass=rnd(110,260)}
+ if(f.glass<0&&!f.tired&&roads.length&&!rays.some(q=>q.up||q.mode==='climb')){for(let i=0;i<20;i++){const u=rnd(-UMAX,UMAX);if(open_[rid(u,ZC-6)]){f.mode='climb';f.way=[...road([f.u,f.s],[u,ZC-6])];return}}}
+ f.mode='roam';let best=null,bs=-1e9;for(let i=0;i<(f.tired?24:9);i++){const l=Math.random()<.9&&bed.length?bed:roads;if(!l.length)break;const c=cellAt(l[Math.floor(Math.random()*l.length)]),v=Math.min(L*.6,Math.hypot(c[0]-f.u,c[1]-f.s))+.6*Math.min(90,...rays.map(q=>Math.hypot(c[0]-q.u,c[1]-q.s)))+rnd(0,50)+(f.tired?400-3*Math.max(20,Math.hypot(c[0]-f.u,c[1]-f.s)):0);if(v>bs){bs=v;best=c}}f.way=best?road([f.u,f.s],best):[[rnd(-UMAX,UMAX),ZC-4]]}
+function glide(f,dt){f.glass-=dt;f.late+=dt;
+ /* held up by something for a few seconds: go somewhere else */
+ if(!f.was||Math.hypot(f.u-f.was[0],f.s-f.was[1])>5||f.mode==='rest'||f.mode==='beg')f.was=[f.u,f.s,0];else if((f.was[2]+=dt)>7){f.was=null;f.want+=rnd(1.5,3);if(!f.up){f.mode='roam';plan(f);if(f.mode==='rest')f.nap*=.4}}
+ let still=f.mode==='rest',pace=4.9+Math.sin(f.ph*.21)*1.1,v=[Math.cos(f.want),Math.sin(f.want)],quick=.55;
+ if(still){f.nap-=dt;if(f.nap<0)plan(f)}
+ else if(f.mode==='beg'||f.mode==='sink'){ /* at the surface, snout up, then sliding back down */
+  f.nap-=dt;v=[0,1];pace=0;const top=brim(f.u);f.s+=f.mode==='beg'?(top+1.1*Math.sin(f.ph*.9)-f.s)*Math.min(1,dt*1.3):-3.4*dt;if(f.nap<0){if(f.mode==='beg'){f.mode='sink';f.nap=3.2}else{f.mode='down';f.way=[[cl(f.u+rnd(-34,34),-UMAX,UMAX),WALL[0]+4],[f.u,ZC-8]]}}}
+ else{const g=f.way[0];if(!g||f.late>70){if(f.up&&f.mode!=='down'){f.mode='down';f.late=0;f.way=[[cl(f.u,-UMAX,UMAX),ZC-8]]}else if(!f.up||f.s<ZC)plan(f)}
+  else{const dx=g[0]-f.u,dz=g[1]-f.s,d=Math.hypot(dx,dz)||1;v=[dx/d,dz/d];
+   if(f.mode==='surface'&&f.s>brim(f.u)-7){f.mode='beg';f.nap=rnd(6,11)}
+   else if(d<(f.way.length>1?9:f.up?6:2.6)){f.way.shift();f.late=0;if(!f.way.length){
+     if(f.mode==='climb'){if(f.s<ZC){f.up=true;const u=cl(f.u+rnd(-26,26),-UMAX,UMAX);if(Math.random()<.3){f.mode='surface';f.way=[[u,WALL[0]],[u,brim(u)]]}else{f.mode='wall';f.way=[[u,rnd(...WALL)]];for(let i=0;i<2;i++)if(Math.random()<.6)f.way.push([rnd(-UMAX,UMAX),rnd(...WALL)])}}else f.way=[[f.u,ZC-9]]}
+     else if(f.mode==='wall'){f.mode='down';f.way=[[cl(f.u+rnd(-30,30),-UMAX,UMAX),ZC-8]]}
+     else if(f.mode!=='down'||f.s<ZC)plan(f);else f.way=[[f.u,ZC-9]]}}}
+  if(!f.up){ /* off anything tall, and off the glass */
+   let bx=0,bz=0;for(let k=0;k<12;k++){const a=k*.5236,c=Math.cos(a),q=Math.sin(a);if(T.tall(f.u+c*RW*1.05,f.s+q*RW*1.05)>TALL){bx-=c;bz-=q}}const n=Math.hypot(bx,bz);if(n>.3){v[0]+=bx/n*.9;v[1]+=bz/n*.9;quick=1;pace*=.75}}}
+ if(f.mode!=='beg'&&f.mode!=='sink'){const e=x=>x>0?(x/7)**2*1.8:0,U=f.up?UMAX:L/2-EDGE;v[0]+=e(-U-f.u)-e(f.u-U);if(f.up)v[1]-=f.mode==='surface'?0:e(f.s-WALL[1]);else v[1]+=e(-ZF-f.s)-e(f.s-ZF)}
+ if(!still)for(const q of all)if(q.ray&&q!==f){const dx=f.u-q.u,dz=f.s-q.s,D=Math.hypot(dx,dz)||1,w=Math.max(0,1-D/(RL*1.1))*2.4;v[0]+=dx/D*w;v[1]+=dz/D*w}
+ const th=still?0:wrap(Math.atan2(v[1],v[0])-f.want);if(Math.abs(th)>1.2)pace*=.55;f.om+=(cl(th*.9,-quick,quick)-f.om)*Math.min(1,dt*(still?3:1.6));f.want+=f.om*dt;f.sp+=((still?0:pace)-f.sp)*Math.min(1,dt*(still?3.4:1));f.u=cl(f.u+Math.cos(f.want)*f.sp*dt,-L/2+EDGE-3,L/2-EDGE+3);f.s=cl(f.s+Math.sin(f.want)*f.sp*dt,-ZF-3,f.up?brim(f.u)+3:ZF+3);
+ f.amp+=((still?.06:f.mode==='beg'?1:.45+f.sp*.12)-f.amp)*Math.min(1,dt*1.4);f.ph+=dt*(still?.5:1.3+f.sp*.42);f.calm=still;
  let over=0;for(const q of all)if(q!==f&&!q.ray&&(q.h.floor||q.h.amble||q.kind==='snail')&&Math.abs(q.y-f.y)<9)over=Math.max(over,1-Math.max(0,Math.hypot(q.x-f.x,q.z-f.z,(q.y-f.y)*.5)-f.rad-q.m.len/2-1)/7);/* rise over plants, stones and wood in good time, and settle again behind them */
- let high=0;if(f.s<ZC+RAD*.8){const c=Math.cos(f.want),s=Math.sin(f.want),R=f.m.zw;for(const a of[-.8,-.4,0,.4,.8,1.15,1.5])for(const b of[-.85,-.45,0,.45,.85]){if(a<0&&Math.abs(b)>.5&&a<-.6)continue;const q=T.cover(f.u+c*a*R-s*b*R,Math.min(W/2-1,f.s+s*a*R+c*b*R));if(q>high)high=q}}
- const lift=Math.max(over*7.5,high?high+2.2:0);f.lift+=(lift-f.lift)*Math.min(1,dt*(lift>f.lift?2.6:.8));
- const P=sheet(f.u,f.s),du=unit(sub(sheet(f.u+4,f.s),sheet(f.u-4,f.s))),ds=unit(sub(sheet(f.u,f.s+5),sheet(f.u,f.s-5))),X=unit(du.map((q,i)=>q*Math.cos(f.want)+ds[i]*Math.sin(f.want))),Y=unit(cross(ds,du)),a=cl((f.s-ZC)/RAD,0,1.5708),up=f.lift+3.3*Math.sqrt(Math.max(0,Math.sin(2*a)));
+ if(still)over=0;let high=0;if(!f.up||f.s<ZC+RAD*.8){const c=Math.cos(f.want),s=Math.sin(f.want),R=f.m.zw;for(const a of still?[-.8,-.4,0,.4,.8]:[-.8,-.4,0,.4,.8,1.15,1.5])for(const b of[-.85,-.45,0,.45,.85]){if(a<0&&Math.abs(b)>.5&&a<-.6||still&&a*a+b*b>.96)continue;const q=T.cover(f.u+c*a*R-s*b*R,Math.min(W/2-1,f.s+s*a*R+c*b*R));if(q>high)high=q}}
+ const lift=Math.max(over*7.5,high?high+(still?-.3:2.2):0);f.lift+=(lift-f.lift)*Math.min(1,dt*(lift>f.lift?2.6:.8));
+ const P=sheet(f.u,f.s,f.up),du=unit(sub(sheet(f.u+4,f.s,f.up),sheet(f.u-4,f.s,f.up))),ds=unit(sub(sheet(f.u,f.s+5,f.up),sheet(f.u,f.s-5,f.up))),X=unit(du.map((q,i)=>q*Math.cos(f.want)+ds[i]*Math.sin(f.want))),Y=unit(cross(ds,du)),a=f.up?cl((f.s-ZC)/RAD,0,1.5708):0,up=f.lift+3.3*Math.sqrt(Math.max(0,Math.sin(2*a)));
  f.X=X;f.Y=Y;f.x=P[0]+Y[0]*up;f.y=P[1]+Y[1]*up;f.z=P[2]+Y[2]*up;f.yaw=Math.atan2(X[2],X[0])}
 const spots=f=>{const d=f.m.len*.32,c=Math.cos(f.yaw)*d,s=Math.sin(f.yaw)*d;return[[f.x+c,f.z+s],[f.x,f.z],[f.x-c,f.z-s]]};
 const wall=v=>v>0?(v/6)**2*2.2:0;
@@ -97,16 +147,24 @@ function drive(f,v,speed,wantY,up,dt){const h=f.h;speed+=h.cruise*Math.min(1,f.h
  const s=speed*(1-.55*Math.abs(th)/Math.PI);f.sp+=(s-f.sp)*Math.min(1,dt*(s>f.sp?1.8:1));f.x+=Math.cos(f.yaw)*f.sp*dt;f.z+=Math.sin(f.yaw)*f.sp*dt;
  if(h.floor){const y=floorY(f,f.x,f.z),l=f.room||2,a=ground(f.x+Math.cos(f.yaw)*l,f.z+Math.sin(f.yaw)*l),b=ground(f.x-Math.cos(f.yaw)*l,f.z-Math.sin(f.yaw)*l);f.y=y;f.pitch+=(Math.atan2(a-b,2*l)-f.pitch)*Math.min(1,dt*4)}
  else{const w=cl((wantY-f.y)*.4,-1.3,1.3)*(.5+f.sp*.22)+cl(up,-2.6,2.6);f.vy+=(w-f.vy)*Math.min(1,dt*1.6);f.y+=f.vy*dt;f.pitch+=(cl(f.vy/(f.sp+2.2)*.7,-.32,.32)-f.pitch)*Math.min(1,dt*2)}
- f.ph+=dt*(1.9+f.sp*(f.m&&f.m.len>11?1.2:1.9))*(f.m&&f.m.len>9?Math.pow(9/f.m.len,.55):1); /* the longer the fish, the slower it beats */f.amp+=(cl(.3+f.sp/h.cruise*.6+Math.abs(f.om)*.2,.2,1.1)-f.amp)*Math.min(1,dt*3)}
+ f.ph+=dt*(1.9+f.sp*(f.m&&f.m.len>11?1.2:1.9))*(f.m&&f.m.len>9?Math.pow(9/f.m.len,.55):1); /* the longer the fish, the slower it beats */f.amp+=(cl(.3+f.sp/h.cruise*.6+Math.abs(f.om)*.2,.2,1.1)-f.amp)*Math.min(1,dt*3);
+ /* legs step only while they carry it along, and fold back against the body in open water */
+ if(f.kind==='axolotl'&&h.floor)f.amp=Math.min(f.amp,.34);f.step=(f.step||0)+((h.floor?cl(f.sp/1.4,0,1):0)-(f.step||0))*Math.min(1,dt*4);f.fold=(f.fold||0)+((h.floor||f.y-floorY(f,f.x,f.z)<1.2?0:1)-(f.fold||0))*Math.min(1,dt*2.2)}
 /* every few seconds, notice whether it has been getting anywhere; if not, remember the spot as bad and plan a way out */
-function stuck(f,dt){f.markT-=dt;if(f.markT>0)return false;f.markT=3.2;const d=Math.hypot(f.x-f.mark[0],f.y-f.mark[1],f.z-f.mark[2]),jam=!f.still&&d<f.h.cruise*.75||f.hit>1.3;f.mark=[f.x,f.y,f.z];f.hit=0;f.bad=f.bad.filter(b=>(b.t-=3.2)>0);if(!jam)return false;f.bad.push({x:f.x,y:f.y,z:f.z,t:45});if(f.bad.length>4)f.bad.shift();
+function stuck(f,dt){f.markT-=dt;if(f.markT>0)return false;f.markT=3.2;const d=Math.hypot(f.x-f.mark[0],f.y-f.mark[1],f.z-f.mark[2]),jam=!f.still&&d<f.h.cruise*.75||f.hit>1.3;f.mark=[f.x,f.y,f.z];f.hit=0;f.bad=f.bad.filter(b=>(b.t-=3.2)>0);if(!jam){if(d>f.h.cruise)f.jam=0;return false}f.jam=(f.jam||0)+1;f.bad.push({x:f.x,y:f.y,z:f.z,t:45});if(f.bad.length>4)f.bad.shift();
  /* the same place twice: slip straight out to the nearest open water */
- if(f.bad.filter(b=>Math.hypot(b.x-f.x,b.y-f.y,b.z-f.z)<9).length>1){const best=nearest(f,2);if(best){f.slip=best;f.bad=[]}}return true}
+ if(f.kind!=='axolotl'&&f.bad.filter(b=>Math.hypot(b.x-f.x,b.y-f.y,b.z-f.z)<9).length>1){const best=nearest(f,2);if(best){f.slip=best;f.bad=[]}}return true}
 function slip(f,dt){const g=f.slip,dx=g.x-f.x,dz=g.z-f.z,d=Math.hypot(dx,dz,g.y-f.y);f.slipT=(f.slipT||0)+dt;if(d<2||f.slipT>9){f.slip=null;f.slipT=0;f.way=[];f.t=0;return}drive(f,[dx,dz],f.h.cruise*.8,g.y,cl(g.y-f.y,-2,2),dt)}
-function wander(f,dt){f.t-=dt;if(stuck(f,dt)||f.t<0||!f.way.length)aim(f);const g=f.way[0],dx=g.x-f.x,dz=g.z-f.z,d=Math.hypot(dx,dz)||1;if(d<(f.way.length>1?5:f.room*.6+4)&&(f.h.floor||f.h.amble||Math.abs(g.y-f.y)<8||d<2)){f.way.shift();if(!f.way.length)aim(f)}
+/* the end of a swim: legs out, it sinks gently on to the spot it picked */
+function touch(f,dt){const g=f.goal,dx=g.x-f.x,dz=g.z-f.z,d=Math.hypot(dx,dz),y=floorY(f,f.x,f.z),fall=Math.max(y-f.y,-3*dt),th=d>3?wrap(Math.atan2(dz,dx)-f.yaw):0;f.om+=(cl(th,-.6,.6)-f.om)*Math.min(1,dt*2);f.yaw+=f.om*dt;f.sp+=((d>2?1.6:.2)-f.sp)*Math.min(1,dt*1.5);const m=d>.5?Math.min(d,2*dt)/d:0;f.x+=dx*m;f.z+=dz*m;f.y+=fall;f.vy=0;f.pitch+=((f.y-y>5?-.12:0)-f.pitch)*Math.min(1,dt*3);f.ph+=dt*2;f.amp+=(.35-f.amp)*Math.min(1,dt*2);f.fold=(f.fold||0)*(1-Math.min(1,dt*1.5));f.step=0;
+ if(f.y-y<.8){f.landing=false;f.h=WALK;f.off=0;f.still=true;f.rest=rnd(2,6);aim(f);if(f.h===SWIM){f.h=WALK;f.swims=false;f.way=[]}}}
+function wander(f,dt){if(f.landing)return touch(f,dt);
+ /* an axolotl still pottering about the same small spot after a while swims somewhere new */
+ if(f.kind==='axolotl'&&(f.roam=(f.roam||0)+dt)>50){f.roam=0;const o=f.spot0;f.spot0=[f.x,f.z];if(o&&f.h===WALK&&Math.hypot(f.x-o[0],f.z-o[1])<13){f.jam=2;f.still=false;aim(f)}}
+ f.t-=dt;if(stuck(f,dt)||f.t<0||!f.way.length)aim(f);const g=f.way[0],dx=g.x-f.x,dz=g.z-f.z,d=Math.hypot(dx,dz)||1;if(d<(f.way.length>1?5:f.room*.6+4)&&(f.h.floor||f.h.amble||Math.abs(g.y-f.y)<8||d<2)){f.way.shift();if(!f.way.length)aim(f)}
  rest(f,dt);const h=f.h,bend=f.way.length>1?0:Math.sin(f.ph*.13+f.seed)*.35,v=[dx/d-dz/d*bend,dz/d+dx/d*bend];let up=scenery(f,v)+dodge(f,v),y=g.y+Math.sin(f.ph*.09+f.seed)*2;
  /* the axolotl walks on the sand, and swims up and over whatever is in its way */
- if(h.amble){const c=Math.cos(f.yaw),s=Math.sin(f.yaw),n=need(f)+1;let block=0;for(const a of[2,6,10,15])for(const k of[0,3])if(space(f.x+c*a,f.y+k,f.z+s*a)<n)block=1;f.off=cl(f.off+(block?dt*5:-dt*1.6),0,34);y=Math.max(floorY(f,f.x,f.z)+f.off,f.way.length>1?g.y:0);if(block)up=Math.max(up,1.6)}
+ if(h.amble){const c=Math.cos(f.yaw),s=Math.sin(f.yaw),n=need(f)+1;let block=0;const end=f.way[f.way.length-1],left=f.landing?0:Math.hypot(end.x-f.x,end.z-f.z);for(const a of[2,6,10,15])for(const k of[0,3])if(a<left+3&&space(f.x+c*a,f.y+k,f.z+s*a)<n)block=1;f.off=cl(f.off+(left>20?dt*(block?5:f.off<11?4:0):!block?-dt*4.5:dt*2),0,30);y=floorY(f,f.x,f.z)+f.off;if(block)up=Math.max(up,1.6)}
  drive(f,v,f.still&&f.off<1?(h.floor||h.amble?0:h.cruise*.1):h.cruise*f.energy*(f.ghost?.75:1)*(h.amble&&f.off>1?1.5:1),y,up,dt)}
 /* nearest open water to a wanted spot */
 function open(f,x,y,z){const n=need(f)+f.room*.35;for(let i=0;i<5;i++){let w=n,q=null;for(const h of f.hh>4?[0,f.hh*.8,-f.hh*.8]:[0]){const g=space(x,y+h,z);if(g<w){w=g;q=slope(x,y+h,z)}}if(!q)break;const k=n-w+.4;x+=q[0]*k;z+=q[2]*k;if(!f.h.floor)y+=q[1]*k}
@@ -124,9 +182,9 @@ function hold(f){const c=Math.abs(Math.cos(f.yaw)),s=Math.abs(Math.sin(f.yaw)),m
 /* the closest place with room to spare, facing the way it would arrive */
 function nearest(f,spare){let best=null,bd=1e9;for(let i=0;i<260;i++){const r=4+i*.12,x=cl(f.x+rnd(-r,r),-L/2+f.room+4,L/2-f.room-4),z=cl(f.z+rnd(-r,r),-W/2+f.room+4,W/2-f.room-4),y=f.h.floor?floorY(f,x,z):cl(f.y+rnd(-r*.6,r),ground(x,z)+f.hh+1,WATER-f.hh-1);if(fits(f,x,y,z,f.h.floor?Math.atan2(z-f.z,x-f.x):0)<spare)continue;const d=Math.hypot(x-f.x,(y-f.y)*1.2,z-f.z);if(d<bd){bd=d;best={x,y,z}}}return best}
 /* safety net: slide out of anything solid, gently */
-function clear(f,dt){if(f.slip)return;let worst=0,at=null;const n=need(f)-.3,c=Math.cos(f.yaw),s=Math.sin(f.yaw);for(const[a,h]of probes(f)){const x=f.x+c*a,y=f.y+h,z=f.z+s*a,p=n-space(x,y,z);if(p>worst){worst=p;at=[x,y,z]}}
+function clear(f,dt){if(f.slip||f.landing)return;let worst=0,at=null;const n=need(f)-.3,c=Math.cos(f.yaw),s=Math.sin(f.yaw);for(const[a,h]of probes(f)){const x=f.x+c*a,y=f.y+h,z=f.z+s*a,p=n-space(x,y,z);if(p>worst){worst=p;at=[x,y,z]}}
  if(at){const[gx,gy,gz]=slope(...at),k=Math.min(worst*.6,dt*(f.ghost?8:11));f.x+=gx*k;f.z+=gz*k;if(!f.h.floor)f.y+=gy*k;if(worst>.5)f.hit+=dt}
- f.deep=worst>n*.3&&!f.ghost?(f.deep||0)+dt:0;if(f.deep>1.2){f.deep=0;const o=nearest(f,.9);if(o)f.slip=o}
+ f.deep=worst>n*.3&&!f.ghost?(f.deep||0)+dt:0;if(f.deep>1.2&&f.kind==='axolotl'){f.deep=0;if(f.h===WALK){f.jam=2;aim(f)}}else if(f.deep>1.2){f.deep=0;const o=nearest(f,.9);if(o)f.slip=o}
  for(const o of movers){if(f.ghost||f.y+f.hh<=o.y0||f.y-f.hh>=o.y1)continue;for(const[x,z]of spots(f)){const dx=x-o.x,dz=z-o.z,d=Math.hypot(dx,dz)||.01,p=o.r+f.rad-d;if(p>0){f.x+=dx/d*Math.min(p*.5,dt*5);f.z+=dz/d*Math.min(p*.5,dt*5)}}}}
 function apart(a,b,dt){if(Math.abs(a.y-b.y)>=a.hh+b.hh||Math.abs(a.x-b.x)>30)return;const wa=b.m.len/(a.m.len+b.m.len),most=dt*(a.lead&&a.lead===b.lead?1:2);for(const[ax,az]of spots(a))for(const[bx,bz]of spots(b)){const dx=ax-bx,dz=az-bz,d=Math.hypot(dx,dz)||.01,p=Math.min(most,a.rad+b.rad-d);if(p<=0)continue;a.x+=dx/d*p*wa;a.z+=dz/d*p*wa;b.x-=dx/d*p*(1-wa);b.z-=dz/d*p*(1-wa)}}
 function creep(f,dt){const p=f.p,m=f.m;f.rest-=dt;f.t+=dt;const slow=f.kind==='snail';if(f.rest<0){f.still=!f.still;f.rest=f.still?(slow?rnd(1,4):f.kind==='stick'?rnd(10,26):rnd(3,9)):(slow?rnd(6,14):rnd(1,3.2));if(p.path){if(!f.still&&Math.random()<.5)f.dir*=-1}else if(!f.still)f.want=f.ang+rnd(-1.6,1.6)}
