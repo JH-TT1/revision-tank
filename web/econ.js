@@ -25,7 +25,9 @@ const give=(S,n)=>{const x=Math.round(n*boost(S));S.tank.gained+=x;return x};
 /* what a right answer is worth. level is the level the card was asked at */
 function worth(c,level,review,mastered){const t=C.mode(c)==='type',b=review?(t?XP.reviewType:XP.reviewChoose):level===0?XP.see:level===1?XP.spot:level===2?(t?XP.type:XP.choose):(t?XP.knowType:XP.knowChoose);return b+(mastered?XP.mastered:0)}
 /* ---------- tokens and buying ---------- */
-const earned=S=>Object.values(S.modules).reduce((n,m)=>n+Object.keys(m.stages||{}).length,0)+(S.tank.extra||0);
+/* a token for every EVERY cards ever mastered, whatever their module. best never falls, so neither does this */
+const EVERY=15,mastered=S=>Object.values(S.cards||{}).filter(c=>c.best>=4).length;
+const earned=S=>Math.floor(mastered(S)/EVERY)+Object.values(S.modules).reduce((n,m)=>n+Object.keys(m.stages||{}).length,0)+(S.tank.extra||0);
 const tokens=S=>Math.max(0,earned(S)-S.tank.used);
 function unlock(S,k,d){if(!SHOP[k]||S.tank.unlocked[k]||tokens(S)<1)return false;S.tank.unlocked[k]=d;S.tank.used++;return true}
 const price=(k,f)=>Math.round(SHOP[k][0]*(f?RARE[k]&&RARE[k][f]?2:1.4:1)/5)*5;
@@ -73,6 +75,6 @@ function mend(S,d){const t=S.tank;for(const k of['gained','spent','used','streak
  if(!Array.isArray(t.tanks)||!t.tanks.length)t.tanks=[t.show&&typeof t.show==='object'?t.show:{}];delete t.show;t.tanks=t.tanks.slice(0,TANKS.length).map(q=>q&&typeof q==='object'?q:{});if(!t.tanks[t.at])t.at=0;
  const used={};t.tanks.forEach((q,i)=>{let r=0;for(const id of Object.keys(q)){const[k,f]=id.split(':');if(!SHOP[k]){delete q[id];continue}let n=Math.min(Math.max(0,Math.floor(q[id])||0),owned(S,k,+f)-(used[id]||0));if(need(k)>i)n=0;n=Math.min(n,Math.floor((TANKS[i].room-r)/SHOP[k][1]));q[id]=n;used[id]=(used[id]||0)+n;r+=n*SHOP[k][1]}});
  if(S.study&&!(S.study.to>S.study.from&&S.study.mins>0))delete S.study;t.grown=Math.min(FULL,t.grown);if(!GOALS.includes(t.goal))t.goal=15;if(!/^\d{4}-\d\d-\d\d$/.test(t.checked||''))t.checked=d;t.unlocked.neon=t.unlocked.neon||d}
-return{SHOP,TANKS,NEED,GOALS,GOAL_XP,STAGE_XP,MILES,FULL,WEEK,XP,STUDY,GRACE,PER_MIN,ready,mend,balance,boost,give,worth,earned,tokens,unlock,price,locked,owned,shown,swimming,resting,need,size,room,fits,buy,display,stock,nextTank,upgrade,visit,bed,setBed,begin,left,check,stop,tick,roll,growth,next};
+return{EVERY,mastered,SHOP,TANKS,NEED,GOALS,GOAL_XP,STAGE_XP,MILES,FULL,WEEK,XP,STUDY,GRACE,PER_MIN,ready,mend,balance,boost,give,worth,earned,tokens,unlock,price,locked,owned,shown,swimming,resting,need,size,room,fits,buy,display,stock,nextTank,upgrade,visit,bed,setBed,begin,left,check,stop,tick,roll,growth,next};
 })();
 if(typeof module!=='undefined')module.exports=Econ;

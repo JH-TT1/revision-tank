@@ -24,3 +24,5 @@ test('fourteen days brings shrimp, sixty the albino ray',()=>{const S=fresh();S.
 test('harder answers are worth more',()=>{const t=p.cards.find(c=>C.mode(c)==='type');A.ok(E.worth(t,3,false,true)>E.worth(t,2,false,false));A.ok(E.worth(t,2,false,false)>E.worth(t,1,false,false))});
 test('every shop animal has a model and a form for each price',()=>{for(const k in E.SHOP)A.ok(M.out[k],k);for(const k in M.out)A.ok(E.SHOP[k],k)});
 test('damaged tank data is mended without losing animals',()=>{const S=fresh();S.tank.streak=NaN;S.tank.goal=7;S.tank.gifts=null;E.mend(S,D);A.equal(S.tank.streak,0);A.equal(S.tank.goal,15);A.equal(E.owned(S,'neon',0),10)});
+
+test('every 15 cards mastered earn a token, once, and slipping back takes nothing away',()=>{const S=fresh();E.mend(S,D);const at=E.tokens(S);for(let i=0;i<14;i++)S.cards['zz-'+i]={lv:4,best:4,seen:true};A.equal(E.tokens(S),at);S.cards['zz-14']={lv:4,best:4,seen:true};A.equal(E.tokens(S),at+1);S.cards['zz-3'].lv=1;A.equal(E.tokens(S),at+1);for(let i=15;i<45;i++)S.cards['zz-'+i]={lv:4,best:4,seen:true};A.equal(E.tokens(S),at+3)});

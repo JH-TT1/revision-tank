@@ -102,7 +102,7 @@ function fit(){app.querySelectorAll('.fit').forEach(e=>{e.style.fontSize='';cons
 
 /* ---------- shared bits ---------- */
 function toast(t){const e=$('#toast');e.textContent=t;e.style.display='block';clearTimeout(toastT);toastT=setTimeout(()=>e.style.display='none',5000)}
-const ICON={revise:'M11 6C9 4.4 6 4 3 4.4V17c3-.4 6 0 8 1.6 2-1.6 5-2 8-1.6V4.400C16 4 13 4.400 11 6zM11 6v12.600',tank:'M2.500 11C5 7.200 8 6 11 6c3 0 5 2 6.500 4l3-2.600v7.200l-3-2.600c-1.500 2-3.500 4-6.500 4-3 0-6-1.200-8.500-5zM7 10h.01',shop:'M4 8h14l-1 10.500H5zM7.500 8V6.500a3.500 3.500 0 0 1 7 0V8',gear:'M3 6h9M16 6h3M3 11h3M10 11h9M3 16h8M15 16h4M14 4v4M8 9v4M13 14v4',close:'M5 5l12 12M17 5L5 17',back:'M13 5l-6 6 6 6',eye:'M2 11c2.400-4 5.400-6 9-6s6.600 2 9 6c-2.400 4-5.400 6-9 6s-6.600-2-9-6zM11 8.200a2.800 2.800 0 1 0 .01 0z',eyeoff:'M2 9c2.400 4 5.400 6 9 6s6.600-2 9-6M11 15v3.200M5.800 13.500L4 16.200M16.200 13.500L18 16.200',down:'M5 8.500l6 6 6-6',up:'M5 13.500l6-6 6 6',play:'M8.500 6.500v9l7-4.500z',clock:'M11 3a8 8 0 1 0 .01 0zM11 6.500V11l3 2'};
+const ICON={revise:'M11 6C9 4.4 6 4 3 4.4V17c3-.4 6 0 8 1.6 2-1.6 5-2 8-1.6V4.400C16 4 13 4.400 11 6zM11 6v12.600',tank:'M2.500 11C5 7.200 8 6 11 6c3 0 5 2 6.500 4l3-2.600v7.200l-3-2.600c-1.500 2-3.500 4-6.500 4-3 0-6-1.200-8.500-5zM7 10h.01',shop:'M4 8h14l-1 10.500H5zM7.500 8V6.500a3.500 3.500 0 0 1 7 0V8',gear:'M3 6h9M16 6h3M3 11h3M10 11h9M3 16h8M15 16h4M14 4v4M8 9v4M13 14v4',close:'M5 5l12 12M17 5L5 17',back:'M13 5l-6 6 6 6',reset:'M4.500 11a6.500 6.500 0 1 0 2-4.700M4 3.500v4h4',key:'M14 3a5 5 0 1 0 .01 0zM10.500 11.500L4 18M4 18h3.500M6.500 15.500L9 18M15 7h.01',flame:'M11 2.500c.500 3.500 5 5.500 5 10a5 5 0 0 1-10 0c0-2 1-3.200 2-4.200.300 1.200.900 1.900 1.700 2.200C9.500 7.500 9.800 5 11 2.500z',lock:'M5.500 10h11v8.500h-11zM8 10V7a3 3 0 0 1 6 0v3',eye:'M2 11c2.400-4 5.400-6 9-6s6.600 2 9 6c-2.400 4-5.400 6-9 6s-6.600-2-9-6zM11 8.200a2.800 2.800 0 1 0 .01 0z',eyeoff:'M2 9c2.400 4 5.400 6 9 6s6.600-2 9-6M11 15v3.200M5.800 13.500L4 16.200M16.200 13.500L18 16.200',down:'M5 8.500l6 6 6-6',up:'M5 13.500l6-6 6 6',play:'M8.500 6.500v9l7-4.500z',clock:'M11 3a8 8 0 1 0 .01 0zM11 6.500V11l3 2'};
 const icon=(k,c='')=>`<svg class="i ${c}" viewBox="0 0 22 22" aria-hidden="true"><path d="${ICON[k]}"/></svg>`,go_='<span class="play">'+icon('play')+'</span>';
 function nav(tab){$('#nav').hidden=!tab;$('#nav').innerHTML=tab?[['revise','Revise'],['tank','Tank'],['shop','Shop']].map(([k,n])=>`<button data-n="${k}" ${k===tab?'aria-current="page"':''}>${icon(k)}${n}</button>`).join(''):'';$('#nav').querySelectorAll('button').forEach(b=>b.onclick=()=>({revise:home,tank:tankScreen,shop:shop})[b.dataset.n]())}
 function show(html,fn,o={}){document.body.className=(o.drill?'drill ':'')+(o.cls||'');app.innerHTML=html;theme();view=o.drill?view:fn;nav(o.tab);const slot=$('#glass');if(slot)mount(slot,!!o.full);else if(tv)tv.stop();window.scrollTo(0,0);fit();pictures()}
@@ -119,7 +119,8 @@ const keyText=t=>KINDS.filter(([k])=>t[k]).map(([k,n])=>`<span class="k ${k}">${
 /* a ring of the same four colours, with words in the middle */
 function ring(t,size,w,mid=''){const R=(size-w)/2,C=2*Math.PI*R;let at=0;const parts=KINDS.slice(0,3).filter(([k])=>t[k]).map(([k])=>{const n=t[k]/t.total*C,o=`<circle class="${k}" cx="${size/2}" cy="${size/2}" r="${R}" stroke-dasharray="${Math.max(1,n-(n<C-1?1.5:0))} ${C}" stroke-dashoffset="${-at}"/>`;at+=n;return o}).join('');
  return `<span class="ring" style="width:${size}px;height:${size}px"><svg viewBox="0 0 ${size} ${size}" role="img" aria-label="${KINDS.map(([k,n])=>t[k]+' '+n).join(', ')}"><g fill="none" stroke-width="${w}"><circle class="new" cx="${size/2}" cy="${size/2}" r="${R}"/><g transform="rotate(-90 ${size/2} ${size/2})">${parts}</g></g></svg>${mid?`<span class="mid">${mid}</span>`:''}</span>`}
-const purse=()=>`<span class="purse">${num(Econ.balance(S))} XP</span>`;
+const purse=()=>`<span class="purse">${num(Econ.balance(S))} XP</span>`,held=()=>`<span class="end purses"><span class="purse" aria-label="${plural(Econ.tokens(S),'unlock token')}">${Econ.tokens(S)}${icon('key')}</span>${purse()}</span>`;
+const HOW=`You get one for every ${Econ.EVERY} cards you master, each module stage and every ${Econ.WEEK} days of a streak.`;
 
 /* ---------- the tank ---------- one canvas, moved to whichever screen shows it */
 let tv=null,tvCanvas=null,tvKey='',tvFull=false,noGl=false;
@@ -136,12 +137,14 @@ function mount(slot,full){
  const go=()=>{if(!tv||!slot.isConnected)return;slot.classList.remove('filling');if(key!==tvKey){const T=Scene.make(g),q=Sim.make(T,st);for(let i=0;i<60;i++)q.step(1/30);tv.load(T,q,bed);if($('#study'))tv.study(true);tvKey=key}tv.start()};
  if(tv.study)tv.study(!!$('#study'));if(key===tvKey)go();else{tv.stop();slot.classList.add('filling');setTimeout(go,S.tank.at>2?350:90)}
 }
+/* a line of help over the tank that fades by itself */
+let tipped=false,sayT;function say(t,ms){const e=$('#tapme');e.textContent=t;e.classList.add('on');clearTimeout(sayT);sayT=setTimeout(()=>e.classList.remove('on'),ms)}
 function tankScreen(){
  sess=null;const st=Econ.stock(S),n=st.reduce((a,q)=>a+q.n,0);
  show(`<div id="glass" class="full"></div><div class="over top"><h1>${tankName()}</h1><button class="count" id="count" aria-expanded="false" aria-controls="list" aria-label="${plural(n,'animal')}, show the list">${n}${icon('tank')}</button></div>${S.tank.tanks.length>1?`<div class="over pick">${tankChips()}</div>`:''}
- <div class="over low"><button class="btn quiet" id="reset" hidden>Whole tank</button><p class="mut small" id="tapme">Tap an animal or a plant to meet it. Drag to turn, pinch to zoom.</p><div class="acts" id="acts"><button class="btn quiet" id="bedb">Change the sand</button></div></div><button class="ib" id="eye"></button><section id="list" hidden aria-label="In this tank"></section><section id="sheet" hidden aria-live="polite"></section>`,tankScreen,{tab:'tank',full:true,cls:'tankpage'});
- $('#bedb').onclick=()=>{const e=$('#sheet');roster(false);e.classList.remove('mini');$('#tapme').hidden=$('#acts').hidden=true;e.hidden=false;e.innerHTML=`<div class="sh"><h2>Sand in the ${tankName().toLowerCase()}</h2><button class="txt" id="shut">Done</button></div><div class="beds">${View.BEDS.map((b,i)=>`<button data-b="${i}" aria-pressed="${i===Econ.bed(S)}"><i style="background:${b.top}"></i>${b.name}</button>`).join('')}</div>`;$('#glass').style.bottom=innerHeight-e.offsetTop+'px';$('#shut').onclick=()=>tankScreen();
-  e.querySelectorAll('[data-b]').forEach(q=>q.onclick=()=>{Econ.setBed(S,+q.dataset.b);save();e.querySelectorAll('[data-b]').forEach(x=>x.setAttribute('aria-pressed',x===q));mount($('#glass'),true)})};
+ <div class="over low"><p class="mut small" id="tapme"></p><div class="acts" id="acts" role="group" aria-label="Sand">${View.BEDS.map((b,i)=>`<button class="sw" data-b="${i}" aria-label="${b.name}" aria-pressed="${i===Econ.bed(S)}"><i style="background:${b.top}"></i></button>`).join('')}</div></div><button class="ib" id="eye"></button><section id="list" hidden aria-label="In this tank"></section><section id="sheet" hidden aria-live="polite"></section><button class="ib" id="reset" aria-label="Show the whole tank" hidden>${icon('reset')}</button>`,tankScreen,{tab:'tank',full:true,cls:'tankpage'});
+ app.querySelectorAll('.sw').forEach(q=>q.onclick=()=>{const b=+q.dataset.b;say(View.BEDS[b].name,2500);if(b===Econ.bed(S))return;Econ.setBed(S,b);save();app.querySelectorAll('.sw').forEach(x=>x.setAttribute('aria-pressed',x===q));mount($('#glass'),true)});
+ if(!tipped){tipped=true;say('Tap an animal or a plant to meet it. Drag to turn, pinch to zoom.',6000)}
  $('#count').onclick=()=>roster($('#list').hidden);$('#glass').addEventListener('pointerdown',e=>{if(roster(false))e.stopPropagation()},true);
  eye();$('#eye').onclick=()=>bare(!clear);
  $('#reset').onclick=()=>{tv&&tv.reset();$('#reset').hidden=true};on({visit:i=>{Econ.visit(S,+i);save();tankScreen()}});
@@ -160,9 +163,9 @@ function eye(){document.body.classList.toggle('bare',clear);const b=$('#eye');b.
 let folded=false;
 function fold(){const e=$('#sheet'),b=$('#mini');e.classList.toggle('mini',folded);b.innerHTML=icon(folded?'up':'down');b.setAttribute('aria-label',folded?'Show the description':'Hide the description');b.onclick=()=>{folded=!folded;fold()};e.scrollTop=0;/* the canvas ends where the card starts */$('#glass').style.bottom=innerHeight-e.offsetTop+'px'}
 function sheet(s){
- const e=$('#sheet');if(!e)return;$('#tapme').hidden=$('#acts').hidden=!!s;$('.over.top').hidden=!!s;if($('.over.pick'))$('.over.pick').hidden=!!s;$('#reset').hidden=!s;e.hidden=!s;roster(false);const g=$('#glass');g.style.bottom='';if(!s)return;
- if(s.animal){const m=s.animal.m,k=m.id,b=Bios[k];e.innerHTML=`<div class="sh"><div><h2>${esc(m.name)}</h2><p class="mut"><i>${esc(m.latin)}</i>${m.form?', '+esc(m.form.toLowerCase()):''}</p></div><span class="end"><button class="ib" id="mini"></button><button class="txt" id="shut">Close</button></span></div><p>${esc(b.text)}</p>${facts(b)}<button class="btn quiet" id="more">Colours and numbers</button>`;$('#more').onclick=()=>species(k,Models.out[k].all.findIndex(q=>q.form===m.form))}
- else{const p=Scene.PLANTS[s.plant];e.innerHTML=`<div class="sh"><div><h2>${esc(p[0])}</h2><p class="mut"><i>${esc(p[1])}</i></p></div><span class="end"><button class="ib" id="mini"></button><button class="txt" id="shut">Close</button></span></div><p>${esc(p[2])}</p>`}
+ const e=$('#sheet');if(!e)return;$('.over.low').hidden=!!s;$('.over.top').hidden=!!s;if($('.over.pick'))$('.over.pick').hidden=!!s;$('#reset').hidden=true;e.hidden=!s;roster(false);const g=$('#glass');g.style.bottom='';if(!s)return;
+ if(s.animal){const m=s.animal.m,k=m.id,b=Bios[k];e.innerHTML=`<div class="sh"><div><h2>${esc(m.name)}</h2><p class="mut"><i>${esc(m.latin)}</i>${m.form?', '+esc(m.form.toLowerCase()):''}</p></div><span class="end"><button class="ib" id="mini"></button><button class="ib" id="shut" aria-label="Close">${icon('close')}</button></span></div><p>${esc(b.text)}</p>${facts(b)}<button class="btn quiet" id="more">Colours and numbers</button>`;$('#more').onclick=()=>species(k,Models.out[k].all.findIndex(q=>q.form===m.form))}
+ else{const p=Scene.PLANTS[s.plant];e.innerHTML=`<div class="sh"><div><h2>${esc(p[0])}</h2><p class="mut"><i>${esc(p[1])}</i></p></div><span class="end"><button class="ib" id="mini"></button><button class="ib" id="shut" aria-label="Close">${icon('close')}</button></span></div><p>${esc(p[2])}</p>`}
  $('#shut').onclick=()=>tv.reset();fold();
 }
 const tankName=(i=S.tank.at)=>Scene.SIZES[i].name,tankChips=(a='visit')=>S.tank.tanks.map((_,i)=>`<button data-a="${a}" data-v="${i}" aria-pressed="${i===S.tank.at}">${tankName(i).replace(' tank','')}</button>`).join('');
@@ -176,22 +179,22 @@ const kinds=()=>Object.keys(Econ.SHOP),formsOf=k=>Models.out[k].all;
 const countOf=(k,f)=>formsOf(k).reduce((n,_,i)=>n+f(S,k,i),0);
 const roomBar=()=>{const r=Econ.room(S),most=Econ.TANKS[S.tank.at].room;return `<div class="roomy"><span class="meter"><i style="width:${Math.min(100,r/most*100)}%"></i></span><span class="mut small">${tankName()} is ${Math.round(r/most*100)} percent full</span></div>`};
 function shop(){
- sess=null;const t=Econ.tokens(S),open=kinds().filter(k=>S.tank.unlocked[k]),shut=kinds().filter(k=>!S.tank.unlocked[k]);
- const row=k=>{const o=countOf(k,Econ.owned),s=countOf(k,Econ.swimming),un=S.tank.unlocked[k],nd=Econ.need(k);return `<button class="item ${un?'':'shut'}" data-a="kind" data-v="${k}">${pic(k,0,92,62)}<span><b>${esc(Models.out[k].name)}</b><span class="mut small">${un?(o?`${s} swimming${o>s?`, ${o-s} resting`:''}`:'None yet'):'Locked'}${nd>Econ.size(S)?`, needs the ${tankName(nd).toLowerCase()}`:''}</span></span><span class="cost">${num(Econ.price(k,0))} XP</span></button>`};
- show(`<div class="bar"><h1>Shop</h1>${purse()}</div>${upCard()}${roomBar()}
- <p class="tokens ${t?'has':''}">${t?`<b>${plural(t,'unlock token')}</b> to spend. Pick any locked species below.`:'You earn a token for each module stage you finish (see, practise, master) and for every 7 days of a streak.'}</p>
- <div class="items">${open.map(row).join('')}</div>${shut.length?`<h2 class="gap">Locked</h2><div class="items">${shut.map(row).join('')}</div>`:''}`,shop,{tab:'shop'});
+ sess=null;const t=Econ.tokens(S),all=kinds().sort((a,b)=>Econ.price(a,0)-Econ.price(b,0)),open=all.filter(k=>S.tank.unlocked[k]),shut=all.filter(k=>!S.tank.unlocked[k]),part=Econ.mastered(S)%Econ.EVERY;
+ const row=k=>{const o=countOf(k,Econ.owned),s=countOf(k,Econ.swimming),un=S.tank.unlocked[k],nd=Econ.need(k);return `<button class="item ${un?'':'shut'}" data-a="kind" data-v="${k}">${pic(k,0,92,62)}<span><b>${esc(Models.out[k].name)}</b><span class="mut small">${[un?(o?`<span class="nf" aria-label="${s} swimming">${s}${icon('tank')}</span>${o>s?` ${o-s} resting`:''}`:'None yet'):'',nd>Econ.size(S)?`Needs the ${tankName(nd).toLowerCase()}`:''].filter(Boolean).join(', ')}</span></span><span class="cost">${num(Econ.price(k,0))} XP</span></button>`};
+ show(`<div class="bar"><h1>Shop</h1>${held()}</div>${upCard()}${roomBar()}
+ ${shut.length?`<div class="tokens">${icon('key')}<span class="grow"><b>${t?`${plural(t,'token')} to spend on any locked species`:`${part} of ${Econ.EVERY} cards to your next token`}</b><span class="meter"><i style="width:${part/Econ.EVERY*100}%"></i></span><span class="mut small">${t?`${part} of ${Econ.EVERY} cards mastered towards the next.`:HOW}</span></span></div>`:''}
+ <div class="items">${open.map(row).join('')}</div>${shut.length?`<h2 class="gap lk">${icon('lock')}Locked</h2><div class="items">${shut.map(row).join('')}</div>`:''}`,shop,{tab:'shop'});
  on({kind:k=>species(k),grow:()=>{const e=Econ.upgrade(S);if(e)return;save();toast(`Your ${tankName().toLowerCase()} is ready and everyone has moved in. The ${tankName(S.tank.at-1).toLowerCase()} is yours to restock.`);tankScreen()}});
 }
 /* the next tank up */
 function upCard(){const n=Econ.nextTank(S);if(!n)return '';const bal=Econ.balance(S),news=kinds().filter(k=>Econ.need(k)===n.i).map(k=>Models.out[k].name.toLowerCase());return `<section class="up"><div class="row"><h2>${tankName(n.i)}</h2><b class="cost">${num(n.price)} XP</b></div><p class="mut">${['','Half as big again, with more plants and stones.','Twice the room, with driftwood, stone and deep planting.','Built round the stump of a drowned tree that breaks the surface.','The largest of all, with a great stump and room for several giants.'][n.i]}${news.length?` Needed for ${news.length>3?news.slice(0,3).join(', ')+' and more':news.join(' and ')}.`:''} You keep your old tank.</p><span class="meter"><i style="width:${Math.min(100,bal/n.price*100)}%"></i></span><button class="btn" data-a="grow" ${bal<n.price?'disabled':''}>${bal<n.price?num(n.price-bal)+' XP to go':'Buy the '+tankName(n.i).toLowerCase()}</button></section>`}
 function species(k,f){
  const F=formsOf(k),m=F[f=Math.max(0,f||0)],b=Bios[k],un=S.tank.unlocked[k],wait=Econ.locked(S,k,f),cost=Econ.price(k,f),bal=Econ.balance(S),o=Econ.owned(S,k,f),s=Econ.shown(S,k,f),rest=Econ.resting(S,k,f),nd=Econ.need(k),self=()=>species(k,f),keep=()=>{const y=scrollY;self();window.scrollTo(0,y)};
- const act=!un?(Econ.tokens(S)?`<button class="btn" data-a="unlock">Unlock with a token</button>`:'<p class="mut">You need an unlock token. You get one for each module stage (see, practise, master) and one for every 7 days of a streak.</p>')
+ const act=!un?(Econ.tokens(S)?`<button class="btn" data-a="unlock">${icon('key')}Unlock with a token</button>`:'<p class="mut">You need an unlock token. '+HOW+'</p>')
   :nd>Econ.size(S)?`<p class="mut">It needs the ${tankName(nd).toLowerCase()} or a larger one. You can buy tanks at the top of the shop.</p>`
   :wait?`<p class="mut">This form arrives with a ${wait}-day streak. Your best so far is ${plural(S.tank.best,'day')}.</p>`
   :`<button class="btn" data-a="buy" ${bal<cost?'disabled':''}>Buy one for ${num(cost)} XP</button>${bal<cost?`<p class="mut small">${num(cost-bal)} XP to go.</p>`:''}`;
- show(`<div class="bar"><button class="txt" data-a="shop">${icon("back")}Shop</button>${purse()}</div>${pic(k,f,320,190,'big')}
+ show(`<div class="bar"><button class="ib back" data-a="shop" aria-label="Back to the shop">${icon('back')}</button>${held()}</div>${pic(k,f,320,190,'big')}
  <div class="stack wide"><div><h1>${esc(m.name)}</h1><p class="mut"><i>${esc(m.latin)}</i></p></div>
  ${F.length>1?`<div class="chips" role="group" aria-label="Colour">${F.map((q,i)=>`<button data-a="form" data-v="${i}" aria-pressed="${i===f}">${esc(q.form)}${Econ.owned(S,k,i)?' '+Econ.owned(S,k,i):''}</button>`).join('')}</div>`:''}
  <div class="stack">${act}</div>
@@ -206,7 +209,7 @@ function species(k,f){
 let quietPref=true,awakePref=false,mins=25,studyT=0;
 function studySetup(){
  const ok=!!(N&&N.study),can=ok&&N.canQuiet();if(S.settings.study)[mins,quietPref,awakePref]=S.settings.study;
- show(`<div class="bar"><button class="txt" data-a="home">${icon('back')}Back</button></div><div class="stack wide"><div><h1>Study timer</h1><p class="mut">For work away from the app, such as past papers. Put the phone down and the tank keeps you company.</p></div>
+ show(`<div class="bar"><button class="ib back" data-a="home" aria-label="Back">${icon('back')}</button></div><div class="stack wide"><div><h1>Study timer</h1><p class="mut">For work away from the app, such as past papers. Put the phone down and the tank keeps you company.</p></div>
  <div class="chips" role="group" aria-label="Minutes">${Econ.STUDY.map(n=>`<button data-a="mins" data-v="${n}" aria-pressed="${n===mins}">${n} min</button>`).join('')}</div>
  ${S.tank.tanks.length>1?`<div class="stack"><b>Tank to watch</b><div class="chips" role="group" aria-label="Tank">${tankChips()}</div></div>`:''}
  <div class="stack"><label class="tick"><input type="checkbox" id="quiet" ${quietPref&&can?'checked':''} ${ok?'':'disabled'}><span><b>Do Not Disturb</b><span class="mut small">Hides notifications. Music keeps playing.</span></span></label>
@@ -238,10 +241,10 @@ function studyEnd(r){
 
 /* ---------- daily goal and streak ---------- */
 const minsToday=()=>Math.floor(((S.days[Core.day()]||{}).ms||0)/6e4);
-function goalBar(){const t=S.tank,m=minsToday(),met=(S.days[Core.day()]||{}).met||0;return `<button class="goal" data-a="goal"><span class="row"><span>${met>=t.goal?`Goal done, ${plural(m,'minute')} today`:`${m} of ${t.goal} minutes today`}</span><span class="${t.streak?'streak':'mut'}">${t.streak?t.streak+'-day streak':'No streak yet'}</span></span><span class="meter"><i style="width:${Math.min(100,m/t.goal*100)}%"></i></span></button>`}
+function goalBar(){const t=S.tank,m=minsToday(),met=(S.days[Core.day()]||{}).met||0;return `<button class="goal" data-a="goal"><span class="row"><span>${met>=t.goal?`Goal done, ${plural(m,'minute')} today`:`${m} of ${t.goal} minutes today`}</span><span class="${t.streak?'streak':'mut'}">${t.streak?`<span class="nf" aria-label="${t.streak}-day streak">${icon('flame')}${t.streak}</span>`:'No streak yet'}</span></span><span class="meter"><i style="width:${Math.min(100,m/t.goal*100)}%"></i></span></button>`}
 function goalScreen(){
  const t=S.tank,nx=Econ.next(S);
- show(`<div class="bar"><button class="txt" data-a="home">${icon("back")}Back</button></div><div class="stack wide"><div><h1>${t.streak?t.streak+'-day streak':'Daily goal'}</h1><p class="mut">${t.best>t.streak?`Your best is ${plural(t.best,'day')}. `:''}Reach the goal to add a day.</p></div>
+ show(`<div class="bar"><button class="ib back" data-a="home" aria-label="Back">${icon('back')}</button></div><div class="stack wide"><div><h1>${t.streak?t.streak+'-day streak':'Daily goal'}</h1><p class="mut">${t.best>t.streak?`Your best is ${plural(t.best,'day')}. `:''}Reach the goal to add a day.</p></div>
  <div class="pick3" role="group" aria-label="Minutes a day">${Econ.GOALS.map(n=>`<button data-a="set" data-v="${n}" aria-pressed="${n===t.goal}"><b>${n}</b><span>minutes</span><span class="mut small">+${Econ.GOAL_XP[n]} XP</span></button>`).join('')}</div>
  <p class="mut">Change it whenever you like. If you raise it later the same day, you get the difference.</p>
  <div class="group"><h2>What a streak does</h2><p>Plants grow one step each day you reach the goal, and are fully grown after ${Econ.FULL}. They are at step ${t.grown} now.</p><p>Every ${Econ.WEEK} days in a row earns an unlock token.</p><p>Every day also adds 2 percent to the XP you earn, up to 40 percent. Right now it is ${Math.round((Econ.boost(S)-1)*100)} percent.</p>
@@ -278,7 +281,7 @@ function module(id,keep){
  const topics=[...new Set(set.map(c=>c.topic))],of=t=>set.filter(c=>c.topic===t);
  const st=c=>{const x=Core.card(S,c.id),k=Core.strength(S.cards[c.id]);return `<span class="k ${k}">${x.lv>=4?(x.next<=d?'due now':'next '+new Date(x.next+'T12:00').toLocaleDateString('en-GB',{day:'numeric',month:'short'})):k}</span>`};
  const all=Core.tally(S,set);
- show(`<div class="bar"><button class="txt" data-a="home">${icon("back")}Back</button><span class="mut">${examText(p)}</span></div>
+ show(`<div class="bar"><button class="ib back" data-a="home" aria-label="Back">${icon('back')}</button><span class="mut">${examText(p)}</span></div>
  <div class="stack wide"><div class="top"><h1>${esc(p.title)}</h1>${ring(all,216,26,`<b>${all.strong}</b>of ${all.total}<br>mastered`)}<p class="legend">${keyText(all)}</p></div>
  <div class="stack">${tiers.length>2?`<div class="chips" role="group" aria-label="Which cards">${tiers.map(k=>`<button data-a="tier" data-v="${k}" aria-pressed="${k===tier}">${k==='all'?'All cards':tierName(p,k)}</button>`).join('')}</div>`:''}
  ${due.length?`<button class="btn" data-a="due">Review ${plural(due.length,'card')} due</button>`:''}
@@ -347,7 +350,7 @@ function symbols(i,live){
   if(document.activeElement!==i)i.focus()}});
 }
 /* saves the answer and pays for it. A stage finished pays a bonus and, through the stage itself, a token */
-function pay(c,l,rev,was,stages){const now=Core.card(S,c.id);let xp=Econ.give(S,Econ.worth(c,l,rev,(was||0)<4&&now.best>=4));const p=packOf(c.id);for(const k of stages){const b=Econ.give(S,Econ.STAGE_XP[k]);xp+=b;toast(`${p.title}: ${Core.STAGES.find(s=>s[0]===k)[1].toLowerCase()} stage complete. +${num(b)} XP and an unlock token.`)}sess.xp+=xp;const e=$('#purse');if(e)e.textContent='+'+num(sess.xp)+' XP';return xp}
+function pay(c,l,rev,was,stages){const now=Core.card(S,c.id);if((was||0)<4&&now.best>=4&&Econ.mastered(S)%Econ.EVERY===0)toast(`${Econ.mastered(S)} cards mastered. You earned an unlock token.`);let xp=Econ.give(S,Econ.worth(c,l,rev,(was||0)<4&&now.best>=4));const p=packOf(c.id);for(const k of stages){const b=Econ.give(S,Econ.STAGE_XP[k]);xp+=b;toast(`${p.title}: ${Core.STAGES.find(s=>s[0]===k)[1].toLowerCase()} stage complete. +${num(b)} XP and an unlock token.`)}sess.xp+=xp;const e=$('#purse');if(e)e.textContent='+'+num(sess.xp)+' XP';return xp}
 function result(ok,c,l){const p=packOf(c.id),rev=sess.isReview,was=Core.card(S,c.id).best,g=Core.answer(S,sess,p,ok,Core.day()),xp=ok?pay(c,l,rev,was,g):0;save();return xp}
 function verdict(ok,c,typed,l,give){
  const rev=sess.isReview,was=Core.card(S,c.id).best,xp=result(ok,c,l),done=ok&&Core.card(S,c.id).lv>=4;sess.log.push(ok);const last=sess.kind==='short'&&sess.at>=sess.length,dot=$('#dots .now');if(dot)dot.className=ok?'y':'n';
@@ -380,7 +383,7 @@ window.onFile=t=>{
 window.onExported=ok=>toast(ok?'Backup saved.':'The backup was not saved.');
 function settings(){
  sess=null;const old=packs.filter(p=>Core.mod(S,p.id).archived),n=o=>Object.values(o.cards).filter(x=>x.lv>=4).length;
- show(`<div class="bar"><button class="txt" data-a="home">${icon("back")}Back</button></div><h1 class="ttl">Settings</h1>${updateNote()}
+ show(`<div class="bar"><button class="ib back" data-a="home" aria-label="Back">${icon('back')}</button></div><h1 class="ttl">Settings</h1>${updateNote()}
  ${pending?`<div class="note"><p>This backup has ${plural(n(pending),'mastered card')}. Restoring it replaces your current progress, which has ${n(S)}.</p><button class="btn warn" data-a="yes">Replace my progress</button><button class="btn quiet" data-a="no">Keep what I have</button></div>`:''}
  <div class="group"><h2>Appearance</h2><div class="chips" role="group" aria-label="Appearance">${[['auto','Match phone'],['light','Light'],['dark','Dark']].map(([k,n])=>`<button data-a="look" data-v="${k}" aria-pressed="${k===(S.settings.theme||'auto')}">${n}</button>`).join('')}</div></div>
  <div class="group"><h2>Daily goal</h2><p class="mut">${S.tank.goal} minutes a day.</p><button class="btn quiet" data-a="goal">Change it</button></div>
