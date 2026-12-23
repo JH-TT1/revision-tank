@@ -138,25 +138,25 @@ S.guppy={name:'Guppy',latin:'Poecilia reticulata',does:'Busy near the surface, s
  'Red cobra':gup({body:'#d9c68a',back:'#8a8152',snake:'#6a5a2a',tail:(t,x,y)=>t>.93?'#b02018':t<.16?'#ff8a3a':hash(x,y,5)>.84?'#7a1a14':'#ea3a2a'}),
  'Yellow lace':gup({body:'#e9deb0',back:'#a59a66',tail:(t,x,y)=>t>.93?'#e8a81c':t<.12?'#f6e08a':hash(x,y,7)>.7?'#b08c1c':'#ffd23a'}),
  'Half black':gup({half:1,body:'#cfd3c4',back:'#7a7f70',tail:(t,x,y)=>t>.93?'#ff6a4a':t<.1?'#a8241c':'#e8302a'})}};}
-{const up=[[6,1.4],[10,2.8],[15,3.2],[20,2.6],[23.4,.6]],bet=q=>({col:(x,y,z,v)=>x>20?q.head:hash(x,y,2)>.74?q.shine:v<-.6?q.low:q.body,
+{const up=[[6,1.4],[10,2.8],[15,3.2],[20,2.6],[23.4,.6]],bet=q=>({eye:{x:20,y:1,r:.6,ring:q.eye},col:(x,y,z,v)=>x>20?q.head:hash(x,y,2)>.74?q.shine:v<-.6?q.low:q.body,
  fins:[{p:[[8,1.8],[3,8],[-5,10.6],[-10,7.4],[-11,0],[-10,-7.4],[-5,-10.6],[3,-8],[8,-1.8]],c:(x,y)=>x<-8.4||Math.abs(y)>8.6?q.edge:Math.round(Math.atan2(y,x-8)*9)%2?q.fin:q.fin2},{p:[[16,3],[14,9.6],[7,12.6],[1.6,11],[9,2.6]],c:(x,y)=>y>10?q.edge:(x&1)?q.fin:q.fin2},{p:[[18,-2.8],[12,-9],[4,-12],[-.6,-10],[8,-2.2]],c:(x,y)=>y<-9.6?q.edge:(x&1)?q.fin:q.fin2},{p:[[19.4,-2.6],[17,-9.6],[15.8,-9.6],[17.4,-2.6]],c:q.fin2},{p:[[19,.2],[15.4,2.2],[14.8,-1.4]],side:2,splay:.5,flap:.3,c:q.fin2}]});
 /* short, rounded fins: the wild fish, and the short-finned plakat kept closest to it. rel: how big it is beside the long-finned ones */
-const short=q=>({rel:q.rel||.8,col:q.col,fins:[{p:[[8,2],[4,4.6],[0,5.4],[-2.6,3.6],[-3.4,0],[-2.6,-3.6],[0,-5.4],[4,-4.6],[8,-2]],c:q.tail},{p:[[13.4,3],[11.6,7],[8.4,7.4],[8,2.6]],c:q.dorsal},{p:[[18,-2.8],[15,-5.4],[8,-7.4],[5.4,-7],[8,-2.4]],c:q.anal},{p:[[19.4,-2.4],[16.6,-8],[15.6,-8],[17.4,-2.4]],c:q.vent},{p:[[19,.2],[15.8,2],[15.2,-1.4]],side:2,splay:.5,flap:.3,c:q.pec}]});
-const wild=short({rel:.75,col:(x,y,z,v)=>x>20?'#3a2a22':(x===19||x===17)&&v<.4?'#b3271f':x<17&&(x+Math.round(y)*2)%3===0&&v<.8?'#2fae9a':v>.6?'#3d2c22':v<-.6?'#7a4a34':'#5a3a2a',
+const short=q=>({rel:q.rel||.8,eye:{x:20,y:1,r:.6,ring:q.eye},col:q.col,fins:[{p:[[8,2],[4,4.6],[0,5.4],[-2.6,3.6],[-3.4,0],[-2.6,-3.6],[0,-5.4],[4,-4.6],[8,-2]],c:q.tail},{p:[[13.4,3],[11.6,7],[8.4,7.4],[8,2.6]],c:q.dorsal},{p:[[18,-2.8],[15,-5.4],[8,-7.4],[5.4,-7],[8,-2.4]],c:q.anal},{p:[[19.4,-2.4],[16.6,-8],[15.6,-8],[17.4,-2.4]],c:q.vent},{p:[[19,.2],[15.8,2],[15.2,-1.4]],side:2,splay:.5,flap:.3,c:q.pec}]});
+const wild=short({rel:.75,eye:'#6a3428',col:(x,y,z,v)=>x>20?'#3a2a22':(x===19||x===17)&&v<.4?'#b3271f':x<17&&(x+Math.round(y)*2)%3===0&&v<.8?'#2fae9a':v>.6?'#3d2c22':v<-.6?'#7a4a34':'#5a3a2a',
  tail:(x,y)=>x<-1.8?'#7d1d1a':Math.round(Math.atan2(y,x-9)*8)%2?'#1f8f8a':'#a3302a',dorsal:(x,y)=>y>6.4?'#7d1d1a':(x&1)?'#23988e':'#2f5f5a',anal:(x,y)=>y<-6?'#b3271f':(x&1)?'#23988e':'#7a2c26',vent:(x,y)=>y<-6.4?'#efe6d6':'#b3271f',pec:'#c9a98a'});
 const patch=(x,y,k)=>hash((x+20)>>2,(y+20)>>2,k),koi=(x,y)=>patch(x,y,4)>.68?'#1d1b22':patch(x,y,8)>.55?'#ff6a2e':'#f7f3ee';
-const plakat=short({col:(x,y,z,v)=>x>20?'#f3d9cc':koi(x,Math.round(y)),tail:(x,y)=>(x+y)%3?koi(x,y):'#fffaf4',dorsal:koi,anal:koi,vent:'#ff6a2e',pec:'#fbe3d6'});
+const plakat=short({eye:'#e6cfc2',col:(x,y,z,v)=>x>20?'#f3d9cc':koi(x,Math.round(y)),tail:(x,y)=>(x+y)%3?koi(x,y):'#fffaf4',dorsal:koi,anal:koi,vent:'#ff6a2e',pec:'#fbe3d6'});
 /* crowntail: the webbing stops short, so the rays stand out like spikes */
 const spikes=(cx,cy,a0,a1,n,r1,r0)=>{const p=[];for(let i=0;i<=n*2;i++){const a=(a0+(a1-a0)*i/(n*2))*Math.PI/180,r=i%2?r0:r1;p.push([cx+Math.cos(a)*r,cy+Math.sin(a)*r])}return p};
-const crown=(()=>{const c=(cx,cy,r)=>(x,y)=>Math.hypot(x-cx,y-cy)>r?'#ff5a6a':Math.round(Math.atan2(y-cy,x-cx)*8)%2?'#7a1fa0':'#a03fd0';return{col:(x,y,z,v)=>x>20?'#3a1c52':hash(x,y,2)>.72?'#c98aff':v<-.6?'#5a1f86':'#7a2fb4',
+const crown=(()=>{const c=(cx,cy,r)=>(x,y)=>Math.hypot(x-cx,y-cy)>r?'#ff5a6a':Math.round(Math.atan2(y-cy,x-cx)*8)%2?'#7a1fa0':'#a03fd0';return{eye:{x:20,y:1,r:.6,ring:'#6a3a8a'},col:(x,y,z,v)=>x>20?'#3a1c52':hash(x,y,2)>.72?'#c98aff':v<-.6?'#5a1f86':'#7a2fb4',
  fins:[{p:[[8,1.8],...spikes(8,0,104,256,8,18,12),[8,-1.8]],c:c(8,0,12.6)},{p:[[16,3],...spikes(11,3,66,150,4,10.6,6.6),[8.6,2.6]],c:c(11,3,7.2)},{p:[[18,-2.8],...spikes(12,-2,-58,-158,6,12,7.6),[8,-2.2]],c:c(12,-2,8.2)},{p:[[19.4,-2.6],[17,-9.6],[15.8,-9.6],[17.4,-2.6]],c:'#ff5a6a'},{p:[[19,.2],[15.4,2.2],[14.8,-1.4]],side:2,splay:.5,flap:.3,c:'#c98aff'}]}})();
 S.betta={name:'Siamese fighting fish',latin:'Betta splendens',does:'Patrols alone with its fins spread',up,lo:mir(up),w:2.2,eye:{x:20,y:1,r:.6,ring:'#8a6a52'},forms:{
  'Wild type':wild,
- 'Royal blue':bet({body:'#1f49c8',shine:'#3fa0ff',low:'#16349a',head:'#1b2a5e',fin:'#2257d8',fin2:'#3b86f0',edge:'#8fd6ff'}),
- 'Crimson':bet({body:'#c21a2c',shine:'#ff5a4a',low:'#93121f',head:'#5a1420',fin:'#d4202f',fin2:'#ef4038',edge:'#ff9a78'}),
- 'Copper':bet({body:'#a8683c',shine:'#ffcf8a',low:'#7d4a2a',head:'#5a3a2a',fin:'#8f4a34',fin2:'#c07a4a',edge:'#ffd9a0'}),
- 'White opal':bet({body:'#eef1f4',shine:'#ffffff',low:'#d3dbe2',head:'#e8d9d2',fin:'#dfe8f0',fin2:'#f8fbff',edge:'#bcd6ee'}),
- 'Mustard gas':bet({body:'#1d5f9e',shine:'#4fb4e6',low:'#174a7c',head:'#1b2a3e',fin:'#ffc22e',fin2:'#ffdc62',edge:'#1d4f86'}),
+ 'Royal blue':bet({eye:'#2c4aa0',body:'#1f49c8',shine:'#3fa0ff',low:'#16349a',head:'#1b2a5e',fin:'#2257d8',fin2:'#3b86f0',edge:'#8fd6ff'}),
+ 'Crimson':bet({eye:'#8a1a26',body:'#c21a2c',shine:'#ff5a4a',low:'#93121f',head:'#5a1420',fin:'#d4202f',fin2:'#ef4038',edge:'#ff9a78'}),
+ 'Copper':bet({eye:'#8a5a34',body:'#a8683c',shine:'#ffcf8a',low:'#7d4a2a',head:'#5a3a2a',fin:'#8f4a34',fin2:'#c07a4a',edge:'#ffd9a0'}),
+ 'White opal':bet({eye:'#d8cfc8',body:'#eef1f4',shine:'#ffffff',low:'#d3dbe2',head:'#e8d9d2',fin:'#dfe8f0',fin2:'#f8fbff',edge:'#bcd6ee'}),
+ 'Mustard gas':bet({eye:'#2a4a78',body:'#1d5f9e',shine:'#4fb4e6',low:'#174a7c',head:'#1b2a3e',fin:'#ffc22e',fin2:'#ffdc62',edge:'#1d4f86'}),
  'Purple crowntail':crown,'Koi plakat':plakat}};}
 {const up=[[5,1.8],[9,5],[14,6.8],[19,5.8],[23,2.8],[24.8,.6]],gou=q=>({col:(x,y,z,v)=>x>21.6?q.face:q.stripe&&Math.round(x+y*.35)%4<2?q.stripe:hash(x,y,3)>.8?q.b:v<-.6?q.low:q.a,
  fins:[{p:[[18,6],[14,10],[6,9.4],[3,7],[7,3.4]],c:(x,y)=>y>8.4?q.edge:(x+y)%3?q.a:q.fin},{p:[[19,-5.6],[13,-9.6],[5,-9.4],[2.6,-6.6],[7,-3.2]],c:(x,y)=>y<-8.2?q.edge:(x+y)%3?q.a:q.fin},{p:[[6,2.2],[1,4.6],[-.6,4],[-.6,-4],[1,-4.6],[6,-2.2]],c:(x,y)=>x<1?q.edge:(y&1)?q.fin:q.a},{p:[[19,.2],[15.4,2.4],[14.8,-1.2]],side:2,splay:.4,flap:.2,c:q.pec}],
