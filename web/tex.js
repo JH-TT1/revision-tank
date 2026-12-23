@@ -19,7 +19,7 @@ function lex(s){s=s.normalize('NFC');const out=[],push=(k,t,x={})=>out.push({k,t
  const primes=()=>{let p='';for(;;){const c=s[i];if(c==='′'||c==="'")p+="'";else if(c==='″')p+="''";else if(c==='‴')p+="'''";else if(c==='⁗')p+="''''";else break;i++}return p};
  while(i<s.length){const c=s[i],rest=s.slice(i);
   if(c===' '||c==='\u00a0'){i++;if(c===' ')push('space',' ');continue}
-  if(c==='½'||c==='¼'){i++;push('atom',c==='½'?'\\tfrac12 ':'\\tfrac14 ');continue}
+  if(c==='½'||c==='¼'){i++;push('atom',c==='½'?'\\tfrac{1}{2}':'\\tfrac{1}{4}');continue}
   if(/[0-9]/.test(c)){const m=/^[0-9]+(\.[0-9]+)?(e-?[0-9]+)?/.exec(rest);i+=m[0].length;let t=m[0].replace(/e(-?\d+)/,'\\times10^{$1}');if(s[i]==='°'){i++;t+='^\\circ'}const p=sup();push('atom',p?t+'^{'+p+'}':t);continue}
   const quoted=/^"([^"]*)"/.exec(rest);if(quoted){i+=quoted[0].length;push('atom','\\text{'+quoted[1]+'}');continue}
   const fn=FN.find(f=>rest.startsWith(f)&&!/^[A-Z]/.test(rest[f.length]||''));if(fn&&(i===0||!/[A-Za-z]/.test(s[i-1])||out.length&&out[out.length-1].fn)){i+=fn.length;const p=sup();push('atom',(({arcsinh:'\\operatorname{arcsinh}'})[fn]||'\\'+fn)+(p?'^{'+p+'}':'')+' ',{fn:1});continue}

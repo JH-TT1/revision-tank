@@ -11,3 +11,7 @@ test('a hint takes the missing symbols as well as the whole answer',()=>{const C
  A.deepEqual(g('PL³/(48EI)').gaps,['L','48','I']); /* a single gap can match a distractor honestly: the gap in 4a is a */
  for(const c of cards){if(C.mode(c)!=='type')continue;const h=g(c.a);A.equal((h.src.match(/square/g)||[]).length>=h.gaps.length,true);if(h.gaps.length){A.ok(C.fills(h.gaps,h.gaps.join(' ')),c.id);A.ok(C.fills(h.gaps,h.gaps.join(', ')),c.id);if(h.gaps.length>1)for(const w of c.wrong)A.ok(!C.fills(h.gaps,w),c.id+' '+w)}
   for(const m of h.src.match(/\$[^$]*\$/g)||[])A.doesNotThrow(()=>K.renderToString(m.slice(1,-1),{throwOnError:true,strict:false}),c.id)}});
+test('a half keeps its own top and bottom in a hint',()=>{const C=require('../web/core.js');
+ for(const c of cards)A.doesNotMatch(T.gaps(c.a,C.mask).src,/frac(?!\{)/,c.id);
+ const c=cards.find(q=>q.id==='a2-001');A.match(T.gaps(c.a,C.mask).src,/\\tfrac\{[^ρ]*\}\{(2|\{\\square\})\}\s*(\\rho|\{\\square\})/);
+ for(const v of ['(p-p_∞)/(1/2 ρ V_∞²)','(p-p_∞)/(1/2 ρ U_∞²)'])A.ok(C.accepts(c,v),v)});

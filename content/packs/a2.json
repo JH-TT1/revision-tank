@@ -2,7 +2,7 @@
  "kind": "revision-pack",
  "format": 1,
  "id": "a2",
- "version": 2,
+ "version": 3,
  "title": "Aerodynamics 2",
  "year": 2,
  "term": 1,
@@ -21,7 +21,7 @@
     "(p-p∞)/(1/2ρU²)",
     "(p-pinf)/q",
     "(p-p0)/(0.5rhou^2)",
-    "(p-pinf)/(0.5rhov^2)"
+    "(p-pinf)/(0.5rhov^2)","(p-pinf)/(0.5rhovinf^2)"
    ],
    "wrong": [
     "(p0 − p)/(½ρU∞²)",

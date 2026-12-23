@@ -1,16 +1,16 @@
 {
  "web": {
-  "version": 53,
+  "version": 54,
   "minShell": 1,
   "path": "web/index.html",
-  "sha256": "ca31ca9e5085986013aa5335b9c576f16d719e4c5332d21f2c0db98decd202d0"
+  "sha256": "eebfaa6c265daa6bfa84236f3c3bb2902d5e3d6e4fa64e1ad45233e9b983c6d3"
  },
  "packs": [
   {
    "id": "a2",
-   "version": 2,
+   "version": 3,
    "path": "packs/a2.json",
-   "sha256": "251919a2d02117cf75bde222a378773ee8ae2c6ab68f5f0cb75e8b8999ee3378"
+   "sha256": "fdd5bd7702cf8562e892d308e72d559724a65f1aee72549ba7af1ce5bd7a4497"
   },
   {
    "id": "m2",
