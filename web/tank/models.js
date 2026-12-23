@@ -160,7 +160,7 @@ S.betta={name:'Siamese fighting fish',latin:'Betta splendens',does:'Patrols alon
  'Purple crowntail':crown,'Koi plakat':plakat}};}
 {const up=[[5,1.8],[9,5],[14,6.8],[19,5.8],[23,2.8],[24.8,.6]],gou=q=>({col:(x,y,z,v)=>x>21.6?q.face:q.stripe&&Math.round(x+y*.35)%4<2?q.stripe:hash(x,y,3)>.8?q.b:v<-.6?q.low:q.a,
  fins:[{p:[[18,6],[14,10],[6,9.4],[3,7],[7,3.4]],c:(x,y)=>y>8.4?q.edge:(x+y)%3?q.a:q.fin},{p:[[19,-5.6],[13,-9.6],[5,-9.4],[2.6,-6.6],[7,-3.2]],c:(x,y)=>y<-8.2?q.edge:(x+y)%3?q.a:q.fin},{p:[[6,2.2],[1,4.6],[-.6,4],[-.6,-4],[1,-4.6],[6,-2.2]],c:(x,y)=>x<1?q.edge:(y&1)?q.fin:q.a},{p:[[19,.2],[15.4,2.4],[14.8,-1.2]],side:2,splay:.4,flap:.2,c:q.pec}],
- extra:(set)=>{for(const s of[1,-1])for(let k=0;k<13;k++)set(20-Math.round(k*.5),-5-k,s,q.edge,.08*k*s)}});
+ extra:(set)=>{for(const s of[1,-1])for(let k=0;k<13;k++)set(20-Math.round(k*.5),-5-k,s,q.edge)}});
 S.gourami={name:'Dwarf gourami',latin:'Trichogaster lalius',does:'Feels its way about with two long whiskers',up,lo:mir(up),w:2.1,eye:{x:21,y:1,r:1.2,ring:'#ff5a3a'},forms:{
  'Striped':gou({a:'#e2492c',b:'#ff7a4a',low:'#d6e8ec',stripe:'#46c7e8',face:'#5ad0e6',fin:'#7fd8ec',edge:'#ff9a4a',pec:'#ffd0b0'}),
  'Powder blue':gou({a:'#7fd0ea',b:'#a8e6f6',low:'#c9f0f8',face:'#8fdcee',fin:'#5fb8dc',edge:'#ff8a5a',pec:'#d6f2f8'}),
