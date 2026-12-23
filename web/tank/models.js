@@ -129,138 +129,15 @@ S.pencil={kin:'Pencilfish',forms:{'Coral red':{},Golden:{name:'Golden pencilfish
  col:(x,y,z,v)=>y===1&&x>4||y===-1&&x<19?'#1d1518':y===2?'#c2281f':v<-.8?'#ffe6d2':'#ef3a28',
  fins:[{p:[[4,.7],[.6,3.4],[-.8,3.4],[1,0],[-.8,-3.4],[.6,-3.4],[4,-.7]],c:(x)=>x>2?'#ef3a28':'#f3d9cf'},{p:[[12.6,1.8],[10.6,5],[9,4.6],[9.6,1.8]],c:(x,y)=>y>3?'#f7ece4':'#e2331f'},{p:[[9.6,-1.6],[7.4,-4],[6.2,-3.6],[7,-1.4]],c:'#e2331f'},{p:[[13,-1.8],[11.4,-3.6],[10.8,-1.8]],c:'#e2331f'}],
  eye:{x:18,y:0,r:1,ring:'#f6e7c9'}};
-{const gup=q=>({col:(x,y,z,v)=>x>15?(v>.3?'#8f9a86':'#d5dccb'):x<11&&hash(x>>1,(y+9)>>1,q.k)>.45?q.a:v>.4?q.back:hash(x,y,q.k)>.7?q.b:q.body,
- fins:[{p:[[8,1],[3,4.6],[-5,7.4],[-7.4,6.4],[-6.4,0],[-7.4,-6.4],[-5,-7.4],[3,-4.6],[8,-1]],c:(x,y)=>x<-5.4?q.edge:q.spot&&hash((x+9)>>1,(y+9)>>1,q.k)>.6?q.dark:(x+y)%3===0?q.b:q.a},{p:[[11,1.8],[7,6.6],[1,6],[8,1.6]],c:(x,y)=>(x+y)&1?q.a:q.b},{p:[[10.4,-1.8],[8.6,-4],[7.8,-1.6]],c:q.body}]});
+{/* guppy tails, as in photos: mosaic is dark marbled blue at the base fading to pale blue; cobra is red with small dark spots;
+   lace is yellow with a fine darker mesh; half black has a black rear body and a plain red tail */
+const gup=q=>({col:(x,y,z,v)=>x>15?(v>.3?'#8f9a86':'#d5dccb'):q.half&&x<12?(v>.4?'#16161c':'#24242c'):q.snake&&x<14&&(x+Math.round(y*1.5))%3===0&&v>-.6?q.snake:v>.4?q.back:q.body,
+ fins:[{p:[[8,1],[3,4.6],[-5,7.4],[-7.4,6.4],[-6.4,0],[-7.4,-6.4],[-5,-7.4],[3,-4.6],[8,-1]],c:(x,y)=>q.tail((8-x)/15,Math.round(x),Math.round(y))},{p:[[11,1.8],[7,6.6],[1,6],[8,1.6]],c:(x,y)=>q.tail(Math.min(1,(y-1.6)/5),Math.round(x),Math.round(y)+40)},{p:[[10.4,-1.8],[8.6,-4],[7.8,-1.6]],c:q.half?'#24242c':q.body}]});
 S.guppy={name:'Guppy',latin:'Poecilia reticulata',does:'Busy near the surface, showing off its tail',up:[[7,1.2],[11,2.1],[15,1.9],[18.6,.4]],lo:[[7,-1.2],[11,-2.3],[15,-1.8],[18.6,-.2]],w:1.7,eye:{x:16,y:0,r:1,ring:'#f4f2de'},forms:{
- 'Blue mosaic':gup({k:3,a:'#2f8ff0',b:'#8fd0ff',body:'#9fb9c6',back:'#6d8794',edge:'#163f86',dark:'#123a72',spot:1}),
- 'Red cobra':gup({k:5,a:'#ff4b2b',b:'#ffb23a',body:'#d9c68a',back:'#8a8152',edge:'#7c1f14',dark:'#5c1a14',spot:1}),
- 'Yellow lace':gup({k:7,a:'#ffd23a',b:'#fff0a0',body:'#e9deb0',back:'#a59a66',edge:'#d99a1c',dark:'#6a5a1a',spot:1}),
- 'Half black':gup({k:9,a:'#22222b',b:'#3d3d4c',body:'#cfd3c4',back:'#7a7f70',edge:'#6a6a80',dark:'#111116'})}};}
-{const up=[[6,1.4],[10,2.8],[15,3.2],[20,2.6],[23.4,.6]],bet=q=>({col:(x,y,z,v)=>x>20?q.head:hash(x,y,2)>.74?q.shine:v<-.6?q.low:q.body,
- fins:[{p:[[8,1.8],[3,8],[-5,10.6],[-10,7.4],[-11,0],[-10,-7.4],[-5,-10.6],[3,-8],[8,-1.8]],c:(x,y)=>x<-8.4||Math.abs(y)>8.6?q.edge:Math.round(Math.atan2(y,x-8)*9)%2?q.fin:q.fin2},{p:[[16,3],[14,9.6],[7,12.6],[1.6,11],[9,2.6]],c:(x,y)=>y>10?q.edge:(x&1)?q.fin:q.fin2},{p:[[18,-2.8],[12,-9],[4,-12],[-.6,-10],[8,-2.2]],c:(x,y)=>y<-9.6?q.edge:(x&1)?q.fin:q.fin2},{p:[[19.4,-2.6],[17,-9.6],[15.8,-9.6],[17.4,-2.6]],c:q.fin2},{p:[[19,.2],[15.4,2.2],[14.8,-1.4]],side:2,splay:.5,flap:.3,c:q.fin2}]});
-/* short, rounded fins: the wild fish, and the short-finned plakat kept closest to it. rel: how big it is beside the long-finned ones */
-const short=q=>({rel:q.rel||.8,col:q.col,fins:[{p:[[8,2],[4,4.6],[0,5.4],[-2.6,3.6],[-3.4,0],[-2.6,-3.6],[0,-5.4],[4,-4.6],[8,-2]],c:q.tail},{p:[[13.4,3],[11.6,7],[8.4,7.4],[8,2.6]],c:q.dorsal},{p:[[18,-2.8],[15,-5.4],[8,-7.4],[5.4,-7],[8,-2.4]],c:q.anal},{p:[[19.4,-2.4],[16.6,-8],[15.6,-8],[17.4,-2.4]],c:q.vent},{p:[[19,.2],[15.8,2],[15.2,-1.4]],side:2,splay:.5,flap:.3,c:q.pec}]});
-const wild=short({rel:.75,col:(x,y,z,v)=>x>20?'#3a2a22':(x===19||x===17)&&v<.4?'#b3271f':x<17&&(x+Math.round(y)*2)%3===0&&v<.8?'#2fae9a':v>.6?'#3d2c22':v<-.6?'#7a4a34':'#5a3a2a',
- tail:(x,y)=>x<-1.8?'#7d1d1a':Math.round(Math.atan2(y,x-9)*8)%2?'#1f8f8a':'#a3302a',dorsal:(x,y)=>y>6.4?'#7d1d1a':(x&1)?'#23988e':'#2f5f5a',anal:(x,y)=>y<-6?'#b3271f':(x&1)?'#23988e':'#7a2c26',vent:(x,y)=>y<-6.4?'#efe6d6':'#b3271f',pec:'#c9a98a'});
-const patch=(x,y,k)=>hash((x+20)>>2,(y+20)>>2,k),koi=(x,y)=>patch(x,y,4)>.68?'#1d1b22':patch(x,y,8)>.55?'#ff6a2e':'#f7f3ee';
-const plakat=short({col:(x,y,z,v)=>x>20?'#f3d9cc':koi(x,Math.round(y)),tail:(x,y)=>(x+y)%3?koi(x,y):'#fffaf4',dorsal:koi,anal:koi,vent:'#ff6a2e',pec:'#fbe3d6'});
-/* crowntail: the webbing stops short, so the rays stand out like spikes */
-const spikes=(cx,cy,a0,a1,n,r1,r0)=>{const p=[];for(let i=0;i<=n*2;i++){const a=(a0+(a1-a0)*i/(n*2))*Math.PI/180,r=i%2?r0:r1;p.push([cx+Math.cos(a)*r,cy+Math.sin(a)*r])}return p};
-const crown=(()=>{const c=(cx,cy,r)=>(x,y)=>Math.hypot(x-cx,y-cy)>r?'#ff5a6a':Math.round(Math.atan2(y-cy,x-cx)*8)%2?'#7a1fa0':'#a03fd0';return{col:(x,y,z,v)=>x>20?'#3a1c52':hash(x,y,2)>.72?'#c98aff':v<-.6?'#5a1f86':'#7a2fb4',
- fins:[{p:[[8,1.8],...spikes(8,0,104,256,8,18,12),[8,-1.8]],c:c(8,0,12.6)},{p:[[16,3],...spikes(11,3,66,150,4,10.6,6.6),[8.6,2.6]],c:c(11,3,7.2)},{p:[[18,-2.8],...spikes(12,-2,-58,-158,6,12,7.6),[8,-2.2]],c:c(12,-2,8.2)},{p:[[19.4,-2.6],[17,-9.6],[15.8,-9.6],[17.4,-2.6]],c:'#ff5a6a'},{p:[[19,.2],[15.4,2.2],[14.8,-1.4]],side:2,splay:.5,flap:.3,c:'#c98aff'}]}})();
-S.betta={name:'Siamese fighting fish',latin:'Betta splendens',does:'Patrols alone with its fins spread',up,lo:mir(up),w:2.2,eye:{x:20,y:1,r:1.1,ring:'#f2e9c8'},forms:{
- 'Wild type':wild,
- 'Royal blue':bet({body:'#1f49c8',shine:'#3fa0ff',low:'#16349a',head:'#1b2a5e',fin:'#2257d8',fin2:'#3b86f0',edge:'#8fd6ff'}),
- 'Crimson':bet({body:'#c21a2c',shine:'#ff5a4a',low:'#93121f',head:'#5a1420',fin:'#d4202f',fin2:'#ef4038',edge:'#ff9a78'}),
- 'Copper':bet({body:'#a8683c',shine:'#ffcf8a',low:'#7d4a2a',head:'#5a3a2a',fin:'#8f4a34',fin2:'#c07a4a',edge:'#ffd9a0'}),
- 'White opal':bet({body:'#eef1f4',shine:'#ffffff',low:'#d3dbe2',head:'#e8d9d2',fin:'#dfe8f0',fin2:'#f8fbff',edge:'#bcd6ee'}),
- 'Mustard gas':bet({body:'#1d5f9e',shine:'#4fb4e6',low:'#174a7c',head:'#1b2a3e',fin:'#ffc22e',fin2:'#ffdc62',edge:'#1d4f86'}),
- 'Purple crowntail':crown,'Koi plakat':plakat}};}
-{const up=[[5,1.8],[9,5],[14,6.8],[19,5.8],[23,2.8],[24.8,.6]],gou=q=>({col:(x,y,z,v)=>x>21.6?q.face:q.stripe&&Math.round(x+y*.35)%4<2?q.stripe:hash(x,y,3)>.8?q.b:v<-.6?q.low:q.a,
- fins:[{p:[[18,6],[14,10],[6,9.4],[3,7],[7,3.4]],c:(x,y)=>y>8.4?q.edge:(x+y)%3?q.a:q.fin},{p:[[19,-5.6],[13,-9.6],[5,-9.4],[2.6,-6.6],[7,-3.2]],c:(x,y)=>y<-8.2?q.edge:(x+y)%3?q.a:q.fin},{p:[[6,2.2],[1,4.6],[-.6,4],[-.6,-4],[1,-4.6],[6,-2.2]],c:(x,y)=>x<1?q.edge:(y&1)?q.fin:q.a},{p:[[19,.2],[15.4,2.4],[14.8,-1.2]],side:2,splay:.4,flap:.2,c:q.pec}],
- extra:(set)=>{for(const s of[1,-1])for(let k=0;k<13;k++)set(20-Math.round(k*.5),-5-k,s,q.edge,.08*k*s)}});
-S.gourami={name:'Dwarf gourami',latin:'Trichogaster lalius',does:'Feels its way about with two long whiskers',up,lo:mir(up),w:2.1,eye:{x:21,y:1,r:1.2,ring:'#ff5a3a'},forms:{
- 'Striped':gou({a:'#e2492c',b:'#ff7a4a',low:'#d6e8ec',stripe:'#46c7e8',face:'#5ad0e6',fin:'#7fd8ec',edge:'#ff9a4a',pec:'#ffd0b0'}),
- 'Powder blue':gou({a:'#7fd0ea',b:'#a8e6f6',low:'#c9f0f8',face:'#8fdcee',fin:'#5fb8dc',edge:'#ff8a5a',pec:'#d6f2f8'}),
- 'Flame':gou({a:'#ff5a26',b:'#ff8a4a',low:'#ff7a3c',face:'#ff9a5a',fin:'#e23c1c',edge:'#3f8fe0',pec:'#ffd0a8'})}};}
-{const up=[[5,1.5],[10,3.2],[15,3.6],[20,2.8],[23.4,.5]],api=q=>({col:(x,y,z,v)=>Math.abs(y)<1&&x<20?'#3a2e24':x>20&&Math.abs(y+x-21)<1.2?'#2c241c':v>.5?q.back:v<-.4?q.low:q.a,
- fins:[{p:[[18.6,3],[18,10],[16.6,6.4],[15.6,10.6],[14,6.8],[12.8,9.6],[11,6.4],[5,8.4],[2.6,7],[8,2.4]],c:(x,y)=>y>8?q.tip:(x%3===0)?'#2c241c':q.fin},{p:[[6,1.7],[1,4.6],[-1,5.6],[.4,0],[-1,-5.6],[1,-4.6],[6,-1.7]],c:(x,y)=>Math.abs(y)>3?q.tip:hash(x,y,4)>.7?'#2c241c':q.fin},{p:[[13,-3.4],[7,-7],[3.4,-7.4],[7.4,-2.4]],c:q.fin},{p:[[18,-2.8],[14,-8],[13,-7.6],[15,-3]],c:q.tip},{p:[[18.4,0],[14.8,1.8],[14.4,-1.4]],side:2,splay:.42,flap:.2,c:q.pec}]});
-S.apisto={name:'Cockatoo cichlid',latin:'Apistogramma cacatuoides',does:'Guards its own patch near the bottom',up,lo:mir(up),w:2.3,eye:{x:20,y:1,r:1.1,ring:'#ffcf5a'},forms:{
- 'Double red':api({a:'#d9c79a',back:'#9a8a5e',low:'#f2e4b8',fin:'#f0a33a',tip:'#ff3f24',pec:'#f7ecc6'}),
- 'Wild type':api({a:'#c9c0a0',back:'#8b8564',low:'#e8dfb2',fin:'#b9b48a',tip:'#e2c94a',pec:'#efe8c8'})}};}
-S.loach={name:'Clown loach',latin:'Chromobotia macracanthus',does:'Noses over the sand with its friends',up:[[4,1.8],[9,3.2],[15,4.2],[20,3.2],[24.6,.2]],lo:[[4,-1.6],[9,-2.4],[20,-2.8],[24.6,-2]],w:2.6,
- col:(x,y,z,v)=>[[21,1.3],[15,2],[8,1.7]].some(([b,w])=>Math.abs(x-b+y*.3)<w)?'#1a1613':v<-.7?'#ffd9a0':v>.6?'#f08a1c':'#ffa52e',
- fins:[{p:[[5,1.8],[1,5.4],[-1,5.4],[1.4,0],[-1,-5.4],[1,-5.4],[5,-1.6]],c:(x,y)=>x<1?'#ff5a34':'#f0401f'},{p:[[15,3.8],[11,8.2],[9,7.6],[9.6,3]],c:(x,y)=>y>6?'#ff7a4a':'#1a1613'},{p:[[20,-2.6],[16,-4.8],[15,-2.6]],c:'#f0401f'},{p:[[11,-2.4],[8,-4.8],[7,-2.2]],c:'#f0401f'},{p:[[20,2],[16,5],[15,3.6],[17,2]],flat:-2,c:'#f0401f'}],
- extra:(set)=>{for(const s of[1,-1]){set(24,-3,s,'#f0b070');set(25,-3,s,'#f0b070');set(25,-3,s*2,'#f0b070')}},
- eye:{x:21,y:2,r:.6,ring:'#1a1613',pupil:'#e8d8a0'}};
-S.stick={name:'Twig catfish',latin:'Farlowella vittata',does:'Holds on to wood and glass, pretending to be a stick',up:[[2,.4],[14,.9],[24,1.8],[31,1.7],[36,1],[44,.6]],lo:[[2,-.4],[14,-.6],[24,-1],[36,-1],[44,-.6]],w:2.6,wp:[[2,.16],[14,.3],[24,.95],[31,.9],[36,.4],[44,.22]],sq:.4,
- col:(x,y,z,v)=>y<=-1?'#c8b48a':Math.abs(z)===(x>20&&x<34?2:1)?'#3d2d1e':hash(x,y,z)>.8?'#a48a5e':v>.4?'#8a7048':'#745c3a',
- fins:[{p:[[24,1.4],[22.6,6.4],[19.4,5.6],[20,1]],c:(x,y)=>(x+y)%3?'#8a7048':'#5a452c'},{p:[[4,.4],[-1,3.6],[-4,5],[-1,0],[-4,-3.6],[-1,-2.4],[4,-.4]],c:(x)=>(x&1)?'#8a7048':'#5a452c'},{p:[[30,2],[25.6,7],[23.8,6],[26.6,2]],flat:0,c:(x,y)=>(x+y)%3?'#8a7048':'#5a452c'},{p:[[22,1.4],[19.6,4],[18.6,3],[19.6,1.2]],flat:0,c:'#745c3a'}],
- eye:{x:32,top:2,r:.5,ring:'#e2c98a'}};
-S.halfbeak={forms:{'Wild type':{},Gold:{col:(x,y,z,v)=>v>.55?'#e0b04a':y===0?'#fff0b0':v<-.6?'#fff8e6':hash(x,y,6)>.8?'#fff3c4':'#f3cf78',extra:(set)=>{for(let k=0;k<9;k++)set(28+k,-1,0,k>6?'#e2492f':'#e6b95a');set(28,0,0,'#f3cf78');set(29,0,0,'#f3cf78')}}},name:'Wrestling halfbeak',latin:'Dermogenys pusilla',does:'Hangs at the very top, beak just under the surface',up:[[3,.8],[8,1.6],[18,2],[25,1.6],[28.6,.6]],lo:[[3,-.8],[8,-1.5],[18,-1.8],[25,-1.3],[28.6,-.6]],w:1.5,
- col:(x,y,z,v)=>v>.55?'#a7b98a':y===0?'#7fc6d0':v<-.6?'#f3f4ea':hash(x,y,6)>.8?'#e9f0ea':'#cfdcd6',
- fins:[{p:[[4,.7],[0,3.2],[-1.6,2.6],[-1.6,-2.6],[0,-3.2],[4,-.7]],c:(x)=>x<0?'#e8b45a':'#dfe6da'},{p:[[10,1.4],[7,4.4],[4.6,3.4],[6,1.2]],c:(x,y)=>y>3?'#e2492f':'#efe0b0'},{p:[[10,-1.4],[7,-3.8],[4.6,-3],[6,-1.2]],c:'#efe0b0'},{p:[[23,.4],[19.4,3],[18.6,1.4]],side:1.4,splay:.5,flap:.24,c:'#eef3ea'}],
- extra:(set)=>{for(let k=0;k<9;k++)set(28+k,-1,0,k>6?'#e2492f':'#8fa07a');set(28,0,0,'#cfdcd6');set(29,0,0,'#cfdcd6')},
- eye:{x:25,y:1,r:1,ring:'#f4f0c8'}};
-S.glass={name:'Glass catfish',latin:'Kryptopterus vitreolus',does:'Hovers in a slanting group, almost invisible',up:[[3,.7],[9,1.7],[17,2.6],[23,2.6],[26.6,.8]],lo:[[3,-.7],[9,-2],[17,-3.2],[22,-3.4],[26.6,-1.4]],w:1.3,
- col:(x,y,z,v)=>x>19.6?(x>24||v>.5?'#c9d8dc':hash(x,y,z)>.5?'#eef6f8':'#b8cdd6'):y===1&&z===0?'#f4fbff':z===0&&x%2===0&&v>-.86?'#a9c4d0':z===0&&v<-.7?'#8fb0be':z===0&&v>.8?'#8fb0be':null,
- fins:[{p:[[5,.9],[1,4],[-1,4.6],[1.4,0],[-1,-4.6],[1,-4],[5,-.9]],c:(x,y)=>(x+Math.round(y))%2?'#a9c4d0':'#7f9fae'},{p:[[19,-3.2],[12,-4.6],[4,-2.6],[5,-1.2]],c:(x)=>(x&1)?'#a9c4d0':'#7f9fae'},{p:[[20.6,-.4],[17.4,1],[17,-1.4]],side:1.4,splay:.5,flap:.3,c:'#b8d0da'}],
- extra:(set)=>{for(const s of[1,-1])for(let k=0;k<8;k++)set(27+k,Math.round(k*.35),s*(1+(k>>2)),'#dbe9ee',.05*k*s)},
- eye:{x:24,y:0,r:1,ring:'#dfeaf0'}};
-S.kuhli={forms:{Banded:{},Black:{name:'Black kuhli loach',latin:'Pangio oblonga',extra:(set)=>{for(const s of[1,-1]){set(34,-1,s,'#6b4b3c');set(35,-2,s*2,'#6b4b3c');set(33,-2,s*2,'#6b4b3c')}},col:(x,y,z,v)=>v<-.45?'#7a5340':v>.6?'#33221c':hash(x,y,3)>.85?'#5b3c30':'#472f27',fins:[{p:[[3,1],[0,2.6],[-1.6,2],[-1.6,-2],[0,-2.6],[3,-1]],c:'#5d4033'},{p:[[13,2],[11,4],[9.6,3.4],[10.4,1.8]],c:'#6b4b3c'},{p:[[8.6,-1.6],[7,-3],[6.2,-1.6]],c:'#6b4b3c'},{p:[[29,1.6],[26.6,3.4],[26,2]],flat:-1,c:'#6b4b3c'}]}},name:'Kuhli loach',latin:'Pangio kuhlii',does:'Wriggles through the plants and under the wood like a tiny eel',up:[[2,1],[8,1.9],[24,2.3],[30,1.9],[33.6,.2]],lo:[[2,-1],[8,-1.7],[24,-1.9],[30,-1.7],[33.6,-1]],w:2,
- col:(x,y,z,v)=>v<-.45?'#ffcf8a':[29.6,25.4,21,16.6,12.2,7.8].some(b=>Math.abs(x-b)<1.25+(v>.3?.5:0))?'#3a2219':v>.6?'#e8913a':'#f7ab52',
- fins:[{p:[[3,1],[0,2.6],[-1.6,2],[-1.6,-2],[0,-2.6],[3,-1]],c:(x)=>x>1?'#3a2219':'#f3c48a'},{p:[[13,2],[11,4],[9.6,3.4],[10.4,1.8]],c:'#f3c48a'},{p:[[8.6,-1.6],[7,-3],[6.2,-1.6]],c:'#f3c48a'},{p:[[29,1.6],[26.6,3.4],[26,2]],flat:-1,c:'#f3c48a'}],
- extra:(set)=>{for(const s of[1,-1]){set(34,-1,s,'#d98a4a');set(35,-2,s*2,'#d98a4a');set(33,-2,s*2,'#d98a4a')}},
- eye:{x:31,y:1,r:.5,ring:'#17110e',pupil:'#17110e'}};
-{const up=[[4,1.8],[9,5.6],[14,7.6],[19,6.8],[23,4],[25.8,.8]],lo=[[4,-1.8],[9,-5],[14,-6.8],[19,-6.2],[23,-3.8],[25.8,-1.4]];
-S.piranha={name:'Red-bellied piranha',latin:'Pygocentrus nattereri',does:'Cruises in a wary group',up,lo,w:3,
- col:(x,y,z,v)=>v<-.3?(x>10?'#e2341f':'#c8705a'):v>.6?'#4a555c':hash(x,y,z)>.9?'#d8dcc8':'#8b99a0',
- fins:[{p:[[5,2],[.6,6],[-1,6],[1,0],[-1,-6],[.6,-6],[5,-2]],c:(x)=>x<1?'#23282c':'#5b666c'},{p:[[15,7.2],[11,12],[8.6,11],[9.6,5.6]],c:'#4a555c'},{p:[[7.6,4.4],[6,6.4],[5.4,3.4]],c:'#4a555c'},{p:[[13,-6.6],[7,-9.4],[4.6,-7.4],[6.4,-3.4]],c:'#e2492f'},{p:[[20,-1.6],[16.4,.4],[16,-3]],side:2.4,splay:.36,flap:.18,c:'#e2492f'}],
- extra:(set)=>{for(const z of[-1,0,1])set(25,-2,z,'#f6efe0');set(24,-3,1,'#f6efe0');set(24,-3,-1,'#f6efe0')},
- eye:{x:22,y:1,r:1.3,ring:'#ff4a2a'}};}
-S.knife={name:'Black ghost knifefish',latin:'Apteronotus albifrons',does:'Slides forwards and backwards on one rippling fin',up:[[0,.4],[8,1.8],[18,3.4],[27,3.6],[33,2.2],[35.6,.2]],lo:[[0,-.4],[8,-1.6],[18,-2.6],[27,-3],[33,-2.4],[35.6,-1.6]],w:2.2,wp:[[0,.1],[8,.3],[20,.7],[28,1],[33,.8],[35.6,.4]],
- col:(x,y,z,v)=>x>=1&&x<=2||x>=5&&x<=6||(x>30&&v>.72)?'#f3f1ea':hash(x,y,z)>.8?'#41414e':'#2c2c36',
- fins:[{p:[[28,-2.8],[24,-6],[14,-5.8],[7,-3.6],[6,-1.4]],c:(x)=>(x&1)?'#565666':'#3f3f4c'},{p:[[29.6,.4],[26.6,2.2],[26,-1]],side:2,splay:.5,flap:.3,c:'#5a5a6a'}],
- eye:{x:33,y:0,r:.5,ring:'#4a4a55',pupil:'#c9c9d2'}};
-{const up=[[5,3],[9,6.4],[15,8],[21,6.8],[26,3.6],[28.8,.8]],lo=[[5,-3],[9,-6],[15,-7.2],[21,-6.2],[26,-3.8],[28.8,-1.6]],osc=q=>({col:(x,y,z,v)=>hash(x>>2,(y+20)>>2,q.k)>q.m||hash(x>>1,(y+20)>>1,q.k+1)>.86?q.b:x>25?q.face:v>.6?q.back:q.a,
- fins:[{p:[[22,6.4],[17,10.4],[9,11.4],[4,10],[7,4.6]],c:(x,y)=>y>9.6?q.edge:q.fin},{p:[[15,-6.8],[9,-10.4],[4,-9.6],[7,-4.6]],c:(x,y)=>y<-9?q.edge:q.fin},{p:[[6,3.4],[1,5.8],[-1.6,4.4],[-1.6,-4.4],[1,-5.8],[6,-3.4]],c:(x,y)=>Math.hypot(x-3.4,y-1.8)<1.3?'#16161c':Math.hypot(x-3.4,y-1.8)<2.4?'#ff8a2e':q.fin},{p:[[21,-6],[17,-10.6],[15.8,-9.8],[17.6,-6]],c:q.fin},{p:[[21.6,-.6],[16.4,2.4],[15.4,-2.6]],side:3,splay:.36,flap:.18,c:q.fin}]});
-S.oscar={name:'Oscar',latin:'Astronotus ocellatus',does:'Big, slow and nosy',up,lo,w:3.6,eye:{x:24,y:2,r:1.2,ring:'#ff7a3a'},forms:{
- 'Tiger':osc({k:21,m:.58,a:'#33363a',b:'#ff7a26',back:'#26282c',face:'#3d4044',fin:'#26282c',edge:'#4a4d52'}),
- 'Albino':osc({k:21,m:.55,a:'#fff1e4',b:'#ff9440',back:'#ffe6d2',face:'#fff6ee',fin:'#ffe9d8',edge:'#ffffff'}),
- 'Lemon':osc({k:25,m:.8,a:'#ffd84a',b:'#ffb52e',back:'#f6c530',face:'#ffe68a',fin:'#ffe07a',edge:'#fff2b8'})}};}
-/* the Asian species is deeper, with a short back fin set far behind and a broad tail */
-const ASIA=[{p:[[15,3.6],[12,8],[7,8.4],[4,5.4],[5,2.4]],n:0},{p:[[20,-4.4],[14,-9.4],[6,-8.6],[3,-4.6],[5,-1.8]],n:0},{p:[[4,2],[-1,5.4],[-4.4,4],[-5.2,0],[-4.4,-4],[-1,-5.4],[4,-2]],n:0},{p:[[36.6,-3],[28,-7.4],[25.6,-6],[32.6,-3]],side:2,splay:.3,flap:.16,n:1}];
-const osteo=(q,o={})=>({col:(x,y,z,v)=>v>.72?q.back:x>36?q.face:(x+(Math.round(y)&1)*2)%4===0?q.rim:v<-.6?q.belly:hash(x,y,5)>.86?q.glint:q.scale,...o});
-const asian=(q,o)=>osteo(q,{name:'Asian arowana',latin:'Scleropages formosus',up:[[2,1.4],[8,3.2],[18,4.6],[30,4.6],[38,3.6],[42.6,2.4]],lo:[[2,-1.2],[8,-3],[18,-5.2],[30,-5.8],[37,-4],[42.6,.4]],fins:ASIA.map(f=>({...f,c:(x,y)=>(x+Math.round(y))&1?q.fin:q.fin2})),...o});
-const south=(a,b)=>[[[21,3.4],[15,6.8],[5,5.4],[1.4,3],[4,1.4]],[[24,-4.6],[17,-8],[5,-5.8],[1.4,-3],[4,-1.2]],[[3.4,1.6],[-.6,2.8],[-1.6,0],[-.6,-2.8],[3.4,-1.4]]].map(p=>({p,c:(x,y)=>Math.abs(y)>5.6?b:(x&1)?a:b})).concat({p:[[36.6,-3],[28,-6.6],[26,-5.6],[32.6,-3]],side:2,splay:.3,flap:.16,c:b});
-S.arowana={kin:'Arowana',forms:{Silver:{},
- Black:osteo({back:'#2c3444',face:'#4a5568',rim:'#39445a',belly:'#8894a8',glint:'#8fa6d8',scale:'#5b6a86'},{name:'Black arowana',latin:'Osteoglossum ferreirai',fins:south('#2b3040','#a8703c')}),
- 'Super red':asian({back:'#5a2420',face:'#c8452c',rim:'#8e1f1a',belly:'#f08a5a',glint:'#ff9a5e',scale:'#d8372a',fin:'#c21f1f',fin2:'#e2452f'}),
- 'Gold crossback':asian({back:'#d9a736',face:'#efc75e',rim:'#a87a22',belly:'#fbe9b4',glint:'#fff2b8',scale:'#e8b843',fin:'#b98a3a',fin2:'#d6a94e'}),
- Platinum:osteo({back:'#e6e8ea',face:'#f6f4ee',rim:'#d9dde0',belly:'#ffffff',glint:'#ffeef0',scale:'#f1f3f3'},{fins:south('#e4e8ea','#f6f7f7')})},
- name:'Silver arowana',latin:'Osteoglossum bicirrhosum',does:'Glides just under the surface, watching for insects',up:[[2,1],[8,2.6],[18,3.6],[30,3.8],[38,3.4],[42.6,2.6]],lo:[[2,-.8],[8,-2.4],[18,-4.4],[30,-5.2],[37,-3.8],[42.6,.6]],w:2.3,wp:[[2,.3],[10,.7],[24,1],[36,.95],[42.6,.5]],
- col:(x,y,z,v)=>v>.72?'#7d8a86':(x+(Math.round(y)&1)*2)%4===0?'#93a7ab':v<-.6?'#f2f6f4':hash(x,y,5)>.86?'#f5d6d2':'#d3dfe0',
- fins:[{p:[[21,3.4],[15,6.8],[5,5.4],[1.4,3],[4,1.4]],c:(x,y)=>(x&1)?'#a9b9bb':'#c3d0d0'},{p:[[24,-4.6],[17,-8],[5,-5.8],[1.4,-3],[4,-1.2]],c:(x,y)=>(x&1)?'#a9b9bb':'#c3d0d0'},{p:[[3.4,1.6],[-.6,2.8],[-1.6,0],[-.6,-2.8],[3.4,-1.4]],c:'#a9b9bb'},{p:[[36.6,-3],[28,-6.6],[26,-5.6],[32.6,-3]],side:2,splay:.3,flap:.16,c:'#c9d6d6'}],
- extra:(set)=>{for(const s of[1,-1])for(let k=0;k<4;k++)set(42+k,1+(k>>1),s,'#e8c9b0')},
- eye:{x:39,y:2,r:1.2,ring:'#f0dca0'}};
-{const cray=q=>({extra:(set)=>{const R=(x0,x1,y0,h,w,c)=>{for(let x=x0;x<=x1;x++)for(let z=-w;z<=w;z++){const k=h*Math.sqrt(Math.max(0,1-(z/(w+.6))**2));for(let y=0;y<=Math.round(k);y++)set(x,y0+y,z,c(x,y,z))}};
-  R(10,20,2,4,3,(x,y,z)=>x===14&&y>1?q.d:hash(x,y,z)>.78?q.l:q.a);for(let i=0;i<5;i++)R(1+i*2,2+i*2,2,2.6+i*.25,2+(i>1?1:0),(x)=>(x&1)?q.a:q.d);
-  for(let x=-3;x<=0;x++)for(let z=-4;z<=4;z++)if(Math.abs(z)<=4+x*.4+.6)set(x,2,z,(z===0||Math.abs(z)===3)?q.d:q.l);
-  set(21,4,0,q.a);set(22,4,0,q.l);for(const s of[1,-1]){set(20,5,s*2,q.a);set(21,6,s*2,'#101014');for(let k=0;k<11;k++)set(21+k-(k>6?k-6:0),5+Math.round(k*.35),s*(1+Math.round(k*.55)),q.l,.06*k*s);
-   for(const x of[11,13,15,17]){set(x,1,s*3,q.d,10.4);set(x,1,s*4,q.d,10.6);set(x,0,s*5,q.d,10.9);set(x,-1,s*6,q.d,11.2)}
-   for(let k=0;k<5;k++){set(19+k,2,s*(4+(k>>1)),q.a);set(19+k,3,s*(4+(k>>1)),q.a)}
-   for(let x=24;x<=31;x++)for(let z=0;z<=3;z++)for(let y=2;y<=4;y++){if(x>27&&(z===1||z===2&&x>29))continue;if(x===31&&z===3||x===24&&z!==1&&z!==2)continue;set(x,y,s*(4+z),y===4?q.l:x>29?q.tip:q.a)}}}});
-S.crayfish={name:'Everglades crayfish',latin:'Procambarus alleni',does:'Marches over the sand with its claws up',w:1,forms:{'Electric blue':cray({a:'#1f6fe0',d:'#154aa8',l:'#58a8ff',tip:'#ff9a5a'}),'Bright orange':cray({a:'#ff7a26',d:'#cf4f12',l:'#ffb070',tip:'#ffe0b8'}),'Snow white':cray({a:'#eef0f2',d:'#c6ccd3',l:'#ffffff',tip:'#ffd2c0'})}};}
-/* ---------- the third set: more cichlids, river giants and invertebrates ---------- */
-S.keyhole={name:'Keyhole cichlid',latin:'Cleithracara maronii',does:'Potters shyly near the plants',up:[[5,1.8],[9,4.8],[14,6],[19,5.2],[22.6,2.8],[24.6,.8]],lo:[[5,-1.8],[9,-4.2],[14,-5.2],[19,-4.6],[22.6,-2.6],[24.6,-1]],w:2.4,
- col:(x,y,z,v)=>Math.hypot(x-12.5,y-.4)<1.6||(Math.abs(x-12.9)<.8&&y>.4&&y<4.6&&v<.86)?'#2e241d':Math.abs(x-20.6+y*.35)<.7&&v<.9?'#3a2d22':v>.6?'#a8865a':v<-.5?'#eedcb8':hash(x,y,z)>.82?'#e6cf9a':'#cfb07a',
- fins:[{p:[[19,5],[17,8],[8,8.4],[4.6,6],[7,3.6]],c:(x,y)=>y>7.4?'#e9d6a8':'#b99a68'},{p:[[13,-4.8],[9,-7.6],[4.6,-6],[7,-3]],c:'#b99a68'},{p:[[6,2],[1,5],[-.6,4],[-.6,-4],[1,-5],[6,-2]],c:(x,y)=>(y&1)?'#c8a874':'#b48f5c'},{p:[[18,-4],[15.6,-8],[14.6,-7.4],[15.4,-4.2]],c:'#d8bb85'},{p:[[19,-.4],[15.6,1.6],[15,-1.6]],side:2,splay:.42,flap:.2,c:'#efe3c8'}],
- eye:{x:21,y:1,r:1.1,ring:'#e8a43a'}};
-S.firemouth={name:'Firemouth cichlid',latin:'Thorichthys meeki',does:'Flares its red throat at anything that comes close',up:[[5,2],[9,5],[14,6.6],[19,6.2],[23,3.8],[26,.8]],lo:[[5,-2],[9,-4.6],[14,-6],[19,-5.8],[23,-3.6],[26,-1.4]],w:2.5,
- col:(x,y,z,v)=>{const r=Math.hypot(x-20,y+1.6);if(r<1.1)return'#16161a';if(r<1.9)return'#e8e070';if(v<-.2&&x>11)return v<-.6?'#ff4a2e':'#e8452f';if(v<-.4)return'#c87a62';if(Math.hypot(x-12,y)<1.3)return'#2a2a30';if([9,13,17].some(b=>Math.abs(x-b)<.7)&&v>-.2)return'#606a74';return hash(x,y,z)>.84?'#8fd0e8':v>.6?'#5d6670':'#808b94'},
- fins:[{p:[[21,5.6],[19,9],[9,9.4],[4.4,7],[7,3.6]],c:(x,y)=>y>8.4?'#ff5a3a':hash(x,y,4)>.7?'#7fd0f0':'#4f7c96'},{p:[[14,-5.6],[9,-8.6],[4.4,-7],[7,-3]],c:(x,y)=>y<-7.8?'#ff5a3a':hash(x,y,4)>.7?'#7fd0f0':'#4f7c96'},{p:[[6,2],[1,5.4],[-.6,4.4],[-.6,-4.4],[1,-5.4],[6,-2]],c:(x,y)=>x<0?'#ff5a3a':hash(x,y,5)>.7?'#7fd0f0':'#4f7c96'},{p:[[19,-5],[16.4,-9],[15.4,-8.4],[16.2,-5]],c:'#ff6a48'},{p:[[20,-.4],[16.4,1.6],[15.8,-1.6]],side:2,splay:.42,flap:.2,c:'#e6ecf0'}],
- eye:{x:22,y:1,r:1.1,ring:'#ff6a3a'}};
-{const up=[[5,2.4],[9,6.6],[14,9],[19,8.6],[23,5.8],[26.4,1.6]],lo=[[5,-2.4],[9,-6.2],[14,-8.2],[19,-7.6],[23,-4.8],[26.4,-1.2]];
-const sev=q=>({col:(x,y,z,v)=>{if(q.bar&&Math.abs(x-7.2+y*.15)<.9&&Math.abs(v)<.9)return q.bar;if(x>19&&hash(x,y,z)>.82&&v<.6)return q.dot;if(q.bands&&[10,13.5,17].some(b=>Math.abs(x-b)<.8)&&v>-.3&&v<.8)return q.bands;return v>.55?q.back:v<-.5?q.belly:hash(x,y,8)>.85?q.glint:q.mid},
- fins:[{p:[[22,5.4],[18,10.6],[10,11.6],[3,9],[2,4],[6,3]],c:(x,y)=>(x+y)%4===0?q.dot:q.fin},{p:[[14,-7.8],[10,-11],[2,-8],[2,-4],[6,-2.6]],c:(x,y)=>(x+y)%4===0?q.dot:q.fin},{p:[[6,2.4],[1,5.6],[-1,4.4],[-1,-4.4],[1,-5.6],[6,-2.4]],c:q.fin},{p:[[20,-6.6],[17,-11],[15.8,-10.4],[17.4,-6.6]],c:q.pel},{p:[[21,-.6],[17,1.8],[16.2,-1.8]],side:2.4,splay:.4,flap:.18,c:q.pec}]});
-S.severum={name:'Severum',latin:'Heros severus',does:'Cruises calmly through the middle of the tank',up,lo,w:2.6,eye:{x:23,y:2,r:1.3,ring:'#ff7a2e'},forms:{
- 'Green':sev({back:'#6f7a3a',mid:'#b9b45a',belly:'#e7dca0',glint:'#d8d47a',bar:'#3a3a24',bands:'#8f8c48',dot:'#b4472a',fin:'#a59a52',pel:'#c86a3a',pec:'#eae6c0'}),
- 'Gold':sev({back:'#f2b23a',mid:'#ffcc4a',belly:'#ffe9a6',glint:'#fff0b0',dot:'#ff7a2a',fin:'#f6c65a',pel:'#ff9a3a',pec:'#fff2c8'})}};}
-S.eartheater={name:'Eartheater',latin:'Geophagus altifrons',does:'Takes mouthfuls of sand and sieves out the food',up:[[4,2],[9,4.8],[15,6.6],[20,7.2],[24,5.6],[28,2.4],[29.4,.6]],lo:[[4,-2],[9,-4],[15,-5],[21,-4.8],[26,-3.2],[29.4,-1.4]],w:2.8,
- col:(x,y,z,v)=>Math.hypot(x-15,y-.4)<1.3?'#2a2622':x>22&&v<.5&&v>-.5&&Math.round(y*1.2+x*.3)%3===0?'#5fd0e0':(x+(Math.round(y)&1)*2)%4===0&&Math.abs(v)<.6&&hash(x,y,z)>.72?'#8fd6e0':v>.6?'#8a7e56':v<-.55?'#f2e6c8':'#d6b468',
- fins:[{p:[[23,5.8],[21,9],[10,10],[4,8],[5,3.6]],c:(x,y)=>y>9?'#ff6a4a':hash(x,y,7)>.7?'#7fd8e8':'#b98a5a'},{p:[[13,-4.8],[9,-8],[4,-6.4],[5,-3]],c:(x,y)=>hash(x,y,7)>.7?'#7fd8e8':'#b98a5a'},{p:[[5,2],[0,6],[-1.4,4],[-.4,0],[-1.4,-4],[0,-6],[5,-2]],c:(x,y)=>(x+y)&1?'#d0a060':'#7fc8d8'},{p:[[21,-4.6],[18,-9],[17,-8.4],[18,-4.6]],c:'#ff8a5a'},{p:[[22,-.6],[18.4,1.6],[17.8,-1.6]],side:2.4,splay:.4,flap:.2,c:'#f2ead6'}],
- eye:{x:25,y:2,r:1.2,ring:'#e8b84a'}};
-S.uaru={name:'Uaru',latin:'Uaru amphiacanthoides',does:'Drifts slowly, picking at leaves',up:[[5,2.6],[9,7],[14,9.6],[20,9.4],[24,6.4],[27.4,1.8]],lo:[[5,-2.6],[9,-6.8],[14,-9.2],[20,-8.6],[24,-5.4],[27.4,-1.4]],w:2.7,
- col:(x,y,z,v)=>Math.hypot((x-13)/5.5,(y+2.4)/3.2)<1||Math.hypot(x-6.2,y)<1.5?'#2a221c':v>.6?'#7b6d4f':v<-.6?'#d6cbb0':hash(x,y,z)>.84?'#cdbf9a':'#b0a07a',
- fins:[{p:[[22,6.4],[18,11.6],[9,12.4],[3,9.6],[4,4]],c:(x,y)=>y>11?'#3a2e24':'#8a7a5a'},{p:[[15,-8],[10,-11.6],[3,-9],[4,-3.4]],c:(x,y)=>y<-10.6?'#3a2e24':'#8a7a5a'},{p:[[6,2.6],[1,5.6],[-1,4.4],[-1,-4.4],[1,-5.6],[6,-2.6]],c:'#7d6c4e'},{p:[[21,-7],[18,-11.4],[17,-10.8],[18.4,-7]],c:'#8a7a5a'},{p:[[22,-.6],[18,1.8],[17.2,-1.8]],side:2.4,splay:.4,flap:.18,c:'#d9d4c0'}],
- eye:{x:24,y:2,r:1.3,ring:'#ff7a2a'}};
-{const up=[[4,2.4],[10,5.4],[18,7.2],[26,6.8],[33,4.6],[37,2.4],[38.6,1.6]],lo=[[4,-2.4],[10,-5],[18,-6.4],[26,-6.4],[33,-4.6],[37,-3],[38.6,-2.6]];
-const pea=q=>({col:(x,y,z,v)=>{if([14,21,28].some(b=>Math.abs(x-b+y*.12)<(q.thin?.7:1.1))&&v>-.45)return q.bar;if(q.spots&&v>-.5&&v<.85&&(x+(Math.round(y)&2))%4===0&&(Math.round(y)&1))return q.spot;return v>.6?q.back:v<-.5?q.belly:hash(x,y,3)>.85?q.glint:q.mid},
- fins:[{p:[[27,6.4],[24,10.6],[18,10],[16,8.4],[14,10.4],[8,10],[5,6],[7,3.6]],c:(x,y)=>x<15?q.fin2:q.fin},{p:[[12,-5.6],[8,-8.6],[4,-7],[6,-3]],c:q.fin2},{p:[[5,2.4],[0,6.4],[-2,5],[-2,-5],[0,-6.4],[5,-2.4]],c:(x,y)=>Math.hypot(x-2.4,y-1.4)<1.3?'#16161a':Math.hypot(x-2.4,y-1.4)<2.3?q.ocel:q.tail},{p:[[30,-5.6],[27,-9.6],[25.6,-9],[27.4,-5.6]],c:q.pel},{p:[[30,-.6],[25.4,2],[24.6,-1.8]],side:2.6,splay:.38,flap:.18,c:q.pec}],
- extra:(set)=>{for(const z of[-1,0,1])set(39,-3,z,q.belly)}});
-S.peacock={kin:'Peacock bass',name:'Butterfly peacock bass',latin:'Cichla ocellaris',does:'Patrols the open water, always hunting',up,lo,w:3.2,eye:{x:34,y:2,r:1.2,ring:'#ff4a2a'},forms:{
- 'Butterfly':pea({back:'#5e7032',mid:'#c8c44a',belly:'#f0ead0',glint:'#e8e27a',bar:'#2c2e22',fin:'#9a9a44',fin2:'#d86a2a',tail:'#a8a448',ocel:'#f0d050',pel:'#e8602a',pec:'#e8e4c0'}),
- 'Speckled':{name:'Speckled peacock bass',latin:'Cichla temensis',...pea({back:'#55625a',mid:'#8f9a8c',belly:'#e2e4d8',glint:'#b8c2b0',bar:'#3c4440',thin:1,spots:1,spot:'#f2f0e6',fin:'#6e786e',fin2:'#c8582c',tail:'#7c8678',ocel:'#e8c84a',pel:'#d85a2a',pec:'#dfe2d8'})}}};}
+ 'Blue mosaic':gup({body:'#9fb9c6',back:'#6d8794',tail:(t,x,y)=>t>.93?'#2f6fd0':t<.5?(hash(x,y,3)>.62?'#3a7ee0':'#16306a'):t<.62?(hash(x,y,3)>.5?'#3a7ee0':'#7fc4ff'):'#86c8ff'}),
+ 'Red cobra':gup({body:'#d9c68a',back:'#8a8152',snake:'#6a5a2a',tail:(t,x,y)=>t>.93?'#b02018':t<.16?'#ff8a3a':hash(x,y,5)>.84?'#7a1a14':'#ea3a2a'}),
+ 'Yellow lace':gup({body:'#e9deb0',back:'#a59a66',tail:(t,x,y)=>t>.93?'#e8a81c':t<.12?'#f6e08a':hash(x,y,7)>.7?'#b08c1c':'#ffd23a'}),
+ 'Half black':gup({half:1,body:'#cfd3c4',back:'#7a7f70',tail:(t,x,y)=>t>.93?'#ff6a4a':t<.1?'#a8241c':'#e8302a'})}};}
 /* pacu: a deep, blunt-headed cousin of the piranha, with flat teeth for nuts and fruit */
 {const up=[[4,2],[9,6.6],[15,9],[21,8.4],[26,5],[29,1.4]],lo=[[4,-2],[9,-6.6],[15,-9],[21,-8.4],[26,-5],[29,-2]];
 const pac=q=>({col:(x,y,z,v)=>v<-.56||(v<-.36&&x>17)?(hash(x,y,z)>.7?q.belly2:q.belly):v>.6?q.back:hash(x,y,z)>.84?q.glint:q.mid,
