@@ -76,6 +76,19 @@ function markStages(S,p,d){
 /* how well a card is known, for the colour coding */
 const strength=x=>!x||!x.seen?'new':x.bad&&x.lv<4?'weak':x.lv>=4?'strong':'learning';
 function tally(S,cards){const r={new:0,weak:0,learning:0,strong:0,total:cards.length};for(const c of cards)r[strength(S.cards[c.id])]++;return r}
+/* Which module the Learn button offers. Modules take turns, and one with a nearer exam or more cards left gets more of them.
+   A module drops out once it is mastered or its exam has passed. `turn` is what a module is owed; the first time, it comes from past answers. */
+function shares(S,packs,d){
+ const l=packs.filter(p=>{const e=examOf(S,p),n=counts(S,p.cards);return !mod(S,p.id).archived&&n.now<n.total&&!(e&&e<d)}).map(p=>{const e=examOf(S,p),n=counts(S,p.cards),days=e?Math.max(1,daysBetween(d,e)):60;return {p,w:(n.total-n.now)/days**2}});
+ const all=l.reduce((a,x)=>a+x.w,0);for(const x of l)x.w/=all;return l;
+}
+function owed(S,l){
+ const fresh=l.every(x=>mod(S,x.p.id).turn===undefined),t=l.reduce((a,x)=>a+mod(S,x.p.id).t,0);
+ return l.map(x=>({...x,o:(fresh?(t?-mod(S,x.p.id).t/t:0):mod(S,x.p.id).turn||0)+x.w}));
+}
+function suggest(S,packs,d){const l=owed(S,shares(S,packs,d));return l.length?l.reduce((a,x)=>x.o>a.o+1e-9?x:a).p:null}
+/* one short session of module `id` was done */
+function tookTurn(S,packs,id,d){for(const x of owed(S,shares(S,packs,d)))mod(S,x.p.id).turn=Math.max(-1.5,Math.min(1.5,x.o-(x.p.id===id?1:0)))}
 const weakCards=(S,cards)=>cards.filter(c=>strength(S.cards[c.id])==='weak');
 const dueCards=(S,packs,d)=>packs.filter(p=>!mod(S,p.id).archived).flatMap(p=>p.cards.filter(c=>{const x=S.cards[c.id];return x&&x.lv>=4&&x.next<=d}));
 
@@ -159,6 +172,6 @@ function overturn(S,s,p,d){
  return answer(S,s,p,true,d);
 }
 const setExam=(S,p,exam,d)=>{mod(S,p.id).exam=exam;for(const c of p.cards){const x=S.cards[c.id];if(x&&x.lv>=4&&x.next>d){const n=nextDate(x.step||0,x.last||d,exam);x.next=n>d?n:addDays(d,1)}}};
-return {LEVELS,TIERS,STAGES,STEPS,day,addDays,daysBetween,norm,accepts,fills,mask,shuffle,mode,choiceOnly,options,optionText,strength,tally,weakCards,checkPack,freshState,checkState,mod,card,today,examOf,nextDate,counts,markStages,dueCards,learnSession,reviewSession,shortSession,LENGTH,REVIEW,pick,level,answer,overturn,setExam,modOf};
+return {LEVELS,TIERS,STAGES,STEPS,day,addDays,daysBetween,norm,accepts,fills,mask,shuffle,mode,choiceOnly,options,optionText,strength,tally,weakCards,suggest,tookTurn,checkPack,freshState,checkState,mod,card,today,examOf,nextDate,counts,markStages,dueCards,learnSession,reviewSession,shortSession,LENGTH,REVIEW,pick,level,answer,overturn,setExam,modOf};
 })();
 if(typeof module!=='undefined')module.exports=Core;

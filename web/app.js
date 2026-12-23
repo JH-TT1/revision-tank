@@ -261,8 +261,8 @@ function goalDone(r){toast(`Daily goal done, +${num(r.xp)} XP.${r.first?` ${r.st
 /* ---------- home ---------- */
 function home(){
  sess=null;const d=Core.day(),live=packs.filter(p=>!Core.mod(S,p.id).archived),old=packs.filter(p=>Core.mod(S,p.id).archived),due=Core.dueCards(S,packs,d),tk=Econ.tokens(S);
- const next=live.find(p=>Core.counts(S,p.cards).now<p.cards.length),begun=Object.keys(S.cards).length,weak=live.flatMap(p=>Core.weakCards(S,p.cards)).length;
- const line=due.length?`<b>${due.length}</b> ${due.length===1?'card is':'cards are'} ready to review.`:begun?(next?'No reviews due. Learn some new cards.':'Everything is mastered and nothing is due.'):'Learn your first card to start earning XP.';
+ const next=Core.suggest(S,packs,d),left=live.some(p=>Core.counts(S,p.cards).now<p.cards.length),begun=Object.keys(S.cards).length,weak=live.flatMap(p=>Core.weakCards(S,p.cards)).length;
+ const line=due.length?`<b>${due.length}</b> ${due.length===1?'card is':'cards are'} ready to review.`:begun?(next?'No reviews due. Learn some new cards.':left?'No reviews due. Open a module to keep learning.':'Everything is mastered and nothing is due.'):'Learn your first card to start earning XP.';
  show(`<div class="bar"><h1>Revise</h1><span class="end">${purse()}<button class="ib" data-a="settings" aria-label="Settings">${icon('gear')}</button></span></div>
  <section class="window"><div id="glass"></div><button class="enter" data-a="tank" aria-label="Open your tank"></button></section>
  ${goalBar()}${updateNote()}
@@ -355,7 +355,7 @@ function symbols(i,live){
 }
 /* saves the answer and pays for it. A stage finished pays a bonus and, through the stage itself, a token */
 function pay(c,l,rev,was,stages){const now=Core.card(S,c.id);if((was||0)<4&&now.best>=4&&Econ.mastered(S)%Econ.EVERY===0)toast(`${Econ.mastered(S)} cards mastered. You earned an unlock token.`);let xp=Econ.give(S,Econ.worth(c,l,rev,(was||0)<4&&now.best>=4,sess.early));const p=packOf(c.id);for(const k of stages){const b=Econ.give(S,Econ.STAGE_XP[k]);xp+=b;toast(`${p.title}: ${Core.STAGES.find(s=>s[0]===k)[1].toLowerCase()} stage complete. +${num(b)} XP and an unlock token.`)}sess.xp+=xp;const e=$('#purse');if(e)e.textContent='+'+num(sess.xp)+' XP';return xp}
-function result(ok,c,l){const p=packOf(c.id),rev=sess.isReview,was=Core.card(S,c.id).best;sess.early=rev&&Core.card(S,c.id).next>Core.day();const g=Core.answer(S,sess,p,ok,Core.day()),xp=ok?pay(c,l,rev,was,g):0;save();return xp}
+function result(ok,c,l){const p=packOf(c.id),rev=sess.isReview,was=Core.card(S,c.id).best;sess.early=rev&&Core.card(S,c.id).next>Core.day();const g=Core.answer(S,sess,p,ok,Core.day()),xp=ok?pay(c,l,rev,was,g):0;if(sess.kind==='short'&&sess.at>=5&&!sess.turned){sess.turned=true;Core.tookTurn(S,packs,p.id,Core.day())}save();return xp}
 function verdict(ok,c,typed,l,give){
  const rev=sess.isReview,was=Core.card(S,c.id).best,xp=result(ok,c,l),done=ok&&Core.card(S,c.id).lv>=4;sess.log.push(ok);const last=sess.kind==='short'&&sess.at>=sess.length,dot=$('#dots .now');if(dot)dot.className=ok?'y':'n';
  $('#out').innerHTML=`<div class="fb ${ok?'ok':'no'}"><p>${ok?(rev?'Right, still mastered':done?'Right, card mastered':'Right'):give?'Here it is. You will see it again soon':rev?'Not quite. It goes back a step':'Not quite'}</p><span>${ok?'+'+xp+' XP':''}</span></div>${typed?`<div class="ans fit">${M(c.a,true)}</div>`:''}<p class="why">${M(c.note||c.about||'')}</p>`;
