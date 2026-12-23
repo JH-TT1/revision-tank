@@ -20,10 +20,10 @@ const HAB={
  oscar:{y:[.22,.6],plants:.2,cruise:3.6,turn:.8,pause:.4},arowana:{y:[.78,.85],plants:0,cruise:5.8,turn:.95,pause:.1},
  keyhole:{y:[.1,.4],plants:1,cruise:3.2,turn:1.5,pause:.55},firemouth:{y:[.08,.36],plants:.7,cruise:3.6,turn:1.5,pause:.45},severum:{y:[.25,.65],plants:.6,cruise:3.4,turn:1,pause:.45},
  eartheater:{y:[.04,.16],plants:.3,cruise:3.4,turn:1.3,gap:2.2,flat:.15,pause:.55},uaru:{y:[.25,.65],plants:.6,cruise:3.2,turn:.9,pause:.45},peacock:{y:[.3,.66],plants:.2,cruise:4.4,turn:.9,pause:.3},
- fahaka:{y:[.12,.6],plants:.6,cruise:3,turn:1.3,pause:.45},dollar:{y:[.3,.7],plants:.5,cruise:4.4,turn:1.3,gap:1.7,flat:.35,pause:.35},bichir:{y:[.03,.12],plants:.1,cruise:3,turn:1.2,pause:.55},
- eel:{y:[.06,.3],plants:.1,cruise:2.6,turn:.8,pause:.4},redtail:{y:[.04,.16],plants:0,cruise:3,turn:.75,pause:.5},arapaima:{y:[.6,.82],plants:0,cruise:4.2,turn:.7,pause:.1},pacu:{y:[.25,.65],plants:.2,cruise:3.8,turn:.9,gap:2.4,flat:.3,pause:.35},gar:{y:[.7,.85],plants:0,cruise:3.6,turn:.7,pause:.25},
- turtle:{amble:1,y:[.02,.05],cruise:2.4,turn:.7,pause:.4,plants:.3},amano:{floor:1,plants:.3,cruise:2.2,turn:2,pause:.6},crab:{floor:1,plants:.3,cruise:2.4,turn:1.4,pause:.5},bamboo:{cruise:1.6},mystery:{cruise:.6}};
-const ORDER=['arapaima','redtail','gar','eel','arowana','peacock','pacu','oscar','knife','hatchet','halfbeak','archer','piranha','neon','rummy','discus','uaru','severum','dollar','fahaka','angelfish','betta','gourami','guppy','puffer','cardinal','glass','pencil','ram','firemouth','keyhole','apisto','eartheater','cory','bichir','loach','kuhli','axolotl','turtle','crayfish','crab','shrimp','amano'];
+ fahaka:{y:[.12,.6],plants:.6,cruise:3,turn:1.3,pause:.45},mbu:{y:[.2,.6],plants:.2,cruise:2.8,turn:1,pause:.5},dollar:{y:[.3,.7],plants:.5,cruise:4.4,turn:1.3,gap:1.7,flat:.35,pause:.35},bichir:{y:[.03,.12],plants:.1,cruise:3,turn:1.2,pause:.55},
+ eel:{y:[.06,.3],plants:.1,cruise:2.6,turn:.8,pause:.4},redtail:{y:[.04,.16],plants:0,cruise:3,turn:.75,pause:.5},arapaima:{y:[.6,.82],plants:0,cruise:4.2,turn:.7,pause:.1},pacu:{y:[.25,.65],plants:.2,cruise:3.8,turn:.9,gap:2.4,flat:.3,pause:.35},gar:{y:[.56,.8],plants:0,cruise:3.6,turn:.75,pause:.25},
+ amano:{floor:1,plants:.3,cruise:2.2,turn:2,pause:.6},crab:{floor:1,plants:.3,cruise:2.4,turn:1.4,pause:.5},bamboo:{cruise:1.6},mystery:{cruise:.6}};
+const ORDER=['arapaima','redtail','gar','eel','arowana','peacock','pacu','mbu','oscar','knife','hatchet','halfbeak','archer','piranha','neon','rummy','discus','uaru','severum','dollar','fahaka','angelfish','betta','gourami','guppy','puffer','cardinal','glass','pencil','ram','firemouth','keyhole','apisto','eartheater','cory','bichir','loach','kuhli','axolotl','crayfish','crab','shrimp','amano'];
 function make(T,stock){
 const{L,W,WATER,ground,floor,trunk,room:space,top}=T,all=[],leaders=[],movers=[],groups=[];
 const fx=L/204,fz=W/116; /* how much smaller this tank is than the largest */
@@ -50,21 +50,20 @@ function goal(f,first){const h=f.h,m=f.room*(f.ghost?.45:1)+2.5;let best=null,bs
   let s=near*.8+Math.min(44,Math.hypot(x-f.x,z-f.z))*.55+(space(x,y,z)-need(f)<6?20*(h.plants||0):0)+rnd(0,16);for(const b of f.bad)s-=Math.max(0,40-Math.hypot(x-b.x,z-b.z,y-b.y))*1.6;if(s>bs){bs=s;best={x,y,z}}}
  return best||{x:cl(f.x+rnd(-20,20)*fx,-80*fx,80*fx),y:h.floor?f.y:cl(f.y+rnd(0,8),20,WATER-f.hh-1),z:cl(f.z+rnd(-4,16)*fz,-40*fz,40*fz)}}
 /* the axolotl is a walker. It goes round things on foot, and now and then pushes off and swims over them instead */
-/* animals that walk the bottom and now and then swim: the axolotl hops somewhere new, the pig-nosed turtle also goes up for air; the matamata only snorkels, so it stays down */
-const WALKS={},SWIMS={};for(const k of['axolotl','turtle']){WALKS[k]={...HAB[k],floor:1,amble:0,pause:.6};SWIMS[k]=HAB[k]}const walker=f=>!!WALKS[f.kind];
+/* animals that walk the bottom and now and then swim somewhere new: the axolotl */
+const WALKS={},SWIMS={};for(const k of['axolotl']){WALKS[k]={...HAB[k],floor:1,amble:0,pause:.6};SWIMS[k]=HAB[k]}const walker=f=>!!WALKS[f.kind];
 const high_=f=>f.y-floorY(f,f.x,f.z);
 function aim(f){if(walker(f)){const WALK=WALKS[f.kind],SWIM=SWIMS[f.kind];if(f.h===SWIM&&f.swims&&high_(f)>.6){f.h=WALK;const o=nearest(f,.5);f.h=SWIM;f.goal=o||{x:f.x,y:floorY(f,f.x,f.z),z:f.z};f.way=[f.goal];f.t=9;f.landing=true;return}
-  f.landing=false;f.swims=(f.jam||0)>1||Math.random()<(f.kind==='turtle'&&f.m.form!=='Matamata'?.14:.05);if(f.swims)f.jam=0;f.h=f.swims?SWIM:WALK;f.off=0;
+  f.landing=false;f.swims=(f.jam||0)>1||Math.random()<.05;if(f.swims)f.jam=0;f.h=f.swims?SWIM:WALK;f.off=0;
   /* a hop of a body length or three, to open sand it can see from above */
-  if(f.swims&&f.kind==='turtle'&&f.m.form!=='Matamata'&&!f.jam&&Math.random()<.6){const a=f.yaw+rnd(-1,1),r=rnd(10,30),x=cl(f.x+Math.cos(a)*r,18-L/2,L/2-18),z=cl(f.z+Math.sin(a)*r,18-W/2,W/2-18);f.goal={x,y:WATER-f.hh-.8,z};f.way=[f.goal];f.t=22;return}
   if(f.swims){let best=null,bs=1e9;for(let i=0;i<150;i++){const a=f.yaw+(i<60?rnd(-1.3,1.3):rnd(-3.1,3.1)),r=i<60?rnd(26,64):rnd(22,110),x=f.x+Math.cos(a)*r,z=f.z+Math.sin(a)*r;if(Math.abs(x)>L/2-18||Math.abs(z)>W/2-18)continue;const y=floorY(f,x,z),m=fits(f,x,y,z,a);if(m<(i<100?.8:.2))continue;const v=Math.abs(r-42)-Math.min(6,m)*4;if(v<bs){bs=v;best={x,y,z}}}if(best){f.goal=best;f.way=[best];f.t=26;return}f.swims=false;f.h=WALK}}
  f.goal=goal(f);f.t=rnd(18,36);f.way=clearPath(f,f.goal)?[f.goal]:route(f,f.goal)||[f.goal]}
 const mover=(kind,o)=>({kind,h:HAB[kind],yaw:rnd(0,6.28),om:0,vy:0,pitch:0,sp:0,rest:rnd(0,3),still:false,energy:1,t:rnd(4,12),ph:rnd(0,6),amp:.6,hit:0,seed:rnd(0,99),bad:[],way:[],mark:[0,0,0],markT:rnd(2,5),off:0,...o});
 /* no two of a species are quite the same size, and each keeps its size from day to day: small fish run from 16 percent under to 14 over,
    mostly near the middle. The big ones only come smaller, because the scenery leaves room for the full size and no more */
-const GIANTS=['arowana','oscar','knife','piranha','axolotl','ray','arapaima','redtail','gar','eel','peacock','turtle','fahaka','pacu'],sized=(m,form,i)=>{const h=n=>MODELS.hash(i*7+n,form*13+m.vox.length,n+3),t=(h(1)+h(2)+h(3))/3,k=GIANTS.includes(m.id)?(m.id==='ray'?1:.88+.12*t):Math.max(.84,Math.min(1.14,1+(t-.5)*.62));return{...m,base:m,k,s:m.s*k,len:m.len*k,hh:m.hh*k,hw:m.hw*k,zw:m.zw*k}};
+const GIANTS=['arowana','oscar','knife','piranha','axolotl','ray','arapaima','redtail','gar','eel','peacock','fahaka','pacu','mbu'],sized=(m,form,i)=>{const h=n=>MODELS.hash(i*7+n,form*13+m.vox.length,n+3),t=(h(1)+h(2)+h(3))/3,k=GIANTS.includes(m.id)?(m.id==='ray'?1:.88+.12*t):Math.max(.84,Math.min(1.14,1+(t-.5)*.62));return{...m,base:m,k,s:m.s*k,len:m.len*k,hh:m.hh*k,hw:m.hw*k,zw:m.zw*k}};
 const want={};for(const q of stock)for(let i=0;i<q.n;i++)(want[q.kind]=want[q.kind]||[]).push(sized(M[q.kind].all[q.form||0]||M[q.kind],q.form||0,i));
-const rad=(kind,m)=>Math.max(m.hw,m.len*.17,['axolotl','turtle','hatchet','crayfish','crab'].includes(kind)?m.zw*.85:0)+.35;
+const rad=(kind,m)=>Math.max(m.hw,m.len*.17,['axolotl','hatchet','crayfish','crab'].includes(kind)?m.zw*.85:0)+.35;
 for(const kind of ORDER){const list=want[kind]||[],h=HAB[kind],M0=M[kind];if(!list.length)continue;const extra=kind==='shrimp'||kind==='amano'?list.splice(0,Math.ceil(list.length*.65)):[];
  const body=m=>({m,hh:m.hh,room:m.len/2,rad:rad(kind,m)});
  if(h.gap&&list.length>1){const g=h.gap*M0.len,R=g*Math.sqrt(list.length)*.62,l=mover(kind,{x:0,y:30,z:20,hh:M0.hh+(h.flat?g*h.flat*.4:0),room:R*.85,rad:R*.7,ghost:true,size:M0.len});Object.assign(l,goal(l,1));aim(l);leaders.push(l);groups.push(l);
