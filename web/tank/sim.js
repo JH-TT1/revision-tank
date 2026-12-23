@@ -17,15 +17,20 @@ const HAB={
  stick:{cruise:2},halfbeak:{y:[.93,.955],plants:.3,cruise:4,turn:1.8,gap:1.6,flat:0,pause:.45},glass:{y:[.3,.6],plants:.8,cruise:3.4,turn:1.7,gap:1.4,flat:.6,pause:.6},
  loach:{floor:1,plants:.2,cruise:4.6,turn:1.8,gap:1.4,flat:0,pause:.4},kuhli:{floor:1,plants:.1,cruise:4,turn:2.6,pause:.45},crayfish:{floor:1,plants:.3,cruise:2.2,turn:1.1,pause:.5},
  piranha:{y:[.26,.6],plants:.4,cruise:4.8,turn:1.1,gap:1.6,flat:.3,pause:.25},knife:{y:[.2,.5],plants:.1,cruise:4,turn:1,pause:.3},
- oscar:{y:[.22,.6],plants:.2,cruise:3.6,turn:.8,pause:.4},arowana:{y:[.78,.85],plants:0,cruise:5.8,turn:.95,pause:.1}};
-const ORDER=['arowana','oscar','knife','hatchet','halfbeak','archer','piranha','neon','rummy','discus','angelfish','betta','gourami','guppy','puffer','cardinal','glass','pencil','ram','apisto','cory','loach','kuhli','axolotl','crayfish','shrimp'];
+ oscar:{y:[.22,.6],plants:.2,cruise:3.6,turn:.8,pause:.4},arowana:{y:[.78,.85],plants:0,cruise:5.8,turn:.95,pause:.1},
+ keyhole:{y:[.1,.4],plants:1,cruise:3.2,turn:1.5,pause:.55},firemouth:{y:[.08,.36],plants:.7,cruise:3.6,turn:1.5,pause:.45},severum:{y:[.25,.65],plants:.6,cruise:3.4,turn:1,pause:.45},
+ eartheater:{y:[.04,.16],plants:.3,cruise:3.4,turn:1.3,gap:2.2,flat:.15,pause:.55},uaru:{y:[.25,.65],plants:.6,cruise:3.2,turn:.9,pause:.45},peacock:{y:[.3,.66],plants:.2,cruise:4.4,turn:.9,pause:.3},
+ fahaka:{y:[.12,.6],plants:.6,cruise:3,turn:1.3,pause:.45},dollar:{y:[.3,.7],plants:.5,cruise:4.4,turn:1.3,gap:1.7,flat:.35,pause:.35},bichir:{floor:1,plants:.2,cruise:3,turn:1.2,pause:.55},
+ eel:{y:[.06,.3],plants:.1,cruise:2.6,turn:.8,pause:.4},redtail:{y:[.04,.16],plants:0,cruise:3,turn:.75,pause:.5},arapaima:{y:[.6,.82],plants:0,cruise:4.2,turn:.7,pause:.1},gar:{y:[.7,.85],plants:0,cruise:3.6,turn:.7,pause:.25},
+ terrapin:{amble:1,y:[.02,.05],cruise:2.4,turn:.7,pause:.4,plants:.3},amano:{floor:1,plants:.8,cruise:2.2,turn:2,pause:.6},crab:{floor:1,plants:.3,cruise:2.4,turn:1.4,pause:.5},bamboo:{cruise:1.6},mystery:{cruise:.6}};
+const ORDER=['arapaima','redtail','gar','eel','arowana','peacock','oscar','knife','hatchet','halfbeak','archer','piranha','neon','rummy','discus','uaru','severum','dollar','fahaka','angelfish','betta','gourami','guppy','puffer','cardinal','glass','pencil','ram','firemouth','keyhole','apisto','eartheater','cory','bichir','loach','kuhli','axolotl','terrapin','crayfish','crab','shrimp','amano'];
 function make(T,stock){
 const{L,W,WATER,ground,floor,trunk,room:space,top}=T,all=[],leaders=[],movers=[],groups=[];
 const fx=L/204,fz=W/116; /* how much smaller this tank is than the largest */
 const high=(h,x,z)=>{const g=ground(x,z);return g+h*(WATER-g)};
 /* points along an animal that must stay clear of leaves, and how much space each needs */
-const probes=f=>{if(f.ghost)return[[0,0]];const l=f.m.len*.36,h=f.hh;if(['arowana','knife','loach'].includes(f.kind))return[[l*1.3,0],[l*.65,0],[0,0],[-l*.65,0],[-l*1.3,0]];return h>4?[[l,0],[0,h*.55],[0,-h*.55],[-l*.5,h*.95],[-l*.5,-h*.95],[0,0],[-l*1.2,0]]:[[l,0],[0,0],[-l,0]]};
-const need=f=>f.ghost?2.4+f.size*.24+(f.h.floor?1.5:0):Math.min(f.m.hw,3)+(f.kind==='kuhli'?(L<150?1.7:2.5):f.kind==='arowana'?4.5:f.kind==='knife'?2.4:1.4);
+const probes=f=>{if(f.ghost)return[[0,0]];const l=f.m.len*.36,h=f.hh;if(['arowana','knife','loach','eel','bichir','arapaima','gar','peacock','redtail'].includes(f.kind))return[[l*1.3,0],[l*.65,0],[0,0],[-l*.65,0],[-l*1.3,0]];return h>4?[[l,0],[0,h*.55],[0,-h*.55],[-l*.5,h*.95],[-l*.5,-h*.95],[0,0],[-l*1.2,0]]:[[l,0],[0,0],[-l,0]]};
+const need=f=>f.ghost?2.4+f.size*.24+(f.h.floor?1.5:0):Math.min(f.m.hw,3)+(f.kind==='kuhli'?(L<150?1.7:2.5):['arowana','arapaima','gar','peacock','redtail'].includes(f.kind)?4.5:f.kind==='knife'?2.4:1.4);
 const fits=(f,x,y,z,yaw=0)=>{const c=Math.cos(yaw),s=Math.sin(yaw),n=need(f);let m=99;for(const[a,h]of probes(f))m=Math.min(m,space(x+c*a,y+h,z+s*a)-n);return m};
 const floorY=(f,x,z)=>floor(x,z)+f.hh+.35;
 const clearPath=(f,g)=>{const dx=g.x-f.x,dy=g.y-f.y,dz=g.z-f.z,n=Math.ceil(Math.hypot(dx,dy,dz)/3)||1,yaw=Math.atan2(dz,dx);for(let i=1;i<=n;i++){const x=f.x+dx*i/n,z=f.z+dz*i/n,y=f.h.floor?floorY(f,x,z):f.y+dy*i/n;if(!f.h.floor&&y<ground(x,z)+f.hh||fits(f,x,y,z,yaw)<.2)return false}return true};
@@ -45,33 +50,35 @@ function goal(f,first){const h=f.h,m=f.room*(f.ghost?.45:1)+2.5;let best=null,bs
   let s=near*.8+Math.min(44,Math.hypot(x-f.x,z-f.z))*.55+(space(x,y,z)-need(f)<6?20*(h.plants||0):0)+rnd(0,16);for(const b of f.bad)s-=Math.max(0,40-Math.hypot(x-b.x,z-b.z,y-b.y))*1.6;if(s>bs){bs=s;best={x,y,z}}}
  return best||{x:cl(f.x+rnd(-20,20)*fx,-80*fx,80*fx),y:h.floor?f.y:cl(f.y+rnd(0,8),20,WATER-f.hh-1),z:cl(f.z+rnd(-4,16)*fz,-40*fz,40*fz)}}
 /* the axolotl is a walker. It goes round things on foot, and now and then pushes off and swims over them instead */
-const WALK={...HAB.axolotl,floor:1,amble:0,pause:.6},SWIM=HAB.axolotl;
+/* animals that walk the bottom and now and then swim: the axolotl hops somewhere new, the terrapin also goes up for air */
+const WALKS={},SWIMS={};for(const k of['axolotl','terrapin']){WALKS[k]={...HAB[k],floor:1,amble:0,pause:.6};SWIMS[k]=HAB[k]}const walker=f=>!!WALKS[f.kind];
 const high_=f=>f.y-floorY(f,f.x,f.z);
-function aim(f){if(f.kind==='axolotl'){if(f.h===SWIM&&f.swims&&high_(f)>.6){f.h=WALK;const o=nearest(f,.5);f.h=SWIM;f.goal=o||{x:f.x,y:floorY(f,f.x,f.z),z:f.z};f.way=[f.goal];f.t=9;f.landing=true;return}
-  f.landing=false;f.swims=(f.jam||0)>1||Math.random()<.05;if(f.swims)f.jam=0;f.h=f.swims?SWIM:WALK;f.off=0;
+function aim(f){if(walker(f)){const WALK=WALKS[f.kind],SWIM=SWIMS[f.kind];if(f.h===SWIM&&f.swims&&high_(f)>.6){f.h=WALK;const o=nearest(f,.5);f.h=SWIM;f.goal=o||{x:f.x,y:floorY(f,f.x,f.z),z:f.z};f.way=[f.goal];f.t=9;f.landing=true;return}
+  f.landing=false;f.swims=(f.jam||0)>1||Math.random()<(f.kind==='terrapin'?.14:.05);if(f.swims)f.jam=0;f.h=f.swims?SWIM:WALK;f.off=0;
   /* a hop of a body length or three, to open sand it can see from above */
+  if(f.swims&&f.kind==='terrapin'&&!f.jam&&Math.random()<.6){const a=f.yaw+rnd(-1,1),r=rnd(10,30),x=cl(f.x+Math.cos(a)*r,18-L/2,L/2-18),z=cl(f.z+Math.sin(a)*r,18-W/2,W/2-18);f.goal={x,y:WATER-f.hh-.8,z};f.way=[f.goal];f.t=22;return}
   if(f.swims){let best=null,bs=1e9;for(let i=0;i<150;i++){const a=f.yaw+(i<60?rnd(-1.3,1.3):rnd(-3.1,3.1)),r=i<60?rnd(26,64):rnd(22,110),x=f.x+Math.cos(a)*r,z=f.z+Math.sin(a)*r;if(Math.abs(x)>L/2-18||Math.abs(z)>W/2-18)continue;const y=floorY(f,x,z),m=fits(f,x,y,z,a);if(m<(i<100?.8:.2))continue;const v=Math.abs(r-42)-Math.min(6,m)*4;if(v<bs){bs=v;best={x,y,z}}}if(best){f.goal=best;f.way=[best];f.t=26;return}f.swims=false;f.h=WALK}}
  f.goal=goal(f);f.t=rnd(18,36);f.way=clearPath(f,f.goal)?[f.goal]:route(f,f.goal)||[f.goal]}
 const mover=(kind,o)=>({kind,h:HAB[kind],yaw:rnd(0,6.28),om:0,vy:0,pitch:0,sp:0,rest:rnd(0,3),still:false,energy:1,t:rnd(4,12),ph:rnd(0,6),amp:.6,hit:0,seed:rnd(0,99),bad:[],way:[],mark:[0,0,0],markT:rnd(2,5),off:0,...o});
 /* no two of a species are quite the same size, and each keeps its size from day to day: small fish run from 16 percent under to 14 over,
    mostly near the middle. The big ones only come smaller, because the scenery leaves room for the full size and no more */
-const GIANTS=['arowana','oscar','knife','piranha','axolotl','ray'],sized=(m,form,i)=>{const h=n=>MODELS.hash(i*7+n,form*13+m.vox.length,n+3),t=(h(1)+h(2)+h(3))/3,k=GIANTS.includes(m.id)?(m.id==='ray'?1:.88+.12*t):Math.max(.84,Math.min(1.14,1+(t-.5)*.62));return{...m,base:m,k,s:m.s*k,len:m.len*k,hh:m.hh*k,hw:m.hw*k,zw:m.zw*k}};
+const GIANTS=['arowana','oscar','knife','piranha','axolotl','ray','arapaima','redtail','gar','eel','peacock','terrapin','fahaka'],sized=(m,form,i)=>{const h=n=>MODELS.hash(i*7+n,form*13+m.vox.length,n+3),t=(h(1)+h(2)+h(3))/3,k=GIANTS.includes(m.id)?(m.id==='ray'?1:.88+.12*t):Math.max(.84,Math.min(1.14,1+(t-.5)*.62));return{...m,base:m,k,s:m.s*k,len:m.len*k,hh:m.hh*k,hw:m.hw*k,zw:m.zw*k}};
 const want={};for(const q of stock)for(let i=0;i<q.n;i++)(want[q.kind]=want[q.kind]||[]).push(sized(M[q.kind].all[q.form||0]||M[q.kind],q.form||0,i));
-const rad=(kind,m)=>Math.max(m.hw,m.len*.17,['axolotl','hatchet','crayfish'].includes(kind)?m.zw*.85:0)+.35;
-for(const kind of ORDER){const list=want[kind]||[],h=HAB[kind],M0=M[kind];if(!list.length)continue;const extra=kind==='shrimp'?list.splice(0,Math.ceil(list.length*.65)):[];
+const rad=(kind,m)=>Math.max(m.hw,m.len*.17,['axolotl','terrapin','hatchet','crayfish','crab'].includes(kind)?m.zw*.85:0)+.35;
+for(const kind of ORDER){const list=want[kind]||[],h=HAB[kind],M0=M[kind];if(!list.length)continue;const extra=kind==='shrimp'||kind==='amano'?list.splice(0,Math.ceil(list.length*.65)):[];
  const body=m=>({m,hh:m.hh,room:m.len/2,rad:rad(kind,m)});
  if(h.gap&&list.length>1){const g=h.gap*M0.len,R=g*Math.sqrt(list.length)*.62,l=mover(kind,{x:0,y:30,z:20,hh:M0.hh+(h.flat?g*h.flat*.4:0),room:R*.85,rad:R*.7,ghost:true,size:M0.len});Object.assign(l,goal(l,1));aim(l);leaders.push(l);groups.push(l);
   list.forEach((m,i)=>{const a=i*2.39996,q=g*.62*Math.sqrt(i+.35),f=mover(kind,{...body(m),lead:l,slot:[Math.cos(a)*q*1.15,((i*.618)%1-.5)*g*h.flat*1.9,Math.sin(a)*q],yaw:l.yaw,x:0,y:0,z:0});for(let k=0;k<240;k++){f.x=cl(l.x+rnd(-1,1)*(R+k*.12),8-L/2,L/2-8);f.z=cl(l.z+rnd(-1,1)*(R+k*.12),8-W/2,W/2-8);f.y=h.floor?floorY(f,f.x,f.z):cl(l.y+rnd(-1,1)*(3+k*.06),ground(f.x,f.z)+f.hh+1,WATER-f.hh-1);if(fits(f,f.x,f.y,f.z,f.yaw)>.1)break}all.push(f)})}
  else for(const m of list){const f=mover(kind,{...body(m),x:0,y:30,z:20});Object.assign(f,goal(f,1));aim(f);groups.push(f);all.push(f)}
- extra.forEach((m,i)=>i%3===1?cling('shrimp',m,'wood',[.58+.13*(i%4),.62+.13*(i%4)]):grazer(m))}
+ extra.forEach((m,i)=>i%3===1?cling(kind,m,'wood',[.58+.13*(i%4),.62+.13*(i%4)]):grazer(m,kind))}
 /* animals that hold on to something: the glass, or the driftwood */
 function cling(kind,m,patch,range){const patches={right:{o:[L/2-.8,0,0],n:[-1,0,0],a:[0,0,-1],b:[0,1,0],A:[-48*fz,2],B:[22,WATER-5]},front:{o:[0,0,W/2-.8],n:[0,0,-1],a:[1,0,0],b:[0,1,0],A:[-76*fx,76*fx],B:[24,WATER-5]},left:{o:[-L/2+.8,0,0],n:[1,0,0],a:[0,0,1],b:[0,1,0],A:[-40*fz,48*fz],B:[24,WATER-5]},wood:{path:trunk}};
  const p=patches[patch],f={kind,m,hh:m.hh,h:HAB[kind],p,ph:rnd(0,6),t:0,still:true,rest:rnd(1,4),sp:0,amp:0,range,rad:m.zw,room:m.len/2};if(p.path){f.s=rnd(...range);f.dir=Math.random()<.5?1:-1;f.face=f.dir}else{f.a=rnd(p.A[0]+m.len,p.A[1]-m.len);f.b=rnd(p.B[0]+m.len,p.B[1]-m.len);f.ang=rnd(0,6.28);f.want=f.ang}all.push(f);return f}
-(want.pleco||[]).forEach((m,i)=>cling('pleco',m,['wood','right','left','front'][i%4],[.1,.26]));(want.stick||[]).forEach((m,i)=>cling('stick',m,(L>204?['left','front','right']:['left','wood','front','right'])[i%(L>204?3:4)],[.2,.34]));(want.snail||[]).forEach((m,i)=>cling('snail',m,['front','right','wood','left'][i%4],[.4,.46]));
+(want.pleco||[]).forEach((m,i)=>cling('pleco',m,['wood','right','left','front'][i%4],[.1,.26]));(want.stick||[]).forEach((m,i)=>cling('stick',m,(L>204?['left','front','right']:['left','wood','front','right'])[i%(L>204?3:4)],[.2,.34]));(want.snail||[]).forEach((m,i)=>cling('snail',m,['front','right','wood','left'][i%4],[.4,.46]));(want.mystery||[]).forEach((m,i)=>cling('mystery',m,['left','front','right'][i%3],[.2,.26]));(want.bamboo||[]).forEach((m,i)=>cling('bamboo',m,'wood',[[.28,.29],[.46,.47],[.12,.13]][i%3]));
 /* the top of a rock or plant to graze on, unless the sand has covered it */
 function perch(x,z){const t=top(x,z);return t>floor(x,z)-.2?t:0}
-function grazer(m){let bx=0,bz=0,t=0;for(let i=0;i<500;i++){bx=rnd(-90,90)*fx;bz=rnd(-46,24)*fz;t=perch(bx,bz);if(t>ground(bx,bz)+3&&t<WATER-14)break;t=0}if(!t){const f=mover('shrimp',{m,hh:m.hh,room:m.len/2,rad:rad('shrimp',m),x:0,y:30,z:20});Object.assign(f,goal(f,1));aim(f);groups.push(f);all.push(f);return}
- all.push({kind:'shrimp',m,h:HAB.shrimp,p:{},grazer:1,hh:m.hh,room:m.len/2,rad:1,home:[bx,bz],x:bx,z:bz,y:t,yaw:rnd(0,6),want:0,pitch:0,sp:0,rest:1,still:true,ph:rnd(0,6),amp:0})}
+function grazer(m,kind='shrimp'){let bx=0,bz=0,t=0;for(let i=0;i<500;i++){bx=rnd(-90,90)*fx;bz=rnd(-46,24)*fz;t=perch(bx,bz);if(t>ground(bx,bz)+3&&t<WATER-14)break;t=0}if(!t){const f=mover(kind,{m,hh:m.hh,room:m.len/2,rad:rad(kind,m),x:0,y:30,z:20});Object.assign(f,goal(f,1));aim(f);groups.push(f);all.push(f);return}
+ all.push({kind,m,h:HAB[kind],p:{},grazer:1,hh:m.hh,room:m.len/2,rad:1,home:[bx,bz],x:bx,z:bz,y:t,yaw:rnd(0,6),want:0,pitch:0,sp:0,rest:1,still:true,ph:rnd(0,6),amp:0})}
 /* The stingray roams the whole floor, going round whatever is tall and gliding over whatever is low, and often lies still on open sand.
    Now and then it swims up the front glass, which it treats as one sheet with the floor, joined by a curve. More rarely still it goes
    on to the top and holds its snout out of the water, as pet stingrays do when they hope for food */
@@ -152,18 +159,18 @@ function drive(f,v,speed,wantY,up,dt){const h=f.h;speed+=h.cruise*Math.min(1,f.h
  else{const w=cl((wantY-f.y)*.4,-1.3,1.3)*(.5+f.sp*.22)+cl(up,-2.6,2.6);f.vy+=(w-f.vy)*Math.min(1,dt*1.6);f.y+=f.vy*dt;f.pitch+=(cl(f.vy/(f.sp+2.2)*.7,-.32,.32)-f.pitch)*Math.min(1,dt*2)}
  f.ph+=dt*(1.9+f.sp*(f.m&&f.m.len>11?1.2:1.9))*(f.m&&f.m.len>9?Math.pow(9/f.m.len,.55):1); /* the longer the fish, the slower it beats */f.amp+=(cl(.3+f.sp/h.cruise*.6+Math.abs(f.om)*.2,.2,1.1)-f.amp)*Math.min(1,dt*3);
  /* legs step only while they carry it along, and fold back against the body in open water */
- if(f.kind==='axolotl'&&h.floor)f.amp=Math.min(f.amp,.34);f.step=(f.step||0)+((h.floor?cl(f.sp/1.4,0,1):0)-(f.step||0))*Math.min(1,dt*4);f.fold=(f.fold||0)+((h.floor||f.y-floorY(f,f.x,f.z)<1.2?0:1)-(f.fold||0))*Math.min(1,dt*2.2)}
+ if(walker(f)&&h.floor)f.amp=Math.min(f.amp,.34);f.step=(f.step||0)+((h.floor?cl(f.sp/1.4,0,1):0)-(f.step||0))*Math.min(1,dt*4);f.fold=(f.fold||0)+((h.floor||f.y-floorY(f,f.x,f.z)<1.2?0:1)-(f.fold||0))*Math.min(1,dt*2.2)}
 /* every few seconds, notice whether it has been getting anywhere; if not, remember the spot as bad and plan a way out */
 function stuck(f,dt){f.markT-=dt;if(f.markT>0)return false;f.markT=3.2;const d=Math.hypot(f.x-f.mark[0],f.y-f.mark[1],f.z-f.mark[2]),jam=!f.still&&d<f.h.cruise*.75||f.hit>1.3;f.mark=[f.x,f.y,f.z];f.hit=0;f.bad=f.bad.filter(b=>(b.t-=3.2)>0);if(!jam){if(d>f.h.cruise)f.jam=0;return false}f.jam=(f.jam||0)+1;f.bad.push({x:f.x,y:f.y,z:f.z,t:45});if(f.bad.length>4)f.bad.shift();
  /* the same place twice: slip straight out to the nearest open water */
- if(f.kind!=='axolotl'&&f.bad.filter(b=>Math.hypot(b.x-f.x,b.y-f.y,b.z-f.z)<9).length>1){const best=nearest(f,2);if(best){f.slip=best;f.bad=[]}}return true}
+ if(!walker(f)&&f.bad.filter(b=>Math.hypot(b.x-f.x,b.y-f.y,b.z-f.z)<9).length>1){const best=nearest(f,2);if(best){f.slip=best;f.bad=[]}}return true}
 function slip(f,dt){const g=f.slip,dx=g.x-f.x,dz=g.z-f.z,d=Math.hypot(dx,dz,g.y-f.y);f.slipT=(f.slipT||0)+dt;if(d<2||f.slipT>9){f.slip=null;f.slipT=0;f.way=[];f.t=0;return}drive(f,[dx,dz],f.h.cruise*.8,g.y,cl(g.y-f.y,-2,2),dt)}
 /* the end of a swim: legs out, it sinks gently on to the spot it picked */
-function touch(f,dt){const g=f.goal,dx=g.x-f.x,dz=g.z-f.z,d=Math.hypot(dx,dz),y=floorY(f,f.x,f.z),fall=Math.max(y-f.y,-3*dt),th=d>3?wrap(Math.atan2(dz,dx)-f.yaw):0;f.om+=(cl(th,-.6,.6)-f.om)*Math.min(1,dt*2);f.yaw+=f.om*dt;f.sp+=((d>2?1.6:.2)-f.sp)*Math.min(1,dt*1.5);const m=d>.5?Math.min(d,2*dt)/d:0;f.x+=dx*m;f.z+=dz*m;f.y+=fall;f.vy=0;f.pitch+=((f.y-y>5?-.12:0)-f.pitch)*Math.min(1,dt*3);f.ph+=dt*2;f.amp+=(.35-f.amp)*Math.min(1,dt*2);f.fold=(f.fold||0)*(1-Math.min(1,dt*1.5));f.step=0;
+function touch(f,dt){const WALK=WALKS[f.kind],SWIM=SWIMS[f.kind],g=f.goal,dx=g.x-f.x,dz=g.z-f.z,d=Math.hypot(dx,dz),y=floorY(f,f.x,f.z),fall=Math.max(y-f.y,-3*dt),th=d>3?wrap(Math.atan2(dz,dx)-f.yaw):0;f.om+=(cl(th,-.6,.6)-f.om)*Math.min(1,dt*2);f.yaw+=f.om*dt;f.sp+=((d>2?1.6:.2)-f.sp)*Math.min(1,dt*1.5);const m=d>.5?Math.min(d,2*dt)/d:0;f.x+=dx*m;f.z+=dz*m;f.y+=fall;f.vy=0;f.pitch+=((f.y-y>5?-.12:0)-f.pitch)*Math.min(1,dt*3);f.ph+=dt*2;f.amp+=(.35-f.amp)*Math.min(1,dt*2);f.fold=(f.fold||0)*(1-Math.min(1,dt*1.5));f.step=0;
  if(f.y-y<.8){f.landing=false;f.h=WALK;f.off=0;f.still=true;f.rest=rnd(2,6);aim(f);if(f.h===SWIM){f.h=WALK;f.swims=false;f.way=[]}}}
 function wander(f,dt){if(f.landing)return touch(f,dt);
  /* an axolotl still pottering about the same small spot after a while swims somewhere new */
- if(f.kind==='axolotl'&&(f.roam=(f.roam||0)+dt)>50){f.roam=0;const o=f.spot0;f.spot0=[f.x,f.z];if(o&&f.h===WALK&&Math.hypot(f.x-o[0],f.z-o[1])<13){f.jam=2;f.still=false;aim(f)}}
+ if(walker(f)&&(f.roam=(f.roam||0)+dt)>50){f.roam=0;const o=f.spot0;f.spot0=[f.x,f.z];if(o&&f.h===WALKS[f.kind]&&Math.hypot(f.x-o[0],f.z-o[1])<13){f.jam=2;f.still=false;aim(f)}}
  f.t-=dt;if(stuck(f,dt)||f.t<0||!f.way.length)aim(f);const g=f.way[0],dx=g.x-f.x,dz=g.z-f.z,d=Math.hypot(dx,dz)||1;if(d<(f.way.length>1?5:f.room*.6+4)&&(f.h.floor||f.h.amble||Math.abs(g.y-f.y)<8||d<2)){f.way.shift();if(!f.way.length)aim(f)}
  rest(f,dt);const h=f.h,bend=f.way.length>1?0:Math.sin(f.ph*.13+f.seed)*.35,v=[dx/d-dz/d*bend,dz/d+dx/d*bend];let up=scenery(f,v)+dodge(f,v),y=g.y+Math.sin(f.ph*.09+f.seed)*2;
  /* the axolotl walks on the sand, and swims up and over whatever is in its way */
@@ -187,11 +194,11 @@ function nearest(f,spare){let best=null,bd=1e9;for(let i=0;i<260;i++){const r=4+
 /* safety net: slide out of anything solid, gently */
 function clear(f,dt){if(f.slip||f.landing)return;let worst=0,at=null;const n=need(f)-.3,c=Math.cos(f.yaw),s=Math.sin(f.yaw);for(const[a,h]of probes(f)){const x=f.x+c*a,y=f.y+h,z=f.z+s*a,p=n-space(x,y,z);if(p>worst){worst=p;at=[x,y,z]}}
  if(at){const[gx,gy,gz]=slope(...at),k=Math.min(worst*.6,dt*(f.ghost?8:11));f.x+=gx*k;f.z+=gz*k;if(!f.h.floor)f.y+=gy*k;if(worst>.5)f.hit+=dt}
- f.deep=worst>n*.3&&!f.ghost?(f.deep||0)+dt:0;if(f.deep>1.2&&f.kind==='axolotl'){f.deep=0;if(f.h===WALK){f.jam=2;aim(f)}}else if(f.deep>1.2){f.deep=0;const o=nearest(f,.9);if(o)f.slip=o}
+ f.deep=worst>n*.3&&!f.ghost?(f.deep||0)+dt:0;if(f.deep>1.2&&walker(f)){f.deep=0;if(f.h===WALKS[f.kind]){f.jam=2;aim(f)}}else if(f.deep>1.2){f.deep=0;const o=nearest(f,.9);if(o)f.slip=o}
  for(const o of movers){if(f.ghost||f.y+f.hh<=o.y0||f.y-f.hh>=o.y1)continue;for(const[x,z]of spots(f)){const dx=x-o.x,dz=z-o.z,d=Math.hypot(dx,dz)||.01,p=o.r+f.rad-d;if(p>0){f.x+=dx/d*Math.min(p*.5,dt*5);f.z+=dz/d*Math.min(p*.5,dt*5)}}}}
 function apart(a,b,dt){if(Math.abs(a.y-b.y)>=a.hh+b.hh||Math.abs(a.x-b.x)>30)return;const wa=b.m.len/(a.m.len+b.m.len),most=dt*(a.lead&&a.lead===b.lead?1:2);for(const[ax,az]of spots(a))for(const[bx,bz]of spots(b)){const dx=ax-bx,dz=az-bz,d=Math.hypot(dx,dz)||.01,p=Math.min(most,a.rad+b.rad-d);if(p<=0)continue;a.x+=dx/d*p*wa;a.z+=dz/d*p*wa;b.x-=dx/d*p*(1-wa);b.z-=dz/d*p*(1-wa)}}
-function creep(f,dt){const p=f.p,m=f.m;f.rest-=dt;f.t+=dt;const slow=f.kind==='snail';if(f.rest<0){f.still=!f.still;f.rest=f.still?(slow?rnd(1,4):f.kind==='stick'?rnd(10,26):rnd(3,9)):(slow?rnd(6,14):rnd(1,3.2));if(p.path){if(!f.still&&Math.random()<.5)f.dir*=-1}else if(!f.still)f.want=f.ang+rnd(-1.6,1.6)}
- const fast=slow?.55:f.kind==='shrimp'?2.2:f.kind==='stick'?2:4.6;f.sp+=((f.still?0:fast)-f.sp)*Math.min(1,dt*3);f.ph+=dt*(1+f.sp*2.2);f.amp=cl(f.sp/fast,0,1)*.8;
+function creep(f,dt){const p=f.p,m=f.m;f.rest-=dt;f.t+=dt;const slow=f.kind==='snail'||f.kind==='mystery';if(f.rest<0){f.still=!f.still;f.rest=f.still?(slow?rnd(1,4):f.kind==='stick'||f.kind==='bamboo'?rnd(10,26):rnd(3,9)):(slow?rnd(6,14):rnd(1,3.2));if(p.path){if(!f.still&&Math.random()<.5)f.dir*=-1}else if(!f.still)f.want=f.ang+rnd(-1.6,1.6)}
+ const fast=slow?.55:f.kind==='shrimp'?2.2:f.kind==='bamboo'?1.6:f.kind==='stick'?2:4.6;f.sp+=((f.still?0:fast)-f.sp)*Math.min(1,dt*3);f.ph+=dt*(1+f.sp*2.2);f.amp=cl(f.sp/fast,0,1)*.8;
  if(p.path){f.s+=f.dir*f.sp*dt/T.trunkLen;if(f.s<f.range[0]||f.s>f.range[1]){f.s=cl(f.s,...f.range);f.dir*=-1}f.face+=cl(f.dir-f.face,-dt*2.2,dt*2.2);const c=p.path(f.s),q=p.path(f.s+.02),k=unit([q.x-c.x,q.y+q.r-c.y-c.r,q.z-c.z]),a=(1-f.face)/2*Math.PI,s=unit([-k[2],0,k[0]]);f.X=k.map((v,i)=>v*Math.cos(a)+s[i]*Math.sin(a));const up=cross(k,s),g=up[1]<0?-1:1;f.Y=up.map(v=>v*g);f.x=c.x;f.y=Math.max(c.y+c.r+.7,floor(c.x,c.z)+.7);f.z=c.z}
  else{const e=m.len/2+1,ex=Math.abs(Math.cos(f.ang))*e+Math.abs(Math.sin(f.ang))*m.zw,ey=Math.abs(Math.sin(f.ang))*e+Math.abs(Math.cos(f.ang))*m.zw;f.ang+=cl(wrap(f.want-f.ang),-dt*(slow?.25:.9),dt*(slow?.25:.9));f.a+=Math.cos(f.ang)*f.sp*dt;f.b+=Math.sin(f.ang)*f.sp*dt;
   const a0=p.A[0]+ex,a1=p.A[1]-ex,b0=p.B[0]+ey,b1=p.B[1]-ey;if(f.a<a0||f.a>a1||f.b<b0||f.b>b1)f.want=Math.atan2((b0+b1)/2-f.b,(a0+a1)/2-f.a)+rnd(-.5,.5);f.a=cl(f.a,a0,a1);f.b=cl(f.b,b0,b1);f.X=p.a.map((v,i)=>v*Math.cos(f.ang)+p.b[i]*Math.sin(f.ang));f.Y=p.n;[f.x,f.y,f.z]=p.o.map((v,i)=>v+p.a[i]*f.a+p.b[i]*f.b)}}
