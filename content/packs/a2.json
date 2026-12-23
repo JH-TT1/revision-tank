@@ -2,7 +2,7 @@
  "kind": "revision-pack",
  "format": 1,
  "id": "a2",
- "version": 4,
+ "version": 5,
  "title": "Aerodynamics 2",
  "year": 2,
  "term": 1,
@@ -2641,6 +2641,368 @@
     "sum ψ only; ∂ψ/∂x = 0 for stagnation; body is ψ through it"
    ],
    "about": "How source, sink, vortex and doublet questions run."
+  },
+  {
+   "id": "a2-135",
+   "topic": "Symbols",
+   "tier": "K",
+   "q": "What is Ω in a forced vortex, V_θ = Ωr?",
+   "a": "angular velocity",
+   "accept": [
+    " angular velocity",
+    "rotation rate",
+    "spin rate",
+    "angular speed"
+   ],
+   "wrong": [
+    "vorticity",
+    "circulation",
+    "Mach angle"
+   ],
+   "note": "In rad/s. The vorticity of a forced vortex is 2Ω.",
+   "about": "How fast the fluid turns, like a solid wheel. Capital Ω, not the vorticity ω.",
+   "order": -50
+  },
+  {
+   "id": "a2-136",
+   "topic": "Symbols",
+   "tier": "K",
+   "q": "What is μ in F = μ/z?",
+   "a": "doublet strength",
+   "accept": [
+    " doublet strength",
+    "strength of the doublet"
+   ],
+   "wrong": [
+    "dynamic viscosity",
+    "Mach angle",
+    "source strength"
+   ],
+   "note": "A stream plus a doublet of strength μ = UR² gives a cylinder of radius R.",
+   "about": "The strength of a source and sink squeezed together. A third meaning of μ, so read the context.",
+   "order": -49
+  },
+  {
+   "id": "a2-137",
+   "topic": "Symbols",
+   "tier": "K",
+   "q": "In the Joukowski map z̄ = z + a²/z, what is a?",
+   "a": "critical radius",
+   "accept": [
+    " critical radius",
+    "critical circle radius",
+    "radius of the critical circle"
+   ],
+   "wrong": [
+    "chord",
+    "camber",
+    "angle of incidence"
+   ],
+   "note": "The circle |z| = a maps to a flat plate of chord 4a.",
+   "about": "The radius whose circle becomes a flat plate. Points z = ±a are where the map has its sharp edges.",
+   "order": -48
+  },
+  {
+   "id": "a2-138",
+   "topic": "Symbols",
+   "tier": "K",
+   "q": "In the Joukowski map, the circle lies in the z plane. What does the z̄ plane hold?",
+   "a": "the aerofoil",
+   "accept": [
+    " the aerofoil",
+    "aerofoil",
+    "aerofoil plane",
+    "physical plane"
+   ],
+   "wrong": [
+    "the circle",
+    "the cylinder",
+    "the wake"
+   ],
+   "note": "Solve the easy circle problem in z, then map it to z̄.",
+   "about": "The plane of the real shape you care about.",
+   "order": -47
+  },
+  {
+   "id": "a2-139",
+   "topic": "Symbols",
+   "tier": "K",
+   "q": "In Joukowski aerofoils, what does shifting the circle centre by −ε give?",
+   "a": "thickness",
+   "accept": [
+    " thickness",
+    "aerofoil thickness"
+   ],
+   "wrong": [
+    "camber",
+    "incidence",
+    "circulation"
+   ],
+   "note": "A shift along y instead gives camber.",
+   "about": "How a symmetric aerofoil is made from a circle.",
+   "order": -46
+  },
+  {
+   "id": "a2-140",
+   "topic": "Symbols",
+   "tier": "K",
+   "q": "What is λ for a circular-arc plate, λ = h/c?",
+   "a": "camber ratio",
+   "accept": [
+    " camber ratio",
+    "camber"
+   ],
+   "wrong": [
+    "thickness ratio",
+    "aspect ratio",
+    "chord"
+   ],
+   "note": "C_L ≈ 2π(sinα + 2λ cosα).",
+   "about": "Camber height over chord.",
+   "order": -45
+  },
+  {
+   "id": "a2-141",
+   "topic": "Symbols",
+   "tier": "K",
+   "q": "What is c for an aerofoil?",
+   "a": "chord",
+   "accept": [
+    " chord",
+    "chord length"
+   ],
+   "wrong": [
+    "camber",
+    "span",
+    "thickness"
+   ],
+   "note": "Coefficients per unit span divide by ½ρU²c.",
+   "about": "The straight distance from leading edge to trailing edge.",
+   "order": -44
+  },
+  {
+   "id": "a2-142",
+   "topic": "Symbols",
+   "tier": "K",
+   "q": "What is θ_s on a lifting cylinder, sin θ_s = Γ/(4πUR)?",
+   "a": "stagnation angle",
+   "accept": [
+    " stagnation angle",
+    "stagnation point angle",
+    "angle of the stagnation points"
+   ],
+   "wrong": [
+    "separation angle",
+    "shock angle",
+    "Mach angle"
+   ],
+   "note": "With |Γ| > 4πUR the stagnation point leaves the surface.",
+   "about": "Where the flow comes to rest on the surface.",
+   "order": -43
+  },
+  {
+   "id": "a2-143",
+   "topic": "Symbols",
+   "tier": "K",
+   "q": "What is W for a moving normal shock?",
+   "a": "shock speed",
+   "accept": [
+    " shock speed",
+    "speed of the shock",
+    "shock velocity"
+   ],
+   "wrong": [
+    "gas speed behind the shock",
+    "speed of sound",
+    "piston speed"
+   ],
+   "note": "Shock Mach number M_s = W/a₁.",
+   "about": "How fast the shock runs into the still gas.",
+   "order": -42
+  },
+  {
+   "id": "a2-144",
+   "topic": "Symbols",
+   "tier": "K",
+   "q": "What is p_b in nozzle flow?",
+   "a": "back pressure",
+   "accept": [
+    " back pressure",
+    "ambient pressure",
+    "the back pressure"
+   ],
+   "wrong": [
+    "exit pressure",
+    "reservoir pressure",
+    "throat pressure"
+   ],
+   "note": "Compare p_b with the three critical values to find the flow pattern.",
+   "about": "The pressure in the space the nozzle discharges into.",
+   "order": -41
+  },
+  {
+   "id": "a2-145",
+   "topic": "Symbols",
+   "tier": "K",
+   "q": "What is A_D in a supersonic wind tunnel?",
+   "a": "second throat",
+   "accept": [
+    " second throat",
+    "second throat area",
+    "diffuser throat"
+   ],
+   "wrong": [
+    "test-section area",
+    "first throat area",
+    "exit area"
+   ],
+   "note": "To start: A_D/A* ≥ p01/p02 at the test Mach number.",
+   "about": "The narrow part of the diffuser after the test section.",
+   "order": -40
+  },
+  {
+   "id": "a2-146",
+   "topic": "Symbols",
+   "tier": "K",
+   "q": "What is C_N for a flat plate in shock-expansion theory?",
+   "a": "normal-force coefficient",
+   "accept": [
+    " normal-force coefficient",
+    "normal force coefficient",
+    "normal coefficient"
+   ],
+   "wrong": [
+    "lift coefficient",
+    "drag coefficient",
+    "pressure coefficient"
+   ],
+   "note": "C_L = C_N cosα, C_D = C_N sinα.",
+   "about": "Force at right angles to the plate, made non-dimensional.",
+   "order": -39
+  },
+  {
+   "id": "a2-147",
+   "topic": "Symbols",
+   "tier": "K",
+   "q": "In linear (Ackeret) theory, what is β?",
+   "a": "√(M² − 1)",
+   "accept": [
+    " √(M² − 1)",
+    "sqrt(m^2-1)",
+    "sqrt(m²-1)",
+    "root(m^2-1)",
+    "root(m²-1)"
+   ],
+   "wrong": [
+    "shock angle",
+    "√(1 − M²)",
+    "M² − 1"
+   ],
+   "note": "Cp = ±2θ/β, C_L = 4α/β.",
+   "about": "A shorthand, not the shock angle. Same letter, different meaning.",
+   "order": -38
+  },
+  {
+   "id": "a2-148",
+   "topic": "Symbols",
+   "tier": "K",
+   "q": "What is θ_max in oblique-shock work?",
+   "a": "maximum deflection",
+   "accept": [
+    " maximum deflection",
+    "max deflection",
+    "maximum deflection angle",
+    "largest deflection"
+   ],
+   "wrong": [
+    "maximum shock angle",
+    "Mach angle",
+    "maximum incidence"
+   ],
+   "note": "Turn more than θ_max and the shock detaches into a bow shock.",
+   "about": "The largest wedge angle that still keeps an attached shock at that Mach number.",
+   "order": -37
+  },
+  {
+   "id": "a2-149",
+   "topic": "Symbols",
+   "tier": "K",
+   "q": "Across an oblique shock, the velocity component w is …",
+   "a": "unchanged",
+   "accept": [
+    " unchanged",
+    "the same",
+    "constant",
+    "conserved"
+   ],
+   "wrong": [
+    "reduced",
+    "increased",
+    "reversed"
+   ],
+   "note": "Only the normal component u_n changes, as in a normal shock.",
+   "about": "w is the component along the shock.",
+   "order": -36
+  },
+  {
+   "id": "a2-150",
+   "topic": "Symbols",
+   "tier": "K",
+   "q": "What is h in compressible flow, h = c_pT?",
+   "a": "specific enthalpy",
+   "accept": [
+    " specific enthalpy",
+    "enthalpy"
+   ],
+   "wrong": [
+    "entropy",
+    "height",
+    "heat flux"
+   ],
+   "note": "Adiabatic flow: h + ½V² = constant.",
+   "about": "Internal energy plus flow work, per kilogram.",
+   "order": -35
+  },
+  {
+   "id": "a2-151",
+   "topic": "Symbols",
+   "tier": "K",
+   "q": "What is s, constant in isentropic flow?",
+   "a": "entropy",
+   "accept": [
+    " entropy",
+    "specific entropy"
+   ],
+   "wrong": [
+    "enthalpy",
+    "speed of sound",
+    "stream function"
+   ],
+   "note": "It rises across a shock, so p0 falls.",
+   "about": "A measure of irreversibility.",
+   "order": -34
+  },
+  {
+   "id": "a2-152",
+   "topic": "Symbols",
+   "tier": "K",
+   "q": "What does an asterisk mean, as in T*, p*, a*?",
+   "a": "sonic conditions",
+   "accept": [
+    " sonic conditions",
+    "m=1",
+    "sonic",
+    "where m=1",
+    "at m=1"
+   ],
+   "wrong": [
+    "stagnation conditions",
+    "shock conditions",
+    "free-stream conditions"
+   ],
+   "note": "p*/p0 = 0.5283 and T*/T0 = 0.8333 for air.",
+   "about": "Values where the flow is exactly at M = 1.",
+   "order": -33
   }
  ]
 }

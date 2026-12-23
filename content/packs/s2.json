@@ -2,7 +2,7 @@
  "kind": "revision-pack",
  "format": 1,
  "id": "s2",
- "version": 3,
+ "version": 4,
  "title": "Structures 2",
  "year": 2,
  "term": 1,
@@ -1992,6 +1992,493 @@
     "EIv⁗ + Pv = 0 (+ end terms); general v; end conditions; det = 0 for P"
    ],
    "about": "The route when the ends are not standard."
+  },
+  {
+   "id": "s2-105",
+   "topic": "Symbols",
+   "tier": "K",
+   "q": "What does K_ij mean?",
+   "a": "force at i for unit displacement at j",
+   "accept": [],
+   "wrong": [
+    "stiffness of bar ij",
+    "force in bar ij",
+    "displacement of joint ij"
+   ],
+   "note": "All other DoFs held at zero.",
+   "near": [
+    "displacement at i for unit force at j",
+    "force at j for unit displacement at i",
+    "force at i for unit force at j"
+   ],
+   "about": "One entry of the stiffness matrix.",
+   "order": -50
+  },
+  {
+   "id": "s2-106",
+   "topic": "Symbols",
+   "tier": "K",
+   "q": "What does F_ij mean?",
+   "a": "displacement at i for unit load at j",
+   "accept": [],
+   "wrong": [
+    "force in bar ij",
+    "flexibility of bar ij",
+    "strain in bar ij"
+   ],
+   "note": "F = K⁻¹, and F_ij = F_ji (Maxwell).",
+   "near": [
+    "force at i for unit displacement at j",
+    "displacement at j for unit load at i",
+    "load at i for unit displacement at j"
+   ],
+   "about": "One entry of the flexibility matrix.",
+   "order": -49
+  },
+  {
+   "id": "s2-107",
+   "topic": "Symbols",
+   "tier": "K",
+   "q": "What is N for a bar?",
+   "a": "axial force",
+   "accept": [
+    " axial force",
+    "bar force",
+    "axial load",
+    "tension"
+   ],
+   "wrong": [
+    "normal stress",
+    "number of bars",
+    "bending moment"
+   ],
+   "note": "N = (EA/ℓ)δ, tension positive.",
+   "about": "The pull or push carried along the bar.",
+   "order": -48
+  },
+  {
+   "id": "s2-108",
+   "topic": "Symbols",
+   "tier": "K",
+   "q": "In the bar element, what are c and s?",
+   "a": "cos α and sin α",
+   "accept": [
+    " cos α and sin α",
+    "cosalpha and sinalpha",
+    "cos and sin"
+   ],
+   "wrong": [
+    "chord and span",
+    "stiffness and strain",
+    "cos θ and sin θ of the load"
+   ],
+   "note": "α is the bar angle to the horizontal.",
+   "about": "Shorthand that keeps the 4×4 element matrix readable.",
+   "order": -47
+  },
+  {
+   "id": "s2-109",
+   "topic": "Symbols",
+   "tier": "K",
+   "q": "In the bar element, what are ρ₁ … ρ₄?",
+   "a": "end displacements",
+   "accept": [
+    " end displacements",
+    "end dofs",
+    "nodal displacements",
+    "displacements of the ends"
+   ],
+   "wrong": [
+    "densities",
+    "radii of gyration",
+    "end forces"
+   ],
+   "note": "x then y at end 1, then x then y at end 2.",
+   "about": "The four movements that describe where the bar ends go. Not densities here.",
+   "order": -46
+  },
+  {
+   "id": "s2-110",
+   "topic": "Symbols",
+   "tier": "K",
+   "q": "What is κ in beam bending?",
+   "a": "curvature",
+   "accept": [
+    " curvature",
+    "beam curvature"
+   ],
+   "wrong": [
+    "stiffness",
+    "slope",
+    "strain"
+   ],
+   "note": "κ = M/EI.",
+   "about": "How sharply the beam bends.",
+   "order": -45
+  },
+  {
+   "id": "s2-111",
+   "topic": "Symbols",
+   "tier": "K",
+   "q": "In the unit load method, what is M̄?",
+   "a": "unit-load moment",
+   "accept": [
+    " unit-load moment",
+    "unit load moment",
+    "moment from unit load",
+    "moment from the unit load"
+   ],
+   "wrong": [
+    "real-load moment",
+    "maximum moment",
+    "mean moment"
+   ],
+   "note": "Displacement = ∫ M M̄ / EI dz.",
+   "about": "The bending moment caused by a unit load placed where you want the deflection.",
+   "order": -44
+  },
+  {
+   "id": "s2-112",
+   "topic": "Symbols",
+   "tier": "K",
+   "q": "In a redundant frame, what is X?",
+   "a": "redundant force",
+   "accept": [
+    " redundant force",
+    "force in the redundant bar",
+    "redundant"
+   ],
+   "wrong": [
+    "unknown displacement",
+    "external load",
+    "reaction"
+   ],
+   "note": "X = −δ_A/δ_B, so the cut closes.",
+   "about": "The force in the bar you cut to make the frame determinate.",
+   "order": -43
+  },
+  {
+   "id": "s2-113",
+   "topic": "Symbols",
+   "tier": "K",
+   "q": "What is c in mr̈ + cṙ + kr = R?",
+   "a": "damping coefficient",
+   "accept": [
+    " damping coefficient",
+    "damping",
+    "viscous damping coefficient"
+   ],
+   "wrong": [
+    "damping ratio",
+    "stiffness",
+    "speed of sound"
+   ],
+   "note": "ξ = c/(2√(km)).",
+   "about": "Force per unit velocity from the dashpot.",
+   "order": -42
+  },
+  {
+   "id": "s2-114",
+   "topic": "Symbols",
+   "tier": "K",
+   "q": "What is λ in det(K − λM) = 0?",
+   "a": "ω²",
+   "accept": [
+    " ω²",
+    "omega^2",
+    "omega²",
+    "omega squared",
+    "eigenvalue"
+   ],
+   "wrong": [
+    "ω",
+    "ξ",
+    "1/ω"
+   ],
+   "note": "Each root gives one natural frequency ω = √λ.",
+   "about": "The eigenvalue: a natural frequency squared.",
+   "order": -41
+  },
+  {
+   "id": "s2-115",
+   "topic": "Symbols",
+   "tier": "K",
+   "q": "What is φ_i?",
+   "a": "mode shape",
+   "accept": [
+    " mode shape",
+    "mode shape i",
+    "ith mode shape",
+    "eigenvector"
+   ],
+   "wrong": [
+    "phase angle",
+    "natural frequency",
+    "modal force"
+   ],
+   "note": "Scale it however you like; the ratios matter.",
+   "about": "The pattern of relative movements in mode i.",
+   "order": -40
+  },
+  {
+   "id": "s2-116",
+   "topic": "Symbols",
+   "tier": "K",
+   "q": "What is q in r = Φq?",
+   "a": "modal coordinates",
+   "accept": [
+    " modal coordinates",
+    "principal coordinates",
+    "modal coordinate",
+    "generalised coordinates"
+   ],
+   "wrong": [
+    "loads",
+    "damping",
+    "flexibility"
+   ],
+   "note": "Each q_i obeys its own 1-DoF equation.",
+   "about": "How much of each mode is present.",
+   "order": -39
+  },
+  {
+   "id": "s2-117",
+   "topic": "Symbols",
+   "tier": "K",
+   "q": "What is H(ω)?",
+   "a": "receptance matrix",
+   "accept": [
+    " receptance matrix",
+    "receptance",
+    "frequency response matrix"
+   ],
+   "wrong": [
+    "stiffness matrix",
+    "Hamiltonian",
+    "mass matrix"
+   ],
+   "note": "Response amplitude = H(ω) × load amplitude.",
+   "about": "Displacement per unit harmonic load at each frequency.",
+   "order": -38
+  },
+  {
+   "id": "s2-118",
+   "topic": "Symbols",
+   "tier": "K",
+   "q": "What is τ in the Duhamel integral?",
+   "a": "impulse time",
+   "accept": [
+    " impulse time",
+    "time of the impulse",
+    "dummy time",
+    "time of each impulse"
+   ],
+   "wrong": [
+    "period",
+    "time constant",
+    "torque"
+   ],
+   "note": "Integrate R(τ) dτ impulses from 0 to t.",
+   "about": "A dummy time: the moment each small slice of load is applied.",
+   "order": -37
+  },
+  {
+   "id": "s2-119",
+   "topic": "Symbols",
+   "tier": "K",
+   "q": "In beam theory, what is S?",
+   "a": "shear force",
+   "accept": [
+    " shear force",
+    "shear"
+   ],
+   "wrong": [
+    "stress",
+    "section modulus",
+    "slope"
+   ],
+   "note": "dS/dz = −w, dM/dz = S.",
+   "about": "The sideways force carried across a cut in the beam.",
+   "order": -36
+  },
+  {
+   "id": "s2-120",
+   "topic": "Symbols",
+   "tier": "K",
+   "q": "In beam theory, what is w?",
+   "a": "distributed load",
+   "accept": [
+    " distributed load",
+    "load per unit length",
+    "distributed load per unit length"
+   ],
+   "wrong": [
+    "deflection",
+    "weight",
+    "width"
+   ],
+   "note": "Units N/m.",
+   "about": "Load spread along the beam.",
+   "order": -35
+  },
+  {
+   "id": "s2-121",
+   "topic": "Symbols",
+   "tier": "K",
+   "q": "In beam vibration, what is λ with λ⁴ = ρAω²/EI?",
+   "a": "wavenumber",
+   "accept": [
+    " wavenumber",
+    "wave number",
+    "beam wavenumber"
+   ],
+   "wrong": [
+    "eigenvalue ω²",
+    "wavelength",
+    "load factor"
+   ],
+   "note": "Solutions use sin λz, cos λz, sinh λz, cosh λz.",
+   "about": "Sets how tightly the mode shape waves along the beam.",
+   "order": -34
+  },
+  {
+   "id": "s2-122",
+   "topic": "Symbols",
+   "tier": "K",
+   "q": "In Lagrange’s equations, what is T?",
+   "a": "kinetic energy",
+   "accept": [
+    " kinetic energy",
+    "ke"
+   ],
+   "wrong": [
+    "period",
+    "potential energy",
+    "torque"
+   ],
+   "note": "Written in the generalised coordinates and their rates.",
+   "about": "Energy of motion.",
+   "order": -33
+  },
+  {
+   "id": "s2-123",
+   "topic": "Symbols",
+   "tier": "K",
+   "q": "In Lagrange’s equations, what is U?",
+   "a": "potential energy",
+   "accept": [
+    " potential energy",
+    "strain energy",
+    "pe"
+   ],
+   "wrong": [
+    "kinetic energy",
+    "velocity",
+    "work done"
+   ],
+   "note": "Springs, bending and gravity all add to U.",
+   "about": "Stored energy: strain plus gravity.",
+   "order": -32
+  },
+  {
+   "id": "s2-124",
+   "topic": "Symbols",
+   "tier": "K",
+   "q": "In Lagrange’s equations, what is D?",
+   "a": "dissipation function",
+   "accept": [
+    " dissipation function",
+    "rayleigh dissipation function",
+    "dissipation"
+   ],
+   "wrong": [
+    "damping ratio",
+    "flexural rigidity",
+    "displacement"
+   ],
+   "note": "D = ½cq̇² for one dashpot.",
+   "about": "Accounts for damping.",
+   "order": -31
+  },
+  {
+   "id": "s2-125",
+   "topic": "Symbols",
+   "tier": "K",
+   "q": "What is μ in v″ + μ²v = 0 for a strut?",
+   "a": "√(P/EI)",
+   "accept": [
+    " √(P/EI)",
+    "sqrt(p/ei)",
+    "root(p/ei)"
+   ],
+   "wrong": [
+    "P/EI",
+    "√(EI/P)",
+    "Poisson’s ratio"
+   ],
+   "note": "Pinned ends: μL = π gives P_crit = π²EI/L².",
+   "about": "A shorthand that sets how wavy the buckled shape is.",
+   "order": -30
+  },
+  {
+   "id": "s2-126",
+   "topic": "Symbols",
+   "tier": "K",
+   "q": "What is L_eff for a strut?",
+   "a": "effective length",
+   "accept": [
+    " effective length",
+    "effective"
+   ],
+   "wrong": [
+    "actual length",
+    "buckled length",
+    "slenderness"
+   ],
+   "note": "Pinned–pinned L, clamped–free 2L, clamped–clamped 0.5L.",
+   "about": "The length of pinned strut that buckles at the same load.",
+   "order": -29
+  },
+  {
+   "id": "s2-127",
+   "topic": "Symbols",
+   "tier": "K",
+   "q": "What is y_o for an imperfect strut?",
+   "a": "initial crookedness",
+   "accept": [
+    " initial crookedness",
+    "initial deflection",
+    "initial imperfection",
+    "initial curvature"
+   ],
+   "wrong": [
+    "extra deflection",
+    "yield deflection",
+    "eccentricity"
+   ],
+   "note": "The moment uses y_o + y_d; the curvature only y_d.",
+   "about": "How bent the strut is before any load.",
+   "order": -28
+  },
+  {
+   "id": "s2-128",
+   "topic": "Symbols",
+   "tier": "K",
+   "q": "What is P_Y for a strut?",
+   "a": "squash load",
+   "accept": [
+    " squash load",
+    "yield load",
+    "squash"
+   ],
+   "wrong": [
+    "Euler load",
+    "proof load",
+    "buckling load"
+   ],
+   "note": "P_Y = σ_Y A. Rankine: 1/P = 1/P_crit + 1/P_Y.",
+   "about": "The load that would yield a short, stocky strut.",
+   "order": -27
   }
  ]
 }

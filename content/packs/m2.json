@@ -2,7 +2,7 @@
  "kind": "revision-pack",
  "format": 1,
  "id": "m2",
- "version": 3,
+ "version": 4,
  "title": "Maths 2 Paper 1",
  "year": 2,
  "term": 1,
@@ -1921,6 +1921,286 @@
     "∇f at the origin; unit vector b/‖b‖; dot them"
    ],
    "about": "The directional derivative."
+  },
+  {
+   "id": "m2-102",
+   "topic": "Symbols",
+   "tier": "K",
+   "q": "f(x, y, z) = c describes a …",
+   "a": "level set",
+   "accept": [
+    " level set",
+    "level surface",
+    "level curve"
+   ],
+   "wrong": [
+    "vector field",
+    "gradient",
+    "tangent plane"
+   ],
+   "note": "In 2-D a level curve, in 3-D a level surface. ∇f is normal to it.",
+   "about": "All points where f takes the same value.",
+   "order": -50
+  },
+  {
+   "id": "m2-103",
+   "topic": "Symbols",
+   "tier": "K",
+   "q": "What does D_b f mean, with b a unit vector?",
+   "a": "directional derivative",
+   "accept": [],
+   "wrong": [
+    "divergence",
+    "derivative matrix",
+    "double integral"
+   ],
+   "note": "D_b f = ∇f · b. Make b a unit vector first.",
+   "near": [
+    "directional divergence",
+    "partial derivative in x",
+    "second derivative along b"
+   ],
+   "about": "Rate of change of f in a given direction.",
+   "order": -49
+  },
+  {
+   "id": "m2-104",
+   "topic": "Symbols",
+   "tier": "K",
+   "q": "What is DF for F: Rⁿ → Rᵐ?",
+   "a": "Jacobian matrix",
+   "accept": [
+    " Jacobian matrix",
+    "jacobian",
+    "derivative matrix"
+   ],
+   "wrong": [
+    "divergence",
+    "determinant",
+    "directional derivative"
+   ],
+   "note": "m × n, row i is ∇F_i.",
+   "about": "All first partial derivatives in one matrix.",
+   "order": -48
+  },
+  {
+   "id": "m2-105",
+   "topic": "Symbols",
+   "tier": "K",
+   "q": "What is c′(t) for a path c(t)?",
+   "a": "velocity",
+   "accept": [
+    " velocity",
+    "tangent vector",
+    "velocity vector"
+   ],
+   "wrong": [
+    "speed",
+    "acceleration",
+    "arc length"
+   ],
+   "note": "Its length ‖c′(t)‖ is the speed.",
+   "about": "The tangent to the path, pointing the way you travel.",
+   "order": -47
+  },
+  {
+   "id": "m2-106",
+   "topic": "Symbols",
+   "tier": "K",
+   "q": "What is ‖c′(t)‖?",
+   "a": "speed",
+   "accept": [
+    " speed"
+   ],
+   "wrong": [
+    "velocity",
+    "arc length",
+    "curvature"
+   ],
+   "note": "Arc length = ∫ ‖c′(t)‖ dt.",
+   "about": "How fast you move along the path: a number, not a vector.",
+   "order": -46
+  },
+  {
+   "id": "m2-107",
+   "topic": "Symbols",
+   "tier": "K",
+   "q": "What does ∫_c F · ds measure?",
+   "a": "work",
+   "accept": [
+    " work",
+    "work done",
+    "circulation"
+   ],
+   "wrong": [
+    "flux",
+    "arc length",
+    "area"
+   ],
+   "note": "= ∫ F(c(t)) · c′(t) dt.",
+   "about": "The vector line integral.",
+   "order": -45
+  },
+  {
+   "id": "m2-108",
+   "topic": "Symbols",
+   "tier": "K",
+   "q": "What does ∬_S F · dS measure?",
+   "a": "flux",
+   "accept": [
+    " flux",
+    "flux through s",
+    "flow through the surface"
+   ],
+   "wrong": [
+    "work",
+    "circulation",
+    "surface area"
+   ],
+   "note": "Uses N = T_u × T_v, or n dA.",
+   "about": "How much of the field passes through the surface.",
+   "order": -44
+  },
+  {
+   "id": "m2-109",
+   "topic": "Symbols",
+   "tier": "K",
+   "q": "What is N = T_u × T_v for a surface?",
+   "a": "normal vector",
+   "accept": [
+    " normal vector",
+    "normal",
+    "surface normal"
+   ],
+   "wrong": [
+    "tangent vector",
+    "unit tangent",
+    "curl"
+   ],
+   "note": "‖N‖ du dv is the area element.",
+   "about": "A vector at right angles to the surface.",
+   "order": -43
+  },
+  {
+   "id": "m2-110",
+   "topic": "Symbols",
+   "tier": "K",
+   "q": "In a change of variables, what is D*?",
+   "a": "uv-plane region",
+   "accept": [
+    " uv-plane region",
+    "region in the uv-plane",
+    "uv region",
+    "uv-plane"
+   ],
+   "wrong": [
+    "the boundary of D",
+    "the image region in xy",
+    "the Jacobian"
+   ],
+   "note": "The map takes D* onto D.",
+   "about": "Where you integrate after changing variables.",
+   "order": -42
+  },
+  {
+   "id": "m2-111",
+   "topic": "Symbols",
+   "tier": "K",
+   "q": "What is |det ∂(x,y)/∂(u,v)|?",
+   "a": "Jacobian determinant",
+   "accept": [
+    " Jacobian determinant",
+    "jacobian",
+    "area scale factor",
+    "scale factor"
+   ],
+   "wrong": [
+    "divergence",
+    "normal vector",
+    "gradient"
+   ],
+   "note": "Polar: r. Spherical: r² sin φ.",
+   "about": "How much a small area grows or shrinks under the change of variables.",
+   "order": -41
+  },
+  {
+   "id": "m2-112",
+   "topic": "Symbols",
+   "tier": "K",
+   "q": "In Green’s theorem, how is ∂D traversed?",
+   "a": "anticlockwise",
+   "accept": [
+    " anticlockwise",
+    "counterclockwise",
+    "positively"
+   ],
+   "wrong": [
+    "clockwise",
+    "either way",
+    "along x then y"
+   ],
+   "note": "Region on your left as you walk round.",
+   "about": "The positive orientation of a boundary curve.",
+   "order": -40
+  },
+  {
+   "id": "m2-113",
+   "topic": "Symbols",
+   "tier": "K",
+   "q": "In Stokes’ theorem, how is ∂S oriented?",
+   "a": "right-hand rule",
+   "accept": [
+    " right-hand rule",
+    "right hand rule",
+    "by the right hand rule"
+   ],
+   "wrong": [
+    "anticlockwise from below",
+    "outward normal",
+    "any way"
+   ],
+   "note": "Thumb along n, fingers along the boundary.",
+   "about": "Links the direction round the edge with the way the normal points.",
+   "order": -39
+  },
+  {
+   "id": "m2-114",
+   "topic": "Symbols",
+   "tier": "K",
+   "q": "In Gauss’s theorem, which way does n point on ∂Ω?",
+   "a": "outward",
+   "accept": [
+    " outward",
+    "out",
+    "outwards"
+   ],
+   "wrong": [
+    "inward",
+    "upward",
+    "along the boundary"
+   ],
+   "note": "Outward flux = ∭ ∇·F dV.",
+   "about": "The direction of the normal on a closed surface.",
+   "order": -38
+  },
+  {
+   "id": "m2-115",
+   "topic": "Symbols",
+   "tier": "K",
+   "q": "In the heat equation, what is k?",
+   "a": "thermal conductivity",
+   "accept": [
+    " thermal conductivity",
+    "conductivity"
+   ],
+   "wrong": [
+    "specific heat",
+    "diffusivity",
+    "a unit vector"
+   ],
+   "note": "Heat flux = −k∇T.",
+   "about": "How easily heat flows through the material.",
+   "order": -37
   }
  ]
 }
