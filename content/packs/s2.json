@@ -2,7 +2,7 @@
  "kind": "revision-pack",
  "format": 1,
  "id": "s2",
- "version": 2,
+ "version": 3,
  "title": "Structures 2",
  "year": 2,
  "term": 1,
@@ -1289,6 +1289,709 @@
    ],
    "note": "T = 1/f. Handy for reading a frequency off a plot.",
    "about": "The time for one full cycle of vibration."
+  },
+  {
+   "id": "s2-069",
+   "topic": "Symbols",
+   "tier": "K",
+   "q": "What does E stand for in σ = Eε?",
+   "a": "Young’s modulus",
+   "accept": [
+    "young's modulus",
+    "youngs modulus",
+    "young modulus",
+    "elastic modulus",
+    "modulus of elasticity"
+   ],
+   "wrong": [
+    "shear modulus",
+    "bulk modulus",
+    "yield stress"
+   ],
+   "note": "About 70 GPa for aluminium, 200 GPa for steel.",
+   "about": "Stiffness of the material: stress per unit strain.",
+   "order": -100
+  },
+  {
+   "id": "s2-070",
+   "topic": "Symbols",
+   "tier": "K",
+   "q": "What does I stand for in σ = My/I?",
+   "a": "second moment of area",
+   "accept": [],
+   "wrong": [
+    "area of the section",
+    "radius of gyration",
+    "mass moment of inertia"
+   ],
+   "note": "Rectangle bh³/12; circle πd⁴/64.",
+   "near": [
+    "first moment of area",
+    "polar second moment of area",
+    "second moment of mass"
+   ],
+   "about": "How the section’s area is spread from the bending axis.",
+   "order": -99
+  },
+  {
+   "id": "s2-071",
+   "topic": "Symbols",
+   "tier": "K",
+   "q": "EI is called the …",
+   "a": "flexural rigidity",
+   "accept": [
+    "bending stiffness",
+    "bending rigidity"
+   ],
+   "wrong": [
+    "axial rigidity",
+    "torsional rigidity",
+    "shear modulus"
+   ],
+   "note": "Curvature = M/EI.",
+   "about": "How hard a beam is to bend.",
+   "order": -98
+  },
+  {
+   "id": "s2-072",
+   "topic": "Symbols",
+   "tier": "K",
+   "q": "EA is called the …",
+   "a": "axial rigidity",
+   "accept": [
+    "axial stiffness"
+   ],
+   "wrong": [
+    "flexural rigidity",
+    "torsional rigidity",
+    "shear stiffness"
+   ],
+   "note": "A bar’s stiffness is EA/ℓ.",
+   "about": "How hard a bar is to stretch.",
+   "order": -97
+  },
+  {
+   "id": "s2-073",
+   "topic": "Symbols",
+   "tier": "K",
+   "q": "What is ξ in r̈ + 2ξω_u ṙ + ω_u² r = R/m?",
+   "a": "damping ratio",
+   "accept": [
+    "damping factor"
+   ],
+   "wrong": [
+    "damping coefficient",
+    "log decrement",
+    "frequency ratio"
+   ],
+   "note": "ξ = c/(2√(km)); ξ = 1 is critical damping.",
+   "about": "The damping compared with the amount that just stops oscillation.",
+   "order": -96
+  },
+  {
+   "id": "s2-074",
+   "topic": "Symbols",
+   "tier": "K",
+   "q": "What is ω_u?",
+   "a": "undamped natural frequency",
+   "accept": [],
+   "wrong": [
+    "damping ratio",
+    "frequency ratio",
+    "modal mass"
+   ],
+   "note": "ω_u = √(k/m), in rad/s.",
+   "near": [
+    "damped natural frequency",
+    "forcing frequency",
+    "undamped frequency in Hz"
+   ],
+   "about": "The frequency the system would vibrate at with no damping.",
+   "order": -95
+  },
+  {
+   "id": "s2-075",
+   "topic": "Symbols",
+   "tier": "K",
+   "q": "Frequency ratio Ω in forced vibration",
+   "a": "Ω = ω/ω_u",
+   "accept": [
+    "w/wu",
+    "omega/omegau"
+   ],
+   "wrong": [
+    "Ω = ω_u/ω",
+    "Ω = ω_d/ω_u",
+    "Ω = ω²/ω_u²"
+   ],
+   "note": "Resonance at Ω = 1.",
+   "about": "Forcing frequency compared with natural frequency.",
+   "order": -94
+  },
+  {
+   "id": "s2-076",
+   "topic": "Symbols",
+   "tier": "K",
+   "q": "In ρA v̈ + EI v⁗ = w, ρA is the …",
+   "a": "mass per unit length",
+   "accept": [],
+   "wrong": [
+    "axial rigidity",
+    "density",
+    "weight of the beam"
+   ],
+   "note": "Density times cross-sectional area, kg/m.",
+   "near": [
+    "mass per unit volume",
+    "mass per unit area",
+    "stiffness per unit length"
+   ],
+   "about": "The beam’s inertia per metre of length.",
+   "order": -93
+  },
+  {
+   "id": "s2-077",
+   "topic": "Symbols",
+   "tier": "K",
+   "q": "In σ_crit = π²E/(L_eff/r)², r is the …",
+   "a": "radius of gyration",
+   "accept": [
+    "gyration",
+    "radius of gyration of the section"
+   ],
+   "wrong": [
+    "radius of the strut",
+    "slenderness ratio",
+    "radius of curvature"
+   ],
+   "note": "r = √(I/A).",
+   "about": "A length that measures how spread out the section is.",
+   "order": -92
+  },
+  {
+   "id": "s2-078",
+   "topic": "Symbols",
+   "tier": "K",
+   "q": "The modal matrix Φ has …",
+   "a": "mode shapes as columns",
+   "accept": [],
+   "wrong": [
+    "the masses on the diagonal",
+    "the stiffnesses as rows",
+    "the receptances as columns"
+   ],
+   "note": "Then r = Φq.",
+   "near": [
+    "mode shapes as rows",
+    "natural frequencies on the diagonal",
+    "mode shapes as diagonal terms"
+   ],
+   "about": "How the mode shapes are stored for modal analysis.",
+   "order": -91
+  },
+  {
+   "id": "s2-079",
+   "topic": "Year 1 basics",
+   "tier": "K",
+   "q": "Bending stress at distance y from the neutral axis",
+   "a": "σ = My/I",
+   "accept": [
+    "my/i"
+   ],
+   "wrong": [
+    "σ = MI/y",
+    "σ = M/(yI)",
+    "σ = Ey/I"
+   ],
+   "note": "Largest at the outer fibre, y_max.",
+   "about": "Stress grows linearly with distance from the neutral axis.",
+   "order": -90
+  },
+  {
+   "id": "s2-080",
+   "topic": "Year 1 basics",
+   "tier": "K",
+   "q": "Hooke’s law for a material",
+   "a": "σ = Eε",
+   "accept": [
+    "e*eps",
+    "e epsilon",
+    "sigma=e*epsilon"
+   ],
+   "wrong": [
+    "σ = ε/E",
+    "σ = E/ε",
+    "σ = Eε²"
+   ],
+   "note": "Valid below the limit of proportionality.",
+   "about": "Stress is proportional to strain.",
+   "order": -89
+  },
+  {
+   "id": "s2-081",
+   "topic": "Year 1 basics",
+   "tier": "K",
+   "q": "Strain from extension δ of length L",
+   "a": "ε = δ/L",
+   "accept": [
+    "delta/l"
+   ],
+   "wrong": [
+    "ε = L/δ",
+    "ε = δL",
+    "ε = δ/A"
+   ],
+   "note": "Dimensionless.",
+   "about": "Change in length per unit length.",
+   "order": -88
+  },
+  {
+   "id": "s2-082",
+   "topic": "Year 1 basics",
+   "tier": "K",
+   "q": "Extension of a bar under axial load P",
+   "a": "δ = PL/(EA)",
+   "accept": [
+    "pl/(ea)",
+    "pl/ea"
+   ],
+   "wrong": [
+    "δ = PE/(LA)",
+    "δ = PA/(EL)",
+    "δ = EA/(PL)"
+   ],
+   "note": "So a bar’s stiffness is EA/L.",
+   "about": "Combines σ = P/A, σ = Eε and ε = δ/L.",
+   "order": -87
+  },
+  {
+   "id": "s2-083",
+   "topic": "Year 1 basics",
+   "tier": "K",
+   "q": "Parallel axis theorem for a section",
+   "a": "I = I_c + Ad²",
+   "accept": [
+    "ic+ad^2",
+    "ic+ad²"
+   ],
+   "wrong": [
+    "I = I_c − Ad²",
+    "I = I_c + Ad",
+    "I = I_c + A²d"
+   ],
+   "note": "I_c is about the centroid; d is the distance between the axes.",
+   "about": "Moves a second moment of area to a parallel axis.",
+   "order": -86
+  },
+  {
+   "id": "s2-084",
+   "topic": "Year 1 basics",
+   "tier": "K",
+   "q": "Two springs in series",
+   "a": "1/k = 1/k₁ + 1/k₂",
+   "accept": [
+    "1/k1+1/k2"
+   ],
+   "wrong": [
+    "k = k₁ + k₂",
+    "1/k = k₁ + k₂",
+    "k = 1/k₁ + 1/k₂"
+   ],
+   "note": "Same force in each; the extensions add.",
+   "about": "Springs one after the other are softer than either.",
+   "order": -85
+  },
+  {
+   "id": "s2-085",
+   "topic": "Year 1 basics",
+   "tier": "K",
+   "q": "Two springs in parallel",
+   "a": "k = k₁ + k₂",
+   "accept": [
+    "k1+k2"
+   ],
+   "wrong": [
+    "1/k = 1/k₁ + 1/k₂",
+    "k = k₁k₂",
+    "k = (k₁ + k₂)/2"
+   ],
+   "note": "Same extension; the forces add.",
+   "about": "Springs side by side are stiffer than either.",
+   "order": -84
+  },
+  {
+   "id": "s2-086",
+   "topic": "Year 1 basics",
+   "tier": "K",
+   "q": "Strain energy in a spring stretched by x",
+   "a": "U = ½kx²",
+   "accept": [
+    "0.5kx^2",
+    "0.5kx²",
+    "1/2kx^2",
+    "1/2kx²",
+    "kx^2/2",
+    "kx²/2",
+    "½kx^2"
+   ],
+   "wrong": [
+    "U = kx²",
+    "U = ½kx",
+    "U = ½k²x"
+   ],
+   "note": "The area under the force–extension line.",
+   "about": "The potential energy U in Lagrange’s equation.",
+   "order": -83
+  },
+  {
+   "id": "s2-087",
+   "topic": "Year 1 basics",
+   "tier": "K",
+   "q": "Strain energy in a bar with tension N",
+   "a": "U = N²L/(2EA)",
+   "accept": [
+    "n^2l/(2ea)",
+    "n²l/(2ea)",
+    "n^2l/2ea",
+    "n²l/2ea"
+   ],
+   "wrong": [
+    "U = N²L/(EA)",
+    "U = NL/(2EA)",
+    "U = N²EA/(2L)"
+   ],
+   "note": "Summed over bars for a frame.",
+   "about": "Energy stored by stretching.",
+   "order": -82
+  },
+  {
+   "id": "s2-088",
+   "topic": "Year 1 basics",
+   "tier": "K",
+   "q": "Strain energy in a beam in bending",
+   "a": "U = ∫ M²/(2EI) dz",
+   "accept": [
+    "∫m^2/(2ei)dz",
+    "∫m²/(2ei)dz",
+    "intm^2/(2ei)dz",
+    "intm²/(2ei)dz"
+   ],
+   "wrong": [
+    "U = ∫ M/(2EI) dz",
+    "U = ∫ M²/(EI) dz",
+    "U = ∫ M²EI/2 dz"
+   ],
+   "note": "Its derivatives give the unit load results.",
+   "about": "Energy stored by bending.",
+   "order": -81
+  },
+  {
+   "id": "s2-089",
+   "topic": "Year 1 basics",
+   "tier": "K",
+   "q": "Logarithmic decrement for light damping, in terms of ξ",
+   "a": "δ ≈ 2πξ",
+   "accept": [
+    "2pixi"
+   ],
+   "wrong": [
+    "δ ≈ πξ",
+    "δ ≈ ξ/2π",
+    "δ ≈ 2ξ"
+   ],
+   "note": "δ = ln(r_n/r_(n+1)) between successive peaks.",
+   "about": "How ξ is measured from a decaying trace.",
+   "order": -80
+  },
+  {
+   "id": "s2-090",
+   "topic": "Year 1 basics",
+   "tier": "K",
+   "q": "Effective length: clamped–pinned",
+   "a": "0.7L",
+   "accept": [
+    "0.699l",
+    "0.7l"
+   ],
+   "wrong": [
+    "0.5L",
+    "2L",
+    "L"
+   ],
+   "note": "Pinned–pinned L, clamped–clamped 0.5L, clamped–free 2L.",
+   "about": "Turns a strut with these ends into the standard pinned one.",
+   "order": -79
+  },
+  {
+   "id": "s2-091",
+   "topic": "Year 1 basics",
+   "tier": "K",
+   "q": "Slenderness ratio",
+   "a": "L_eff/r",
+   "accept": [
+    "leff/r"
+   ],
+   "wrong": [
+    "r/L_eff",
+    "L/I",
+    "L_eff/A"
+   ],
+   "note": "Compare with R_trans to choose Euler or yield.",
+   "about": "How long and thin a strut is.",
+   "order": -78
+  },
+  {
+   "id": "s2-092",
+   "topic": "Standard results",
+   "tier": "Q",
+   "q": "Cantilever tip deflection under uniform load w",
+   "a": "wL⁴/(8EI)",
+   "accept": [
+    "wl^4/(8ei)",
+    "wl⁴/(8ei)",
+    "wl^4/8ei",
+    "wl⁴/8ei"
+   ],
+   "wrong": [
+    "wL⁴/(3EI)",
+    "wL³/(8EI)",
+    "5wL⁴/(384EI)"
+   ],
+   "note": "Total load wL acts at L/2.",
+   "about": "Standard result."
+  },
+  {
+   "id": "s2-093",
+   "topic": "Standard results",
+   "tier": "Q",
+   "q": "Simply supported beam, uniform load w: mid-span deflection",
+   "a": "5wL⁴/(384EI)",
+   "accept": [
+    "5wl^4/(384ei)",
+    "5wl⁴/(384ei)",
+    "5wl^4/384ei",
+    "5wl⁴/384ei"
+   ],
+   "wrong": [
+    "wL⁴/(384EI)",
+    "5wL⁴/(48EI)",
+    "wL⁴/(8EI)"
+   ],
+   "note": "Compare PL³/(48EI) for a central point load.",
+   "about": "Standard result."
+  },
+  {
+   "id": "s2-094",
+   "topic": "Standard results",
+   "tier": "Q",
+   "q": "Simply supported beam, uniform load w: largest bending moment",
+   "a": "wL²/8",
+   "accept": [
+    "wl^2/8",
+    "wl²/8"
+   ],
+   "wrong": [
+    "wL²/2",
+    "wL/8",
+    "wL²/4"
+   ],
+   "note": "At mid-span. Each reaction is wL/2.",
+   "about": "Standard result."
+  },
+  {
+   "id": "s2-095",
+   "topic": "Standard results",
+   "tier": "Q",
+   "q": "Simply supported beam, central load P: largest bending moment",
+   "a": "PL/4",
+   "accept": [
+    "pl/4"
+   ],
+   "wrong": [
+    "PL/8",
+    "PL/2",
+    "PL²/4"
+   ],
+   "note": "Under the load. Each reaction is P/2.",
+   "about": "Standard result."
+  },
+  {
+   "id": "s2-096",
+   "topic": "Standard results",
+   "tier": "Q",
+   "q": "Moment of inertia of a uniform rod (mass M) about its centre",
+   "a": "ML²/12",
+   "accept": [
+    "ml^2/12",
+    "ml²/12"
+   ],
+   "wrong": [
+    "ML²/3",
+    "ML²/2",
+    "ML/12"
+   ],
+   "note": "About its end: ML²/3 (parallel axis).",
+   "about": "Standard result."
+  },
+  {
+   "id": "s2-097",
+   "topic": "Exam methods",
+   "tier": "K",
+   "q": "Stiffness method for a pin-jointed frame: order of steps",
+   "a": "number DoFs; bar k in global axes; assemble K; delete fixed DoFs; solve",
+   "accept": [],
+   "wrong": [
+    "release redundancies; solve base; close gaps",
+    "invert each bar k; add them; solve",
+    "method of joints; then unit load"
+   ],
+   "note": "Bar forces afterwards: N = (EA/ℓ)δ.",
+   "near": [
+    "number DoFs; bar k in local axes; assemble K; delete fixed DoFs; solve",
+    "number DoFs; bar k in global axes; assemble K; solve; delete fixed DoFs",
+    "number DoFs; bar k in global axes; assemble F; delete free DoFs; solve"
+   ],
+   "about": "The order for any stiffness-method question."
+  },
+  {
+   "id": "s2-098",
+   "topic": "Exam methods",
+   "tier": "K",
+   "q": "Deflection at a point by the unit load method",
+   "a": "M from real loads; M̄ from unit load there; ∫ MM̄/EI dz",
+   "accept": [],
+   "wrong": [
+    "assemble K; delete fixed DoFs; solve",
+    "integrate M/EI once only",
+    "PL³/(3EI) for every beam"
+   ],
+   "note": "For a frame: Σ N N̄ L/(EA).",
+   "near": [
+    "M from real loads; M̄ from unit load at the support; ∫ MM̄/EI dz",
+    "M from real loads; M̄ from unit load there; ∫ MM̄EI dz",
+    "M from real loads; M̄ from unit load there; ∫ M²/EI dz"
+   ],
+   "about": "How to find one displacement quickly."
+  },
+  {
+   "id": "s2-099",
+   "topic": "Exam methods",
+   "tier": "K",
+   "q": "Max bending stress in a beam: method",
+   "a": "reactions; M(z) diagram; find |M|_max; σ = M y_max/I",
+   "accept": [],
+   "wrong": [
+    "σ = P/A at the support",
+    "EI v″ = M, then v_max",
+    "unit load at mid-span"
+   ],
+   "note": "y_max is the distance to the outer fibre.",
+   "near": [
+    "reactions; S(z) diagram; find |S|max; σ = S y_max/I",
+    "reactions; M(z) diagram; find |M|_max; σ = M I/y_max",
+    "reactions; M(z) diagram; find |M|_max; σ = M y_max/A"
+   ],
+   "about": "Year 1 method, still needed for strut and beam questions."
+  },
+  {
+   "id": "s2-100",
+   "topic": "Exam methods",
+   "tier": "K",
+   "q": "MDOF free vibration: frequencies and modes",
+   "a": "write M, K; det(K − ω²M) = 0; each ω² into (K − ω²M)φ = 0",
+   "accept": [],
+   "wrong": [
+    "invert K; ω = √(k/m) for each mass",
+    "Duhamel integral for each mass",
+    "det(M) = 0; φ from K"
+   ],
+   "note": "Set one entry of φ to 1 and find the others.",
+   "near": [
+    "write M, K; det(K − ωM) = 0; each ω into (K − ωM)φ = 0",
+    "write M, K; det(K − ω²M) = 0; each ω² into (M − ω²K)φ = 0",
+    "write M, K; det(K + ω²M) = 0; each ω² into (K + ω²M)φ = 0"
+   ],
+   "about": "The eigenvalue route."
+  },
+  {
+   "id": "s2-101",
+   "topic": "Exam methods",
+   "tier": "K",
+   "q": "MDOF forced response by modes: method",
+   "a": "find Φ; uncouple with ΦᵀMΦ, ΦᵀKΦ, ΦᵀR; solve each q; r = Φq",
+   "accept": [],
+   "wrong": [
+    "invert M; ω = √(k/m); add the modes",
+    "det(K − ω²M) = 0 only",
+    "Duhamel on the coupled equations"
+   ],
+   "note": "Each q equation is a single-DoF problem.",
+   "near": [
+    "find Φ; uncouple with ΦMΦᵀ, ΦKΦᵀ, ΦR; solve each q; r = Φq",
+    "find Φ; uncouple with ΦᵀMΦ, ΦᵀKΦ, ΦᵀR; solve each q; r = Φᵀq",
+    "find Φ; uncouple with ΦᵀMΦ, ΦᵀKΦ, R; solve each q; r = Φq"
+   ],
+   "about": "Modal superposition."
+  },
+  {
+   "id": "s2-102",
+   "topic": "Exam methods",
+   "tier": "K",
+   "q": "Beam natural frequencies: method",
+   "a": "general V(z); 4 end conditions; det = 0 for λ; ω = λ²√(EI/ρA)",
+   "accept": [],
+   "wrong": [
+    "ω = √(k/m) with k = 3EI/L³",
+    "Euler load, then ω = √(P/m)",
+    "unit load method for each mode"
+   ],
+   "note": "λ⁴ = ρAω²/EI.",
+   "near": [
+    "general V(z); 2 end conditions; det = 0 for λ; ω = λ²√(EI/ρA)",
+    "general V(z); 4 end conditions; det = 0 for λ; ω = λ√(EI/ρA)",
+    "general V(z); 4 end conditions; det = 0 for λ; ω = λ²√(ρA/EI)"
+   ],
+   "about": "The continuous-beam route."
+  },
+  {
+   "id": "s2-103",
+   "topic": "Exam methods",
+   "tier": "K",
+   "q": "Lagrange’s equations: method",
+   "a": "choose q; write T, U, D in q; Lagrange for each q; linearise",
+   "accept": [],
+   "wrong": [
+    "free-body diagrams; ΣF = ma",
+    "assemble K; delete fixed DoFs",
+    "det(K − ω²M) = 0 straight away"
+   ],
+   "note": "Small angles: sin θ ≈ θ, cos θ ≈ 1 − θ²/2 inside U.",
+   "near": [
+    "choose q; write T and U only; Lagrange for each q; linearise",
+    "choose q; write T, U, D in q; Newton for each mass; linearise",
+    "choose q; write T, U, D in r; Lagrange once; linearise"
+   ],
+   "about": "How every Lagrange question runs."
+  },
+  {
+   "id": "s2-104",
+   "topic": "Exam methods",
+   "tier": "K",
+   "q": "Buckling of a strut with unusual ends: method",
+   "a": "EIv″ + Pv = 0 (+ end terms); general v; end conditions; det = 0 for P",
+   "accept": [],
+   "wrong": [
+    "P_crit = π²EI/L² always",
+    "effective length from a table only",
+    "unit load method for P"
+   ],
+   "note": "μ² = P/EI; general v = A sin μz + B cos μz + particular part.",
+   "near": [
+    "EIv″ − Pv = 0 (+ end terms); general v; end conditions; det = 0 for P",
+    "EIv″ + Pv = 0 (+ end terms); general v; end conditions; v = 0 for P",
+    "EIv⁗ + Pv = 0 (+ end terms); general v; end conditions; det = 0 for P"
+   ],
+   "about": "The route when the ends are not standard."
   }
  ]
 }

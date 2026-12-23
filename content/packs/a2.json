@@ -2,7 +2,7 @@
  "kind": "revision-pack",
  "format": 1,
  "id": "a2",
- "version": 3,
+ "version": 4,
  "title": "Aerodynamics 2",
  "year": 2,
  "term": 1,
@@ -21,7 +21,8 @@
     "(p-p∞)/(1/2ρU²)",
     "(p-pinf)/q",
     "(p-p0)/(0.5rhou^2)",
-    "(p-pinf)/(0.5rhov^2)","(p-pinf)/(0.5rhovinf^2)"
+    "(p-pinf)/(0.5rhov^2)",
+    "(p-pinf)/(0.5rhovinf^2)"
    ],
    "wrong": [
     "(p0 − p)/(½ρU∞²)",
@@ -1760,6 +1761,886 @@
     "(p₂/p₁)(ρ₂/ρ₁) from the table columns"
    ],
    "about": "Getting a ratio the tables leave out from two that they include, using the gas law."
+  },
+  {
+   "id": "a2-091",
+   "topic": "Symbols",
+   "tier": "K",
+   "q": "What is μ in Re = ρVL/μ?",
+   "a": "dynamic viscosity",
+   "accept": [
+    "viscosity"
+   ],
+   "wrong": [
+    "kinematic viscosity",
+    "Mach angle",
+    "density"
+   ],
+   "note": "Units Pa s. Air at sea level: about 1.8 × 10⁻⁵ Pa s.",
+   "about": "How sticky the fluid is. The same letter is the Mach angle in supersonic work, so read the context.",
+   "order": -100
+  },
+  {
+   "id": "a2-092",
+   "topic": "Symbols",
+   "tier": "K",
+   "q": "What is μ in sin μ = 1/M?",
+   "a": "Mach angle",
+   "accept": [
+    "mach angle"
+   ],
+   "wrong": [
+    "dynamic viscosity",
+    "shock angle",
+    "deflection angle"
+   ],
+   "note": "Only exists for M ≥ 1. At M = 2, μ = 30°.",
+   "about": "The angle between a Mach wave and the flow direction. The same letter means viscosity in Re.",
+   "order": -99
+  },
+  {
+   "id": "a2-093",
+   "topic": "Symbols",
+   "tier": "K",
+   "q": "What is ν in Re = VL/ν?",
+   "a": "kinematic viscosity",
+   "accept": [
+    " kinematic viscosity"
+   ],
+   "wrong": [
+    "dynamic viscosity",
+    "Prandtl–Meyer angle",
+    "Mach angle"
+   ],
+   "note": "Units m²/s. Air at sea level: about 1.5 × 10⁻⁵ m²/s.",
+   "about": "Viscosity divided by density, so Re can be written without ρ.",
+   "order": -98
+  },
+  {
+   "id": "a2-094",
+   "topic": "Fundamentals",
+   "tier": "K",
+   "q": "Kinematic viscosity ν = …",
+   "a": "μ/ρ",
+   "accept": [
+    "mu/rho",
+    "nu=mu/rho"
+   ],
+   "wrong": [
+    "ρ/μ",
+    "μρ",
+    "μ/(ρV)"
+   ],
+   "note": "So ρVL/μ = VL/ν.",
+   "about": "Links the two viscosities.",
+   "order": -97
+  },
+  {
+   "id": "a2-095",
+   "topic": "Symbols",
+   "tier": "K",
+   "q": "What is ν(M) in supersonic flow?",
+   "a": "Prandtl–Meyer angle",
+   "accept": [
+    "prandtl meyer angle",
+    "prandtl meyer function",
+    "prandtl-meyer function"
+   ],
+   "wrong": [
+    "kinematic viscosity",
+    "Mach angle",
+    "shock angle"
+   ],
+   "note": "Tabulated in degrees on the datasheet; ν(1) = 0.",
+   "about": "The angle a flow starting at M = 1 must expand through to reach Mach M.",
+   "order": -96
+  },
+  {
+   "id": "a2-096",
+   "topic": "Symbols",
+   "tier": "K",
+   "q": "γ in compressible flow is the ratio of …",
+   "a": "specific heats",
+   "accept": [
+    "cp/cv",
+    "ratio of specific heats"
+   ],
+   "wrong": [
+    "pressures",
+    "densities",
+    "temperatures"
+   ],
+   "note": "γ = c_p/c_v = 1.4 for air.",
+   "about": "It appears in every compressible formula. The tables are only for γ = 1.4.",
+   "order": -95
+  },
+  {
+   "id": "a2-097",
+   "topic": "Symbols",
+   "tier": "K",
+   "q": "What does Γ stand for in aerodynamics?",
+   "a": "circulation",
+   "accept": [
+    " circulation"
+   ],
+   "wrong": [
+    "vorticity",
+    "stream function",
+    "velocity potential"
+   ],
+   "note": "Units m²/s. Anticlockwise is positive in this course.",
+   "about": "The total swirl round a closed loop. Lift needs circulation.",
+   "order": -94
+  },
+  {
+   "id": "a2-098",
+   "topic": "Fundamentals",
+   "tier": "K",
+   "q": "Definition of circulation Γ round a closed curve",
+   "a": "Γ = ∮ V·ds",
+   "accept": [
+    "∮V ds",
+    "gamma=∮v.ds",
+    "oint v.ds"
+   ],
+   "wrong": [
+    "Γ = ∮ V × ds",
+    "Γ = ∬ V dA",
+    "Γ = ∮ p ds"
+   ],
+   "note": "By Stokes’ theorem it also equals ∬ ω dA, the vorticity inside.",
+   "about": "The line integral of velocity round the loop.",
+   "order": -93
+  },
+  {
+   "id": "a2-099",
+   "topic": "Symbols",
+   "tier": "K",
+   "q": "What is ψ in 2-D flow?",
+   "a": "stream function",
+   "accept": [
+    " stream function"
+   ],
+   "wrong": [
+    "velocity potential",
+    "vorticity",
+    "circulation"
+   ],
+   "note": "Lines of constant ψ are streamlines.",
+   "about": "A function whose contours are streamlines. The difference in ψ between two streamlines is the flow rate between them.",
+   "order": -92
+  },
+  {
+   "id": "a2-100",
+   "topic": "Symbols",
+   "tier": "K",
+   "q": "What is φ in potential flow?",
+   "a": "velocity potential",
+   "accept": [
+    "potential"
+   ],
+   "wrong": [
+    "stream function",
+    "vorticity",
+    "circulation"
+   ],
+   "note": "u = ∂φ/∂x, v = ∂φ/∂y.",
+   "about": "A function whose gradient is the velocity. It exists only in irrotational flow.",
+   "order": -91
+  },
+  {
+   "id": "a2-101",
+   "topic": "Symbols",
+   "tier": "K",
+   "q": "What is ω = ∂v/∂x − ∂u/∂y in 2-D flow?",
+   "a": "vorticity",
+   "accept": [
+    " vorticity"
+   ],
+   "wrong": [
+    "circulation",
+    "stream function",
+    "Mach number"
+   ],
+   "note": "Twice the local spin rate of a fluid particle.",
+   "about": "A measure of how fast the fluid spins at a point.",
+   "order": -90
+  },
+  {
+   "id": "a2-102",
+   "topic": "Symbols",
+   "tier": "K",
+   "q": "What is m in F = (m/2π) ln z?",
+   "a": "source strength",
+   "accept": [
+    "volume flow rate",
+    "flow rate"
+   ],
+   "wrong": [
+    "circulation",
+    "doublet strength",
+    "mass flow rate"
+   ],
+   "note": "Volume flow per unit depth, m²/s. A sink has m < 0.",
+   "about": "How much fluid the source puts out each second, per metre of span.",
+   "order": -89
+  },
+  {
+   "id": "a2-103",
+   "topic": "Symbols",
+   "tier": "K",
+   "q": "In oblique-shock work, what is β?",
+   "a": "shock angle",
+   "accept": [
+    "wave angle",
+    "shock wave angle"
+   ],
+   "wrong": [
+    "deflection angle",
+    "Mach angle",
+    "Prandtl–Meyer angle"
+   ],
+   "note": "Measured from the upstream flow. In linear theory β means √(M² − 1) instead.",
+   "about": "The angle between the shock and the oncoming flow.",
+   "order": -88
+  },
+  {
+   "id": "a2-104",
+   "topic": "Symbols",
+   "tier": "K",
+   "q": "In oblique-shock work, what is θ?",
+   "a": "deflection angle",
+   "accept": [
+    "flow deflection angle",
+    "wedge angle",
+    "turning angle"
+   ],
+   "wrong": [
+    "shock angle",
+    "Mach angle",
+    "angle of incidence"
+   ],
+   "note": "Equals the wedge or ramp angle when the shock is attached.",
+   "about": "How far the shock turns the flow.",
+   "order": -87
+  },
+  {
+   "id": "a2-105",
+   "topic": "Symbols",
+   "tier": "K",
+   "q": "What is α for an aerofoil?",
+   "a": "angle of incidence",
+   "accept": [
+    "incidence",
+    "angle of attack"
+   ],
+   "wrong": [
+    "camber",
+    "shock angle",
+    "Mach angle"
+   ],
+   "note": "Measured between the chord line and the free stream.",
+   "about": "How steeply the aerofoil meets the oncoming air.",
+   "order": -86
+  },
+  {
+   "id": "a2-106",
+   "topic": "Symbols",
+   "tier": "K",
+   "q": "What does p₀ stand for?",
+   "a": "stagnation pressure",
+   "accept": [
+    "total pressure"
+   ],
+   "wrong": [
+    "static pressure",
+    "dynamic pressure",
+    "atmospheric pressure"
+   ],
+   "note": "Constant in isentropic flow; falls across a shock.",
+   "about": "The pressure if the flow were brought to rest smoothly. A pitot tube reads it.",
+   "order": -85
+  },
+  {
+   "id": "a2-107",
+   "topic": "Symbols",
+   "tier": "K",
+   "q": "What does A* stand for in nozzle flow?",
+   "a": "sonic area",
+   "accept": [
+    "throat area",
+    "sonic throat area"
+   ],
+   "wrong": [
+    "exit area",
+    "inlet area",
+    "test-section area"
+   ],
+   "note": "Each A/A* above 1 has a subsonic and a supersonic Mach number.",
+   "about": "The area where the flow would just reach M = 1. In a choked nozzle it is the throat.",
+   "order": -84
+  },
+  {
+   "id": "a2-108",
+   "topic": "Fundamentals",
+   "tier": "K",
+   "q": "Specific gas constant R for air, in J/kg K",
+   "a": "287",
+   "accept": [
+    " 287"
+   ],
+   "wrong": [
+    "8.314",
+    "1004.5",
+    "1.4"
+   ],
+   "note": "c_p = γR/(γ − 1) = 1004.5 J/kg K.",
+   "about": "The universal gas constant divided by the molar mass of air.",
+   "order": -83
+  },
+  {
+   "id": "a2-109",
+   "topic": "Fundamentals",
+   "tier": "K",
+   "q": "Lift coefficient (2-D, chord c)",
+   "a": "C_L = L/(½ρU²c)",
+   "accept": [
+    "l/(0.5rhou^2c)",
+    "l/(0.5rhou²c)",
+    "l/(1/2rhou^2c)",
+    "l/(1/2rhou²c)",
+    "l/(qc)",
+    "cl=l/(0.5rhou^2c)",
+    "cl=l/(0.5rhou²c)",
+    "l/(0.5rhov^2c)",
+    "l/(0.5rhov²c)",
+    "L/(½ρU^2c)"
+   ],
+   "wrong": [
+    "C_L = L/(ρU²c)",
+    "C_L = L/(½ρUc)",
+    "C_L = L/(½ρU²c²)"
+   ],
+   "note": "In 3-D use the wing area S in place of c.",
+   "about": "Lift made independent of speed and size. U is the free-stream speed.",
+   "order": -82
+  },
+  {
+   "id": "a2-110",
+   "topic": "Fundamentals",
+   "tier": "K",
+   "q": "Drag coefficient (2-D, reference length d)",
+   "a": "C_D = D/(½ρU²d)",
+   "accept": [
+    "d/(0.5rhou^2d)",
+    "d/(0.5rhou²d)",
+    "d/(1/2rhou^2d)",
+    "d/(1/2rhou²d)",
+    "d/(qd)",
+    "cd=d/(0.5rhou^2d)",
+    "cd=d/(0.5rhou²d)",
+    "d/(0.5rhov^2d)",
+    "d/(0.5rhov²d)",
+    "D/(½ρU^2d)"
+   ],
+   "wrong": [
+    "C_D = D/(ρU²d)",
+    "C_D = D/(½ρUd)",
+    "C_D = D/(½ρU²d²)"
+   ],
+   "note": "d is the chord for an aerofoil and the diameter for a cylinder.",
+   "about": "Drag made non-dimensional, so shapes and speeds can be compared.",
+   "order": -81
+  },
+  {
+   "id": "a2-111",
+   "topic": "Fundamentals",
+   "tier": "K",
+   "q": "Pitching-moment coefficient (2-D, chord c)",
+   "a": "C_M = M/(½ρU²c²)",
+   "accept": [
+    "m/(0.5rhou^2c^2)",
+    "m/(0.5rhou²c²)",
+    "m/(1/2rhou^2c^2)",
+    "m/(1/2rhou²c²)",
+    "m/(qc^2)",
+    "m/(qc²)",
+    "cm=m/(0.5rhou^2c^2)",
+    "cm=m/(0.5rhou²c²)",
+    "M/(½ρU^2c^2)"
+   ],
+   "wrong": [
+    "C_M = M/(½ρU²c)",
+    "C_M = M/(ρU²c²)",
+    "C_M = M/(½ρUc²)"
+   ],
+   "note": "c² because a moment is a force times a length. Say which point it is about.",
+   "about": "The pitching moment made non-dimensional.",
+   "order": -80
+  },
+  {
+   "id": "a2-112",
+   "topic": "Fundamentals",
+   "tier": "K",
+   "q": "Dynamic pressure (incompressible)",
+   "a": "q = ½ρV²",
+   "accept": [
+    "0.5rhov^2",
+    "0.5rhov²",
+    "1/2rhov^2",
+    "1/2rhov²",
+    "0.5rhou^2",
+    "0.5rhou²",
+    "q=0.5rhov^2",
+    "q=0.5rhov²",
+    "½ρV^2"
+   ],
+   "wrong": [
+    "q = ρV²",
+    "q = ½ρV",
+    "q = ½ρ²V"
+   ],
+   "note": "Compressible form: q = (γ/2)pM².",
+   "about": "The kinetic energy per unit volume. Every coefficient divides by it.",
+   "order": -79
+  },
+  {
+   "id": "a2-113",
+   "topic": "Fundamentals",
+   "tier": "K",
+   "q": "Mach number",
+   "a": "M = V/a",
+   "accept": [
+    "v/a",
+    "u/a",
+    "m=u/a"
+   ],
+   "wrong": [
+    "M = a/V",
+    "M = V/a²",
+    "M = V²/a"
+   ],
+   "note": "a ≈ 340 m/s at sea level.",
+   "about": "Flow speed compared with the speed of sound.",
+   "order": -78
+  },
+  {
+   "id": "a2-114",
+   "topic": "Fundamentals",
+   "tier": "K",
+   "q": "Reynolds number is the ratio of …",
+   "a": "inertial to viscous forces",
+   "accept": [],
+   "wrong": [
+    "viscous to inertial forces",
+    "pressure to viscous forces",
+    "inertial to gravity forces"
+   ],
+   "note": "High Re: thin boundary layers. Low Re: viscosity matters everywhere.",
+   "near": [
+    "inertial to pressure forces",
+    "inertial to elastic forces",
+    "inertial to surface-tension forces"
+   ],
+   "about": "What Re means physically.",
+   "order": -77
+  },
+  {
+   "id": "a2-115",
+   "topic": "Fundamentals",
+   "tier": "K",
+   "q": "Mach number is the ratio of …",
+   "a": "flow speed to speed of sound",
+   "accept": [],
+   "wrong": [
+    "speed of sound to flow speed",
+    "inertial to viscous forces",
+    "flow speed to free-stream speed"
+   ],
+   "note": "It shows how much the flow compresses the air.",
+   "near": [
+    "flow speed to speed of light",
+    "flow speed to shock speed",
+    "flow speed squared to speed of sound"
+   ],
+   "about": "What M means physically.",
+   "order": -76
+  },
+  {
+   "id": "a2-116",
+   "topic": "Fundamentals",
+   "tier": "K",
+   "q": "Below what Mach number is air usually treated as incompressible?",
+   "a": "0.3",
+   "accept": [
+    " 0.3"
+   ],
+   "wrong": [
+    "1",
+    "0.8",
+    "0.1"
+   ],
+   "note": "At M = 0.3 the density changes by about 5 percent.",
+   "about": "The cut-off for incompressible formulas such as Bernoulli.",
+   "order": -75
+  },
+  {
+   "id": "a2-117",
+   "topic": "Fundamentals",
+   "tier": "K",
+   "q": "Continuity in a duct (incompressible)",
+   "a": "A₁V₁ = A₂V₂",
+   "accept": [
+    "a1v1=a2v2",
+    "a2v2"
+   ],
+   "wrong": [
+    "A₁/V₁ = A₂/V₂",
+    "A₁V₁² = A₂V₂²",
+    "ρ₁A₁ = ρ₂A₂"
+   ],
+   "note": "Compressible: ρ₁A₁V₁ = ρ₂A₂V₂.",
+   "about": "What flows in must flow out, so a narrower duct means faster flow.",
+   "order": -74
+  },
+  {
+   "id": "a2-118",
+   "topic": "Fundamentals",
+   "tier": "K",
+   "q": "Mass flow rate through an area A",
+   "a": "ṁ = ρAV",
+   "accept": [
+    "rhoav",
+    "mdot=rhoav",
+    "rhoau"
+   ],
+   "wrong": [
+    "ṁ = AV",
+    "ṁ = ρA/V",
+    "ṁ = ρAV²"
+   ],
+   "note": "Kilograms per second; the same at every section of a steady duct.",
+   "about": "How much mass passes a section each second.",
+   "order": -73
+  },
+  {
+   "id": "a2-119",
+   "topic": "Fundamentals",
+   "tier": "K",
+   "q": "Bernoulli along a streamline",
+   "a": "p + ½ρV² = p₀",
+   "accept": [
+    "p+0.5rhov^2=p0",
+    "p0",
+    "p+0.5rhov²=p0",
+    "p+1/2rhov^2=p0",
+    "p+1/2rhov²=p0",
+    "p+0.5rhou^2=p0",
+    "p+0.5rhou²=p0"
+   ],
+   "wrong": [
+    "p − ½ρV² = p₀",
+    "p + ρV² = p₀",
+    "p + ½ρV = p₀"
+   ],
+   "note": "In irrotational flow it holds between any two points.",
+   "about": "Faster flow means lower static pressure.",
+   "order": -72
+  },
+  {
+   "id": "a2-120",
+   "topic": "Fundamentals",
+   "tier": "K",
+   "q": "Conditions for Bernoulli along a streamline",
+   "a": "steady, inviscid, incompressible",
+   "accept": [],
+   "wrong": [
+    "steady, viscous, incompressible",
+    "unsteady, inviscid, compressible",
+    "steady, inviscid, compressible"
+   ],
+   "note": "Add irrotational to use it across streamlines too.",
+   "near": [
+    "unsteady, inviscid, incompressible",
+    "steady, viscous, compressible",
+    "unsteady, viscous, incompressible"
+   ],
+   "about": "When p + ½ρV² = constant may be used.",
+   "order": -71
+  },
+  {
+   "id": "a2-121",
+   "topic": "Fundamentals",
+   "tier": "K",
+   "q": "Ideal gas law",
+   "a": "p = ρRT",
+   "accept": [
+    "rhort"
+   ],
+   "wrong": [
+    "p = RT/ρ",
+    "p = ρT/R",
+    "p = ρR/T"
+   ],
+   "note": "T in kelvin; R = 287 J/kg K for air.",
+   "about": "Links pressure, density and temperature.",
+   "order": -70
+  },
+  {
+   "id": "a2-122",
+   "topic": "Fundamentals",
+   "tier": "K",
+   "q": "Cp at a stagnation point (incompressible)",
+   "a": "1",
+   "accept": [
+    "+1"
+   ],
+   "wrong": [
+    "0",
+    "−1",
+    "−3"
+   ],
+   "note": "V = 0, so Cp = 1 − 0. Cp never exceeds 1 in incompressible flow.",
+   "about": "The highest pressure on a body is at the stagnation point.",
+   "order": -69
+  },
+  {
+   "id": "a2-123",
+   "topic": "Fundamentals",
+   "tier": "K",
+   "q": "Steady 1-D momentum for a control volume: net force on the fluid",
+   "a": "ΣF = ṁ(V₂ − V₁)",
+   "accept": [
+    "mdot(v2-v1)",
+    "sumf=mdot(v2-v1)"
+   ],
+   "wrong": [
+    "ΣF = ṁ(V₁ − V₂)",
+    "ΣF = ṁ(V₂² − V₁²)",
+    "ΣF = ρ(V₂ − V₁)"
+   ],
+   "note": "Include the pressure forces on the inlet and outlet faces.",
+   "about": "Newton’s second law for a flow: momentum out minus momentum in.",
+   "order": -68
+  },
+  {
+   "id": "a2-124",
+   "topic": "Fundamentals",
+   "tier": "K",
+   "q": "Irrotational means …",
+   "a": "zero vorticity",
+   "accept": [
+    "no vorticity",
+    "vorticity is zero",
+    "omega=0"
+   ],
+   "wrong": [
+    "zero circulation on the body",
+    "zero velocity",
+    "constant pressure"
+   ],
+   "note": "Then a velocity potential φ exists.",
+   "about": "The fluid particles do not spin. Potential flow is irrotational.",
+   "order": -67
+  },
+  {
+   "id": "a2-125",
+   "topic": "Fundamentals",
+   "tier": "K",
+   "q": "Equation for φ in incompressible potential flow",
+   "a": "∇²φ = 0",
+   "accept": [
+    "del^2phi=0",
+    "del²phi=0",
+    "laplacian phi=0"
+   ],
+   "wrong": [
+    "∇φ = 0",
+    "∇²φ = 1",
+    "∇ × φ = 0"
+   ],
+   "note": "Laplace’s equation is linear, so solutions can be added (superposition).",
+   "about": "Why sources, vortices and doublets can simply be added.",
+   "order": -66
+  },
+  {
+   "id": "a2-126",
+   "topic": "Fundamentals",
+   "tier": "K",
+   "q": "Isentropic means …",
+   "a": "adiabatic and reversible",
+   "accept": [],
+   "wrong": [
+    "constant temperature",
+    "constant pressure",
+    "constant velocity"
+   ],
+   "note": "Shocks are not isentropic; smooth nozzle flow and expansion fans are.",
+   "near": [
+    "adiabatic and irreversible",
+    "isothermal and reversible",
+    "diabatic and reversible"
+   ],
+   "about": "When the p/p₀, T/T₀ and ρ/ρ₀ relations may be used.",
+   "order": -65
+  },
+  {
+   "id": "a2-127",
+   "topic": "Fundamentals",
+   "tier": "K",
+   "q": "Sea-level ISA density, in kg/m³",
+   "a": "1.225",
+   "accept": [
+    " 1.225"
+   ],
+   "wrong": [
+    "1.0",
+    "1.29",
+    "0.736"
+   ],
+   "note": "Sea-level ISA: 101 325 Pa and 288.15 K.",
+   "about": "The air density to use when a question says sea level.",
+   "order": -64
+  },
+  {
+   "id": "a2-128",
+   "topic": "Exam methods",
+   "tier": "K",
+   "q": "Normal shock: method for the downstream state",
+   "a": "shock tables at M₁ give M₂ and ratios; T₀ unchanged, p₀ falls",
+   "accept": [],
+   "wrong": [
+    "isentropic tables at M₁; p₀ unchanged",
+    "oblique tables at M₁ give β; p₀ unchanged",
+    "T₀ falls, p₀ unchanged; use p/p₀ ratios"
+   ],
+   "note": "No heat or work crosses the shock, so T₀ stays the same.",
+   "near": [
+    "shock tables at M₁ give M₂ and ratios; p₀ unchanged, T₀ falls",
+    "isentropic tables at M₁ give M₂ and ratios; T₀ unchanged, p₀ falls",
+    "shock tables at M₂ give M₁ and ratios; T₀ unchanged, p₀ falls"
+   ],
+   "about": "The order of work for any normal-shock question."
+  },
+  {
+   "id": "a2-129",
+   "topic": "Exam methods",
+   "tier": "K",
+   "q": "Oblique shock on a wedge: method",
+   "a": "β from (M₁, θ); shock tables at M₁ sin β; M₂ = M_n2/sin(β − θ)",
+   "accept": [],
+   "wrong": [
+    "shock tables at M₁; turn the flow by θ",
+    "β = μ; isentropic tables at M₁",
+    "θ from (M₁, β); M₂ = M₁ sin θ"
+   ],
+   "note": "Use the weak solution unless told otherwise.",
+   "near": [
+    "β from (M₁, θ); shock tables at M₁ cos β; M₂ = M_n2/sin(β − θ)",
+    "β from (M₁, θ); shock tables at M₁ sin β; M₂ = M_n2/sin β",
+    "β from (M₁, θ); shock tables at M₁ sin θ; M₂ = M_n2/sin(β − θ)"
+   ],
+   "about": "How every oblique-shock calculation runs."
+  },
+  {
+   "id": "a2-130",
+   "topic": "Exam methods",
+   "tier": "K",
+   "q": "Expansion round a convex corner θ: method",
+   "a": "ν₂ = ν(M₁) + θ; M₂ from table; p₂/p₁ = (p₂/p₀)/(p₁/p₀)",
+   "accept": [],
+   "wrong": [
+    "ν₂ = ν(M₁) + θ; p₂/p₁ from shock tables",
+    "β from oblique tables; M_n1 = M₁ sin β",
+    "M₂ = M₁ + θ; p₂ = p₁"
+   ],
+   "note": "The fan is isentropic, so p₀ is the same both sides.",
+   "near": [
+    "ν₂ = ν(M₁) − θ; M₂ from table; p₂/p₁ = (p₂/p₀)/(p₁/p₀)",
+    "ν₂ = ν(M₁) + θ; M₂ from table; p₂/p₁ = (p₁/p₀)/(p₂/p₀)",
+    "μ₂ = μ(M₁) + θ; M₂ from table; p₂/p₁ = (p₂/p₀)/(p₁/p₀)"
+   ],
+   "about": "Prandtl–Meyer expansion in three moves."
+  },
+  {
+   "id": "a2-131",
+   "topic": "Exam methods",
+   "tier": "K",
+   "q": "Flat-plate lift by the Joukowski map: method",
+   "a": "chord 4a; Kutta sets Γ = −4πUa sin α; L = −ρUΓ",
+   "accept": [],
+   "wrong": [
+    "chord 4a; Γ = 0; L = 0",
+    "chord a; Γ set by thickness; L = ρUΓ",
+    "chord 4a; Bernoulli on the plate; no Kutta"
+   ],
+   "note": "Dividing by ½ρU²(4a) gives C_L = 2π sin α.",
+   "near": [
+    "chord 2a; Kutta sets Γ = −4πUa sin α; L = −ρUΓ",
+    "chord 4a; Kutta sets Γ = −4πUa cos α; L = −ρUΓ",
+    "chord 4a; Kutta sets Γ = −4πUa sin α; L = ρUΓ"
+   ],
+   "about": "The flat-plate result built step by step."
+  },
+  {
+   "id": "a2-132",
+   "topic": "Exam methods",
+   "tier": "K",
+   "q": "C-D nozzle with a given back pressure: first steps",
+   "a": "A_e/A* gives two exit M; find 3 critical p_b/p₀; compare p_b",
+   "accept": [],
+   "wrong": [
+    "p_b gives M_e; then A_e/A*",
+    "shock tables at A_e/A*",
+    "assume choked; p_e = p_b always"
+   ],
+   "note": "The three: subsonic exit just choked, shock at the exit, design (supersonic exit).",
+   "near": [
+    "A_e/A* gives one exit M; find 1 critical p_b/p₀; compare p_b",
+    "A_e/A* gives two exit M; find 3 critical p_b/p₀; assume design",
+    "A*/A_e gives two exit M; find 2 critical p_b/p₀; compare p_b"
+   ],
+   "about": "Decide what the nozzle is doing before calculating anything."
+  },
+  {
+   "id": "a2-133",
+   "topic": "Exam methods",
+   "tier": "K",
+   "q": "Body or vortex near a wall: method",
+   "a": "add mirror images; find speed on the wall; Bernoulli for Cp",
+   "accept": [],
+   "wrong": [
+    "ignore the wall; Bernoulli",
+    "set the wall pressure to p∞",
+    "add a uniform stream along the wall only"
+   ],
+   "note": "A vortex mirrors with the opposite sign, a source with the same sign.",
+   "near": [
+    "add mirror images; find speed on the body only; Bernoulli for Cp",
+    "add mirror images; find speed on the wall; momentum for Cp",
+    "add one source at the wall; find speed on the wall; Bernoulli for Cp"
+   ],
+   "about": "The method of images makes the wall a line of symmetry."
+  },
+  {
+   "id": "a2-134",
+   "topic": "Exam methods",
+   "tier": "K",
+   "q": "Flow built from singularities: method",
+   "a": "sum F(z); dF/dz = 0 for stagnation; body is ψ through it",
+   "accept": [],
+   "wrong": [
+    "sum velocities; body where V = U",
+    "sum F(z); body where φ = 0",
+    "sum pressures; stagnation where p = p∞"
+   ],
+   "note": "The dividing streamline can be replaced by a solid surface.",
+   "near": [
+    "sum F(z); F = 0 for stagnation; body is ψ through it",
+    "sum F(z); dF/dz = 0 for stagnation; body is φ through it",
+    "sum ψ only; ∂ψ/∂x = 0 for stagnation; body is ψ through it"
+   ],
+   "about": "How source, sink, vortex and doublet questions run."
   }
  ]
 }

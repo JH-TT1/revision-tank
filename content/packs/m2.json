@@ -2,7 +2,7 @@
  "kind": "revision-pack",
  "format": 1,
  "id": "m2",
- "version": 2,
+ "version": 3,
  "title": "Maths 2 Paper 1",
  "year": 2,
  "term": 1,
@@ -1257,6 +1257,670 @@
    ],
    "note": "It is the derivative of the volume with respect to R.",
    "about": "Needed for flux through a sphere, and you are expected to know it."
+  },
+  {
+   "id": "m2-067",
+   "topic": "Symbols",
+   "tier": "K",
+   "q": "∇ is called …",
+   "a": "del",
+   "accept": [
+    "nabla"
+   ],
+   "wrong": [
+    "delta",
+    "partial",
+    "Laplacian"
+   ],
+   "note": "∇ = (∂/∂x, ∂/∂y, ∂/∂z).",
+   "about": "The vector of partial derivatives behind grad, div and curl.",
+   "order": -100
+  },
+  {
+   "id": "m2-068",
+   "topic": "Symbols",
+   "tier": "K",
+   "q": "∇f is a … (scalar or vector)",
+   "a": "vector",
+   "accept": [
+    " vector"
+   ],
+   "wrong": [
+    "scalar",
+    "matrix",
+    "tensor"
+   ],
+   "note": "It points the way f rises fastest.",
+   "about": "Grad turns a scalar field into a vector field.",
+   "order": -99
+  },
+  {
+   "id": "m2-069",
+   "topic": "Symbols",
+   "tier": "K",
+   "q": "∇·F is a … (scalar or vector)",
+   "a": "scalar",
+   "accept": [
+    " scalar"
+   ],
+   "wrong": [
+    "vector",
+    "matrix",
+    "tensor"
+   ],
+   "note": "Divergence measures outflow per unit volume.",
+   "about": "Div turns a vector field into a scalar field.",
+   "order": -98
+  },
+  {
+   "id": "m2-070",
+   "topic": "Symbols",
+   "tier": "K",
+   "q": "∇ × F is a … (scalar or vector)",
+   "a": "vector",
+   "accept": [
+    " vector"
+   ],
+   "wrong": [
+    "scalar",
+    "matrix",
+    "tensor"
+   ],
+   "note": "Curl measures rotation.",
+   "about": "Curl turns a vector field into another vector field.",
+   "order": -97
+  },
+  {
+   "id": "m2-071",
+   "topic": "Symbols",
+   "tier": "K",
+   "q": "∇²f is called the …",
+   "a": "Laplacian",
+   "accept": [
+    "laplacian"
+   ],
+   "wrong": [
+    "gradient",
+    "divergence",
+    "Hessian"
+   ],
+   "note": "∇²f = ∇·(∇f) = f_xx + f_yy + f_zz.",
+   "about": "The divergence of the gradient.",
+   "order": -96
+  },
+  {
+   "id": "m2-072",
+   "topic": "Symbols",
+   "tier": "K",
+   "q": "In ∫ F·ds along c(t), ds = …",
+   "a": "c′(t) dt",
+   "accept": [
+    "c'(t)dt"
+   ],
+   "wrong": [
+    "‖c′(t)‖ dt",
+    "c(t) dt",
+    "dt"
+   ],
+   "note": "The scalar integral uses ‖c′(t)‖ dt instead.",
+   "about": "How a vector line integral becomes an ordinary integral in t.",
+   "order": -95
+  },
+  {
+   "id": "m2-073",
+   "topic": "Symbols",
+   "tier": "K",
+   "q": "In a flux integral ∬ F·dS, dS = …",
+   "a": "n dA",
+   "accept": [
+    "(T_u × T_v) du dv",
+    "tuxtvdudv"
+   ],
+   "wrong": [
+    "‖n‖ dA",
+    "dx dy",
+    "r dr dθ"
+   ],
+   "note": "n is the unit normal.",
+   "about": "The vector area element.",
+   "order": -94
+  },
+  {
+   "id": "m2-074",
+   "topic": "Symbols",
+   "tier": "K",
+   "q": "T_u for a surface r(u, v) means …",
+   "a": "∂r/∂u",
+   "accept": [
+    "dr/du"
+   ],
+   "wrong": [
+    "∂r/∂v",
+    "∂u/∂r",
+    "r × u"
+   ],
+   "note": "T_u and T_v are tangent vectors.",
+   "about": "The tangent vector along u.",
+   "order": -93
+  },
+  {
+   "id": "m2-075",
+   "topic": "Symbols",
+   "tier": "K",
+   "q": "∂Ω means …",
+   "a": "boundary of Ω",
+   "accept": [
+    "boundary",
+    "the boundary",
+    "the boundary of omega"
+   ],
+   "wrong": [
+    "interior of Ω",
+    "volume of Ω",
+    "derivative of Ω"
+   ],
+   "note": "In Gauss, ∂Ω is the closed surface round the volume Ω.",
+   "about": "The edge or skin of a region.",
+   "order": -92
+  },
+  {
+   "id": "m2-076",
+   "topic": "Symbols",
+   "tier": "K",
+   "q": "f_x means …",
+   "a": "∂f/∂x",
+   "accept": [
+    "df/dx"
+   ],
+   "wrong": [
+    "∂x/∂f",
+    "∂²f/∂x²",
+    "x f"
+   ],
+   "note": "f_xy means ∂/∂y of f_x.",
+   "about": "Subscript notation for partial derivatives.",
+   "order": -91
+  },
+  {
+   "id": "m2-077",
+   "topic": "Symbols",
+   "tier": "K",
+   "q": "‖b‖ means …",
+   "a": "length of b",
+   "accept": [
+    "length",
+    "magnitude",
+    "norm",
+    "magnitude of b",
+    "norm of b"
+   ],
+   "wrong": [
+    "b squared",
+    "unit vector b",
+    "sum of components"
+   ],
+   "note": "‖b‖ = √(b₁² + b₂² + b₃²).",
+   "about": "The size of a vector.",
+   "order": -90
+  },
+  {
+   "id": "m2-078",
+   "topic": "Year 1 basics",
+   "tier": "K",
+   "q": "Unit vector in the direction of b",
+   "a": "b/‖b‖",
+   "accept": [
+    "b/|b|",
+    "b/||b||"
+   ],
+   "wrong": [
+    "b‖b‖",
+    "‖b‖/b",
+    "b/‖b‖²"
+   ],
+   "note": "Its length is 1.",
+   "about": "Keeps the direction, makes the length 1.",
+   "order": -89
+  },
+  {
+   "id": "m2-079",
+   "topic": "Year 1 basics",
+   "tier": "K",
+   "q": "Angle θ between a and b: cos θ = …",
+   "a": "a·b/(‖a‖‖b‖)",
+   "accept": [
+    "a.b/(|a||b|)"
+   ],
+   "wrong": [
+    "a·b‖a‖‖b‖",
+    "‖a × b‖/(a·b)",
+    "a·b/‖a‖²"
+   ],
+   "note": "From the dot product formula.",
+   "about": "How to find an angle between vectors.",
+   "order": -88
+  },
+  {
+   "id": "m2-080",
+   "topic": "Year 1 basics",
+   "tier": "K",
+   "q": "a and b are perpendicular when …",
+   "a": "a·b = 0",
+   "accept": [
+    "a.b=0"
+   ],
+   "wrong": [
+    "a × b = 0",
+    "a·b = 1",
+    "‖a‖ = ‖b‖"
+   ],
+   "note": "a × b = 0 means parallel instead.",
+   "about": "The test for a right angle.",
+   "order": -87
+  },
+  {
+   "id": "m2-081",
+   "topic": "Year 1 basics",
+   "tier": "K",
+   "q": "Plane through x₀ with normal n",
+   "a": "n·(x − x₀) = 0",
+   "accept": [
+    "n.(x-x0)=0"
+   ],
+   "wrong": [
+    "n × (x − x₀) = 0",
+    "n·x = 0",
+    "x − x₀ = n"
+   ],
+   "note": "Expanded: n₁x + n₂y + n₃z = n·x₀.",
+   "about": "The equation of a plane.",
+   "order": -86
+  },
+  {
+   "id": "m2-082",
+   "topic": "Year 1 basics",
+   "tier": "K",
+   "q": "Straight path from A to B, 0 ≤ t ≤ 1",
+   "a": "A + t(B − A)",
+   "accept": [
+    "a+t(b-a)"
+   ],
+   "wrong": [
+    "t(B − A)",
+    "A + tB",
+    "A − t(B − A)"
+   ],
+   "note": "c′(t) = B − A.",
+   "about": "How to parametrise a line segment.",
+   "order": -85
+  },
+  {
+   "id": "m2-083",
+   "topic": "Year 1 basics",
+   "tier": "K",
+   "q": "Circle of radius a, anticlockwise from (a, 0)",
+   "a": "(a cos t, a sin t)",
+   "accept": [
+    "acost,asint"
+   ],
+   "wrong": [
+    "(a sin t, a cos t)",
+    "(cos at, sin at)",
+    "(a cos t, a sin 2t)"
+   ],
+   "note": "0 ≤ t ≤ 2π; c′(t) = (−a sin t, a cos t).",
+   "about": "How to parametrise a circle.",
+   "order": -84
+  },
+  {
+   "id": "m2-084",
+   "topic": "Year 1 basics",
+   "tier": "K",
+   "q": "Polar coordinates",
+   "a": "x = r cos θ, y = r sin θ",
+   "accept": [
+    "rcostheta,rsintheta"
+   ],
+   "wrong": [
+    "x = r sin θ, y = r cos θ",
+    "x = cos rθ, y = sin rθ",
+    "x = r cos θ, y = r cos θ"
+   ],
+   "note": "r² = x² + y².",
+   "about": "Points described by distance and angle.",
+   "order": -83
+  },
+  {
+   "id": "m2-085",
+   "topic": "Year 1 basics",
+   "tier": "K",
+   "q": "Volume element in cylindrical coordinates",
+   "a": "dV = r dr dθ dz",
+   "accept": [
+    "rdrdthetadz"
+   ],
+   "wrong": [
+    "dV = dr dθ dz",
+    "dV = r² dr dθ dz",
+    "dV = r sin θ dr dθ dz"
+   ],
+   "note": "Same r as in polar dA = r dr dθ.",
+   "about": "For cylinders and anything round the z-axis.",
+   "order": -82
+  },
+  {
+   "id": "m2-086",
+   "topic": "Year 1 basics",
+   "tier": "K",
+   "q": "Chain rule along a path: d/dt f(c(t)) = …",
+   "a": "∇f · c′(t)",
+   "accept": [
+    "gradf.c'(t)",
+    "delf.c'(t)",
+    "∇f(c(t))·c′(t)"
+   ],
+   "wrong": [
+    "∇f × c′(t)",
+    "f′(c(t))",
+    "‖∇f‖‖c′(t)‖"
+   ],
+   "note": "Used in the fundamental theorem for line integrals.",
+   "about": "How fast f changes as you move along a path.",
+   "order": -81
+  },
+  {
+   "id": "m2-087",
+   "topic": "Year 1 basics",
+   "tier": "K",
+   "q": "Largest directional derivative of f at a point",
+   "a": "‖∇f‖",
+   "accept": [
+    "|∇f|",
+    "|grad f|",
+    "‖grad f‖",
+    "||∇f||"
+   ],
+   "wrong": [
+    "∇f",
+    "‖∇f‖²",
+    "0"
+   ],
+   "note": "Achieved in the direction of ∇f itself.",
+   "about": "The steepest slope.",
+   "order": -80
+  },
+  {
+   "id": "m2-088",
+   "topic": "Year 1 basics",
+   "tier": "K",
+   "q": "Integration by parts: ∫ u v′ dx = …",
+   "a": "uv − ∫ u′v dx",
+   "accept": [
+    "uv-∫u'vdx"
+   ],
+   "wrong": [
+    "uv + ∫ u′v dx",
+    "u′v − ∫ uv′ dx",
+    "uv − ∫ uv dx"
+   ],
+   "note": "Pick u to get simpler when differentiated.",
+   "about": "For products such as x eˣ.",
+   "order": -79
+  },
+  {
+   "id": "m2-089",
+   "topic": "Year 1 basics",
+   "tier": "K",
+   "q": "cos²t = …",
+   "a": "(1 + cos 2t)/2",
+   "accept": [
+    "(1+cos2t)/2",
+    "1/2+cos2t/2"
+   ],
+   "wrong": [
+    "(1 − cos 2t)/2",
+    "(1 + cos t)/2",
+    "1 + cos 2t"
+   ],
+   "note": "So ∫₀^{2π} cos²t dt = π.",
+   "about": "Turns a square into something you can integrate.",
+   "order": -78
+  },
+  {
+   "id": "m2-090",
+   "topic": "Year 1 basics",
+   "tier": "K",
+   "q": "sin²t = …",
+   "a": "(1 − cos 2t)/2",
+   "accept": [
+    "(1-cos2t)/2",
+    "1/2-cos2t/2"
+   ],
+   "wrong": [
+    "(1 + cos 2t)/2",
+    "(1 − cos t)/2",
+    "1 − cos 2t"
+   ],
+   "note": "So ∫₀^{2π} sin²t dt = π.",
+   "about": "Turns a square into something you can integrate.",
+   "order": -77
+  },
+  {
+   "id": "m2-091",
+   "topic": "Year 1 basics",
+   "tier": "K",
+   "q": "cosh²t − sinh²t = …",
+   "a": "1",
+   "accept": [
+    " 1"
+   ],
+   "wrong": [
+    "−1",
+    "0",
+    "cosh 2t"
+   ],
+   "note": "Used with the substitution x = sinh t.",
+   "about": "The hyperbolic version of cos² + sin² = 1.",
+   "order": -76
+  },
+  {
+   "id": "m2-092",
+   "topic": "Year 1 basics",
+   "tier": "K",
+   "q": "∇·F = 0 everywhere means F is …",
+   "a": "incompressible",
+   "accept": [
+    "solenoidal",
+    "divergence free",
+    "divergence-free"
+   ],
+   "wrong": [
+    "irrotational",
+    "conservative",
+    "constant"
+   ],
+   "note": "No net outflow from any small volume.",
+   "about": "What zero divergence means.",
+   "order": -75
+  },
+  {
+   "id": "m2-093",
+   "topic": "Year 1 basics",
+   "tier": "K",
+   "q": "∇ × F = 0 everywhere means F is …",
+   "a": "irrotational",
+   "accept": [
+    "curl free",
+    "curl-free"
+   ],
+   "wrong": [
+    "incompressible",
+    "solenoidal",
+    "constant"
+   ],
+   "note": "With no holes in the domain, also conservative.",
+   "about": "What zero curl means.",
+   "order": -74
+  },
+  {
+   "id": "m2-094",
+   "topic": "Exam methods",
+   "tier": "K",
+   "q": "Work ∫ F·ds along a curve: method",
+   "a": "parametrise c(t); find c′(t); F(c(t))·c′(t); integrate in t",
+   "accept": [],
+   "wrong": [
+    "check curl F = 0; answer is always zero",
+    "Green’s theorem on any curve",
+    "∬ F dA over the region"
+   ],
+   "note": "If curl F = 0, a potential is quicker.",
+   "near": [
+    "parametrise c(t); find c′(t); F(c(t)) × c′(t); integrate in t",
+    "parametrise c(t); find c″(t); F(c(t))·c″(t); integrate in t",
+    "parametrise c(t); find ‖c′(t)‖; F(c(t))·‖c′(t)‖; integrate in t"
+   ],
+   "about": "The direct route for a vector line integral."
+  },
+  {
+   "id": "m2-095",
+   "topic": "Exam methods",
+   "tier": "K",
+   "q": "Flux through a parametrised surface: method",
+   "a": "r(u, v); N = T_u × T_v (check direction); F(r)·N; ∬ du dv",
+   "accept": [],
+   "wrong": [
+    "∭ ∇·F dV for any surface",
+    "∮ F·ds round the edge",
+    "‖T_u × T_v‖ only"
+   ],
+   "note": "Flip the sign if N points the wrong way.",
+   "near": [
+    "r(u, v); N = T_u · T_v (check direction); F(r)·N; ∬ du dv",
+    "r(u, v); N = T_u × T_v (check direction); F(r) × N; ∬ du dv",
+    "r(u, v); N = T_u × T_v (check direction); F(r)·N‖N‖; ∬ du dv"
+   ],
+   "about": "The direct flux route."
+  },
+  {
+   "id": "m2-096",
+   "topic": "Exam methods",
+   "tier": "K",
+   "q": "Outward flux through a closed surface: quickest route",
+   "a": "find ∇·F; describe the volume; ∭ ∇·F dV",
+   "accept": [],
+   "wrong": [
+    "parametrise each face; Stokes",
+    "Green’s theorem in 3-D",
+    "∮ F·ds round the equator"
+   ],
+   "note": "Choose coordinates that fit the volume (spherical for a ball).",
+   "near": [
+    "find ∇ × F; describe the volume; ∭ ∇ × F dV",
+    "find ∇·F; describe the surface; ∬ ∇·F dA",
+    "find ∇F; describe the volume; ∭ ∇F dV"
+   ],
+   "about": "Gauss’s divergence theorem."
+  },
+  {
+   "id": "m2-097",
+   "topic": "Exam methods",
+   "tier": "K",
+   "q": "∮ F·ds round a closed space curve via Stokes: method",
+   "a": "find ∇ × F; any surface with that edge; right-hand-rule normal; ∬ (∇ × F)·dS",
+   "accept": [],
+   "wrong": [
+    "parametrise and use ‖c′‖ dt",
+    "divergence theorem on the curve",
+    "∬ F·dS over a sphere"
+   ],
+   "note": "Pick the flattest surface, often a disc.",
+   "near": [
+    "find ∇·F; any surface with that edge; right-hand-rule normal; ∬ (∇·F) dS",
+    "find ∇ × F; any closed surface; right-hand-rule normal; ∬ (∇ × F)·dS",
+    "find ∇ × F; any surface with that edge; left-hand-rule normal; ∬ (∇ × F)·dS"
+   ],
+   "about": "Stokes’ theorem."
+  },
+  {
+   "id": "m2-098",
+   "topic": "Exam methods",
+   "tier": "K",
+   "q": "∮ P dx + Q dy round a closed plane curve: quickest route",
+   "a": "find Q_x − P_y; check anticlockwise; ∬ (Q_x − P_y) dA",
+   "accept": [],
+   "wrong": [
+    "parametrise and use ‖c′‖ dt",
+    "divergence theorem in 3-D",
+    "∬ (P + Q) dA"
+   ],
+   "note": "Clockwise curve: change the sign.",
+   "near": [
+    "find P_x − Q_y; check anticlockwise; ∬ (P_x − Q_y) dA",
+    "find Q_x + P_y; check anticlockwise; ∬ (Q_x + P_y) dA",
+    "find Q_y − P_x; check anticlockwise; ∬ (Q_y − P_x) dA"
+   ],
+   "about": "Green’s theorem."
+  },
+  {
+   "id": "m2-099",
+   "topic": "Exam methods",
+   "tier": "K",
+   "q": "Double integral over a slanted region: method",
+   "a": "u, v from the boundary lines; x, y in u, v; |det J|; new limits",
+   "accept": [],
+   "wrong": [
+    "polar coordinates always",
+    "swap the order of integration",
+    "split at x = 0"
+   ],
+   "note": "dx dy = |det ∂(x,y)/∂(u,v)| du dv.",
+   "near": [
+    "u, v from the boundary lines; x, y in u, v; |det J|; old limits",
+    "u, v from the boundary lines; x, y in u, v; no Jacobian; new limits",
+    "u, v from the corner points; x, y in u, v; |det J|; old limits"
+   ],
+   "about": "Change of variables."
+  },
+  {
+   "id": "m2-100",
+   "topic": "Exam methods",
+   "tier": "K",
+   "q": "Tangent plane to f(x, y, z) = c at a point: method",
+   "a": "∇f at the point is n; n·(x − x₀) = 0",
+   "accept": [],
+   "wrong": [
+    "z = f(x₀, y₀)",
+    "set ∇f = 0",
+    "n·x = c"
+   ],
+   "note": "The gradient is normal to a level surface.",
+   "near": [
+    "∇f at the origin is n; n·(x − x₀) = 0",
+    "∇f at the point is n; n × (x − x₀) = 0",
+    "f at the point is n; n·(x − x₀) = 0"
+   ],
+   "about": "The level-surface route."
+  },
+  {
+   "id": "m2-101",
+   "topic": "Exam methods",
+   "tier": "K",
+   "q": "Rate of change of f at P in direction b: method",
+   "a": "∇f at P; unit vector b/‖b‖; dot them",
+   "accept": [],
+   "wrong": [
+    "‖∇f‖ always",
+    "f(P + b) − f(P)",
+    "∇·b"
+   ],
+   "note": "Forgetting to make b a unit vector is the usual slip.",
+   "near": [
+    "∇f at P; b without dividing by ‖b‖; dot them",
+    "∇f at P; unit vector b/‖b‖; cross them",
+    "∇f at the origin; unit vector b/‖b‖; dot them"
+   ],
+   "about": "The directional derivative."
   }
  ]
 }
