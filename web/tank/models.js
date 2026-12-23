@@ -150,7 +150,7 @@ const plakat=short({col:(x,y,z,v)=>x>20?'#f3d9cc':koi(x,Math.round(y)),tail:(x,y
 const spikes=(cx,cy,a0,a1,n,r1,r0)=>{const p=[];for(let i=0;i<=n*2;i++){const a=(a0+(a1-a0)*i/(n*2))*Math.PI/180,r=i%2?r0:r1;p.push([cx+Math.cos(a)*r,cy+Math.sin(a)*r])}return p};
 const crown=(()=>{const c=(cx,cy,r)=>(x,y)=>Math.hypot(x-cx,y-cy)>r?'#ff5a6a':Math.round(Math.atan2(y-cy,x-cx)*8)%2?'#7a1fa0':'#a03fd0';return{col:(x,y,z,v)=>x>20?'#3a1c52':hash(x,y,2)>.72?'#c98aff':v<-.6?'#5a1f86':'#7a2fb4',
  fins:[{p:[[8,1.8],...spikes(8,0,104,256,8,18,12),[8,-1.8]],c:c(8,0,12.6)},{p:[[16,3],...spikes(11,3,66,150,4,10.6,6.6),[8.6,2.6]],c:c(11,3,7.2)},{p:[[18,-2.8],...spikes(12,-2,-58,-158,6,12,7.6),[8,-2.2]],c:c(12,-2,8.2)},{p:[[19.4,-2.6],[17,-9.6],[15.8,-9.6],[17.4,-2.6]],c:'#ff5a6a'},{p:[[19,.2],[15.4,2.2],[14.8,-1.4]],side:2,splay:.5,flap:.3,c:'#c98aff'}]}})();
-S.betta={name:'Siamese fighting fish',latin:'Betta splendens',does:'Patrols alone with its fins spread',up,lo:mir(up),w:2.2,eye:{x:20,y:1,r:1.1,ring:'#f2e9c8'},forms:{
+S.betta={name:'Siamese fighting fish',latin:'Betta splendens',does:'Patrols alone with its fins spread',up,lo:mir(up),w:2.2,eye:{x:20,y:1,r:.6,ring:'#8a6a52'},forms:{
  'Wild type':wild,
  'Royal blue':bet({body:'#1f49c8',shine:'#3fa0ff',low:'#16349a',head:'#1b2a5e',fin:'#2257d8',fin2:'#3b86f0',edge:'#8fd6ff'}),
  'Crimson':bet({body:'#c21a2c',shine:'#ff5a4a',low:'#93121f',head:'#5a1420',fin:'#d4202f',fin2:'#ef4038',edge:'#ff9a78'}),
