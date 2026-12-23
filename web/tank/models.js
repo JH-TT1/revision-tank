@@ -129,8 +129,8 @@ S.pencil={kin:'Pencilfish',forms:{'Coral red':{},Golden:{name:'Golden pencilfish
  col:(x,y,z,v)=>y===1&&x>4||y===-1&&x<19?'#1d1518':y===2?'#c2281f':v<-.8?'#ffe6d2':'#ef3a28',
  fins:[{p:[[4,.7],[.6,3.4],[-.8,3.4],[1,0],[-.8,-3.4],[.6,-3.4],[4,-.7]],c:(x)=>x>2?'#ef3a28':'#f3d9cf'},{p:[[12.6,1.8],[10.6,5],[9,4.6],[9.6,1.8]],c:(x,y)=>y>3?'#f7ece4':'#e2331f'},{p:[[9.6,-1.6],[7.4,-4],[6.2,-3.6],[7,-1.4]],c:'#e2331f'},{p:[[13,-1.8],[11.4,-3.6],[10.8,-1.8]],c:'#e2331f'}],
  eye:{x:18,y:0,r:1,ring:'#f6e7c9'}};
-{const gup=q=>({col:(x,y,z,v)=>x>15?(v>.3?'#8f9a86':'#d5dccb'):x<11&&hash(x>>1,(y+9)>>1,q.k)>.45?q.a:v>.4?q.back:hash(x,y,q.k)>.88?q.b:q.body,
- fins:[{p:[[8,1],[3,4.6],[-5,7.4],[-7.4,6.4],[-6.4,0],[-7.4,-6.4],[-5,-7.4],[3,-4.6],[8,-1]],c:(x,y)=>x<-5.4?q.edge:q.spot&&hash((x+9)>>2,(y+9)>>2,q.k)>.55?q.dark:x>1?q.b:q.a},{p:[[11,1.8],[7,6.6],[1,6],[8,1.6]],c:(x,y)=>y>4.6?q.b:q.a},{p:[[10.4,-1.8],[8.6,-4],[7.8,-1.6]],c:q.body}]});
+{const gup=q=>({col:(x,y,z,v)=>x>15?(v>.3?'#8f9a86':'#d5dccb'):x<11&&hash(x>>1,(y+9)>>1,q.k)>.45?q.a:v>.4?q.back:hash(x,y,q.k)>.7?q.b:q.body,
+ fins:[{p:[[8,1],[3,4.6],[-5,7.4],[-7.4,6.4],[-6.4,0],[-7.4,-6.4],[-5,-7.4],[3,-4.6],[8,-1]],c:(x,y)=>x<-5.4?q.edge:q.spot&&hash((x+9)>>1,(y+9)>>1,q.k)>.6?q.dark:(x+y)%3===0?q.b:q.a},{p:[[11,1.8],[7,6.6],[1,6],[8,1.6]],c:(x,y)=>(x+y)&1?q.a:q.b},{p:[[10.4,-1.8],[8.6,-4],[7.8,-1.6]],c:q.body}]});
 S.guppy={name:'Guppy',latin:'Poecilia reticulata',does:'Busy near the surface, showing off its tail',up:[[7,1.2],[11,2.1],[15,1.9],[18.6,.4]],lo:[[7,-1.2],[11,-2.3],[15,-1.8],[18.6,-.2]],w:1.7,eye:{x:16,y:0,r:1,ring:'#f4f2de'},forms:{
  'Blue mosaic':gup({k:3,a:'#2f8ff0',b:'#8fd0ff',body:'#9fb9c6',back:'#6d8794',edge:'#163f86',dark:'#123a72',spot:1}),
  'Red cobra':gup({k:5,a:'#ff4b2b',b:'#ffb23a',body:'#d9c68a',back:'#8a8152',edge:'#7c1f14',dark:'#5c1a14',spot:1}),
@@ -271,7 +271,7 @@ S.pacu={kin:'Pacu',name:'Red-bellied pacu',latin:'Piaractus brachypomus',does:'C
  'Red-bellied young':pac({back:'#4e575c',mid:'#98a2a4',glint:'#c8d0d0',belly:'#e0542f',belly2:'#c8402a',dor:'#4a5256',anal:'#e04a2a',tail:'#5a6266',edge:'#24282a',pec:'#c8ccca',ring:'#e8d8a0'}),
  'Black':{name:'Black pacu',latin:'Colossoma macropomum',...pac({back:'#1e2022',mid:'#383c3e',glint:'#565a5a',belly:'#5c5a4a',belly2:'#4a4a3c',dor:'#1e2022',anal:'#262828',tail:'#262828',edge:'#121314',pec:'#3a3e40',ring:'#c8b888'})}}};}
 S.fahaka={name:'Fahaka puffer',latin:'Tetraodon lineatus',does:'Hovers and turns to watch you, every bit as curious as it is grumpy',up:[[4,1.8],[9,2.8],[15,4.2],[21,4.4],[26,3.4],[29.4,1.2]],lo:[[4,-1.6],[9,-2.6],[15,-4],[21,-3.8],[26,-2.6],[29.4,-1.2]],w:4.4,wp:[[4,.3],[9,.55],[16,1],[24,.95],[29.4,.4]],
- col:(x,y,z,v)=>{if(v<-.35)return v<-.7?'#f6f1e6':'#ece4cf';if(x>28)return'#c9a27a';const a=Math.atan2(Math.abs(z),y+.4);if(a>.75)return Math.floor(a*7+x*.04)%2?'#f0b43a':'#4a4228';return hash(x>>1,y,z>>1)>.8?'#a8975e':'#5a5236'},
+ col:(x,y,z,v)=>{if(v<-.35)return v<-.7?'#f6f1e6':'#ece4cf';if(x>28)return'#6a6038';const a=Math.atan2(Math.abs(z),y+.4);if(a>.6)return(Math.round(y)&1)?'#e8ac38':'#4a4228';return hash(x>>1,y,z>>1)>.6?'#c8b47a':'#5a5236'},
  fins:[{p:[[5,1.8],[-.6,3.6],[-1.4,0],[-.6,-3.6],[5,-1.8]],c:(x,y)=>(y&1)?'#f0b23a':'#e0962a'},{p:[[10,2.4],[7,6],[5.4,5.4],[6.6,1.8]],c:'#e8a83a'},{p:[[9.6,-2.4],[6.8,-5.8],[5.4,-5.2],[6.6,-1.6]],c:'#e8a83a'},{p:[[19,0],[15.6,2.2],[14.6,-.4],[15.8,-2.4]],side:4.2,splay:.5,flap:.3,c:'#f2d48a'}],
  eye:{x:25,y:1,r:1.2,ring:'#f0a03a'}};
 /* Mbu puffer: the giant of freshwater puffers. From a distance a yellow-olive fish covered in dark maze-like lines, pale beneath */
@@ -311,7 +311,7 @@ S.redtail={name:'Red-tail catfish',latin:'Phractocephalus hemioliopterus',does:'
 S.arapaima={name:'Arapaima',latin:'Arapaima gigas',does:'Rises slowly to breathe, then sinks back into the deep',up:[[0,1.6],[6,3.4],[16,4.8],[30,5],[44,4.6],[50,3.8],[54,2.8],[57.4,2.2]],lo:[[0,-1.4],[6,-3.2],[16,-4.6],[30,-5],[44,-4.8],[50,-4.2],[54,-2.8],[57.4,.4]],w:3.4,wp:[[0,.3],[8,.65],[24,.95],[44,1],[57,.6]],forms:{
  'Wild':ara({back:'#3a4438',face:'#55604e',rim:'#2e3a30',scale:'#5e6c58',belly:'#c9c8b0',glint:'#8a9a80',red:'#c42a22',red2:'#9a3a2a',fin:'#3e4a40',tail:'#7a2a22',ring:'#d8c890',lip:'#20261e'}),
  'Albino':ara({back:'#f2e6d6',face:'#fbf2e8',rim:'#e6d6c4',scale:'#f6ece0',belly:'#fffaf2',glint:'#ffffff',red:'#ff8a6a',red2:'#ffb8a0',fin:'#f2dccb',tail:'#ff9a80',ring:'#ff9a9a',pupil:'#c8303a',lip:'#d8b0a0'})}};}
-{const gar=q=>({col:(x,y,z,v)=>{if(x>50&&v<-.3)return q.belly;const d=((x+2*Math.round(y))&3)===0||((x-2*Math.round(y))&3)===0;if(v>.6)return d?q.rim:q.back;if(v<-.55)return q.belly;if(q.spots&&x<22&&hash(x>>1,(y+9)>>1,z>0?1:2)>.82)return q.spot;return d?q.rim:q.scale},
+{const gar=q=>({col:(x,y,z,v)=>{if(x>50&&v<-.3)return q.belly;const d=((x+2*Math.round(y))&3)===0||((x-2*Math.round(y))&3)===0;if(v>.6)return d?q.rim:q.back;if(v<-.55)return q.belly;if(q.spots&&hash(x>>1,(y+9)>>1,z>0?1:2)>.78)return q.spot;return d?q.rim:q.scale},
  fins:[{p:[[12,3],[9,6.4],[4,5.6],[3,2.4]],c:q.fin},{p:[[13,-3],[9,-6.4],[4,-5.6],[3,-2.4]],c:q.fin},{p:[[3,1.4],[-2,4.6],[-4,3.4],[-4,-2.6],[-2,-4],[3,-1.4]],c:(x,y)=>q.spots&&hash(x,y,11)>.7?q.spot:q.fin},{p:[[28,-3.4],[25,-6],[24,-3.6]],c:q.fin},{p:[[46,-1.6],[42,.6],[41,-2.4]],side:2.6,splay:.4,flap:.2,c:q.fin}]});
 S.gar={name:'Alligator gar',latin:'Atractosteus spatula',does:'Hangs still near the surface like a floating log',up:[[0,1],[6,2.4],[14,3.4],[30,3.6],[40,3.2],[46,2.2],[50,1.6],[58,1.2],[62,.8]],lo:[[0,-1],[6,-2.4],[14,-3.4],[30,-3.8],[40,-3.4],[46,-2.4],[50,-1.6],[58,-1.2],[62,-.8]],w:3,wp:[[0,.3],[8,.65],[24,.95],[40,1],[48,.75],[54,.6],[62,.35]],
  eye:{x:49,y:1,r:.7,ring:'#e8d27a'},forms:{
