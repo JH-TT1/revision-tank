@@ -123,9 +123,9 @@ function glide(f,dt){f.glass-=dt;f.late+=dt;
  else if(f.mode==='beg'||f.mode==='sink'){ /* at the surface, snout up, then sliding back down */
   f.nap-=dt;v=[0,1];pace=0;const top=brim(f.u);f.s+=f.mode==='beg'?(top+1.1*Math.sin(f.ph*.9)-f.s)*Math.min(1,dt*1.3):-3.4*dt;if(f.nap<0){if(f.mode==='beg'){f.mode='sink';f.nap=3.2}else{f.mode='down';f.way=[[cl(f.u+rnd(-34,34),-UMAX,UMAX),WALL[0]+4],[f.u,ZC-8]]}}}
  else{const g=f.way[0];if(!g||f.late>70){if(f.up&&f.mode!=='down'){f.mode='down';f.late=0;f.way=[[cl(f.u,-UMAX,UMAX),ZC-8]]}else if(!f.up||f.s<ZC)plan(f)}
-  else{const dx=g[0]-f.u,dz=g[1]-f.s,d=Math.hypot(dx,dz)||1;v=[dx/d,dz/d];
+  else{const dx=g[0]-f.u,dz=g[1]-f.s,d=Math.hypot(dx,dz)||1;v=[dx/d,dz/d];f.dg=d;
    if(f.mode==='surface'&&f.s>brim(f.u)-7){f.mode='beg';f.nap=rnd(6,11)}
-   else if(d<(f.way.length>1?9:f.up?6:2.6)){f.way.shift();f.late=0;if(!f.way.length){
+   else if(d<(f.way.length>1?9:f.up?6:4.5)||f.way.length===1&&(f.mode==='climb'&&!f.up&&f.s>ZC-12||f.mode==='down'&&f.s<ZC-6)){f.way.shift();f.late=0;if(!f.way.length){
      if(f.mode==='climb'){if(f.s<ZC){f.up=true;const u=cl(f.u+rnd(-26,26),-UMAX,UMAX);if(Math.random()<.3){f.mode='surface';f.way=[[u,WALL[0]],[u,brim(u)]]}else{f.mode='wall';f.way=[[u,rnd(...WALL)]];for(let i=0;i<2;i++)if(Math.random()<.6)f.way.push([rnd(-UMAX,UMAX),rnd(...WALL)])}}else f.way=[[f.u,ZC-9]]}
      else if(f.mode==='wall'){f.mode='down';f.way=[[cl(f.u+rnd(-30,30),-UMAX,UMAX),ZC-8]]}
      else if(f.mode!=='down'||f.s<ZC)plan(f);else f.way=[[f.u,ZC-9]]}}}
@@ -133,7 +133,7 @@ function glide(f,dt){f.glass-=dt;f.late+=dt;
    let bx=0,bz=0;for(let k=0;k<12;k++){const a=k*.5236,c=Math.cos(a),q=Math.sin(a);if(T.tall(f.u+c*RW*1.05,f.s+q*RW*1.05)>TALL){bx-=c;bz-=q}}const n=Math.hypot(bx,bz);if(n>.3){v[0]+=bx/n*.9;v[1]+=bz/n*.9;quick=1;pace*=.75}}}
  if(f.mode!=='beg'&&f.mode!=='sink'){const e=x=>x>0?(x/7)**2*1.8:0,U=f.up?UMAX:L/2-EDGE;v[0]+=e(-U-f.u)-e(f.u-U);if(f.up)v[1]-=f.mode==='surface'?0:e(f.s-WALL[1]);else v[1]+=e(-ZF-f.s)-e(f.s-ZF)}
  if(!still)for(const q of all)if(q.ray&&q!==f){const dx=f.u-q.u,dz=f.s-q.s,D=Math.hypot(dx,dz)||1,w=Math.max(0,1-D/(RL*1.1))*2.4;v[0]+=dx/D*w;v[1]+=dz/D*w}
- const th=still?0:wrap(Math.atan2(v[1],v[0])-f.want);if(Math.abs(th)>1.2)pace*=.55;f.om+=(cl(th*.9,-quick,quick)-f.om)*Math.min(1,dt*(still?3:1.6));f.want+=f.om*dt;f.sp+=((still?0:pace)-f.sp)*Math.min(1,dt*(still?3.4:1));f.u=cl(f.u+Math.cos(f.want)*f.sp*dt,-L/2+EDGE-3,L/2-EDGE+3);f.s=cl(f.s+Math.sin(f.want)*f.sp*dt,-ZF-3,f.up?brim(f.u)+3:ZF+3);
+ const th=still?0:wrap(Math.atan2(v[1],v[0])-f.want);if(Math.abs(th)>1.2)pace*=.55;/* a goal close by and off to one side would be circled for ever: slow down so the turn gets tighter */if(!still&&f.dg!=null){const rt=Math.max(f.sp,1)/quick;if(Math.abs(th)>.45&&f.dg<rt*2.4)pace*=Math.max(.3,f.dg/(rt*2.4))}f.dg=null;/* and if it has still turned a full circle without getting anywhere, choose somewhere else */f.tw=(f.tw||0)+(still?0:f.om*dt);f.tt=(f.tt||0)+dt;if(f.tt>14){f.tt=0;f.tw=0;f.t0=[f.u,f.s]}if(!f.t0)f.t0=[f.u,f.s];if(!still&&!f.up&&f.mode==='roam'&&Math.abs(f.tw)>5.6&&Math.hypot(f.u-f.t0[0],f.s-f.t0[1])<34){f.tw=0;f.tt=0;f.t0=[f.u,f.s];plan(f)}f.om+=(cl(th*.9,-quick,quick)-f.om)*Math.min(1,dt*(still?3:1.6));f.want+=f.om*dt;f.sp+=((still?0:pace)-f.sp)*Math.min(1,dt*(still?3.4:1));f.u=cl(f.u+Math.cos(f.want)*f.sp*dt,-L/2+EDGE-3,L/2-EDGE+3);f.s=cl(f.s+Math.sin(f.want)*f.sp*dt,-ZF-3,f.up?brim(f.u)+3:ZF+3);
  f.amp+=((still?.06:f.mode==='beg'?1:.45+f.sp*.12)-f.amp)*Math.min(1,dt*1.4);f.ph+=dt*(still?.5:1.3+f.sp*.42);f.calm=still;
  let over=0;for(const q of all)if(q!==f&&!q.ray&&(q.h.floor||q.h.amble||q.kind==='snail')&&Math.abs(q.y-f.y)<9)over=Math.max(over,1-Math.max(0,Math.hypot(q.x-f.x,q.z-f.z,(q.y-f.y)*.5)-f.rad-q.m.len/2-1)/7);/* rise over plants, stones and wood in good time, and settle again behind them */
  if(still)over=0;
@@ -143,7 +143,7 @@ function glide(f,dt){f.glass-=dt;f.late+=dt;
    if(a>1){ah=Math.max(ah,q+.6-.32*(a-.8)*R);continue}
    if(a>.2)hf=Math.max(hf,q);else if(a<-.2)hb=Math.max(hb,q);else hm=Math.max(hm,q);if(b<-.2)hl=Math.max(hl,q);else if(b>.2)hr=Math.max(hr,q);else hm=Math.max(hm,q)}}
  const pad=still?-.3:1.6,mid=Math.max(hm,(hf+hb)/2,ah),R2=f.m.zw*1.6,front=Math.max(hf,ah+.4);
- const lift=Math.max(over*7.5,(hf||hb||hm||ah)?mid+pad:0);{const k=lift>f.lift?3.2:1.1;f.lv=(f.lv||0)+(k*(lift-f.lift)-2*Math.sqrt(k)*(f.lv||0))*Math.min(.1,dt);f.lift+=f.lv*dt;if(f.lift<0){f.lift=0;f.lv=0}} /* a smooth spring, so it eases up and down */
+ const lift=Math.max(over*7.5,(hf||hb||hm||ah)?mid+pad:0);{const k=lift>f.lift?3.2:still?4:1.1;f.lv=(f.lv||0)+(k*(lift-f.lift)-2*Math.sqrt(k)*(f.lv||0))*Math.min(.1,dt);f.lift+=f.lv*dt;if(f.lift<0){f.lift=0;f.lv=0}} /* a smooth spring, so it eases up and down */
  const tp=f.up?0:cl(Math.atan2(front-hb,R2),-.42,.42),tr=f.up?0:cl(Math.atan2(hr-hl,R2),-.3,.3);f.tp=(f.tp||0)+(tp-(f.tp||0))*Math.min(1,dt*1.4);f.tr=(f.tr||0)+(tr-(f.tr||0))*Math.min(1,dt*1.4);
  const P=sheet(f.u,f.s,f.up),du=unit(sub(sheet(f.u+4,f.s,f.up),sheet(f.u-4,f.s,f.up))),ds=unit(sub(sheet(f.u,f.s+5,f.up),sheet(f.u,f.s-5,f.up)));let X=unit(du.map((q,i)=>q*Math.cos(f.want)+ds[i]*Math.sin(f.want))),Y=unit(cross(ds,du));const a=f.up?cl((f.s-ZC)/RAD,0,1.5708):0,up=f.lift+3.3*Math.sqrt(Math.max(0,Math.sin(2*a)));
  {const cp=Math.cos(f.tp),sp=Math.sin(f.tp),X1=X.map((v,i)=>v*cp+Y[i]*sp),Y1=Y.map((v,i)=>v*cp-X[i]*sp),Z=cross(X1,Y1),cr=Math.cos(f.tr),sr=Math.sin(f.tr);X=unit(X1);Y=unit(Y1.map((v,i)=>v*cr-Z[i]*sr))}
