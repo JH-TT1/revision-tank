@@ -46,7 +46,7 @@ function tank(cv,opt){const K=kit(cv);if(!K)return null;const{gl,solid,soft,Mesh
   for(let a=-x;a<x;a+=2){side([a,z],[a+2,z],soil);side([a+2,-z],[a,-z],soil)}for(let c=-z;c<z;c+=2){side([x,c+2],[x,c],dark);side([-x,c],[-x,c+2],dark)}
   const beam=(p,q,r,c)=>{const lo=p.map((v,i)=>Math.min(v,q[i])-r),hi=p.map((v,i)=>Math.max(v,q[i])+r);for(let k=0;k<6;k++)b.quad(QUAD[k].map(t=>t.map((v,i)=>v<0?lo[i]:hi[i])),hex(c),6)};
   const g='#c2ccc8',e=.5;for(const y of[0,H]){beam([-x,y,z],[x,y,z],e,g);beam([-x,y,-z],[x,y,-z],e,g);beam([x,y,-z],[x,y,z],e,g);beam([-x,y,-z],[-x,y,z],e,g)}for(const a of[-x,x])for(const c of[-z,z])beam([a,0,c],[a,H,c],e,g);
-  const t='#b4d8d0',w=.24;beam([-x,WATER,z],[x,WATER,z],w,t);beam([-x,WATER,-z],[x,WATER,-z],w,t);beam([x,WATER,-z],[x,WATER,z],w,t);beam([-x,WATER,-z],[-x,WATER,z],w,t);box=b.done();
+  const t='#58b6e2',w=.24;beam([-x,WATER,z],[x,WATER,z],w,t);beam([-x,WATER,-z],[x,WATER,-z],w,t);beam([x,WATER,-z],[x,WATER,z],w,t);beam([-x,WATER,-z],[-x,WATER,z],w,t);box=b.done();
   calm=[[4,1],[6,2],[8,3],[11,4],[14,5]][Math.max(0,Scene.SIZES.findIndex(q=>q.L===L))];bubbles=[...Array(calm[0])].map(()=>({x:(Math.random()-.5)*160*T.L/204,z:(Math.random()-.5)*80*T.W/116,y:20+Math.random()*(T.WATER-26),r:.5+Math.random()*1.1,v:1.8+Math.random()*2}))}
  const vao=gl.createVertexArray(),vb=gl.createBuffer();gl.bindVertexArray(vao);gl.bindBuffer(gl.ARRAY_BUFFER,vb);[[0,3,0],[1,2,12],[2,4,20]].forEach(([l,n,o])=>{gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,n,gl.FLOAT,false,36,o)});gl.bindVertexArray(null);
  const q6=(D,p,uv,c)=>{for(const i of[0,1,2,0,2,3])D.push(...p[i],...uv[i],...c)},UV=[[-1,-1],[1,-1],[1,1],[-1,1]],far=[[9,9],[9,9],[9,9],[9,9]];
