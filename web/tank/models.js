@@ -279,12 +279,12 @@ S.fahaka={name:'Fahaka puffer',latin:'Tetraodon lineatus',does:'Hovers and turns
 /* Amazon puffer: a slim yellow puffer with black saddles across its back, white beneath. One of the few that lives in shoals */
 S.amazonpuffer={name:'Amazon puffer',latin:'Colomesus asellus',does:'Swims in a busy little shoal, darting about together',up:[[4,1.2],[8,1.8],[13,2.7],[18,2.8],[21.4,2.1],[24,.9]],lo:[[4,-1.1],[8,-1.7],[13,-2.5],[18,-2.4],[21.4,-1.6],[24,-.8]],w:2.9,wp:[[4,.3],[8,.55],[14,1],[20,.96],[24,.4]],
  col:(x,y,z,v)=>{if(v<-.3)return v<-.62?'#f6f3e6':'#ece6c8';if(x>23)return'#7e7a34';const a=Math.atan2(Math.abs(z),y+.6),b=((x-5.2)%4.4+4.4)%4.4;if(a<1.05&&x<22.4&&b<1.8)return'#202018';if(a>1.25)return hash(x,y,z)>.75?'#e6dc7a':'#ddd16a';return hash(x>>1,y,z>>1)>.7?'#bdb446':'#cdc252'},
- fins:[{p:[[5,1.3],[-.4,3],[-1,0],[-.4,-3],[5,-1.3]],c:(x,y)=>(y&1)?'#d6cc72':'#cbbf62'},{p:[[8.6,2],[6.4,4.4],[5.4,4],[6.2,1.6]],c:'#c6bb56'},{p:[[8.4,-2],[6.2,-4.2],[5.4,-3.8],[6.2,-1.4]],c:'#e2dcae'},{p:[[17.6,0],[14.6,2],[13.8,-.4],[14.8,-2.2]],side:3,splay:.5,flap:.3,c:'#e8e2b0'}],
- eye:{x:21,y:1,r:1,ring:'#e6c43a'}};
+ fins:[{p:[[5,1.3],[-.4,3],[-1,0],[-.4,-3],[5,-1.3]],c:(x,y)=>(y&1)?'#d6cc72':'#cbbf62'},{p:[[8.6,2],[6.4,4.4],[5.4,4],[6.2,1.6]],c:'#c6bb56'},{p:[[8.4,-2],[6.2,-4.2],[5.4,-3.8],[6.2,-1.4]],c:'#e2dcae'},{p:[[18.8,.2],[17,1.5],[16.3,.3],[16.5,-1],[17.4,-1.4]],side:2.7,splay:.6,flap:.45,c:'#efe9bc'}],
+ eye:{x:21,y:1,r:1.45,ring:'#e6c43a'}};
 /* Dwarf puffer: the pea puffer. A tiny round puffer, yellow-green with dark blotches and a pale belly, with bright green eyes */
 S.dwarfpuffer={name:'Dwarf puffer',latin:'Carinotetraodon travancoricus',does:'Hovers among the plants and inspects everything, its eyes swivelling',up:[[4,1.5],[8,2.5],[13,3.4],[18,3.3],[21.4,2.4],[24,1.1]],lo:[[4,-1.4],[8,-2.4],[13,-3.4],[18,-3.1],[21.4,-2],[24,-1]],w:3.6,wp:[[4,.32],[8,.6],[14,1],[20,.98],[24,.46]],
  col:(x,y,z,v)=>{if(v<-.38)return v<-.68?'#f4f1df':'#e8e2bc';if(x>23.2)return'#868a3c';const n=hash((x+1)>>1,(y+5)>>1,(z+6)>>1);if(n>.6&&v>-.2)return n>.82?'#3e4220':'#545a2a';return hash(x,y,z)>.8?'#cfd068':'#c0c45a'},
- fins:[{p:[[5,1.3],[-.2,2.8],[-.8,0],[-.2,-2.8],[5,-1.3]],c:'#d8d6a8'},{p:[[8.4,2.6],[6.6,4.6],[5.6,4.2],[6.4,2.2]],c:'#d0cc94'},{p:[[8.2,-2.6],[6.4,-4.4],[5.6,-4],[6.4,-2]],c:'#e0dcb4'},{p:[[17.6,0],[14.8,2],[14,-.4],[15,-2.2]],side:3.6,splay:.5,flap:.35,c:'#e6e4c4'}],
+ fins:[{p:[[5,1.3],[-.2,2.8],[-.8,0],[-.2,-2.8],[5,-1.3]],c:'#d8d6a8'},{p:[[8.4,2.6],[6.6,4.6],[5.6,4.2],[6.4,2.2]],c:'#d0cc94'},{p:[[8.2,-2.6],[6.4,-4.4],[5.6,-4],[6.4,-2]],c:'#e0dcb4'},{p:[[18.6,.2],[16.6,1.7],[15.9,.3],[16.1,-1.1],[17.1,-1.6]],side:3.3,splay:.6,flap:.6,c:'#e6e4c4'}],
  eye:{x:21,y:1,r:1.25,ring:'#5ac8a0'}};
 /* Mbu puffer: the giant of freshwater puffers. From a distance a yellow-olive fish covered in dark maze-like lines, pale beneath */
 S.mbu={name:'Mbu puffer',latin:'Tetraodon mbu',does:'Hovers slowly, turning its big eyes to follow you',up:[[0,1.4],[4,1.8],[9,3.4],[15,4.8],[21,5],[26,4],[30,1.6]],lo:[[0,-1.3],[4,-1.7],[9,-3.2],[15,-4.6],[21,-4.4],[26,-3],[30,-1.4]],w:4.8,wp:[[0,.22],[4,.3],[9,.55],[16,1],[24,.96],[30,.42]],

@@ -8,7 +8,7 @@ const HAB={
  neon:{y:[.28,.8],plants:.8,cruise:6.2,turn:2.6,gap:1.5,flat:.75},cardinal:{y:[.16,.6],plants:.9,cruise:5.8,turn:2.5,gap:1.5,flat:.7},
  hatchet:{y:[.9,.925],plants:.4,cruise:3.8,turn:1.8,gap:1.8,flat:0,pause:.45},discus:{y:[.24,.72],plants:.6,cruise:3.8,turn:.85,gap:1.9,flat:.3,pause:.45},
  angelfish:{y:[.3,.74],plants:.6,cruise:3.5,turn:.9,gap:1.7,flat:.12,pause:.45},archer:{y:[.78,.86],plants:.4,cruise:5.4,turn:1.2,pause:.25},
- puffer:{y:[.1,.7],plants:1,cruise:3.4,turn:1.6,pause:.4},amazonpuffer:{y:[.18,.62],plants:.4,cruise:4.4,turn:1.9,gap:1.9,flat:.45,pause:.3},dwarfpuffer:{y:[.12,.6],plants:1,cruise:2.9,turn:2.1,gap:2.3,flat:.55,pause:.45},ram:{y:[.1,.3],plants:1,cruise:3.8,turn:1.5,gap:2,flat:.2,pause:.45},
+ puffer:{y:[.1,.7],plants:1,cruise:3.4,turn:1.6,pause:.4},amazonpuffer:{y:[.18,.62],plants:.4,cruise:4.4,turn:1.9,gap:1.9,flat:.45,pause:.3},dwarfpuffer:{y:[.12,.6],plants:1,cruise:2.4,turn:2.4,gap:2.3,flat:.55,pause:.45,hover:1},ram:{y:[.1,.3],plants:1,cruise:3.8,turn:1.5,gap:2,flat:.2,pause:.45},
  cory:{floor:1,plants:0,cruise:4.8,turn:2.2,gap:1.5,flat:0,pause:.5},axolotl:{amble:1,y:[.02,.05],cruise:2.6,turn:.7,pause:.35,plants:.4},
  shrimp:{floor:1,plants:.8,cruise:1.9,turn:2,pause:.6},ray:{cruise:4.6},pleco:{cruise:4},snail:{cruise:.6},
  rummy:{y:[.22,.66],plants:.7,cruise:6.6,turn:2.7,gap:1.25,flat:.6},pencil:{y:[.4,.86],plants:1,cruise:3.6,turn:2,gap:1.7,flat:.4,pause:.5},
@@ -138,11 +138,13 @@ function glide(f,dt){f.glass-=dt;f.late+=dt;
  let over=0;for(const q of all)if(q!==f&&!q.ray&&(q.h.floor||q.h.amble||q.kind==='snail')&&Math.abs(q.y-f.y)<9)over=Math.max(over,1-Math.max(0,Math.hypot(q.x-f.x,q.z-f.z,(q.y-f.y)*.5)-f.rad-q.m.len/2-1)/7);/* rise over plants, stones and wood in good time, and settle again behind them */
  if(still)over=0;
  /* feel the height of whatever is under the front, back and each side of the body (and a little ahead when moving), so the ray tilts over things like a sheet rather than lifting flat */
- let hf=0,hb=0,hl=0,hr=0,hm=0;if(!f.up||f.s<ZC+RAD*.8){const c=Math.cos(f.want),s=Math.sin(f.want),R=f.m.zw;for(const a of still?[-.8,-.4,0,.4,.8]:[-.8,-.4,0,.4,.8,1.15,1.5])for(const b of[-.85,-.45,0,.45,.85]){if(a<0&&Math.abs(b)>.5&&a<-.6||still&&a*a+b*b>.96)continue;const q=T.cover(f.u+c*a*R-s*b*R,Math.min(W/2-1,f.s+s*a*R+c*b*R));if(!q)continue;const k=a>1?.75:1;
-   if(a>.2)hf=Math.max(hf,q*k);else if(a<-.2)hb=Math.max(hb,q);else hm=Math.max(hm,q);if(a<=1){if(b<-.2)hl=Math.max(hl,q);else if(b>.2)hr=Math.max(hr,q);else hm=Math.max(hm,q)}}}
- const pad=still?-.3:1.6,mid=Math.max(hm,(hf+hb)/2),R2=f.m.zw*1.6;
- const lift=Math.max(over*7.5,(hf||hb||hm)?mid+pad:0);f.lift+=(lift-f.lift)*Math.min(1,dt*(lift>f.lift?1.5:.7));
- const tp=f.up?0:cl(Math.atan2(hf-hb,R2),-.42,.42),tr=f.up?0:cl(Math.atan2(hr-hl,R2),-.3,.3);f.tp=(f.tp||0)+(tp-(f.tp||0))*Math.min(1,dt*1.4);f.tr=(f.tr||0)+(tr-(f.tr||0))*Math.min(1,dt*1.4);
+ let hf=0,hb=0,hl=0,hr=0,hm=0,ah=0;if(!f.up||f.s<ZC+RAD*.8){const c=Math.cos(f.want),s=Math.sin(f.want),R=f.m.zw;for(const a of still?[-.8,-.4,0,.4,.8]:[-.8,-.4,0,.4,.8,1.2,1.6,2.1,2.7,3.4,4.2])for(const b of[-.85,-.45,0,.45,.85]){if(a<0&&Math.abs(b)>.5&&a<-.6||still&&a*a+b*b>.96)continue;const q=T.cover(f.u+c*a*R-s*b*R,Math.min(W/2-1,f.s+s*a*R+c*b*R));if(!q)continue;
+   /* far ahead: start rising early on a gentle slope, so it glides up and over rather than meeting things and lifting */
+   if(a>1){ah=Math.max(ah,q+.6-.32*(a-.8)*R);continue}
+   if(a>.2)hf=Math.max(hf,q);else if(a<-.2)hb=Math.max(hb,q);else hm=Math.max(hm,q);if(b<-.2)hl=Math.max(hl,q);else if(b>.2)hr=Math.max(hr,q);else hm=Math.max(hm,q)}}
+ const pad=still?-.3:1.6,mid=Math.max(hm,(hf+hb)/2,ah),R2=f.m.zw*1.6,front=Math.max(hf,ah+.4);
+ const lift=Math.max(over*7.5,(hf||hb||hm||ah)?mid+pad:0);{const k=lift>f.lift?3.2:1.1;f.lv=(f.lv||0)+(k*(lift-f.lift)-2*Math.sqrt(k)*(f.lv||0))*Math.min(.1,dt);f.lift+=f.lv*dt;if(f.lift<0){f.lift=0;f.lv=0}} /* a smooth spring, so it eases up and down */
+ const tp=f.up?0:cl(Math.atan2(front-hb,R2),-.42,.42),tr=f.up?0:cl(Math.atan2(hr-hl,R2),-.3,.3);f.tp=(f.tp||0)+(tp-(f.tp||0))*Math.min(1,dt*1.4);f.tr=(f.tr||0)+(tr-(f.tr||0))*Math.min(1,dt*1.4);
  const P=sheet(f.u,f.s,f.up),du=unit(sub(sheet(f.u+4,f.s,f.up),sheet(f.u-4,f.s,f.up))),ds=unit(sub(sheet(f.u,f.s+5,f.up),sheet(f.u,f.s-5,f.up)));let X=unit(du.map((q,i)=>q*Math.cos(f.want)+ds[i]*Math.sin(f.want))),Y=unit(cross(ds,du));const a=f.up?cl((f.s-ZC)/RAD,0,1.5708):0,up=f.lift+3.3*Math.sqrt(Math.max(0,Math.sin(2*a)));
  {const cp=Math.cos(f.tp),sp=Math.sin(f.tp),X1=X.map((v,i)=>v*cp+Y[i]*sp),Y1=Y.map((v,i)=>v*cp-X[i]*sp),Z=cross(X1,Y1),cr=Math.cos(f.tr),sr=Math.sin(f.tr);X=unit(X1);Y=unit(Y1.map((v,i)=>v*cr-Z[i]*sr))}
  f.X=X;f.Y=Y;f.x=P[0]+Y[0]*up;f.y=P[1]+Y[1]*up;f.z=P[2]+Y[2]*up;f.yaw=Math.atan2(X[2],X[0])}
@@ -160,11 +162,13 @@ function dodge(f,v){let up=0;f.hurry=0;const vx=Math.cos(f.yaw)*f.sp,vz=Math.sin
   const w=(1-n/wide)*(1-t/4.2)*(big>1.4?1.9:.9);v[0]+=nx/n*w*1.5;v[1]+=nz/n*w*1.5;if(big>1.4)f.hurry=Math.max(f.hurry,w);if(Math.abs(dy)<hs)up+=(dy||(f.seed>q.seed?1:-1))>0?w*5:-w*5}return up}
 function rest(f,dt){f.rest-=dt;if(f.rest<0){f.still=!f.still&&Math.random()<(f.h.pause||.1);f.rest=f.still?rnd(1.5,5):rnd(2.5,8);f.energy=rnd(.65,1.15)}}
 /* turn towards v and move forwards: nothing ever slides sideways */
-function drive(f,v,speed,wantY,up,dt){const h=f.h;speed+=h.cruise*Math.min(1,f.hurry||0)*(h.floor?.3:.8);const th=wrap(Math.atan2(v[1],v[0])-f.yaw),lim=h.turn*(f.ghost?.45:1)*(.35+.65*cl(speed/h.cruise,0,1));f.om+=(cl(th*1.8,-lim,lim)-f.om)*Math.min(1,dt*3);f.yaw+=f.om*dt;
+function drive(f,v,speed,wantY,up,dt){const h=f.h;
+ /* hoverers (the pea puffer) hang in the water on their little side fins, then now and then dart a short way with a flick of the tail */
+ if(h.hover&&!f.ghost){f.bt=(f.bt===undefined?rnd(1,5):f.bt)-dt;if(f.burst>0){f.burst-=dt;speed=Math.max(speed,h.cruise*2.8)}else{if(speed>h.cruise*1.15)f.bt-=dt*1.5;if(f.bt<0){f.burst=rnd(.22,.4);f.bt=rnd(2.2,6.5)}speed=Math.min(speed*.35,h.cruise*.45)}}speed+=h.cruise*Math.min(1,f.hurry||0)*(h.floor?.3:.8);const th=wrap(Math.atan2(v[1],v[0])-f.yaw),lim=h.turn*(f.ghost?.45:1)*(.35+.65*cl(speed/h.cruise,0,1));f.om+=(cl(th*1.8,-lim,lim)-f.om)*Math.min(1,dt*3);f.yaw+=f.om*dt;
  const s=speed*(1-.55*Math.abs(th)/Math.PI);f.sp+=(s-f.sp)*Math.min(1,dt*(s>f.sp?1.8:1));f.x+=Math.cos(f.yaw)*f.sp*dt;f.z+=Math.sin(f.yaw)*f.sp*dt;
  if(h.floor){const y=floorY(f,f.x,f.z),l=f.room||2,a=ground(f.x+Math.cos(f.yaw)*l,f.z+Math.sin(f.yaw)*l),b=ground(f.x-Math.cos(f.yaw)*l,f.z-Math.sin(f.yaw)*l);f.y=y;f.pitch+=(Math.atan2(a-b,2*l)-f.pitch)*Math.min(1,dt*4)}
  else{const w=cl((wantY-f.y)*.4,-1.3,1.3)*(.5+f.sp*.22)+cl(up,-2.6,2.6);f.vy+=(w-f.vy)*Math.min(1,dt*1.6);f.y+=f.vy*dt;f.pitch+=(cl(f.vy/(f.sp+2.2)*.7,-.32,.32)-f.pitch)*Math.min(1,dt*2)}
- f.ph+=dt*(1.9+f.sp*(f.m&&f.m.len>11?1.2:1.9))*(f.m&&f.m.len>9?Math.pow(9/f.m.len,.55):1); /* the longer the fish, the slower it beats */f.amp+=(cl(.3+f.sp/h.cruise*.6+Math.abs(f.om)*.2,.2,1.1)-f.amp)*Math.min(1,dt*3);
+ f.ph+=dt*(1.9+f.sp*(f.m&&f.m.len>11?1.2:1.9))*(f.m&&f.m.len>9?Math.pow(9/f.m.len,.55):1); /* the longer the fish, the slower it beats */f.amp+=((h.hover&&!f.ghost?(f.burst>0?1.15:.1):cl(.3+f.sp/h.cruise*.6+Math.abs(f.om)*.2,.2,1.1))-f.amp)*Math.min(1,dt*(h.hover?8:3));
  /* legs step only while they carry it along, and fold back against the body in open water */
  if(walker(f)&&h.floor)f.amp=Math.min(f.amp,.34);f.step=(f.step||0)+((h.floor?cl(f.sp/1.4,0,1):0)-(f.step||0))*Math.min(1,dt*4);f.fold=(f.fold||0)+((h.floor||f.y-floorY(f,f.x,f.z)<1.2?0:1)-(f.fold||0))*Math.min(1,dt*2.2)}
 /* every few seconds, notice whether it has been getting anywhere; if not, remember the spot as bad and plan a way out */
