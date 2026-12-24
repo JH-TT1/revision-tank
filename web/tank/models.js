@@ -276,6 +276,16 @@ S.fahaka={name:'Fahaka puffer',latin:'Tetraodon lineatus',does:'Hovers and turns
  col:(x,y,z,v)=>{if(v<-.35)return v<-.7?'#f6f1e6':'#ece4cf';if(x>28)return'#6a6038';const a=Math.atan2(Math.abs(z),y+.4);if(a>.42&&x<27)return(Math.round(y)&1)?'#eca636':'#3e3620';return hash(x>>1,y,z>>1)>.6?'#c8b47a':'#5a5236'},
  fins:[{p:[[5,1.8],[-.6,3.6],[-1.4,0],[-.6,-3.6],[5,-1.8]],c:(x,y)=>(y&1)?'#f0b23a':'#e0962a'},{p:[[10,2.4],[7,6],[5.4,5.4],[6.6,1.8]],c:'#e8a83a'},{p:[[9.6,-2.4],[6.8,-5.8],[5.4,-5.2],[6.6,-1.6]],c:'#e8a83a'},{p:[[19,0],[15.6,2.2],[14.6,-.4],[15.8,-2.4]],side:4.2,splay:.5,flap:.3,c:'#f2d48a'}],
  eye:{x:25,y:1,r:1.2,ring:'#f0a03a'}};
+/* Amazon puffer: a slim yellow puffer with black saddles across its back, white beneath. One of the few that lives in shoals */
+S.amazonpuffer={name:'Amazon puffer',latin:'Colomesus asellus',does:'Swims in a busy little shoal, darting about together',up:[[4,1.2],[8,1.8],[13,2.7],[18,2.8],[21.4,2.1],[24,.9]],lo:[[4,-1.1],[8,-1.7],[13,-2.5],[18,-2.4],[21.4,-1.6],[24,-.8]],w:2.9,wp:[[4,.3],[8,.55],[14,1],[20,.96],[24,.4]],
+ col:(x,y,z,v)=>{if(v<-.3)return v<-.62?'#f6f3e6':'#ece6c8';if(x>23)return'#7e7a34';const a=Math.atan2(Math.abs(z),y+.6),b=((x-5.2)%4.4+4.4)%4.4;if(a<1.05&&x<22.4&&b<1.8)return'#202018';if(a>1.25)return hash(x,y,z)>.75?'#e6dc7a':'#ddd16a';return hash(x>>1,y,z>>1)>.7?'#bdb446':'#cdc252'},
+ fins:[{p:[[5,1.3],[-.4,3],[-1,0],[-.4,-3],[5,-1.3]],c:(x,y)=>(y&1)?'#d6cc72':'#cbbf62'},{p:[[8.6,2],[6.4,4.4],[5.4,4],[6.2,1.6]],c:'#c6bb56'},{p:[[8.4,-2],[6.2,-4.2],[5.4,-3.8],[6.2,-1.4]],c:'#e2dcae'},{p:[[17.6,0],[14.6,2],[13.8,-.4],[14.8,-2.2]],side:3,splay:.5,flap:.3,c:'#e8e2b0'}],
+ eye:{x:21,y:1,r:1,ring:'#e6c43a'}};
+/* Dwarf puffer: the pea puffer. A tiny round puffer, yellow-green with dark blotches and a pale belly, with bright green eyes */
+S.dwarfpuffer={name:'Dwarf puffer',latin:'Carinotetraodon travancoricus',does:'Hovers among the plants and inspects everything, its eyes swivelling',up:[[4,1.5],[8,2.5],[13,3.4],[18,3.3],[21.4,2.4],[24,1.1]],lo:[[4,-1.4],[8,-2.4],[13,-3.4],[18,-3.1],[21.4,-2],[24,-1]],w:3.6,wp:[[4,.32],[8,.6],[14,1],[20,.98],[24,.46]],
+ col:(x,y,z,v)=>{if(v<-.38)return v<-.68?'#f4f1df':'#e8e2bc';if(x>23.2)return'#868a3c';const n=hash((x+1)>>1,(y+5)>>1,(z+6)>>1);if(n>.6&&v>-.2)return n>.82?'#3e4220':'#545a2a';return hash(x,y,z)>.8?'#cfd068':'#c0c45a'},
+ fins:[{p:[[5,1.3],[-.2,2.8],[-.8,0],[-.2,-2.8],[5,-1.3]],c:'#d8d6a8'},{p:[[8.4,2.6],[6.6,4.6],[5.6,4.2],[6.4,2.2]],c:'#d0cc94'},{p:[[8.2,-2.6],[6.4,-4.4],[5.6,-4],[6.4,-2]],c:'#e0dcb4'},{p:[[17.6,0],[14.8,2],[14,-.4],[15,-2.2]],side:3.6,splay:.5,flap:.35,c:'#e6e4c4'}],
+ eye:{x:21,y:1,r:1.25,ring:'#5ac8a0'}};
 /* Mbu puffer: the giant of freshwater puffers. From a distance a yellow-olive fish covered in dark maze-like lines, pale beneath */
 S.mbu={name:'Mbu puffer',latin:'Tetraodon mbu',does:'Hovers slowly, turning its big eyes to follow you',up:[[0,1.4],[4,1.8],[9,3.4],[15,4.8],[21,5],[26,4],[30,1.6]],lo:[[0,-1.3],[4,-1.7],[9,-3.2],[15,-4.6],[21,-4.4],[26,-3],[30,-1.4]],w:4.8,wp:[[0,.22],[4,.3],[9,.55],[16,1],[24,.96],[30,.42]],
  col:(x,y,z,v)=>{if(v<-.45)return v<-.75?'#f4eedc':'#e6dcb8';if(x>29)return'#a89058';const f=t=>t-Math.floor(t);return f((x+1.6*Math.sin(y*.9+z*.4))/3.2)<.28||f((y+1.2*Math.sin(x*.6+z*.3))/2.8)<.2?'#3a3220':hash(x,y,z)>.8?'#b89e56':'#ccb468'},
@@ -341,7 +351,7 @@ S.crab={name:'Pom pom crab',latin:'Ptychognathus barbatus',does:'Scuttles over t
   for(const s of[1,-1]){for(const x of[5,7,9,11]){const b=x<8?-1:x>10?1:0;set(x,2,s*7,'#6e5c36',10.4);set(x+b,1,s*8,'#6e5c36',10.6);set(x+b,1,s*9,'#7c6a44',10.8);set(x+b*2,0,s*10,'#7c6a44',11);set(x+b*2,-1,s*11,'#8a7650',11.2);if(x===7||x===9)set(x+b,2,s*9,'#b8a478',10.8)}
    set(14,3,s*4,'#6e5c36');set(14,4,s*4,'#6e5c36');set(14,5,s*4,'#0e0c0a');for(let k=0;k<3;k++)set(15+k,2,s*(3+(k>>1)),'#7c6a44',.04*k*s);
    for(let x=17;x<=19;x++)for(let y=1;y<=3;y++)for(let z=2;z<=4;z++)if(Math.hypot(x-18,y-2,z-3)<=1.5)set(x,y,s*z,hash(x,y,z)>.45?'#efe6d2':'#d6c8a8',.06*s)}}};
-const CM={neon:2.8,cardinal:3.6,hatchet:5,shrimp:3,snail:2.6,cory:6.5,ram:6.5,puffer:8,archer:13,angelfish:7.6,discus:11.5,pleco:12,axolotl:22,ray:34,
+const CM={neon:2.8,cardinal:3.6,hatchet:5,amazonpuffer:8,dwarfpuffer:2.6,shrimp:3,snail:2.6,cory:6.5,ram:6.5,puffer:8,archer:13,angelfish:7.6,discus:11.5,pleco:12,axolotl:22,ray:34,
  rummy:3.6,pencil:3,guppy:4,betta:7.5,gourami:7,apisto:6.5,loach:11,kuhli:10,stick:16,halfbeak:7,glass:6.5,crayfish:9,piranha:14,knife:22,oscar:19,arowana:34,
  keyhole:7,firemouth:9,severum:11,eartheater:12,uaru:13,peacock:26,fahaka:16,dollar:9,bichir:18,eel:40,redtail:40,arapaima:46,gar:42,pacu:30,mbu:30,amano:4.5,bamboo:8.5,mystery:4,crab:3.5};
 /* the giants keep more of their real size, because they only live in the larger tanks */

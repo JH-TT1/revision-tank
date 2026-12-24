@@ -4,14 +4,14 @@ const Econ=(()=>{
 const C=typeof Core!=='undefined'?Core:require('./core.js');
 /* price in XP, room taken in the tank. Half an hour of cards a day earns 600 to 800 XP, so a shoal is about a day's work,
    a centrepiece fish one to four days', and the tanks come after days, weeks, then months */
-const SHOP={neon:[40,1],cardinal:[60,1],shrimp:[40,.5],snail:[40,.5],hatchet:[90,1],cory:[110,1.5],ram:[150,1.5],puffer:[320,2],pleco:[350,3],angelfish:[420,3],archer:[450,3],discus:[700,4],axolotl:[1000,5],ray:[2000,7],
+const SHOP={neon:[40,1],cardinal:[60,1],shrimp:[40,.5],snail:[40,.5],hatchet:[90,1],cory:[110,1.5],ram:[150,1.5],puffer:[320,2],amazonpuffer:[240,1.5],dwarfpuffer:[110,.5],pleco:[350,3],angelfish:[420,3],archer:[450,3],discus:[700,4],axolotl:[1000,5],ray:[2000,7],
  guppy:[60,1],rummy:[80,1],pencil:[80,1],apisto:[180,1.5],gourami:[220,2],halfbeak:[90,1],glass:[100,1],kuhli:[120,1],stick:[280,2],betta:[250,2],loach:[280,2],crayfish:[400,2],piranha:[650,4],knife:[900,4],oscar:[1300,6],arowana:[2500,8],
  keyhole:[200,1.5],firemouth:[350,2],severum:[550,3],eartheater:[600,3],uaru:[800,4],dollar:[260,2],fahaka:[1200,5],bichir:[800,4],peacock:[2200,8],pacu:[2000,8],mbu:[2400,9],eel:[2400,9],gar:[2600,10],redtail:[2800,14],arapaima:[2800,16],
  amano:[70,.5],bamboo:[150,1],mystery:[90,.5],crab:[120,.5]};
 /* the tanks, small to river. Each is bought once with XP and kept for good, so small fish can have a small home.
    room: how much fits. NEED: the smallest tank a species can live in; anything not listed is happy in all of them */
 const TANKS=[{price:0,room:20},{price:1500,room:42},{price:6000,room:75},{price:16000,room:135},{price:40000,room:240}];
-const NEED={halfbeak:1,angelfish:1,puffer:1,archer:1,pleco:1,stick:1,loach:1,axolotl:1,discus:2,oscar:2,piranha:2,knife:2,ray:3,arowana:3,firemouth:1,severum:1,eartheater:2,uaru:2,dollar:2,fahaka:2,bichir:2,peacock:3,pacu:3,mbu:3,eel:3,gar:3,redtail:4,arapaima:4};
+const NEED={halfbeak:1,angelfish:1,puffer:1,amazonpuffer:1,archer:1,pleco:1,stick:1,loach:1,axolotl:1,discus:2,oscar:2,piranha:2,knife:2,ray:3,arowana:3,firemouth:1,severum:1,eartheater:2,uaru:2,dollar:2,fahaka:2,bichir:2,peacock:3,pacu:3,mbu:3,eel:3,gar:3,redtail:4,arapaima:4};
 const GOALS=[5,15,45],GOAL_XP={5:25,15:70,45:200},STAGE_XP={see:50,practise:120,master:250};
 const XP={see:1,spot:3,choose:4,type:7,knowChoose:6,knowType:10,reviewChoose:5,reviewType:8,early:2,mastered:10};
 /* streak rewards. They are kept for good once reached */
