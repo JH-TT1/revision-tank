@@ -2,7 +2,7 @@
  "kind": "revision-pack",
  "format": 1,
  "id": "m2",
- "version": 5,
+ "version": 6,
  "title": "Maths 2 Paper 1",
  "year": 2,
  "term": 1,
@@ -2414,6 +2414,1903 @@
    ],
    "about": "The booklet only gives ∫ dx/(a² + x²); squared versions need this substitution.",
    "order": -75.7
+  },
+  {
+   "id": "m2-125",
+   "topic": "Regions & shapes",
+   "tier": "K",
+   "q": "The unit ball",
+   "a": "x² + y² + z² ≤ 1",
+   "accept": [
+    "x^2+y^2+z^2<=1"
+   ],
+   "wrong": [
+    "x² + y² + z² = 1",
+    "x² + y² ≤ 1",
+    "x + y + z ≤ 1"
+   ],
+   "note": "Solid: inside and surface. The unit sphere is only the surface.",
+   "near": [
+    "x² + y² + z² ≥ 1",
+    "x² + y² + z² ≤ 2",
+    "x² + y² − z² ≤ 1"
+   ],
+   "about": "A ball is the solid; a sphere is its surface. Volume integrals go over a ball.",
+   "order": 63.505
+  },
+  {
+   "id": "m2-126",
+   "topic": "Regions & shapes",
+   "tier": "K",
+   "q": "The unit sphere",
+   "a": "x² + y² + z² = 1",
+   "accept": [
+    "x^2+y^2+z^2=1"
+   ],
+   "wrong": [
+    "x² + y² + z² ≤ 1",
+    "x² + y² = 1",
+    "x + y + z = 1"
+   ],
+   "note": "A surface, so it gets a flux or surface integral, not a volume integral.",
+   "near": [
+    "x² + y² + z² ≥ 1",
+    "x² + y² − z² = 1",
+    "x² + y² + z² = 2"
+   ],
+   "about": "The surface of the unit ball.",
+   "order": 63.51
+  },
+  {
+   "id": "m2-127",
+   "topic": "Regions & shapes",
+   "tier": "K",
+   "q": "The unit disc",
+   "a": "x² + y² ≤ 1",
+   "accept": [
+    "x^2+y^2<=1"
+   ],
+   "wrong": [
+    "x² + y² = 1",
+    "x² + y² + z² ≤ 1",
+    "|x| + |y| ≤ 1"
+   ],
+   "note": "x² + y² = 1 is the unit circle, its boundary.",
+   "near": [
+    "x² + y² ≥ 1",
+    "x² + y² ≤ 2",
+    "x² − y² ≤ 1"
+   ],
+   "about": "A flat, solid region in the plane: the inside of the unit circle.",
+   "order": 63.515
+  },
+  {
+   "id": "m2-128",
+   "topic": "Regions & shapes",
+   "tier": "K",
+   "q": "Spherical limits for a ball of radius a",
+   "a": "0 ≤ r ≤ a, 0 ≤ φ ≤ π, 0 ≤ θ ≤ 2π",
+   "accept": [],
+   "wrong": [
+    "0 ≤ r ≤ a, 0 ≤ φ ≤ 2π, 0 ≤ θ ≤ 2π",
+    "0 ≤ r ≤ a, 0 ≤ φ ≤ π/2, 0 ≤ θ ≤ 2π",
+    "0 ≤ r ≤ a, 0 ≤ φ ≤ π, 0 ≤ θ ≤ π"
+   ],
+   "note": "φ needs only π: north pole to south pole. θ goes once round. The angles give 4π.",
+   "near": [
+    "0 ≤ r ≤ a, 0 ≤ φ ≤ π, 0 ≤ θ ≤ π/2",
+    "0 ≤ r ≤ a², 0 ≤ φ ≤ π, 0 ≤ θ ≤ 2π",
+    "−a ≤ r ≤ a, 0 ≤ φ ≤ π, 0 ≤ θ ≤ 2π"
+   ],
+   "about": "φ is the angle down from the z-axis; θ goes round it.",
+   "order": 63.52
+  },
+  {
+   "id": "m2-129",
+   "topic": "Regions & shapes",
+   "tier": "K",
+   "q": "Spherical limit that gives the upper half of a ball (z ≥ 0)",
+   "a": "0 ≤ φ ≤ π/2",
+   "accept": [
+    "0<=phi<=pi/2"
+   ],
+   "wrong": [
+    "π/2 ≤ φ ≤ π",
+    "0 ≤ θ ≤ π",
+    "0 ≤ φ ≤ π/4"
+   ],
+   "note": "r and θ keep their full ranges. The lower half is π/2 ≤ φ ≤ π.",
+   "near": [
+    "0 ≤ φ ≤ π",
+    "π/4 ≤ φ ≤ π/2",
+    "0 ≤ φ ≤ 2π"
+   ],
+   "about": "Cutting a ball in half with the xy-plane only changes the φ limits.",
+   "order": 63.525
+  },
+  {
+   "id": "m2-130",
+   "topic": "Regions & shapes",
+   "tier": "K",
+   "q": "Polar limits for the quarter disc of radius a in the first quadrant",
+   "a": "0 ≤ r ≤ a, 0 ≤ θ ≤ π/2",
+   "accept": [],
+   "wrong": [
+    "0 ≤ r ≤ a, 0 ≤ θ ≤ π",
+    "0 ≤ r ≤ a, π/2 ≤ θ ≤ π",
+    "0 ≤ r ≤ a/2, 0 ≤ θ ≤ 2π"
+   ],
+   "note": "x, y ≥ 0 means 0 ≤ θ ≤ π/2.",
+   "near": [
+    "0 ≤ r ≤ a, 0 ≤ θ ≤ π/4",
+    "0 ≤ r ≤ a, −π/2 ≤ θ ≤ π/2",
+    "0 ≤ r ≤ a², 0 ≤ θ ≤ π/2"
+   ],
+   "about": "Quadrants become ranges of θ in polar coordinates.",
+   "order": 63.53
+  },
+  {
+   "id": "m2-131",
+   "topic": "Regions & shapes",
+   "tier": "K",
+   "q": "Polar limits for the annulus between radii a and b",
+   "a": "a ≤ r ≤ b, 0 ≤ θ ≤ 2π",
+   "accept": [
+    "a<=r<=b,0<=theta<=2pi"
+   ],
+   "wrong": [
+    "0 ≤ r ≤ b, 0 ≤ θ ≤ 2π",
+    "a ≤ r ≤ b, 0 ≤ θ ≤ π",
+    "0 ≤ r ≤ b − a, 0 ≤ θ ≤ 2π"
+   ],
+   "note": "A ring: the hole means r starts at a, not 0.",
+   "near": [
+    "a ≤ r ≤ b, 0 ≤ θ ≤ π/2",
+    "b ≤ r ≤ a, 0 ≤ θ ≤ 2π",
+    "a² ≤ r ≤ b², 0 ≤ θ ≤ 2π"
+   ],
+   "about": "An annulus is the region between two circles with the same centre.",
+   "order": 63.535
+  },
+  {
+   "id": "m2-132",
+   "topic": "Regions & shapes",
+   "tier": "K",
+   "q": "Spherical limits for the first octant (x, y, z ≥ 0)",
+   "a": "0 ≤ θ ≤ π/2, 0 ≤ φ ≤ π/2",
+   "accept": [],
+   "wrong": [
+    "0 ≤ θ ≤ 2π, 0 ≤ φ ≤ π/2",
+    "0 ≤ θ ≤ π/2, 0 ≤ φ ≤ π",
+    "0 ≤ θ ≤ π, 0 ≤ φ ≤ π/2"
+   ],
+   "note": "A quarter turn round (x, y ≥ 0) and only above the xy-plane (z ≥ 0). One eighth of the ball.",
+   "near": [
+    "0 ≤ θ ≤ π/4, 0 ≤ φ ≤ π/2",
+    "0 ≤ θ ≤ π/2, π/2 ≤ φ ≤ π",
+    "π/2 ≤ θ ≤ π, 0 ≤ φ ≤ π/2"
+   ],
+   "about": "An octant is one of the eight regions the three coordinate planes cut space into.",
+   "order": 63.54
+  },
+  {
+   "id": "m2-133",
+   "topic": "Regions & shapes",
+   "tier": "K",
+   "q": "The half-line y = x (x > 0) in polar coordinates",
+   "a": "θ = π/4",
+   "accept": [
+    "theta=pi/4"
+   ],
+   "wrong": [
+    "r = π/4",
+    "θ = π/2",
+    "θ = 1"
+   ],
+   "note": "y = √3 x is θ = π/3; the positive y-axis is θ = π/2.",
+   "near": [
+    "θ = π/3",
+    "θ = π/6",
+    "θ = −π/4"
+   ],
+   "about": "A straight line through the origin is a fixed angle in polar coordinates.",
+   "order": 63.545
+  },
+  {
+   "id": "m2-134",
+   "topic": "Regions & shapes",
+   "tier": "K",
+   "q": "The circle x² + y² = 2ax in polar coordinates",
+   "a": "r = 2a cosθ",
+   "accept": [
+    "r=2acostheta"
+   ],
+   "wrong": [
+    "r = 2a",
+    "r = a cosθ",
+    "r = 2a sinθ"
+   ],
+   "note": "Radius a, centre (a, 0), through the origin, with −π/2 ≤ θ ≤ π/2. Likewise x² + y² = 2ay is r = 2a sinθ.",
+   "near": [
+    "r = a sinθ",
+    "r = 2a secθ",
+    "r² = 2a cosθ"
+   ],
+   "about": "A circle that passes through the origin: substitute x = r cosθ and divide by r.",
+   "order": 63.55
+  },
+  {
+   "id": "m2-135",
+   "topic": "Regions & shapes",
+   "tier": "K",
+   "q": "Cylindrical limits for a solid cylinder of radius a, from z = 0 to z = h",
+   "a": "0 ≤ r ≤ a, 0 ≤ θ ≤ 2π, 0 ≤ z ≤ h",
+   "accept": [],
+   "wrong": [
+    "0 ≤ r ≤ a, 0 ≤ θ ≤ π, 0 ≤ z ≤ h",
+    "0 ≤ r ≤ h, 0 ≤ θ ≤ 2π, 0 ≤ z ≤ a",
+    "0 ≤ r ≤ a, 0 ≤ φ ≤ π, 0 ≤ θ ≤ 2π"
+   ],
+   "note": "With dV = r dr dθ dz.",
+   "near": [
+    "0 ≤ r ≤ a, 0 ≤ θ ≤ 2π, −h ≤ z ≤ h",
+    "a ≤ r ≤ h, 0 ≤ θ ≤ 2π, 0 ≤ z ≤ h",
+    "0 ≤ r ≤ a, 0 ≤ θ ≤ π/2, 0 ≤ z ≤ h"
+   ],
+   "about": "Cylindrical coordinates are polar in x, y with z unchanged.",
+   "order": 63.555
+  },
+  {
+   "id": "m2-136",
+   "topic": "Regions & shapes",
+   "tier": "K",
+   "q": "Limits for the tetrahedron x, y, z ≥ 0, x + y + z ≤ 1",
+   "a": "0 ≤ z ≤ 1 − x − y, 0 ≤ y ≤ 1 − x, 0 ≤ x ≤ 1",
+   "accept": [],
+   "wrong": [
+    "0 ≤ z ≤ 1, 0 ≤ y ≤ 1, 0 ≤ x ≤ 1",
+    "0 ≤ z ≤ 1 − x − y, 0 ≤ y ≤ 1, 0 ≤ x ≤ 1",
+    "0 ≤ z ≤ 1 − x, 0 ≤ y ≤ 1 − x, 0 ≤ x ≤ 1"
+   ],
+   "note": "Each inner limit uses only the outer variables. Volume 1/6.",
+   "near": [
+    "0 ≤ z ≤ x + y, 0 ≤ y ≤ 1 − x, 0 ≤ x ≤ 1",
+    "0 ≤ z ≤ 1 − x − y, 0 ≤ y ≤ x, 0 ≤ x ≤ 1",
+    "0 ≤ z ≤ 1 − x − y, 0 ≤ y ≤ 1 − z, 0 ≤ x ≤ 1"
+   ],
+   "about": "The corner cut off the first octant by the plane x + y + z = 1.",
+   "order": 63.56
+  },
+  {
+   "id": "m2-137",
+   "topic": "Regions & shapes",
+   "tier": "K",
+   "q": "Path (a cos t, a sin t, b t): what curve?",
+   "a": "helix",
+   "accept": [
+    "a helix",
+    "circular helix"
+   ],
+   "wrong": [
+    "circle",
+    "ellipse",
+    "straight line"
+   ],
+   "note": "x and y go round a circle while z climbs steadily. It lies on the cylinder x² + y² = a².",
+   "near": [
+    "spiral",
+    "cone",
+    "parabola"
+   ],
+   "about": "Spot it by: cos and sin of t in two coordinates, the third linear in t.",
+   "order": 63.565
+  },
+  {
+   "id": "m2-138",
+   "topic": "Regions & shapes",
+   "tier": "K",
+   "q": "Path (a cos t, b sin t), 0 ≤ t ≤ 2π: what curve?",
+   "a": "ellipse",
+   "accept": [
+    "an ellipse"
+   ],
+   "wrong": [
+    "circle",
+    "helix",
+    "hyperbola"
+   ],
+   "note": "x²/a² + y²/b² = 1. A circle only if a = b.",
+   "near": [
+    "parabola",
+    "spiral",
+    "line"
+   ],
+   "about": "Different amplitudes on cos and sin stretch a circle into an ellipse.",
+   "order": 63.57
+  },
+  {
+   "id": "m2-139",
+   "topic": "Regions & shapes",
+   "tier": "K",
+   "q": "Path (t cos t, t sin t): what curve?",
+   "a": "spiral",
+   "accept": [
+    "a spiral",
+    "archimedean spiral"
+   ],
+   "wrong": [
+    "circle",
+    "helix",
+    "ellipse"
+   ],
+   "note": "Its distance from the origin is t, so it grows as it turns: r = θ in polar.",
+   "near": [
+    "cone",
+    "parabola",
+    "line"
+   ],
+   "about": "cos and sin of t multiplied by t: the radius grows with the angle.",
+   "order": 63.575
+  },
+  {
+   "id": "m2-140",
+   "topic": "Regions & shapes",
+   "tier": "K",
+   "q": "Surface z = x² + y²",
+   "a": "paraboloid",
+   "accept": [
+    "a paraboloid"
+   ],
+   "wrong": [
+    "cone",
+    "sphere",
+    "cylinder"
+   ],
+   "note": "A bowl. In cylindrical coordinates z = r².",
+   "near": [
+    "hyperboloid",
+    "plane",
+    "ellipsoid"
+   ],
+   "about": "Height grows with the square of the distance from the z-axis.",
+   "order": 63.58
+  },
+  {
+   "id": "m2-141",
+   "topic": "Regions & shapes",
+   "tier": "K",
+   "q": "Surface z = √(x² + y²)",
+   "a": "cone",
+   "accept": [
+    "a cone"
+   ],
+   "wrong": [
+    "paraboloid",
+    "hemisphere",
+    "cylinder"
+   ],
+   "note": "z = r in cylindrical coordinates, and φ = π/4 in spherical.",
+   "near": [
+    "hyperboloid",
+    "plane",
+    "sphere"
+   ],
+   "about": "Height grows linearly with the distance from the z-axis.",
+   "order": 63.585
+  },
+  {
+   "id": "m2-142",
+   "topic": "Regions & shapes",
+   "tier": "K",
+   "q": "Surface x² + y² = a² in 3-D",
+   "a": "cylinder",
+   "accept": [
+    "a cylinder"
+   ],
+   "wrong": [
+    "circle",
+    "sphere",
+    "cone"
+   ],
+   "note": "z is free, so the circle runs the whole way along the z-axis. Parametrise as (a cosθ, a sinθ, z).",
+   "near": [
+    "disc",
+    "paraboloid",
+    "plane"
+   ],
+   "about": "In 3-D an equation missing a variable leaves that variable free.",
+   "order": 63.59
+  },
+  {
+   "id": "m2-143",
+   "topic": "Regions & shapes",
+   "tier": "K",
+   "q": "Surface z = √(a² − x² − y²)",
+   "a": "upper hemisphere",
+   "accept": [
+    "hemisphere",
+    "top half of a sphere"
+   ],
+   "wrong": [
+    "cone",
+    "paraboloid",
+    "lower hemisphere"
+   ],
+   "note": "Square it: x² + y² + z² = a² with z ≥ 0.",
+   "near": [
+    "whole sphere",
+    "disc",
+    "upper half-cone"
+   ],
+   "about": "The positive square root keeps only the top half.",
+   "order": 63.595
+  },
+  {
+   "id": "m2-144",
+   "topic": "Regions & shapes",
+   "tier": "K",
+   "q": "Parametrisation of the sphere of radius a",
+   "a": "(a cosθ sinφ, a sinθ sinφ, a cosφ)",
+   "accept": [],
+   "wrong": [
+    "(a cosθ, a sinθ, a cosφ)",
+    "(a cosθ sinφ, a sinθ sinφ, a)",
+    "(a sinφ, a cosφ, a cosθ)"
+   ],
+   "note": "0 ≤ φ ≤ π, 0 ≤ θ ≤ 2π. Spherical coordinates with r fixed at a.",
+   "near": [
+    "(a cosθ sinφ, a sinθ sinφ, a sinφ)",
+    "(a cosθ cosφ, a sinθ sinφ, a cosφ)",
+    "(a cosθ sinφ, a sinθ cosφ, a cosφ)"
+   ],
+   "about": "How to write a sphere as r(φ, θ) for a surface or flux integral.",
+   "order": 63.6
+  },
+  {
+   "id": "m2-145",
+   "topic": "Regions & shapes",
+   "tier": "K",
+   "q": "Surface area element on a sphere of radius a",
+   "a": "a² sinφ dφ dθ",
+   "accept": [
+    "a^2sinphidphidtheta"
+   ],
+   "wrong": [
+    "a sinφ dφ dθ",
+    "a² dφ dθ",
+    "a² cosφ dφ dθ"
+   ],
+   "note": "‖T_φ × T_θ‖ = a² sinφ. Integrating gives 4πa².",
+   "near": [
+    "a² sinθ dφ dθ",
+    "a² sin²φ dφ dθ",
+    "2a sinφ dφ dθ"
+   ],
+   "about": "dA for integrals over a sphere's surface.",
+   "order": 63.605
+  },
+  {
+   "id": "m2-146",
+   "topic": "Regions & shapes",
+   "tier": "K",
+   "q": "Level curves x² − y² = c (c ≠ 0)",
+   "a": "hyperbolae",
+   "accept": [
+    "hyperbolas",
+    "hyperbola"
+   ],
+   "wrong": [
+    "circles",
+    "ellipses",
+    "straight lines"
+   ],
+   "note": "For c = 0 they become the cross y = ±x.",
+   "near": [
+    "parabolas",
+    "spirals",
+    "cones"
+   ],
+   "about": "A minus sign between the squares turns circles into hyperbolae.",
+   "order": 63.61
+  },
+  {
+   "id": "m2-147",
+   "topic": "Regions & shapes",
+   "tier": "K",
+   "q": "Surface z² = x² + y²",
+   "a": "double cone",
+   "accept": [
+    "a double cone",
+    "cone"
+   ],
+   "wrong": [
+    "paraboloid",
+    "sphere",
+    "cylinder"
+   ],
+   "note": "Both z = +r and z = −r: two cones tip to tip at the origin.",
+   "near": [
+    "hyperboloid",
+    "single cone",
+    "plane"
+   ],
+   "about": "Squaring z keeps both the upper and lower halves.",
+   "order": 63.615
+  },
+  {
+   "id": "m2-148",
+   "topic": "Regions & shapes",
+   "tier": "K",
+   "q": "Normal vector to the plane ax + by + cz = d",
+   "a": "(a, b, c)",
+   "accept": [
+    "(a,b,c)"
+   ],
+   "wrong": [
+    "(a, b, d)",
+    "(d/a, d/b, d/c)",
+    "(−a, −b, c)"
+   ],
+   "note": "It is the gradient of ax + by + cz.",
+   "near": [
+    "(b, c, a)",
+    "(a, b, −c)",
+    "(a, −b, c)"
+   ],
+   "about": "Read the normal of a plane straight off its coefficients.",
+   "order": 63.62
+  },
+  {
+   "id": "m2-149",
+   "topic": "Regions & shapes",
+   "tier": "K",
+   "q": "Surface x² + y² + z²/4 = 1",
+   "a": "ellipsoid",
+   "accept": [
+    "an ellipsoid"
+   ],
+   "wrong": [
+    "sphere",
+    "paraboloid",
+    "cylinder"
+   ],
+   "note": "Stretched along z, to z = ±2.",
+   "near": [
+    "hyperboloid",
+    "cone",
+    "plane"
+   ],
+   "about": "Unequal coefficients on the squares stretch a sphere into an ellipsoid.",
+   "order": 63.625
+  },
+  {
+   "id": "m2-150",
+   "topic": "Regions & shapes",
+   "tier": "K",
+   "q": "Surface (u cos v, u sin v, u²)",
+   "a": "paraboloid",
+   "accept": [
+    "a paraboloid"
+   ],
+   "wrong": [
+    "cone",
+    "cylinder",
+    "helicoid"
+   ],
+   "note": "x² + y² = u² = z, a bowl. With −u² it is a dome.",
+   "near": [
+    "sphere",
+    "hyperboloid",
+    "plane"
+   ],
+   "about": "Eliminate the parameters to recognise the surface.",
+   "order": 63.63
+  },
+  {
+   "id": "m2-151",
+   "topic": "Regions & shapes",
+   "tier": "K",
+   "q": "Surface (cos u, sin u, v)",
+   "a": "cylinder",
+   "accept": [
+    "a cylinder"
+   ],
+   "wrong": [
+    "cone",
+    "sphere",
+    "helix"
+   ],
+   "note": "x² + y² = 1 with z = v free.",
+   "near": [
+    "paraboloid",
+    "disc",
+    "plane"
+   ],
+   "about": "Eliminate the parameters to recognise the surface.",
+   "order": 63.635
+  },
+  {
+   "id": "m2-152",
+   "topic": "Regions & shapes",
+   "tier": "K",
+   "q": "Surface (r cosθ, r sinθ, θ)",
+   "a": "helicoid",
+   "accept": [
+    "a helicoid",
+    "spiral ramp"
+   ],
+   "wrong": [
+    "helix",
+    "cone",
+    "cylinder"
+   ],
+   "note": "Height equals angle: a spiral ramp. A helix is only a curve.",
+   "near": [
+    "paraboloid",
+    "spiral",
+    "sphere"
+   ],
+   "about": "Two parameters make a surface; this one twists as it climbs.",
+   "order": 63.64
+  },
+  {
+   "id": "m2-153",
+   "topic": "Regions & shapes",
+   "tier": "K",
+   "q": "Surface (cos v cos u, cos v sin u, a sin v)",
+   "a": "ellipsoid",
+   "accept": [
+    "an ellipsoid"
+   ],
+   "wrong": [
+    "cone",
+    "cylinder",
+    "paraboloid"
+   ],
+   "note": "x² + y² + z²/a² = 1. A sphere when a = 1.",
+   "near": [
+    "torus",
+    "hyperboloid",
+    "helicoid"
+   ],
+   "about": "Here v plays the part of latitude, not the angle from the z-axis.",
+   "order": 63.645
+  },
+  {
+   "id": "m2-154",
+   "topic": "Gradient",
+   "tier": "K",
+   "q": "∂r/∂x, where r = √(x² + y² + z²)",
+   "a": "x/r",
+   "accept": [
+    "x/r"
+   ],
+   "wrong": [
+    "1/r",
+    "2x",
+    "x/r²"
+   ],
+   "note": "Likewise y/r and z/r.",
+   "near": [
+    "r/x",
+    "−x/r",
+    "x²/r"
+   ],
+   "about": "Needed for any function of the distance from the origin.",
+   "order": 16.005
+  },
+  {
+   "id": "m2-155",
+   "topic": "Gradient",
+   "tier": "K",
+   "q": "∇f(r), where r = √(x² + y² + z²)",
+   "a": "f′(r) (x, y, z)/r",
+   "accept": [
+    "f'(r)(x,y,z)/r"
+   ],
+   "wrong": [
+    "f′(r) (x, y, z)",
+    "f(r) (x, y, z)/r",
+    "f′(r) r"
+   ],
+   "note": "The gradient of a function of r points radially.",
+   "near": [
+    "f′(r) (x, y, z)/r²",
+    "−f′(r) (x, y, z)/r",
+    "f′(r) (x, y, z)/r³"
+   ],
+   "about": "The chain rule with ∂r/∂x = x/r.",
+   "order": 16.01
+  },
+  {
+   "id": "m2-156",
+   "topic": "Gradient",
+   "tier": "K",
+   "q": "∇(rⁿ), where r = √(x² + y² + z²)",
+   "a": "n r^(n−2) (x, y, z)",
+   "accept": [
+    "nr^(n-2)(x,y,z)"
+   ],
+   "wrong": [
+    "n r^(n−1) (x, y, z)",
+    "n r^(n−1)",
+    "r^(n−2) (x, y, z)"
+   ],
+   "note": "So ∇(1/r) = −(x, y, z)/r³ and ∇r² = 2(x, y, z).",
+   "near": [
+    "n r^(n−3) (x, y, z)",
+    "(n − 2) r^n (x, y, z)",
+    "n r^(n+2) (x, y, z)"
+   ],
+   "about": "A shortcut for gradients of powers of the distance.",
+   "order": 16.015
+  },
+  {
+   "id": "m2-157",
+   "topic": "Gradient",
+   "tier": "K",
+   "q": "∇(1/r), where r = √(x² + y² + z²)",
+   "a": "−(x, y, z)/r³",
+   "accept": [
+    "-(x,y,z)/r^3"
+   ],
+   "wrong": [
+    "(x, y, z)/r³",
+    "−(x, y, z)/r²",
+    "−1/r²"
+   ],
+   "note": "From n r^(n−2) with n = −1. The gravity and point-charge field.",
+   "near": [
+    "−(x, y, z)/r",
+    "(x, y, z)/r²",
+    "−2(x, y, z)/r³"
+   ],
+   "about": "The inverse-square field is the gradient of 1/r (up to sign and constants).",
+   "order": 16.02
+  },
+  {
+   "id": "m2-158",
+   "topic": "Gradient",
+   "tier": "K",
+   "q": "Normal to the graph z = f(x, y)",
+   "a": "(f_x, f_y, −1)",
+   "accept": [
+    "(fx,fy,-1)"
+   ],
+   "wrong": [
+    "(f_x, f_y, 1)",
+    "(f_x, f_y, f)",
+    "(−1, f_x, f_y)"
+   ],
+   "note": "The gradient of F = f(x, y) − z. (−f_x, −f_y, 1) points up instead.",
+   "near": [
+    "(f_x, −f_y, −1)",
+    "(f_y, f_x, −1)",
+    "(−f_x, f_y, −1)"
+   ],
+   "about": "Write the graph as a level set F = 0 and take ∇F.",
+   "order": 16.025
+  },
+  {
+   "id": "m2-159",
+   "topic": "Gradient",
+   "tier": "K",
+   "q": "Mixed partial derivatives: f_xy = …",
+   "a": "f_yx",
+   "accept": [
+    "fyx"
+   ],
+   "wrong": [
+    "−f_yx",
+    "f_xx",
+    "0"
+   ],
+   "note": "For smooth functions. This is why curl(grad f) = 0.",
+   "near": [
+    "f_yy",
+    "−f_xy",
+    "2f_yx"
+   ],
+   "about": "The order of differentiation doesn't matter.",
+   "order": 16.03
+  },
+  {
+   "id": "m2-160",
+   "topic": "Integrals",
+   "tier": "K",
+   "q": "∬_D 1 dA gives …",
+   "a": "the area of D",
+   "accept": [
+    "area",
+    "area of D"
+   ],
+   "wrong": [
+    "the volume of D",
+    "the perimeter of D",
+    "zero"
+   ],
+   "note": "∭ 1 dV is a volume; ∬ f dA is the volume under z = f.",
+   "near": [
+    "the mass of D",
+    "the centroid of D",
+    "the flux through D"
+   ],
+   "about": "Integrating 1 just adds up the pieces.",
+   "order": 63.005
+  },
+  {
+   "id": "m2-161",
+   "topic": "Integrals",
+   "tier": "K",
+   "q": "Mass of a lamina with density ρ",
+   "a": "M = ∬ ρ dA",
+   "accept": [
+    "M=∬ρdA",
+    "∬ρdA"
+   ],
+   "wrong": [
+    "M = ∬ dA",
+    "M = ρ ∬ x dA",
+    "M = ∬ xρ dA"
+   ],
+   "note": "Then x̄ = (1/M)∬ xρ dA.",
+   "near": [
+    "M = ∬ ρ² dA",
+    "M = ∭ ρ dA",
+    "M = ∬ ρ dx"
+   ],
+   "about": "Density times area, added up.",
+   "order": 63.01
+  },
+  {
+   "id": "m2-162",
+   "topic": "Integrals",
+   "tier": "K",
+   "q": "On a rectangle, ∬ f(x)g(y) dA = …",
+   "a": "∫ f dx · ∫ g dy",
+   "accept": [
+    "∫fdx∫gdy",
+    "∫fdx·∫gdy"
+   ],
+   "wrong": [
+    "∫ fg dx",
+    "∫ f dx + ∫ g dy",
+    "∫ f dy · ∫ g dx"
+   ],
+   "note": "Only when the limits are constants and the integrand factorises.",
+   "near": [
+    "∫ f dx · ∫ f dy",
+    "∫ fg dy",
+    "∫ f dx / ∫ g dy"
+   ],
+   "about": "A product integrand on a rectangle splits into two single integrals.",
+   "order": 63.015
+  },
+  {
+   "id": "m2-163",
+   "topic": "Integrals",
+   "tier": "K",
+   "q": "In an iterated integral, which limits must be numbers?",
+   "a": "the outer ones",
+   "accept": [
+    "outer",
+    "outer limits"
+   ],
+   "wrong": [
+    "the inner ones",
+    "both",
+    "neither"
+   ],
+   "note": "Inner limits may depend on the outer variable. Sketch the region first.",
+   "near": [
+    "the lower ones",
+    "the upper ones",
+    "the y limits"
+   ],
+   "about": "Slice into strips: each strip's ends can move, but the range of strips is fixed.",
+   "order": 63.02
+  },
+  {
+   "id": "m2-164",
+   "topic": "Integrals",
+   "tier": "K",
+   "q": "∭ f(r) dV over a ball of radius a = …",
+   "a": "4π ∫₀^a f(r) r² dr",
+   "accept": [
+    "4pi∫f(r)r^2dr"
+   ],
+   "wrong": [
+    "2π ∫₀^a f(r) r dr",
+    "4π ∫₀^a f(r) dr",
+    "π ∫₀^a f(r) r² dr"
+   ],
+   "note": "The angles give ∫dθ ∫ sinφ dφ = 2π × 2.",
+   "near": [
+    "4π ∫₀^a f(r) r dr",
+    "2π ∫₀^a f(r) r² dr",
+    "4π ∫₀^a f(r) r³ dr"
+   ],
+   "about": "When the integrand depends only on r, the angles separate.",
+   "order": 63.025
+  },
+  {
+   "id": "m2-165",
+   "topic": "Integrals",
+   "tier": "K",
+   "q": "Volume of a cylinder, radius R and height h (not in the booklet)",
+   "a": "πR²h",
+   "accept": [
+    "piR^2h"
+   ],
+   "wrong": [
+    "2πRh",
+    "πR²h/3",
+    "4πR²h"
+   ],
+   "note": "Its curved surface has area 2πRh.",
+   "near": [
+    "πRh²",
+    "2πR²h",
+    "πR³h"
+   ],
+   "about": "Used to check divergence-theorem answers.",
+   "order": 63.03
+  },
+  {
+   "id": "m2-166",
+   "topic": "Line integrals",
+   "tier": "K",
+   "q": "1 − cos t = …",
+   "a": "2 sin²(t/2)",
+   "accept": [
+    "2sin^2(t/2)"
+   ],
+   "wrong": [
+    "2 cos²(t/2)",
+    "sin²(t/2)",
+    "2 sin(t/2)"
+   ],
+   "note": "Turns √(1 − cos t) into √2 |sin(t/2)|, e.g. for a cycloid's arc length.",
+   "near": [
+    "2 sin²t",
+    "sin²(t/2)/2",
+    "2 cos²t"
+   ],
+   "about": "The half-angle form of cos 2x = 1 − 2sin²x.",
+   "order": 34.005
+  },
+  {
+   "id": "m2-167",
+   "topic": "Line integrals",
+   "tier": "K",
+   "q": "∫₀^{2π} sin t cos t dt",
+   "a": "0",
+   "accept": [
+    " 0"
+   ],
+   "wrong": [
+    "π",
+    "1/2",
+    "2π"
+   ],
+   "note": "It is ½∫ sin 2t, over two full periods. ∫₀^{2π} cos t dt = 0 too.",
+   "near": [
+    "−π",
+    "1",
+    "π/2"
+   ],
+   "about": "Products like this vanish over a full turn.",
+   "order": 34.01
+  },
+  {
+   "id": "m2-168",
+   "topic": "Line integrals",
+   "tier": "K",
+   "q": "∫ t √(1 + 4t²) dt",
+   "a": "(1/12)(1 + 4t²)^(3/2)",
+   "accept": [
+    "(1+4t^2)^(3/2)/12"
+   ],
+   "wrong": [
+    "(1/8)(1 + 4t²)^(3/2)",
+    "(2/3)(1 + 4t²)^(3/2)",
+    "(1/12)(1 + 4t²)^(1/2)"
+   ],
+   "note": "Substitute u = 1 + 4t², du = 8t dt. Comes from arc length on a parabola.",
+   "near": [
+    "(1/6)(1 + 4t²)^(3/2)",
+    "(1/12)(1 + 4t²)^(2/3)",
+    "(1/4)(1 + 4t²)^(3/2)"
+   ],
+   "about": "A standard reverse chain rule integral.",
+   "order": 34.015
+  },
+  {
+   "id": "m2-169",
+   "topic": "Line integrals",
+   "tier": "K",
+   "q": "In ∫ F1 dx + F2 dy + F3 dz along c(t), dx = …",
+   "a": "x′(t) dt",
+   "accept": [
+    "x'(t)dt"
+   ],
+   "wrong": [
+    "dt",
+    "‖c′(t)‖ dt",
+    "x(t) dt"
+   ],
+   "note": "Same as ∫ F · c′(t) dt, written in differential form.",
+   "near": [
+    "y′(t) dt",
+    "x″(t) dt",
+    "x′(t)"
+   ],
+   "about": "The differential form of a work integral.",
+   "order": 34.02
+  },
+  {
+   "id": "m2-170",
+   "topic": "Line integrals",
+   "tier": "K",
+   "q": "Reversing the direction of a path changes ∫ F · ds by …",
+   "a": "a sign",
+   "accept": [
+    "sign",
+    "changes sign",
+    "its sign"
+   ],
+   "wrong": [
+    "nothing",
+    "a factor of 2",
+    "its magnitude"
+   ],
+   "note": "A scalar line integral ∫ f ds does not change sign.",
+   "near": [
+    "a factor of −2",
+    "a factor of ½",
+    "its units"
+   ],
+   "about": "Every step ds reverses when you go the other way.",
+   "order": 34.025
+  },
+  {
+   "id": "m2-171",
+   "topic": "Conservative",
+   "tier": "K",
+   "q": "∮ ∇f · ds round any closed curve",
+   "a": "0",
+   "accept": [
+    " 0"
+   ],
+   "wrong": [
+    "2π",
+    "the area enclosed",
+    "f(start)"
+   ],
+   "note": "The end and start are the same point.",
+   "near": [
+    "1",
+    "−2π",
+    "∇f"
+   ],
+   "about": "Conservative fields do no net work round a loop.",
+   "order": 39.005
+  },
+  {
+   "id": "m2-172",
+   "topic": "Conservative",
+   "tier": "K",
+   "q": "Does removing one point from 3-D space create a hole?",
+   "a": "no",
+   "accept": [
+    "no"
+   ],
+   "wrong": [
+    "yes",
+    "only at the origin",
+    "only for curl"
+   ],
+   "note": "Loops can slide off a point in 3-D. In 2-D a missing point is a hole; in 3-D a missing line is.",
+   "near": [
+    "yes, in 3-D",
+    "yes, always",
+    "sometimes"
+   ],
+   "about": "Matters for the zero-curl test: it needs a domain without holes.",
+   "order": 39.01
+  },
+  {
+   "id": "m2-173",
+   "topic": "Surfaces",
+   "tier": "K",
+   "q": "Swapping u and v in N = T_u × T_v …",
+   "a": "flips the normal",
+   "accept": [
+    "flips it",
+    "reverses it",
+    "flips the normal"
+   ],
+   "wrong": [
+    "leaves it unchanged",
+    "doubles it",
+    "makes it a unit vector"
+   ],
+   "note": "Check the normal's direction against what the question asks (outward, upward).",
+   "near": [
+    "rotates it 90°",
+    "halves it",
+    "flips the area"
+   ],
+   "about": "The cross product reverses when the order is swapped.",
+   "order": 56.005
+  },
+  {
+   "id": "m2-174",
+   "topic": "Surfaces",
+   "tier": "K",
+   "q": "Upward normal on the graph z = g(x, y)",
+   "a": "(−g_x, −g_y, 1)",
+   "accept": [
+    "(-gx,-gy,1)"
+   ],
+   "wrong": [
+    "(g_x, g_y, 1)",
+    "(g_x, g_y, −1)",
+    "(−g_x, −g_y, g)"
+   ],
+   "note": "From x = u, y = v: T_u × T_v. Its length gives dA = √(1 + g_x² + g_y²) dx dy.",
+   "near": [
+    "(−g_y, −g_x, 1)",
+    "(−g_x, g_y, 1)",
+    "(g_x, −g_y, 1)"
+   ],
+   "about": "The quickest normal for a surface given as a height.",
+   "order": 56.01
+  },
+  {
+   "id": "m2-175",
+   "topic": "Vectors",
+   "tier": "K",
+   "q": "Length of a × b",
+   "a": "‖a‖‖b‖ sinθ",
+   "accept": [
+    "|a||b|sintheta",
+    "‖a‖‖b‖sinθ"
+   ],
+   "wrong": [
+    "‖a‖‖b‖ cosθ",
+    "‖a‖ + ‖b‖",
+    "½‖a‖‖b‖ sinθ"
+   ],
+   "note": "The area of the parallelogram on a and b. The booklet gives only the determinant.",
+   "near": [
+    "‖a‖‖b‖ tanθ",
+    "‖a‖‖b‖ sin²θ",
+    "2‖a‖‖b‖ sinθ"
+   ],
+   "about": "Zero when the vectors are parallel.",
+   "order": 7.005
+  },
+  {
+   "id": "m2-176",
+   "topic": "Vectors",
+   "tier": "K",
+   "q": "b × a = …",
+   "a": "−a × b",
+   "accept": [
+    "-axb",
+    "-(axb)"
+   ],
+   "wrong": [
+    "a × b",
+    "0",
+    "a · b"
+   ],
+   "note": "Swapping the order reverses the direction.",
+   "near": [
+    "½ a × b",
+    "−a · b",
+    "2 a × b"
+   ],
+   "about": "The cross product is not commutative.",
+   "order": 7.01
+  },
+  {
+   "id": "m2-177",
+   "topic": "Vectors",
+   "tier": "K",
+   "q": "Triangle inequality",
+   "a": "‖a + b‖ ≤ ‖a‖ + ‖b‖",
+   "accept": [
+    "|a+b|<=|a|+|b|"
+   ],
+   "wrong": [
+    "‖a + b‖ ≥ ‖a‖ + ‖b‖",
+    "‖a + b‖ = ‖a‖ + ‖b‖",
+    "|a · b| ≤ ‖a‖ + ‖b‖"
+   ],
+   "note": "Apply it twice for three vectors.",
+   "near": [
+    "‖a + b‖ ≤ ‖a‖‖b‖",
+    "‖a + b‖² ≤ ‖a‖² + ‖b‖²",
+    "‖a + b‖ ≤ ‖a‖ − ‖b‖"
+   ],
+   "about": "One side of a triangle is never longer than the other two together.",
+   "order": 7.015
+  },
+  {
+   "id": "m2-178",
+   "topic": "Vectors",
+   "tier": "K",
+   "q": "‖a + b‖² expanded",
+   "a": "‖a‖² + 2a·b + ‖b‖²",
+   "accept": [
+    "|a|^2+2a.b+|b|^2"
+   ],
+   "wrong": [
+    "‖a‖² + ‖b‖²",
+    "‖a‖² + a·b + ‖b‖²",
+    "‖a‖² − 2a·b + ‖b‖²"
+   ],
+   "note": "From (a + b)·(a + b). Every norm identity starts here.",
+   "near": [
+    "‖a‖² + 2‖a‖‖b‖ + ‖b‖²",
+    "2‖a‖² + 2b·b",
+    "‖a‖² + 4a·b + ‖b‖²"
+   ],
+   "about": "Turns lengths into dot products.",
+   "order": 7.02
+  },
+  {
+   "id": "m2-179",
+   "topic": "Curves",
+   "tier": "K",
+   "q": "Path (t − sin t, 1 − cos t): what curve?",
+   "a": "cycloid",
+   "accept": [
+    "a cycloid"
+   ],
+   "wrong": [
+    "circle",
+    "helix",
+    "cardioid"
+   ],
+   "note": "Traced by a point on a rolling circle. One arch has length 8.",
+   "near": [
+    "ellipse",
+    "parabola",
+    "spiral"
+   ],
+   "about": "Spot it by: circular motion plus a steady t in x.",
+   "order": 10.005
+  },
+  {
+   "id": "m2-180",
+   "topic": "Curves",
+   "tier": "K",
+   "q": "Speed along the helix (a cos t, a sin t, b t)",
+   "a": "√(a² + b²)",
+   "accept": [
+    "sqrt(a^2+b^2)"
+   ],
+   "wrong": [
+    "a + b",
+    "√(a² + b²t²)",
+    "a"
+   ],
+   "note": "Constant, so the length is just √(a² + b²) × (range of t).",
+   "near": [
+    "a² + b²",
+    "√(a² − b²)",
+    "√(a + b)"
+   ],
+   "about": "The sin² + cos² = 1 step that comes up in every helix question.",
+   "order": 10.01
+  },
+  {
+   "id": "m2-181",
+   "topic": "Gradient",
+   "tier": "K",
+   "q": "∇(f/g) = …",
+   "a": "(g∇f − f∇g)/g²",
+   "accept": [
+    "(ggradf-fgradg)/g^2"
+   ],
+   "wrong": [
+    "(f∇g − g∇f)/g²",
+    "∇f/∇g",
+    "(g∇f + f∇g)/g²"
+   ],
+   "note": "The ordinary quotient rule in each component.",
+   "near": [
+    "(g∇f − f∇g)/g",
+    "(∇f − ∇g)/g²",
+    "(g∇f − f∇g)/f²"
+   ],
+   "about": "The quotient rule for gradients.",
+   "order": 16.035
+  },
+  {
+   "id": "m2-182",
+   "topic": "Gradient",
+   "tier": "K",
+   "q": "Laplace’s equation",
+   "a": "∇²f = 0",
+   "accept": [
+    "del^2f=0",
+    "fxx+fyy+fzz=0"
+   ],
+   "wrong": [
+    "∇f = 0",
+    "∇ × f = 0",
+    "∇²f = f"
+   ],
+   "note": "Potential flow and steady heat conduction both obey it.",
+   "near": [
+    "∇²f = 1",
+    "∂f/∂t = ∇²f",
+    "(∇f)² = 0"
+   ],
+   "about": "The equation for a field with no sources.",
+   "order": 16.04
+  },
+  {
+   "id": "m2-183",
+   "topic": "Div & curl",
+   "tier": "K",
+   "q": "Curl of F: x-component",
+   "a": "∂F3/∂y − ∂F2/∂z",
+   "accept": [
+    "df3/dy-df2/dz"
+   ],
+   "wrong": [
+    "∂F2/∂z − ∂F3/∂y",
+    "∂F3/∂z − ∂F2/∂y",
+    "∂F1/∂y − ∂F2/∂x"
+   ],
+   "note": "The letters run in the order x, y, z round a cycle.",
+   "near": [
+    "∂F3/∂y + ∂F2/∂z",
+    "∂F3/∂x − ∂F1/∂z",
+    "∂F2/∂y − ∂F3/∂z"
+   ],
+   "about": "How much the field spins about the x-axis.",
+   "order": 23.005
+  },
+  {
+   "id": "m2-184",
+   "topic": "Div & curl",
+   "tier": "K",
+   "q": "Curl of F: y-component",
+   "a": "∂F1/∂z − ∂F3/∂x",
+   "accept": [
+    "df1/dz-df3/dx"
+   ],
+   "wrong": [
+    "∂F3/∂x − ∂F1/∂z",
+    "∂F1/∂x − ∂F3/∂z",
+    "∂F3/∂y − ∂F2/∂z"
+   ],
+   "note": "The one whose sign is most often wrong. The j term in the determinant carries a minus.",
+   "near": [
+    "∂F1/∂z + ∂F3/∂x",
+    "∂F1/∂y − ∂F2/∂x",
+    "∂F3/∂z − ∂F1/∂x"
+   ],
+   "about": "How much the field spins about the y-axis.",
+   "order": 23.01
+  },
+  {
+   "id": "m2-185",
+   "topic": "Div & curl",
+   "tier": "K",
+   "q": "∇·(A × B) = …",
+   "a": "B·(∇ × A) − A·(∇ × B)",
+   "accept": [],
+   "wrong": [
+    "A·(∇ × B) − B·(∇ × A)",
+    "B·(∇ × A) + A·(∇ × B)",
+    "(∇·A) × B"
+   ],
+   "note": "With A = ∇f and B = ∇g it is 0, because the curl of a gradient is 0.",
+   "near": [
+    "A·(∇ × A) − B·(∇ × B)",
+    "B × (∇·A) − A × (∇·B)",
+    "B·(∇ × B) − A·(∇ × A)"
+   ],
+   "about": "The product rule for the divergence of a cross product.",
+   "order": 23.015
+  },
+  {
+   "id": "m2-186",
+   "topic": "Div & curl",
+   "tier": "K",
+   "q": "∇·(f∇g − g∇f) = …",
+   "a": "f∇²g − g∇²f",
+   "accept": [
+    "fdel^2g-gdel^2f"
+   ],
+   "wrong": [
+    "f∇²g + g∇²f",
+    "2∇f·∇g",
+    "∇²(fg)"
+   ],
+   "note": "The ∇f·∇g terms cancel.",
+   "near": [
+    "g∇²f − f∇²g",
+    "f∇²g − g∇²f + 2∇f·∇g",
+    "f∇g − g∇f"
+   ],
+   "about": "Use the product rule on each half and subtract.",
+   "order": 23.02
+  },
+  {
+   "id": "m2-187",
+   "topic": "Div & curl",
+   "tier": "K",
+   "q": "∇·F at a point means …",
+   "a": "outward flux per unit volume",
+   "accept": [
+    "flux per unit volume",
+    "outflow per unit volume"
+   ],
+   "wrong": [
+    "circulation per unit area",
+    "rate of rotation",
+    "total outward flux"
+   ],
+   "note": "Positive at a source, negative at a sink. Curl is circulation per unit area.",
+   "near": [
+    "outward flux per unit area",
+    "inward flux per unit volume",
+    "circulation per unit volume"
+   ],
+   "about": "Whether fluid is being created or lost there.",
+   "order": 23.025
+  },
+  {
+   "id": "m2-188",
+   "topic": "Integrals",
+   "tier": "K",
+   "q": "∫₀^{π/2} sin x dx (and the same for cos x)",
+   "a": "1",
+   "accept": [
+    " 1"
+   ],
+   "wrong": [
+    "0",
+    "2",
+    "π/2"
+   ],
+   "note": "Over 0 to π, sin gives 2 and cos gives 0.",
+   "near": [
+    "1/2",
+    "−1",
+    "π/4"
+   ],
+   "about": "A limit pair that comes up in polar integrals.",
+   "order": 63.035
+  },
+  {
+   "id": "m2-189",
+   "topic": "Integrals",
+   "tier": "K",
+   "q": "∫ x sin x dx",
+   "a": "sin x − x cos x",
+   "accept": [
+    "sinx-xcosx",
+    "-xcosx+sinx"
+   ],
+   "wrong": [
+    "x cos x − sin x",
+    "−x cos x",
+    "sin x + x cos x"
+   ],
+   "note": "By parts with u = x. From 0 to π it gives π.",
+   "near": [
+    "cos x − x sin x",
+    "cos x + x sin x",
+    "−x cos x − sin x"
+   ],
+   "about": "By parts is not in the booklet.",
+   "order": 63.04
+  },
+  {
+   "id": "m2-190",
+   "topic": "Integrals",
+   "tier": "K",
+   "q": "Integral of an odd function over a region symmetric about zero, e.g. ∬ y dA over a disc centred at the origin",
+   "a": "0",
+   "accept": [
+    " 0"
+   ],
+   "wrong": [
+    "the area",
+    "2π",
+    "twice the half"
+   ],
+   "note": "The two halves cancel. It saves pages of working in flux questions.",
+   "near": [
+    "π",
+    "1",
+    "the radius"
+   ],
+   "about": "Odd means it changes sign when y → −y.",
+   "order": 63.045
+  },
+  {
+   "id": "m2-191",
+   "topic": "Line integrals",
+   "tier": "K",
+   "q": "Parametrise the curve y = f(x) from x = a to x = b",
+   "a": "(t, f(t)), a ≤ t ≤ b",
+   "accept": [],
+   "wrong": [
+    "(f(t), t), a ≤ t ≤ b",
+    "(t, f(t)), 0 ≤ t ≤ 1",
+    "(cos t, f(t)), a ≤ t ≤ b"
+   ],
+   "note": "Then c′(t) = (1, f′(t)). Run t backwards to travel the other way.",
+   "near": [
+    "(t, f′(t)), a ≤ t ≤ b",
+    "(t, t), a ≤ t ≤ b",
+    "(t, f(t)), b ≤ t ≤ a"
+   ],
+   "about": "Any graph can be its own parametrisation.",
+   "order": 34.03
+  },
+  {
+   "id": "m2-192",
+   "topic": "Conservative",
+   "tier": "K",
+   "q": "Circulation of (−y, x)/(x² + y²) once anticlockwise round the origin",
+   "a": "2π",
+   "accept": [
+    "2pi"
+   ],
+   "wrong": [
+    "0",
+    "π",
+    "1"
+   ],
+   "note": "Not zero, although the curl is zero everywhere else. The origin is a hole.",
+   "near": [
+    "−2π",
+    "4π",
+    "2"
+   ],
+   "about": "The standard warning example.",
+   "order": 39.015
+  },
+  {
+   "id": "m2-193",
+   "topic": "Surfaces",
+   "tier": "K",
+   "q": "Outward unit normal on the cylinder x² + y² = a²",
+   "a": "(x, y, 0)/a",
+   "accept": [
+    "(x/a,y/a,0)"
+   ],
+   "wrong": [
+    "(x, y, z)/a",
+    "(0, 0, 1)",
+    "(−y, x, 0)/a"
+   ],
+   "note": "The lids have (0, 0, 1) on top and (0, 0, −1) below.",
+   "near": [
+    "(x, y, 0)/a²",
+    "(x, y, 0)",
+    "(−x, −y, 0)/a"
+   ],
+   "about": "Points straight out from the axis.",
+   "order": 56.015
+  },
+  {
+   "id": "m2-194",
+   "topic": "Surfaces",
+   "tier": "K",
+   "q": "Standard example of a surface that cannot be oriented",
+   "a": "Mobius strip",
+   "accept": [
+    "mobius strip",
+    "moebius strip",
+    "möbius"
+   ],
+   "wrong": [
+    "cylinder",
+    "sphere",
+    "cone"
+   ],
+   "note": "It has only one side, so flux through it is not defined.",
+   "near": [
+    "helicoid",
+    "torus",
+    "paraboloid"
+   ],
+   "about": "Flux needs a normal that varies continuously over the whole surface.",
+   "order": 56.02
+  },
+  {
+   "id": "m2-195",
+   "topic": "Theorems",
+   "tier": "K",
+   "q": "∇·F = k, a constant. Outward flux through a closed surface = …",
+   "a": "k × volume",
+   "accept": [
+    "kv",
+    "k*volume",
+    "kvolume"
+   ],
+   "wrong": [
+    "k × surface area",
+    "0",
+    "k"
+   ],
+   "note": "Straight from the divergence theorem.",
+   "near": [
+    "k² × volume",
+    "k × volume/3",
+    "3k × volume"
+   ],
+   "about": "The quickest flux answer there is.",
+   "order": 65.005
+  },
+  {
+   "id": "m2-196",
+   "topic": "Theorems",
+   "tier": "K",
+   "q": "Two surfaces share the same boundary curve. Their fluxes of ∇ × F are …",
+   "a": "equal",
+   "accept": [
+    "the same",
+    "same",
+    "equal"
+   ],
+   "wrong": [
+    "opposite",
+    "unrelated",
+    "both zero"
+   ],
+   "note": "Swap a curved cap for the flat disc under it. The normals must match.",
+   "near": [
+    "in proportion to area",
+    "in proportion to height",
+    "always 1"
+   ],
+   "about": "A consequence of Stokes’ theorem.",
+   "order": 65.01
+  },
+  {
+   "id": "m2-197",
+   "topic": "Theorems",
+   "tier": "K",
+   "q": "Heat equation (constant k)",
+   "a": "∂T/∂t = (k/ρc_v)∇²T",
+   "accept": [],
+   "wrong": [
+    "∂T/∂t = (k/ρc_v)∇T",
+    "∂²T/∂t² = (k/ρc_v)∇²T",
+    "∇²T = ρc_v"
+   ],
+   "note": "Heat content ρ c_v T and flux −k∇T in the divergence theorem. Steady: ∇²T = 0.",
+   "near": [
+    "∂T/∂t = −(k/ρc_v)∇²T",
+    "∂T/∂t = (ρc_v/k)∇²T",
+    "∂T/∂t = k∇²T"
+   ],
+   "about": "Derived in the same way as the continuity equation.",
+   "order": 65.015
+  },
+  {
+   "id": "m2-198",
+   "topic": "Regions & shapes",
+   "tier": "K",
+   "q": "Polar limits for a whole disc of radius a",
+   "a": "0 ≤ r ≤ a, 0 ≤ θ ≤ 2π",
+   "accept": [
+    "0<=r<=a,0<=theta<=2pi"
+   ],
+   "wrong": [
+    "0 ≤ r ≤ a, 0 ≤ θ ≤ π",
+    "−a ≤ r ≤ a, 0 ≤ θ ≤ 2π",
+    "0 ≤ r ≤ 2π, 0 ≤ θ ≤ a"
+   ],
+   "note": "With dA = r dr dθ. The area comes out as πa².",
+   "near": [
+    "0 ≤ r ≤ 2a, 0 ≤ θ ≤ 2π",
+    "0 ≤ r ≤ a², 0 ≤ θ ≤ 2π",
+    "0 ≤ r ≤ a, 0 ≤ θ ≤ 4π"
+   ],
+   "about": "The most common polar region.",
+   "order": 63.65
+  },
+  {
+   "id": "m2-199",
+   "topic": "Regions & shapes",
+   "tier": "K",
+   "q": "What does D = [a, b] × [c, d] mean?",
+   "a": "a ≤ x ≤ b, c ≤ y ≤ d",
+   "accept": [
+    "a<=x<=b,c<=y<=d"
+   ],
+   "wrong": [
+    "a ≤ y ≤ b, c ≤ x ≤ d",
+    "x = ab, y = cd",
+    "a ≤ x ≤ d, b ≤ y ≤ c"
+   ],
+   "note": "The first interval is x, the second is y. It is a rectangle.",
+   "near": [
+    "0 ≤ x ≤ ab, 0 ≤ y ≤ cd",
+    "a ≤ x ≤ c, b ≤ y ≤ d",
+    "a < x + y < b, c < x − y < d"
+   ],
+   "about": "Shorthand for a rectangular region.",
+   "order": 63.655
+  },
+  {
+   "id": "m2-200",
+   "topic": "Regions & shapes",
+   "tier": "K",
+   "q": "Region “between” y = f(x) and y = g(x), with g on top: y runs from …",
+   "a": "f(x) to g(x)",
+   "accept": [
+    "f to g",
+    "f(x) to g(x)"
+   ],
+   "wrong": [
+    "0 to g(x)",
+    "0 to f(x)",
+    "g(x) to f(x)"
+   ],
+   "note": "The gap between the curves, not the area under both. Check which is on top.",
+   "near": [
+    "f(x) to 2g(x)",
+    "−f(x) to g(x)",
+    "0 to g(x) − f(x)"
+   ],
+   "about": "The x-axis is a boundary only if the question says so.",
+   "order": 63.66
+  },
+  {
+   "id": "m2-201",
+   "topic": "Regions & shapes",
+   "tier": "K",
+   "q": "Curve y = √(a² − x²)",
+   "a": "upper semicircle",
+   "accept": [
+    "semicircle",
+    "top half of a circle",
+    "upper half circle"
+   ],
+   "wrong": [
+    "full circle",
+    "parabola",
+    "ellipse"
+   ],
+   "note": "Square it: x² + y² = a² with y ≥ 0. Common as an upper limit that hides a polar region.",
+   "near": [
+    "lower semicircle",
+    "right-hand semicircle",
+    "quarter circle"
+   ],
+   "about": "A square root keeps only the positive half.",
+   "order": 63.665
+  },
+  {
+   "id": "m2-202",
+   "topic": "Regions & shapes",
+   "tier": "K",
+   "q": "Ball of radius a, inside the cone z = √(x² + y²): spherical limits",
+   "a": "0 ≤ r ≤ a, 0 ≤ φ ≤ π/4, 0 ≤ θ ≤ 2π",
+   "accept": [],
+   "wrong": [
+    "0 ≤ r ≤ a, 0 ≤ φ ≤ π/2, 0 ≤ θ ≤ 2π",
+    "0 ≤ r ≤ a, π/4 ≤ φ ≤ π, 0 ≤ θ ≤ 2π",
+    "0 ≤ r ≤ a, 0 ≤ φ ≤ 2π, 0 ≤ θ ≤ π/4"
+   ],
+   "note": "The cone is φ = π/4, and inside it means nearer the z-axis.",
+   "near": [
+    "0 ≤ r ≤ a, 0 ≤ φ ≤ π/3, 0 ≤ θ ≤ 2π",
+    "0 ≤ r ≤ a, π/4 ≤ φ ≤ π/2, 0 ≤ θ ≤ 2π",
+    "0 ≤ r ≤ a, 0 ≤ φ ≤ π/4, 0 ≤ θ ≤ π"
+   ],
+   "about": "The “ice-cream cone” region.",
+   "order": 63.67
+  },
+  {
+   "id": "m2-203",
+   "topic": "Regions & shapes",
+   "tier": "K",
+   "q": "Polar curve r = 1 − cosθ",
+   "a": "cardioid",
+   "accept": [
+    "a cardioid"
+   ],
+   "wrong": [
+    "circle",
+    "ellipse",
+    "four-leaf rose"
+   ],
+   "note": "Heart-shaped. Its area is ½∫r² dθ = 3π/2.",
+   "near": [
+    "spiral",
+    "cycloid",
+    "parabola"
+   ],
+   "about": "Spot it by: 1 plus or minus cosθ or sinθ.",
+   "order": 63.675
+  },
+  {
+   "id": "m2-204",
+   "topic": "Regions & shapes",
+   "tier": "K",
+   "q": "Polar curve r = cos 2θ",
+   "a": "four-leaf rose",
+   "accept": [
+    "rose",
+    "four leaf rose",
+    "4-leaf rose"
+   ],
+   "wrong": [
+    "cardioid",
+    "circle",
+    "ellipse"
+   ],
+   "note": "Its area is π/2. r = cosθ is a circle.",
+   "near": [
+    "two-leaf rose",
+    "spiral",
+    "hyperbola"
+   ],
+   "about": "A multiple of θ inside cos gives petals.",
+   "order": 63.68
+  },
+  {
+   "id": "m2-205",
+   "topic": "Regions & shapes",
+   "tier": "K",
+   "q": "Area of the ellipse x²/a² + y²/b² = 1",
+   "a": "πab",
+   "accept": [
+    "piab"
+   ],
+   "wrong": [
+    "π(a² + b²)",
+    "2πab",
+    "πab/4"
+   ],
+   "note": "Substitute x = ar cosθ, y = br sinθ, with Jacobian abr.",
+   "near": [
+    "πa²b²",
+    "π(a + b)",
+    "½πab"
+   ],
+   "about": "A stretched circle.",
+   "order": 63.685
+  },
+  {
+   "id": "m2-206",
+   "topic": "Regions & shapes",
+   "tier": "K",
+   "q": "Volume of a cone, base radius R and height h",
+   "a": "πR²h/3",
+   "accept": [
+    "piR^2h/3",
+    "1/3piR^2h"
+   ],
+   "wrong": [
+    "πR²h",
+    "πR²h/2",
+    "4πR²h/3"
+   ],
+   "note": "A third of the cylinder round it. Not in the booklet.",
+   "near": [
+    "πRh²/3",
+    "2πR²h/3",
+    "πR²h/4"
+   ],
+   "about": "A quick check on a triple integral or a divergence-theorem answer.",
+   "order": 63.69
   }
  ]
 }

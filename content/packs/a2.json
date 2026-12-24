@@ -2,7 +2,7 @@
  "kind": "revision-pack",
  "format": 1,
  "id": "a2",
- "version": 6,
+ "version": 7,
  "title": "Aerodynamics 2",
  "year": 2,
  "term": 1,
@@ -3019,7 +3019,8 @@
     "π/2"
    ],
    "note": "It is [tan⁻¹(x/h)] from −π/2 to π/2. Gives the ρUΓ term of the wall force.",
-   "about": "A standard integral for the force from a vortex or source near a wall. Not on the datasheet."
+   "about": "A standard integral for the force from a vortex or source near a wall. Not on the datasheet.",
+   "order": 18.005
   },
   {
    "id": "a2-154",
@@ -3037,7 +3038,8 @@
     "π/(4h)"
    ],
    "note": "Substitute x = h tan φ to get (1/h)∫cos²φ dφ over ±π/2. Gives the ρΓ²/(4πh) term.",
-   "about": "The second wall-force integral, from squaring the induced speed. Not on the datasheet."
+   "about": "The second wall-force integral, from squaring the induced speed. Not on the datasheet.",
+   "order": 18.01
   },
   {
    "id": "a2-155",
@@ -3054,7 +3056,8 @@
     "π/2"
    ],
    "note": "Write sin³θ = sinθ(1 − cos²θ), then u = cosθ.",
-   "about": "Comes up when integrating cylinder pressure, e.g. uplift on a semicircular roof."
+   "about": "Comes up when integrating cylinder pressure, e.g. uplift on a semicircular roof.",
+   "order": 18.015
   },
   {
    "id": "a2-156",
@@ -3071,7 +3074,8 @@
     "π"
    ],
    "note": "Over 0 to 2π it would be 0.",
-   "about": "Comes up when integrating pressure over half a cylinder."
+   "about": "Comes up when integrating pressure over half a cylinder.",
+   "order": 18.02
   },
   {
    "id": "a2-157",
@@ -3088,7 +3092,8 @@
     "0"
    ],
    "note": "Use sin²θ = (1 − cos 2θ)/2. Same for cos²θ.",
-   "about": "Comes up in cylinder force and circulation integrals."
+   "about": "Comes up in cylinder force and circulation integrals.",
+   "order": 18.025
   },
   {
    "id": "a2-158",
@@ -3106,7 +3111,8 @@
     "mr/(2π)"
    ],
    "note": "Radially outward for m > 0; a sink (m < 0) pulls inward.",
-   "about": "How fast a source pushes fluid away from it. r is the distance from the source. The datasheet gives only F = (m/2π) ln z."
+   "about": "How fast a source pushes fluid away from it. r is the distance from the source. The datasheet gives only F = (m/2π) ln z.",
+   "order": 18.03
   },
   {
    "id": "a2-159",
@@ -3126,7 +3132,8 @@
     "L = −∫₀^{2π} (p − p∞) sinθ dθ",
     "L = −∫₀^{π} (p − p∞) sinθ R dθ"
    ],
-   "about": "How to get lift by integrating surface pressure. R dθ is the length of the element, so the answer is per metre of span."
+   "about": "How to get lift by integrating surface pressure. R dθ is the length of the element, so the answer is per metre of span.",
+   "order": 18.035
   },
   {
    "id": "a2-160",
@@ -3148,7 +3155,1388 @@
     "cosθ + sinθ",
     "i sinθ − cosθ"
    ],
-   "about": "Euler’s formula. Turns the exponentials in complex potentials into cos and sin."
+   "about": "Euler’s formula. Turns the exponentials in complex potentials into cos and sin.",
+   "order": 60.005
+  },
+  {
+   "id": "a2-161",
+   "topic": "Fundamentals",
+   "tier": "K",
+   "q": "Vorticity of a fluid element turning at angular velocity Ω",
+   "a": "2Ω",
+   "accept": [
+    "2omega"
+   ],
+   "wrong": [
+    "Ω",
+    "Ω/2",
+    "Ω²"
+   ],
+   "note": "So a forced vortex has vorticity 2Ω everywhere.",
+   "near": [
+    "4Ω",
+    "2Ω²",
+    "−Ω"
+   ],
+   "about": "Vorticity is twice the local rate of spin. A tiny paddle wheel in the flow would turn at Ω.",
+   "order": 60.01
+  },
+  {
+   "id": "a2-162",
+   "topic": "Fundamentals",
+   "tier": "K",
+   "q": "Speed at radius r in a forced vortex (solid-body rotation at Ω)",
+   "a": "Ωr",
+   "accept": [
+    "omegar"
+   ],
+   "wrong": [
+    "Ω/r",
+    "2Ωr",
+    "Γ/(2πr)"
+   ],
+   "note": "A free vortex is the opposite: speed falls as 1/r.",
+   "near": [
+    "Ωr²",
+    "Ω²r",
+    "½Ωr"
+   ],
+   "about": "The fluid turns like a solid wheel, so speed grows with radius.",
+   "order": 60.015
+  },
+  {
+   "id": "a2-163",
+   "topic": "Fundamentals",
+   "tier": "K",
+   "q": "Free vortex: static pressure where the speed is V_θ",
+   "a": "p∞ − ½ρV_θ²",
+   "accept": [
+    "pinfinity-1/2rhovtheta^2",
+    "p∞-½ρV_θ²"
+   ],
+   "wrong": [
+    "p∞ + ½ρV_θ²",
+    "p∞ − ρV_θ²",
+    "p∞"
+   ],
+   "note": "Falls towards the core. The total pressure is the same everywhere, because the flow is irrotational.",
+   "near": [
+    "p∞ − ½ρV_θ",
+    "p∞ − ¼ρV_θ²",
+    "p∞ − 2ρV_θ²"
+   ],
+   "about": "Bernoulli between a point in the vortex and still air far away.",
+   "order": 60.02
+  },
+  {
+   "id": "a2-164",
+   "topic": "Fundamentals",
+   "tier": "K",
+   "q": "Circulation round a loop in terms of the vorticity inside it",
+   "a": "Γ = ∬ ω dA",
+   "accept": [
+    "∬ωdA",
+    "Γ=∬ωdA"
+   ],
+   "wrong": [
+    "Γ = ∮ ω ds",
+    "Γ = ω/A",
+    "Γ = ∬ V dA"
+   ],
+   "note": "Stokes’ theorem. No vorticity inside means no circulation.",
+   "near": [
+    "Γ = 2∬ ω dA",
+    "Γ = ½∬ ω dA",
+    "Γ = ∬ ω² dA"
+   ],
+   "about": "Adds up all the spin inside the loop.",
+   "order": 60.025
+  },
+  {
+   "id": "a2-165",
+   "topic": "Fundamentals",
+   "tier": "K",
+   "q": "Drag ratio D_m/D_p of a model and the real thing at the same C_D",
+   "a": "(ρ_m/ρ_p)(V_m/V_p)²(L_m/L_p)²",
+   "accept": [],
+   "wrong": [
+    "(ρ_m/ρ_p)(V_m/V_p)(L_m/L_p)",
+    "(V_m/V_p)²(L_m/L_p)²",
+    "(ρ_m/ρ_p)(V_m/V_p)²(L_m/L_p)³"
+   ],
+   "note": "Match Re (and M if above 0.3) first, so that C_D is the same.",
+   "near": [
+    "(ρ_m/ρ_p)(V_m/V_p)²(L_m/L_p)",
+    "(ρ_m/ρ_p)²(V_m/V_p)²(L_m/L_p)²",
+    "(ρ_m/ρ_p)(V_m/V_p)(L_m/L_p)²"
+   ],
+   "about": "Drag goes as ρV²L². Used in tunnel-model questions.",
+   "order": 60.03
+  },
+  {
+   "id": "a2-166",
+   "topic": "Fundamentals",
+   "tier": "K",
+   "q": "Pressure across straight, parallel streamlines is …",
+   "a": "uniform",
+   "accept": [
+    "constant",
+    "the same"
+   ],
+   "wrong": [
+    "highest in the middle",
+    "proportional to V",
+    "zero"
+   ],
+   "note": "The curvature term ρU²/R vanishes when R → ∞. This gives the base pressure behind a separated body.",
+   "near": [
+    "lowest in the middle",
+    "proportional to ρ",
+    "linear"
+   ],
+   "about": "No curve means no sideways pressure gradient.",
+   "order": 60.035
+  },
+  {
+   "id": "a2-167",
+   "topic": "Incompressible",
+   "tier": "K",
+   "q": "2-D continuity equation for incompressible flow",
+   "a": "∂u/∂x + ∂v/∂y = 0",
+   "accept": [
+    "du/dx+dv/dy=0"
+   ],
+   "wrong": [
+    "∂v/∂x − ∂u/∂y = 0",
+    "∂u/∂y + ∂v/∂x = 0",
+    "∂u/∂x − ∂v/∂y = 0"
+   ],
+   "note": "The other one, ∂v/∂x − ∂u/∂y = 0, says irrotational.",
+   "near": [
+    "∂u/∂x + ∂v/∂y = 1",
+    "∂u/∂y − ∂v/∂x = 0",
+    "∂u/∂x · ∂v/∂y = 0"
+   ],
+   "about": "No fluid is created or lost at a point.",
+   "order": 18.04
+  },
+  {
+   "id": "a2-168",
+   "topic": "Incompressible",
+   "tier": "K",
+   "q": "Volume flow rate between two streamlines (per unit depth)",
+   "a": "ψ₂ − ψ₁",
+   "accept": [
+    "psi2-psi1"
+   ],
+   "wrong": [
+    "φ₂ − φ₁",
+    "ψ₂/ψ₁",
+    "ψ₁ψ₂"
+   ],
+   "note": "Streamlines close together mean fast flow.",
+   "near": [
+    "ψ₂ + ψ₁",
+    "½(ψ₂ − ψ₁)",
+    "2(ψ₂ − ψ₁)"
+   ],
+   "about": "What the numbers on the streamlines mean.",
+   "order": 18.045
+  },
+  {
+   "id": "a2-169",
+   "topic": "Incompressible",
+   "tier": "K",
+   "q": "Lines of constant ψ are …",
+   "a": "streamlines",
+   "accept": [
+    "streamline"
+   ],
+   "wrong": [
+    "lines of constant pressure",
+    "lines of constant speed",
+    "equipotentials"
+   ],
+   "note": "Any streamline can be replaced by a solid wall. Lines of constant φ cross them at 90°.",
+   "near": [
+    "vortex lines",
+    "wavefronts",
+    "lines of constant φ"
+   ],
+   "about": "The reason the stream function is useful.",
+   "order": 18.05
+  },
+  {
+   "id": "a2-170",
+   "topic": "Incompressible",
+   "tier": "K",
+   "q": "ln z in polar form (z = re^(iθ))",
+   "a": "ln r + iθ",
+   "accept": [
+    "lnr+itheta"
+   ],
+   "wrong": [
+    "ln r − iθ",
+    "ln r + ln θ",
+    "r + iθ"
+   ],
+   "note": "So a source has φ = (m/2π) ln r and ψ = (m/2π)θ.",
+   "near": [
+    "iθ ln r",
+    "ln r + θ",
+    "θ + i ln r"
+   ],
+   "about": "Splits the source and vortex potentials into φ and ψ.",
+   "order": 18.055
+  },
+  {
+   "id": "a2-171",
+   "topic": "Incompressible",
+   "tier": "K",
+   "q": "ln(z − a) + ln(z + a) = …",
+   "a": "ln(z² − a²)",
+   "accept": [
+    "ln(z^2-a^2)"
+   ],
+   "wrong": [
+    "ln(2z)",
+    "ln(z² + a²)",
+    "2 ln(z − a)"
+   ],
+   "note": "Adds a pair of equal sources at ±a.",
+   "near": [
+    "ln((z − a)/(z + a))",
+    "ln(z − a²)",
+    "ln(z² − a)"
+   ],
+   "about": "Tidies up several singularities into one log.",
+   "order": 18.06
+  },
+  {
+   "id": "a2-172",
+   "topic": "Incompressible",
+   "tier": "K",
+   "q": "Width far downstream of a source half-body (source m, stream U)",
+   "a": "m/U",
+   "accept": [
+    "m/u∞"
+   ],
+   "wrong": [
+    "m/(2πU)",
+    "2m/U",
+    "m/(2U)"
+   ],
+   "note": "All the source fluid ends up inside the body, moving at U: m = U × width.",
+   "near": [
+    "m/(πU)",
+    "mU",
+    "πm/U"
+   ],
+   "about": "The full width of the Rankine half-body.",
+   "order": 18.065
+  },
+  {
+   "id": "a2-173",
+   "topic": "Incompressible",
+   "tier": "K",
+   "q": "Half-length ℓ of a Rankine oval, source and sink at ±a",
+   "a": "ℓ/a = √(m/(πUa) + 1)",
+   "accept": [],
+   "wrong": [
+    "ℓ/a = m/(πUa) + 1",
+    "ℓ/a = √(m/(2πUa))",
+    "ℓ/a = √(m/(πUa) − 1)"
+   ],
+   "note": "Set the velocity on the axis to zero: that is the stagnation point.",
+   "near": [
+    "ℓ/a = √(m/(2πUa) + 1)",
+    "ℓ/a = √(m/(πUa) + 2)",
+    "ℓ/a = √(πUa/m + 1)"
+   ],
+   "about": "A source and an equal sink in a stream make a closed oval body.",
+   "order": 18.07
+  },
+  {
+   "id": "a2-174",
+   "topic": "Incompressible",
+   "tier": "K",
+   "q": "Highest speed on a non-lifting cylinder in a stream U",
+   "a": "2U",
+   "accept": [
+    "2u∞"
+   ],
+   "wrong": [
+    "U",
+    "4U",
+    "√2 U"
+   ],
+   "note": "At the top and bottom, where Cp = −3.",
+   "near": [
+    "3U",
+    "1.5U",
+    "πU"
+   ],
+   "about": "Where the streamlines are squeezed most.",
+   "order": 18.075
+  },
+  {
+   "id": "a2-175",
+   "topic": "Incompressible",
+   "tier": "K",
+   "q": "Lowest Cp on a non-lifting cylinder",
+   "a": "−3",
+   "accept": [
+    "-3"
+   ],
+   "wrong": [
+    "−1",
+    "−4",
+    "0"
+   ],
+   "note": "1 − 2², at θ = ±90°.",
+   "near": [
+    "−2",
+    "3",
+    "−3/2"
+   ],
+   "about": "The suction peak at the top and bottom.",
+   "order": 18.08
+  },
+  {
+   "id": "a2-176",
+   "topic": "Incompressible",
+   "tier": "K",
+   "q": "|Γ| at which the two stagnation points on a cylinder merge",
+   "a": "4πUR",
+   "accept": [
+    "4piur"
+   ],
+   "wrong": [
+    "2πUR",
+    "πUR",
+    "4πUR²"
+   ],
+   "note": "From sinθ = Γ/(4πUR) = −1. Any more and the point leaves the surface.",
+   "near": [
+    "8πUR",
+    "4UR",
+    "4πU/R"
+   ],
+   "about": "The circulation that brings both stagnation points to the bottom.",
+   "order": 18.085
+  },
+  {
+   "id": "a2-177",
+   "topic": "Incompressible",
+   "tier": "K",
+   "q": "Potential flow predicts zero drag on any 2-D body. What is this called?",
+   "a": "d’Alembert’s paradox",
+   "accept": [
+    "d'alembert",
+    "dalembert",
+    "dalemberts paradox",
+    "d'alembert's paradox"
+   ],
+   "wrong": [
+    "Kutta condition",
+    "Magnus effect",
+    "Kelvin’s theorem"
+   ],
+   "note": "Front and back pressures cancel. Real drag comes from viscosity and separation.",
+   "near": [
+    "Bernoulli’s principle",
+    "Stokes’ paradox",
+    "Prandtl’s rule"
+   ],
+   "about": "The famous failure of inviscid theory.",
+   "order": 18.09
+  },
+  {
+   "id": "a2-178",
+   "topic": "Incompressible",
+   "tier": "K",
+   "q": "Drag per unit span from the surface pressure on a cylinder (θ from downstream)",
+   "a": "D = −∫₀^{2π} (p − p∞) cosθ R dθ",
+   "accept": [],
+   "wrong": [
+    "D = −∫₀^{2π} (p − p∞) sinθ R dθ",
+    "D = ∫₀^{2π} p R dθ",
+    "D = −∫₀^{2π} (p − p∞) R dθ"
+   ],
+   "note": "Lift uses sinθ instead. Measuring θ from the front flips the sign.",
+   "near": [
+    "D = −∫₀^{2π} (p − p∞) cosθ dθ",
+    "D = ∫₀^{2π} (p − p∞) cosθ R dθ",
+    "D = −∫₀^{π/2} (p − p∞) cosθ R dθ"
+   ],
+   "about": "The outward normal is (cosθ, sinθ) and pressure pushes inward.",
+   "order": 18.095
+  },
+  {
+   "id": "a2-179",
+   "topic": "Incompressible",
+   "tier": "K",
+   "q": "Wall speed at distance x along the wall, vortex Γ at height h, stream U",
+   "a": "U + Γh/(π(x² + h²))",
+   "accept": [
+    "u+gammah/(pi(x^2+h^2))"
+   ],
+   "wrong": [
+    "U + Γ/(π(x² + h²))",
+    "U + Γx/(π(x² + h²))",
+    "U + Γ/(2πh)"
+   ],
+   "note": "At x = 0 this is U + Γ/(πh).",
+   "near": [
+    "U + Γh/(2π(x² + h²))",
+    "U + Γh²/(π(x² + h²))",
+    "U − Γh/(π(x² + h²))"
+   ],
+   "about": "The vortex and its image each give half. Integrate the pressure from it to get the wall force.",
+   "order": 18.1
+  },
+  {
+   "id": "a2-180",
+   "topic": "Incompressible",
+   "tier": "K",
+   "q": "Speed at which a vortex Γ drifts along a wall at distance h",
+   "a": "Γ/(4πh)",
+   "accept": [
+    "gamma/(4pih)",
+    "gamma/4pih"
+   ],
+   "wrong": [
+    "Γ/(2πh)",
+    "Γ/(πh)",
+    "Γ/(4πh²)"
+   ],
+   "note": "The image is 2h away, so Γ/(2π · 2h).",
+   "near": [
+    "Γ/(8πh)",
+    "Γh/(4π)",
+    "2Γ/(πh)"
+   ],
+   "about": "A vortex does not move itself. Its image moves it.",
+   "order": 18.105
+  },
+  {
+   "id": "a2-181",
+   "topic": "Incompressible",
+   "tier": "K",
+   "q": "Vortex Γ plus sink m: angle β of the flow to the inward radius",
+   "a": "tanβ = Γ/m",
+   "accept": [
+    "Γ/m",
+    "tanbeta=gamma/m"
+   ],
+   "wrong": [
+    "tanβ = m/Γ",
+    "sinβ = Γ/m",
+    "tanβ = Γ/(2πm)"
+   ],
+   "note": "V_θ/V_r does not depend on r, so the streamlines are log spirals.",
+   "near": [
+    "cosβ = Γ/m",
+    "tanβ = 2Γ/m",
+    "tanβ = Γm"
+   ],
+   "about": "The hurricane or plughole model.",
+   "order": 18.11
+  },
+  {
+   "id": "a2-182",
+   "topic": "Aerofoils",
+   "tier": "K",
+   "q": "Velocity after a conformal map z → z̄",
+   "a": "(dF/dz)/(dz̄/dz)",
+   "accept": [],
+   "wrong": [
+    "(dF/dz)(dz̄/dz)",
+    "(dz̄/dz)/(dF/dz)",
+    "dF/dz + dz̄/dz"
+   ],
+   "note": "This is ū − iv̄. Infinite where dz̄/dz = 0, unless dF/dz = 0 there too.",
+   "near": [
+    "(dF/dz)/(dz̄/dz)²",
+    "−(dF/dz)/(dz̄/dz)",
+    "(dF/dz)/(dz/dz̄)"
+   ],
+   "about": "Speeds are divided by the local stretch of the map.",
+   "order": 31.005
+  },
+  {
+   "id": "a2-183",
+   "topic": "Aerofoils",
+   "tier": "K",
+   "q": "Critical points of the Joukowski map z + a²/z",
+   "a": "z = ±a",
+   "accept": [
+    "±a",
+    "+-a"
+   ],
+   "wrong": [
+    "z = 0",
+    "z = ±2a",
+    "z = ±ia"
+   ],
+   "note": "Where dz̄/dz = 1 − a²/z² = 0. Angles double there, which makes the sharp trailing edge.",
+   "near": [
+    "z = ±a²",
+    "z = ±a/2",
+    "z = a only"
+   ],
+   "about": "Where the map stops preserving angles.",
+   "order": 31.01
+  },
+  {
+   "id": "a2-184",
+   "topic": "Aerofoils",
+   "tier": "K",
+   "q": "Joukowski: circle through ±a, centre moved up to +im. What shape?",
+   "a": "circular-arc plate",
+   "accept": [
+    "circular arc",
+    "cambered plate",
+    "arc"
+   ],
+   "wrong": [
+    "symmetric aerofoil",
+    "ellipse",
+    "flat plate"
+   ],
+   "note": "Camber height 2m. A shift −ε along x gives thickness instead; both together give a cambered aerofoil.",
+   "near": [
+    "cambered aerofoil",
+    "cylinder",
+    "thick aerofoil"
+   ],
+   "about": "Moving the centre up adds camber.",
+   "order": 31.015
+  },
+  {
+   "id": "a2-185",
+   "topic": "Aerofoils",
+   "tier": "K",
+   "q": "Joukowski: circle through z = a, centre moved to −ε. What shape?",
+   "a": "symmetric aerofoil",
+   "accept": [
+    "a symmetric aerofoil"
+   ],
+   "wrong": [
+    "circular-arc plate",
+    "ellipse",
+    "flat plate"
+   ],
+   "note": "Thickness grows with ε. The sharp trailing edge is at z̄ = 2a.",
+   "near": [
+    "cambered aerofoil",
+    "cylinder",
+    "cambered plate"
+   ],
+   "about": "Moving the centre back adds thickness.",
+   "order": 31.02
+  },
+  {
+   "id": "a2-186",
+   "topic": "Aerofoils",
+   "tier": "K",
+   "q": "Kutta condition: Γ for a mapped circle of radius R at incidence α",
+   "a": "Γ = −4πRU sinα",
+   "accept": [
+    "-4pirusinalpha"
+   ],
+   "wrong": [
+    "Γ = −2πRU sinα",
+    "Γ = 4πRU cosα",
+    "Γ = −πRU sinα"
+   ],
+   "note": "With c = 4R this is −πcU sinα. Not on the datasheet.",
+   "near": [
+    "Γ = −4πRU cosα",
+    "Γ = −8πRU sinα",
+    "Γ = −4πR²U sinα"
+   ],
+   "about": "The circulation that puts the rear stagnation point at the trailing edge.",
+   "order": 31.025
+  },
+  {
+   "id": "a2-187",
+   "topic": "Aerofoils",
+   "tier": "K",
+   "q": "(1 − cosθ)/sinθ = …",
+   "a": "tan(θ/2)",
+   "accept": [
+    "tan(theta/2)"
+   ],
+   "wrong": [
+    "cot(θ/2)",
+    "tanθ",
+    "sin(θ/2)"
+   ],
+   "note": "Turns the flat-plate speed into cosα + sinα tan(θ/2).",
+   "near": [
+    "tan 2θ",
+    "½ tanθ",
+    "−tan(θ/2)"
+   ],
+   "about": "A half-angle identity used for the flat plate.",
+   "order": 31.03
+  },
+  {
+   "id": "a2-188",
+   "topic": "Aerofoils",
+   "tier": "K",
+   "q": "Lumped vortex: speed the vortex induces at its own control point",
+   "a": "Γ/(πc)",
+   "accept": [
+    "gamma/(pic)",
+    "gamma/pic"
+   ],
+   "wrong": [
+    "Γ/(2πc)",
+    "Γ/(4πc)",
+    "2Γ/(πc)"
+   ],
+   "note": "The distance is c/2, so Γ/(2π · c/2). Set U sinα + Γ/(πc) = 0.",
+   "near": [
+    "Γ/c",
+    "Γ/(πc²)",
+    "3Γ/(4πc)"
+   ],
+   "about": "From c/4 to 3c/4. The no-flow-through condition then gives Γ.",
+   "order": 31.035
+  },
+  {
+   "id": "a2-189",
+   "topic": "Compressible",
+   "tier": "K",
+   "q": "c_p in terms of γ and R",
+   "a": "γR/(γ − 1)",
+   "accept": [
+    "gammar/(gamma-1)"
+   ],
+   "wrong": [
+    "R/(γ − 1)",
+    "(γ − 1)R/γ",
+    "γR"
+   ],
+   "note": "And c_v = R/(γ − 1). Needed for gases other than air.",
+   "near": [
+    "γR/(γ + 1)",
+    "γ²R/(γ − 1)",
+    "γ(γ − 1)R"
+   ],
+   "about": "Gives the specific heat of any perfect gas.",
+   "order": 61.005
+  },
+  {
+   "id": "a2-190",
+   "topic": "Compressible",
+   "tier": "K",
+   "q": "c_p − c_v = …",
+   "a": "R",
+   "accept": [
+    " R"
+   ],
+   "wrong": [
+    "γ",
+    "γR",
+    "1"
+   ],
+   "note": "Their ratio c_p/c_v is γ.",
+   "near": [
+    "2R",
+    "R/γ",
+    "−R"
+   ],
+   "about": "Links the two specific heats of a perfect gas.",
+   "order": 61.01
+  },
+  {
+   "id": "a2-191",
+   "topic": "Compressible",
+   "tier": "K",
+   "q": "Isentropic: p₂/p₁ in terms of density",
+   "a": "(ρ₂/ρ₁)^γ",
+   "accept": [
+    "(rho2/rho1)^gamma"
+   ],
+   "wrong": [
+    "ρ₂/ρ₁",
+    "(ρ₂/ρ₁)^(1/γ)",
+    "(ρ₂/ρ₁)^(γ − 1)"
+   ],
+   "note": "From p/ρ^γ = constant.",
+   "near": [
+    "(ρ₁/ρ₂)^γ",
+    "(ρ₂/ρ₁)^(2γ)",
+    "(ρ₂/ρ₁)^(γ + 1)"
+   ],
+   "about": "Only for no shocks and no friction.",
+   "order": 61.015
+  },
+  {
+   "id": "a2-192",
+   "topic": "Compressible",
+   "tier": "K",
+   "q": "Isentropic: p₂/p₁ in terms of temperature",
+   "a": "(T₂/T₁)^(γ/(γ − 1))",
+   "accept": [
+    "(t2/t1)^(gamma/(gamma-1))",
+    "(t2/t1)^3.5"
+   ],
+   "wrong": [
+    "(T₂/T₁)^γ",
+    "(T₂/T₁)^((γ − 1)/γ)",
+    "(T₂/T₁)^(1/(γ − 1))"
+   ],
+   "note": "The power is 3.5 for air. For density it is 1/(γ − 1) = 2.5.",
+   "near": [
+    "(T₁/T₂)^(γ/(γ − 1))",
+    "(T₂/T₁)^(γ/(γ + 1))",
+    "(T₂/T₁)^(γ − 1)"
+   ],
+   "about": "Links pressure and temperature when nothing is lost.",
+   "order": 61.02
+  },
+  {
+   "id": "a2-193",
+   "topic": "Compressible",
+   "tier": "K",
+   "q": "Energy equation: c_pT₀ = …",
+   "a": "c_pT + ½V²",
+   "accept": [
+    "cpt+1/2v^2",
+    "cpt+v^2/2"
+   ],
+   "wrong": [
+    "c_pT − ½V²",
+    "c_pT + V²",
+    "c_v T + ½V²"
+   ],
+   "note": "Holds in any steady adiabatic flow, even through a shock.",
+   "near": [
+    "c_pT + ½ρV²",
+    "½c_pT + V²",
+    "c_pT + 2V²"
+   ],
+   "about": "Stopping the flow turns its kinetic energy into temperature.",
+   "order": 61.025
+  },
+  {
+   "id": "a2-194",
+   "topic": "Compressible",
+   "tier": "K",
+   "q": "What happens to p₀ across a shock?",
+   "a": "it falls",
+   "accept": [
+    "falls",
+    "decreases",
+    "drops"
+   ],
+   "wrong": [
+    "it rises",
+    "it stays the same",
+    "it doubles"
+   ],
+   "note": "T₀ stays the same. p₀ is constant only in isentropic flow.",
+   "near": [
+    "it becomes zero",
+    "it rises slightly",
+    "it equals p"
+   ],
+   "about": "The loss of stagnation pressure measures how irreversible the shock is.",
+   "order": 61.03
+  },
+  {
+   "id": "a2-195",
+   "topic": "Compressible",
+   "tier": "K",
+   "q": "T*/T₀ in terms of γ",
+   "a": "2/(γ + 1)",
+   "accept": [
+    "2/(gamma+1)"
+   ],
+   "wrong": [
+    "2/(γ − 1)",
+    "(γ + 1)/2",
+    "1/γ"
+   ],
+   "note": "0.8333 for air. Raise it to γ/(γ − 1) for p*/p₀ and to 1/(γ − 1) for ρ*/ρ₀.",
+   "near": [
+    "1/(γ + 1)",
+    "2γ/(γ + 1)",
+    "2/(γ + 2)"
+   ],
+   "about": "Put M = 1 into T₀/T. Needed for gases the tables do not cover.",
+   "order": 61.035
+  },
+  {
+   "id": "a2-196",
+   "topic": "Compressible",
+   "tier": "K",
+   "q": "p*/p₀ in terms of γ",
+   "a": "(2/(γ + 1))^(γ/(γ − 1))",
+   "accept": [
+    "(2/(gamma+1))^(gamma/(gamma-1))"
+   ],
+   "wrong": [
+    "(2/(γ + 1))^(1/(γ − 1))",
+    "2/(γ + 1)",
+    "((γ + 1)/2)^(γ/(γ − 1))"
+   ],
+   "note": "0.5283 for air. A converging nozzle is choked when p_b is below this.",
+   "near": [
+    "(2/(γ − 1))^(γ/(γ − 1))",
+    "(2/(γ + 1))^((γ − 1)/γ)",
+    "(1/(γ + 1))^(γ/(γ − 1))"
+   ],
+   "about": "The sonic pressure for any gas.",
+   "order": 61.04
+  },
+  {
+   "id": "a2-197",
+   "topic": "Compressible",
+   "tier": "K",
+   "q": "ρu²/p in terms of Mach number",
+   "a": "γM²",
+   "accept": [
+    "gammam^2"
+   ],
+   "wrong": [
+    "M²",
+    "½γM²",
+    "γM"
+   ],
+   "note": "So momentum p + ρu² becomes p(1 + γM²). Half of it is q/p.",
+   "near": [
+    "(γ − 1)M²",
+    "2γM²",
+    "γM²/(γ − 1)"
+   ],
+   "about": "The step that turns the shock equations into Mach numbers.",
+   "order": 61.045
+  },
+  {
+   "id": "a2-198",
+   "topic": "Compressible",
+   "tier": "K",
+   "q": "Momentum equation across a normal shock",
+   "a": "p₁ + ρ₁u₁² = p₂ + ρ₂u₂²",
+   "accept": [
+    "p1+rho1u1^2=p2+rho2u2^2"
+   ],
+   "wrong": [
+    "p₁ + ½ρ₁u₁² = p₂ + ½ρ₂u₂²",
+    "p₁u₁ = p₂u₂",
+    "p₁ + ρ₁u₁ = p₂ + ρ₂u₂"
+   ],
+   "note": "No ½: that is Bernoulli, which does not hold across a shock. With it go ρ₁u₁ = ρ₂u₂ and h₁ + ½u₁² = h₂ + ½u₂².",
+   "near": [
+    "p₁ − ρ₁u₁² = p₂ − ρ₂u₂²",
+    "p₁ + 2ρ₁u₁² = p₂ + 2ρ₂u₂²",
+    "p₁ + ρ₁u₂² = p₂ + ρ₂u₁²"
+   ],
+   "about": "One of the three equations every shock derivation starts from.",
+   "order": 61.05
+  },
+  {
+   "id": "a2-199",
+   "topic": "Compressible",
+   "tier": "K",
+   "q": "Speed of sound from pressure and density: a² = …",
+   "a": "(∂p/∂ρ) at constant s",
+   "accept": [
+    "dp/drho",
+    "∂p/∂ρ",
+    "(∂p/∂ρ)_s"
+   ],
+   "wrong": [
+    "∂ρ/∂p",
+    "p/ρ",
+    "∂p/∂T"
+   ],
+   "note": "Isentropic, so it equals γp/ρ = γRT.",
+   "near": [
+    "γ ∂p/∂ρ",
+    "(∂p/∂ρ)²",
+    "ρ ∂p/∂ρ"
+   ],
+   "about": "A sound wave is a weak isentropic pressure pulse.",
+   "order": 61.055
+  },
+  {
+   "id": "a2-200",
+   "topic": "Compressible",
+   "tier": "K",
+   "q": "Which product is the same on both sides of a shock in a nozzle?",
+   "a": "p₀A*",
+   "accept": [
+    "p0a*"
+   ],
+   "wrong": [
+    "p₀/A*",
+    "p₀T₀",
+    "pA"
+   ],
+   "note": "Mass flow p₀A*/√(T₀) is fixed and T₀ is unchanged. Use it to find a shock from p_b.",
+   "near": [
+    "p₀A",
+    "pA*",
+    "T₀A*"
+   ],
+   "about": "The trick for finding a shock inside a nozzle.",
+   "order": 61.06
+  },
+  {
+   "id": "a2-201",
+   "topic": "Compressible",
+   "tier": "K",
+   "q": "Two ways to pass more mass through a choked throat of fixed size",
+   "a": "raise p₀ or lower T₀",
+   "accept": [
+    "raise p0 or lower t0"
+   ],
+   "wrong": [
+    "lower the back pressure or raise T₀",
+    "raise the back pressure or lower p₀",
+    "lengthen the nozzle or lower p_b"
+   ],
+   "note": "ṁ ∝ p₀A*/√(T₀). Lowering the back pressure does nothing once choked.",
+   "near": [
+    "raise p₀ or raise T₀",
+    "lower p₀ or lower T₀",
+    "raise p₀ or lower p_b"
+   ],
+   "about": "Downstream changes cannot travel up through a sonic throat.",
+   "order": 61.065
+  },
+  {
+   "id": "a2-202",
+   "topic": "Compressible",
+   "tier": "K",
+   "q": "Over-expanded nozzle (p_e < p_b): what forms outside?",
+   "a": "oblique shocks",
+   "accept": [
+    "shocks",
+    "oblique shock"
+   ],
+   "wrong": [
+    "expansion fans",
+    "a normal shock in the nozzle",
+    "nothing"
+   ],
+   "note": "The jet must be compressed up to p_b.",
+   "near": [
+    "slip lines",
+    "Mach waves only",
+    "a bow shock"
+   ],
+   "about": "The exit pressure is too low, so the flow is squeezed as it leaves.",
+   "order": 61.07
+  },
+  {
+   "id": "a2-203",
+   "topic": "Compressible",
+   "tier": "K",
+   "q": "Under-expanded nozzle (p_e > p_b): what forms outside?",
+   "a": "expansion fans",
+   "accept": [
+    "expansion fan",
+    "fans"
+   ],
+   "wrong": [
+    "oblique shocks",
+    "a normal shock at the exit",
+    "nothing"
+   ],
+   "note": "The gas keeps expanding outside. A choked converging nozzle does this.",
+   "near": [
+    "slip lines",
+    "a bow shock",
+    "compression waves"
+   ],
+   "about": "The exit pressure is too high, so the flow expands as it leaves.",
+   "order": 61.075
+  },
+  {
+   "id": "a2-204",
+   "topic": "Compressible",
+   "tier": "K",
+   "q": "Thrust of a perfectly expanded nozzle",
+   "a": "F = ṁV_e",
+   "accept": [
+    "mdotve",
+    "ṁV_e"
+   ],
+   "wrong": [
+    "F = ṁV_e + p_e A_e",
+    "F = ½ṁV_e²",
+    "F = ṁV_e/(2A_e)"
+   ],
+   "note": "Perfectly expanded means p_e = p_a, so the pressure term vanishes.",
+   "near": [
+    "F = 2ṁV_e",
+    "F = ṁV_e − p_a A_e",
+    "F = ½ṁV_e"
+   ],
+   "about": "The best thrust for given reservoir conditions.",
+   "order": 61.08
+  },
+  {
+   "id": "a2-205",
+   "topic": "Compressible",
+   "tier": "K",
+   "q": "Highest Mach number at the exit of a converging nozzle",
+   "a": "1",
+   "accept": [
+    " 1",
+    "M = 1"
+   ],
+   "wrong": [
+    "0.5283",
+    "any value",
+    "2"
+   ],
+   "note": "Going supersonic needs a diverging part.",
+   "near": [
+    "1.4",
+    "0.8",
+    "0.3"
+   ],
+   "about": "The flow can only reach M = 1 where the area is smallest.",
+   "order": 61.085
+  },
+  {
+   "id": "a2-206",
+   "topic": "Compressible",
+   "tier": "K",
+   "q": "Compressor work to restore p₀ from p₀₂ to p₀₃ (isentropic, per second)",
+   "a": "ṁc_pT₀[(p₀₃/p₀₂)^((γ − 1)/γ) − 1]",
+   "accept": [],
+   "wrong": [
+    "ṁc_pT₀(p₀₃/p₀₂)",
+    "ṁc_pT₀[(p₀₃/p₀₂)^(γ/(γ − 1)) − 1]",
+    "ṁ(p₀₃ − p₀₂)"
+   ],
+   "note": "It is ṁc_pΔT₀, with the isentropic temperature ratio.",
+   "near": [
+    "ṁ c_v T₀[(p₀₃/p₀₂)^((γ − 1)/γ) − 1]",
+    "ṁc_pT₀[(p₀₃/p₀₂)^((γ − 1)/γ) + 1]",
+    "ṁc_pT₀[(p₀₂/p₀₃)^((γ − 1)/γ) − 1]"
+   ],
+   "about": "The power a supersonic tunnel needs to make good the shock loss.",
+   "order": 61.09
+  },
+  {
+   "id": "a2-207",
+   "topic": "Compressible",
+   "tier": "K",
+   "q": "Shock moving at W into still air: which Mach number goes in the tables?",
+   "a": "W/a₁",
+   "accept": [
+    "w/a1"
+   ],
+   "wrong": [
+    "u_p/a₁",
+    "W/a₂",
+    "(W − u_p)/a₂"
+   ],
+   "note": "Sit on the shock: air arrives at W. Static ratios carry over, stagnation ones do not.",
+   "near": [
+    "W/(2a₁)",
+    "a₁/W",
+    "(W + a₁)/a₁"
+   ],
+   "about": "How to use the normal-shock tables for a moving shock.",
+   "order": 61.095
+  },
+  {
+   "id": "a2-208",
+   "topic": "Supersonic",
+   "tier": "K",
+   "q": "Ramp angle θ greater than θ_max: what happens to the shock?",
+   "a": "it detaches",
+   "accept": [
+    "detaches",
+    "bow shock",
+    "detached bow shock"
+   ],
+   "wrong": [
+    "it becomes a Mach wave",
+    "it becomes a fan",
+    "it reflects"
+   ],
+   "note": "A curved bow shock stands ahead of the body, with subsonic flow behind its middle.",
+   "near": [
+    "it weakens",
+    "it disappears",
+    "it becomes a slip line"
+   ],
+   "about": "A straight attached shock cannot turn the flow that far.",
+   "order": 62.005
+  },
+  {
+   "id": "a2-209",
+   "topic": "Supersonic",
+   "tier": "K",
+   "q": "As θ → 0, the weak shock angle β tends to …",
+   "a": "the Mach angle μ",
+   "accept": [
+    "mu",
+    "mach angle",
+    "μ"
+   ],
+   "wrong": [
+    "90°",
+    "0°",
+    "45°"
+   ],
+   "note": "The strong solution tends to 90°, a normal shock.",
+   "near": [
+    "2μ",
+    "90° − μ",
+    "θ_max"
+   ],
+   "about": "A vanishingly weak shock is a Mach wave.",
+   "order": 62.01
+  },
+  {
+   "id": "a2-210",
+   "topic": "Supersonic",
+   "tier": "K",
+   "q": "Flow behind a strong oblique shock is always …",
+   "a": "subsonic",
+   "accept": [
+    "subsonic"
+   ],
+   "wrong": [
+    "supersonic",
+    "sonic",
+    "separated"
+   ],
+   "note": "Behind a weak one it is usually still supersonic.",
+   "near": [
+    "hypersonic",
+    "at rest",
+    "isentropic"
+   ],
+   "about": "Helps you check which column of the table you used.",
+   "order": 62.015
+  },
+  {
+   "id": "a2-211",
+   "topic": "Supersonic",
+   "tier": "K",
+   "q": "Angle between a reflected shock and the wall",
+   "a": "β₂ − θ",
+   "accept": [
+    "beta2-theta"
+   ],
+   "wrong": [
+    "β₂",
+    "β₂ + θ",
+    "β₁"
+   ],
+   "note": "β₂ is measured from the flow, which is tilted by θ. Find β₂ from M₂ and θ.",
+   "near": [
+    "β₁ − θ",
+    "2β₂ − θ",
+    "½β₂"
+   ],
+   "about": "Table angles are measured from the oncoming flow, not the wall.",
+   "order": 62.02
+  },
+  {
+   "id": "a2-212",
+   "topic": "Supersonic",
+   "tier": "K",
+   "q": "Reflection when θ is greater than θ_max(M₂) at a wall",
+   "a": "Mach reflection",
+   "accept": [
+    "mach reflection",
+    "a mach reflection"
+   ],
+   "wrong": [
+    "regular reflection",
+    "expansion fan",
+    "no reflection"
+   ],
+   "note": "A near-normal stem forms at the wall.",
+   "near": [
+    "total reflection",
+    "normal reflection",
+    "free reflection"
+   ],
+   "about": "M₂ is too low for a regular reflection to turn the flow back.",
+   "order": 62.025
+  },
+  {
+   "id": "a2-213",
+   "topic": "Supersonic",
+   "tier": "K",
+   "q": "What stays constant through a Prandtl–Meyer fan besides T₀?",
+   "a": "p₀",
+   "accept": [
+    "p0",
+    "stagnation pressure",
+    "total pressure"
+   ],
+   "wrong": [
+    "p",
+    "M",
+    "ρ"
+   ],
+   "note": "The fan is isentropic, so p₂/p₁ = (p/p₀)₂ ÷ (p/p₀)₁.",
+   "near": [
+    "V",
+    "ν",
+    "T"
+   ],
+   "about": "Why pressures through a fan come straight from the isentropic columns.",
+   "order": 62.03
+  },
+  {
+   "id": "a2-214",
+   "topic": "Supersonic",
+   "tier": "K",
+   "q": "Flat plate, shock-expansion: C_N = …",
+   "a": "(p_l − p_u)/q∞",
+   "accept": [
+    "(pl-pu)/q"
+   ],
+   "wrong": [
+    "(p_u − p_l)/q∞",
+    "(p_l + p_u)/q∞",
+    "p_l/p_u"
+   ],
+   "note": "With q∞ = (γ/2)p∞M∞². Then C_L = C_N cosα and C_D = C_N sinα.",
+   "near": [
+    "(p_l − p_u)/p∞",
+    "(p_l − p_u)/(2q∞)",
+    "2(p_l − p_u)/q∞"
+   ],
+   "about": "The pressure difference pushes at right angles to the plate.",
+   "order": 62.035
+  },
+  {
+   "id": "a2-215",
+   "topic": "Supersonic",
+   "tier": "K",
+   "q": "Drag that exists in supersonic flow even without viscosity",
+   "a": "wave drag",
+   "accept": [
+    "wave drag"
+   ],
+   "wrong": [
+    "induced drag",
+    "skin friction",
+    "form drag"
+   ],
+   "note": "Subsonic potential flow gives none in 2-D.",
+   "near": [
+    "base drag",
+    "trim drag",
+    "interference drag"
+   ],
+   "about": "Energy carried off by the shocks and waves.",
+   "order": 62.04
+  },
+  {
+   "id": "a2-216",
+   "topic": "Supersonic",
+   "tier": "K",
+   "q": "Linear theory: C_D of a symmetric diamond, thickness ratio t/c",
+   "a": "(4/β)[α² + (t/c)²]",
+   "accept": [
+    "4/beta(alpha^2+(t/c)^2)"
+   ],
+   "wrong": [
+    "(4/β)α²",
+    "(4/β)[α + t/c]",
+    "(2/β)[α² + (t/c)²]"
+   ],
+   "note": "β = √(M² − 1). Every panel has slope ±t/c.",
+   "near": [
+    "(4/β)[α² + 2(t/c)²]",
+    "(4/β)[α² − (t/c)²]",
+    "(4/β²)[α² + (t/c)²]"
+   ],
+   "about": "Lift-dependent drag plus thickness drag.",
+   "order": 62.045
+  },
+  {
+   "id": "a2-217",
+   "topic": "Supersonic",
+   "tier": "K",
+   "q": "Linear supersonic theory: lift from camber",
+   "a": "none",
+   "accept": [
+    "zero",
+    "0",
+    "nothing"
+   ],
+   "wrong": [
+    "4λ/β",
+    "the same as from incidence",
+    "2π × camber"
+   ],
+   "note": "C_L = 4α/β only. Subsonic aerofoils do get lift from camber.",
+   "near": [
+    "negative",
+    "half that from incidence",
+    "2λ/β"
+   ],
+   "about": "Camber adds drag but no lift here.",
+   "order": 62.05
+  },
+  {
+   "id": "a2-218",
+   "topic": "Supersonic",
+   "tier": "K",
+   "q": "A weak wave meets a constant-pressure free edge. How does it reflect?",
+   "a": "as the opposite type",
+   "accept": [
+    "opposite type",
+    "opposite",
+    "opposite sign"
+   ],
+   "wrong": [
+    "as the same type",
+    "not at all",
+    "as a normal shock"
+   ],
+   "note": "Compression comes back as expansion, to keep the edge pressure at ambient. A solid wall gives the same type.",
+   "near": [
+    "as the same type, doubled",
+    "as a slip line",
+    "as a Mach stem"
+   ],
+   "about": "What happens at the edge of a jet.",
+   "order": 62.055
+  },
+  {
+   "id": "a2-219",
+   "topic": "Supersonic",
+   "tier": "K",
+   "q": "Linear theory: Cp behind two crossing waves from ramps θ₂ and θ₃",
+   "a": "(2/β)(θ₂ + θ₃)",
+   "accept": [
+    "2/beta(theta2+theta3)"
+   ],
+   "wrong": [
+    "(2/β)(θ₂ − θ₃)",
+    "(4/β)(θ₂ + θ₃)",
+    "(2/β)θ₂θ₃"
+   ],
+   "note": "The pressure changes simply add. The slip line leans at θ₂ − θ₃.",
+   "near": [
+    "(1/β)(θ₂ + θ₃)",
+    "(2/β²)(θ₂ + θ₃)",
+    "(2/β)(2θ₂ + θ₃)"
+   ],
+   "about": "In linear theory waves pass through each other unchanged.",
+   "order": 62.06
   }
  ]
 }
