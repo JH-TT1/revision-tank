@@ -18,8 +18,8 @@ function build(d){
    else if(!get(x,y,0))set(x,y,0,C(x,y))}}
  if(d.extra)d.extra(set,get);
  if(d.eye){const{x,y,r=1,ring='#fff',pupil='#111318',top}=d.eye;
-  for(const s of[1,-1])for(let i=-2;i<=2;i++)for(let j=-2;j<=2;j++){const q=Math.hypot(i,j);if(q>r+.45)continue;
-   const c=q<(r>1.2?1.05:.5)?pupil:ring;
+  for(const s of[1,-1])for(let i=-2;i<=2;i++)for(let j=-2;j<=2;j++){const q=Math.hypot(i,j),wide=r>1.15;if(q>r+.45)continue; /* a three-cube eye has a square pupil that looks forwards and a little down */
+   const c=wide?(i>=0&&j<=0?pupil:ring):q<.5?pupil:ring;
    if(top){let k=20;while(k>-20&&!get(x+i,k,s*(top+j)))k--;if(k>-20)set(x+i,k,s*(top+j),c)}
    else{let k=14;while(k>0&&!get(x+i,y+j,s*k))k--;if(get(x+i,y+j,s*k))set(x+i,y+j,s*k,c)}}}
  /* nothing may float free: a loose piece is joined to the body, inwards if it can be, or else downwards */
@@ -98,7 +98,7 @@ const rayForm=q0=>({extra:(set)=>{const cx=29,R=13;const spots=[[29,0],[34,5],[3
   for(const s of[1,-1]){set(36,4,s*3,q0.a);set(37,4,s*3,q0.a);set(36,5,s*3,q0.in);set(37,5,s*3,'#15110d')}}});
 S.ray={name:'River stingray',latin:'Potamotrygon species',does:'Ripples over the sand and glides up the glass',w:1,forms:{
  'Motoro':rayForm({a:'#785838',b:'#6b4d30',rim:'#8a6a45',in:'#ffb43a',out:'#2f2117',tail:'#b38d5c'}),
- 'Black diamond':rayForm({a:'#26262e',b:'#1c1c23',rim:'#34343e',in:'#f6f4ec',out:'#26262e',tail:'#e8e4d8',big:1}),
+ 'Black diamond':rayForm({a:'#26262e',b:'#1c1c23',rim:'#34343e',in:'#f6f4ec',out:'#26262e',tail:'#e8e4d8'}),
  'Albino':rayForm({a:'#f6d9b0',b:'#efcb9c',rim:'#ffe9cc',in:'#ff9f43',out:'#fff6e4',tail:'#ffe9cc'})}};
 const axo=p=>({
  col:(x,y,z,v)=>x>33&&y===-1&&x>36?p.mouth:v<-.5?p.belly:hash(x,y,z)>(p.many||.9)?p.fleck:x<13?p.tail:p.skin,
@@ -220,9 +220,10 @@ S.arowana={kin:'Arowana',forms:{Silver:{},
  'Super red':asian({back:'#5a2420',face:'#c8452c',rim:'#8e1f1a',belly:'#f08a5a',glint:'#ff9a5e',scale:'#d8372a',fin:'#c21f1f',fin2:'#e2452f'}),
  'Gold crossback':asian({back:'#d9a736',face:'#efc75e',rim:'#a87a22',belly:'#fbe9b4',glint:'#fff2b8',scale:'#e8b843',fin:'#b98a3a',fin2:'#d6a94e'}),
  Platinum:osteo({back:'#e6e8ea',face:'#f6f4ee',rim:'#d9dde0',belly:'#ffffff',glint:'#ffeef0',scale:'#f1f3f3'},{fins:south('#e4e8ea','#f6f7f7')})},
- name:'Silver arowana',latin:'Osteoglossum bicirrhosum',does:'Glides just under the surface, watching for insects',up:[[2,1],[8,2.6],[18,3.6],[30,3.8],[38,3.4],[42.6,2.6]],lo:[[2,-.8],[8,-2.4],[18,-4.4],[30,-5.2],[37,-3.8],[42.6,.6]],w:2.3,wp:[[2,.3],[10,.7],[24,1],[36,.95],[42.6,.5]],
- col:(x,y,z,v)=>v>.72?'#7d8a86':(x+(Math.round(y)&1)*2)%4===0?'#93a7ab':v<-.6?'#f2f6f4':hash(x,y,5)>.86?'#f5d6d2':'#d3dfe0',
- fins:[{p:[[21,3.4],[15,6.8],[5,5.4],[1.4,3],[4,1.4]],c:(x,y)=>(x&1)?'#a9b9bb':'#c3d0d0'},{p:[[24,-4.6],[17,-8],[5,-5.8],[1.4,-3],[4,-1.2]],c:(x,y)=>(x&1)?'#a9b9bb':'#c3d0d0'},{p:[[3.4,1.6],[-.6,2.8],[-1.6,0],[-.6,-2.8],[3.4,-1.4]],c:'#a9b9bb'},{p:[[36.6,-3],[28,-6.6],[26,-5.6],[32.6,-3]],side:2,splay:.3,flap:.16,c:'#c9d6d6'}],
+ name:'Silver arowana',latin:'Osteoglossum bicirrhosum',does:'Glides just under the surface, watching for insects',up:[[2,.9],[8,2],[18,3.1],[30,3.6],[38,3.4],[42.6,2.8]],lo:[[2,-.9],[8,-2.2],[18,-4],[28,-5.2],[37,-4],[42.6,.8]],w:2.3,wp:[[2,.3],[10,.7],[24,1],[36,.95],[42.6,.5]],
+ /* large scales two cubes high and four long, set like bricks, with a blue back and a pale belly */
+ col:(x,y,z,v)=>{const r=Math.floor((y+8)/2);if(x>37)return v>.45?'#8fa3a8':v<-.3?'#f1efe6':'#cfdcdc';if(v>.7)return'#7f959c';if(v<-.72)return'#f3f6f2';const k=((x+(r&1)*2)%4+4)%4;return k===0?'#a3b8bd':hash((x+(r&1)*2)>>2,r,5)>.8?'#efd3cd':'#d6e2e2'},
+ fins:(()=>{const c=(x,y)=>{const e=Math.abs(y),n=y>0?4.6+(x-2)*.09:4.4+(x-2)*.15;return e>n?'#d39c86':(x&1)?'#6f858d':'#8299a0'};return[{p:[[19,2.6],[17,5.4],[10,5.8],[4,5],[2.4,3.2],[3,.8]],c},{p:[[24,-4],[21,-7],[13,-7.2],[5,-5.6],[2.4,-3.2],[3,-.8]],c},{p:[[2.6,1.2],[.6,2.2],[-1.4,1.6],[-2.2,0],[-1.4,-1.6],[.6,-2.2],[2.6,-1.2]],c:(x)=>x<-1?'#d39c86':'#6f858d'},{p:[[36.6,-3],[28,-7.4],[25.6,-6.4],[32.6,-3]],side:2,splay:.3,flap:.16,c:'#b9cacb'}]})(),
  extra:(set)=>{for(const s of[1,-1])for(let k=0;k<4;k++)set(42+k,1+(k>>1),s,'#e8c9b0')},
  eye:{x:39,y:2,r:1.2,ring:'#f0dca0'}};
 {const cray=q=>({extra:(set)=>{const R=(x0,x1,y0,h,w,c)=>{for(let x=x0;x<=x1;x++)for(let z=-w;z<=w;z++){const k=h*Math.sqrt(Math.max(0,1-(z/(w+.6))**2));for(let y=0;y<=Math.round(k);y++)set(x,y0+y,z,c(x,y,z))}};
