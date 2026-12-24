@@ -1,16 +1,16 @@
 {
  "web": {
-  "version": 78,
+  "version": 79,
   "minShell": 1,
   "path": "web/index.html",
-  "sha256": "e5a78ace9490229db09c0c27aa7b4653b0e8ad0724d81c1d9e8b40d263c67269"
+  "sha256": "6daabb19fe04a275d23218cba0da0f83114035cc69c6f60af835a67eae133089"
  },
  "packs": [
   {
    "id": "a2",
-   "version": 7,
+   "version": 8,
    "path": "packs/a2.json",
-   "sha256": "235f868bea7d8a5afebea683b93a520d8204b5b8949e72101bbe9812bd28f4c3"
+   "sha256": "eba18ef4e61b7fa7950aa7cf9fbc0cdc1cb59721f30c83034702040552905d6d"
   },
   {
    "id": "m2",
@@ -20,9 +20,9 @@
   },
   {
    "id": "s2",
-   "version": 6,
+   "version": 7,
    "path": "packs/s2.json",
-   "sha256": "17628305ccaab7f3e77b50dd88d9e5be318615806a61936bbfe4707e7a616e23"
+   "sha256": "ec99d65af0c36d039af6a70dbd005774315645523f12da70cac4772bb3af6650"
   }
  ]
 }

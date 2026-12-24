@@ -2,7 +2,7 @@
  "kind": "revision-pack",
  "format": 1,
  "id": "s2",
- "version": 6,
+ "version": 7,
  "title": "Structures 2",
  "year": 2,
  "term": 1,
@@ -3898,6 +3898,227 @@
    ],
    "about": "Simple harmonic motion.",
    "order": -77.99
+  },
+  {
+   "id": "s2-191",
+   "topic": "Redundant structures",
+   "tier": "K",
+   "q": "Beam built in at both ends: redundancies (ignoring axial force)",
+   "a": "2",
+   "accept": [
+    "two"
+   ],
+   "wrong": [
+    "1",
+    "0",
+    "4"
+   ],
+   "note": "Release one wall: its force and its moment are the unknowns. The conditions are no movement and no rotation there.",
+   "near": [
+    "3",
+    "6",
+    "5"
+   ],
+   "about": "Four reactions, two equilibrium equations.",
+   "order": 18.0202
+  },
+  {
+   "id": "s2-192",
+   "topic": "Redundant structures",
+   "tier": "K",
+   "q": "Wall moment of a built-in beam under uniform load w",
+   "a": "wL²/12",
+   "accept": [
+    "wl^2/12"
+   ],
+   "wrong": [
+    "wL²/2",
+    "wL²/4",
+    "wL²/6"
+   ],
+   "note": "Hogging at the walls. The middle carries wL²/24, sagging.",
+   "near": [
+    "wL²/8",
+    "wL²/24",
+    "wL²/16"
+   ],
+   "about": "Both ends fixed, load spread evenly.",
+   "order": 18.0204
+  },
+  {
+   "id": "s2-193",
+   "topic": "Redundant structures",
+   "tier": "K",
+   "q": "Wall moment of a built-in beam with a central load P",
+   "a": "PL/8",
+   "accept": [
+    "pl/8"
+   ],
+   "wrong": [
+    "PL/2",
+    "PL",
+    "PL/3"
+   ],
+   "note": "Half the PL/4 that the same beam would have in the middle if it were simply supported.",
+   "near": [
+    "PL/4",
+    "PL/16",
+    "PL/12"
+   ],
+   "about": "Both ends fixed, load in the middle.",
+   "order": 18.0206
+  },
+  {
+   "id": "s2-194",
+   "topic": "Free vibration",
+   "tier": "K",
+   "q": "Free response with critical damping, ξ = 1",
+   "a": "(A + Bt)e^(−ω_u t)",
+   "accept": [],
+   "wrong": [
+    "A cos ω_u t + B sin ω_u t",
+    "(A − Bt)e^(ω_u t)",
+    "A cosh ω_u t + B sinh ω_u t"
+   ],
+   "note": "The two roots are equal, so the second solution picks up a factor t.",
+   "near": [
+    "(A + Bt)e^(ω_u t)",
+    "(A + Bt²)e^(−ω_u t)",
+    "(A + B)e^(−ω_u t)"
+   ],
+   "about": "The fastest return to rest without overshooting.",
+   "order": 28.0452
+  },
+  {
+   "id": "s2-195",
+   "topic": "Free vibration",
+   "tier": "K",
+   "q": "B in e^(−αt)(A cos βt + B sin βt), started at r₀ with velocity v₀",
+   "a": "(v₀ + αr₀)/β",
+   "accept": [
+    "(v0+alpha*r0)/beta"
+   ],
+   "wrong": [
+    "v₀/β",
+    "r₀/β",
+    "αv₀/β"
+   ],
+   "note": "A = r₀. The αr₀ comes from differentiating the exponential, and is easily forgotten.",
+   "near": [
+    "(v₀ − αr₀)/β",
+    "(v₀ + βr₀)/α",
+    "(v₀ + αr₀)/ω²"
+   ],
+   "about": "Fixes the free vibration from how it was let go.",
+   "order": 28.0454
+  },
+  {
+   "id": "s2-196",
+   "topic": "Free vibration",
+   "tier": "K",
+   "q": "How to scale a mode shape so that its modal mass is 1",
+   "a": "divide it by √(m_i)",
+   "accept": [],
+   "wrong": [
+    "divide it by m_i",
+    "multiply it by m_i",
+    "divide it by ω_i"
+   ],
+   "note": "φ appears twice in φᵀMφ, so scaling by s multiplies the modal mass by s². Then k_i = λ_i.",
+   "near": [
+    "multiply it by √(m_i)",
+    "divide it by m_i²",
+    "divide it by √(k_i)"
+   ],
+   "about": "One of two usual ways to fix the size of a mode shape. The other makes the largest entry 1.",
+   "order": 28.0456
+  },
+  {
+   "id": "s2-197",
+   "topic": "Free vibration",
+   "tier": "K",
+   "q": "Which modes must a shortened model keep?",
+   "a": "those with frequencies inside the loading range",
+   "accept": [],
+   "wrong": [
+    "only the highest ones",
+    "only the first one",
+    "all of them, always"
+   ],
+   "note": "Real shapes are matched well by a few low modes.",
+   "near": [
+    "those with frequencies above the loading range",
+    "those with frequencies outside the loading range",
+    "those with masses inside the loading range"
+   ],
+   "about": "Large models have thousands of modes, and most hardly move.",
+   "order": 28.0458
+  },
+  {
+   "id": "s2-198",
+   "topic": "Buckling",
+   "tier": "K",
+   "q": "What a bifurcation is",
+   "a": "where the load path splits into straight and buckled branches",
+   "accept": [],
+   "wrong": [
+    "where the material yields",
+    "where the strut breaks in two",
+    "where the load reaches zero"
+   ],
+   "note": "Above P_crit the straight branch still exists but is unstable.",
+   "near": [
+    "where the load path splits into elastic and plastic branches",
+    "where the load path ends at a maximum",
+    "where the load path joins straight and buckled branches"
+   ],
+   "about": "What happens to a perfect strut at P_crit.",
+   "order": 57.0652
+  },
+  {
+   "id": "s2-199",
+   "topic": "Buckling",
+   "tier": "K",
+   "q": "P/P_crit for a rigid strut on a torsion spring, leaning at θ",
+   "a": "θ/sin θ",
+   "accept": [
+    "theta/sintheta",
+    "theta/sin(theta)"
+   ],
+   "wrong": [
+    "sin θ/θ",
+    "cos θ",
+    "1/θ"
+   ],
+   "note": "It rises slowly from 1, so the buckled path is stable but very soft: 30° needs only 5 percent more load.",
+   "near": [
+    "θ/tan θ",
+    "θ/cos θ",
+    "2θ/sin θ"
+   ],
+   "about": "What the strut can carry after it has buckled.",
+   "order": 57.0654
+  },
+  {
+   "id": "s2-200",
+   "topic": "Buckling",
+   "tier": "K",
+   "q": "Three methods for finding P_crit",
+   "a": "equilibrium, energy, dynamic",
+   "accept": [],
+   "wrong": [
+    "stiffness, flexibility, energy",
+    "Newton, Euler, Lagrange",
+    "force, moment, shear"
+   ],
+   "note": "This course uses equilibrium in the bent shape. Dynamic: P_crit is where the natural frequency falls to zero.",
+   "near": [
+    "equilibrium, energy, plastic",
+    "equilibrium, strain, dynamic",
+    "compatibility, energy, dynamic"
+   ],
+   "about": "Different routes to the same critical load.",
+   "order": 57.0656
   }
  ]
 }

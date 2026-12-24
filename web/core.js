@@ -92,6 +92,9 @@ function tookTurn(S,packs,id,d){for(const x of owed(S,shares(S,packs,d)))mod(S,x
 const weakCards=(S,cards)=>cards.filter(c=>strength(S.cards[c.id])==='weak');
 const dueCards=(S,packs,d)=>packs.filter(p=>!mod(S,p.id).archived).flatMap(p=>p.cards.filter(c=>{const x=S.cards[c.id];return x&&x.lv>=4&&x.next<=d}));
 
+/* new cards a day that would finish a module the day before its exam, leaving that last day for reviews. 0 when there is no exam ahead or nothing left */
+function pace(S,p,d){const e=examOf(S,p),n=counts(S,p.cards),left=n.total-n.now,days=e?daysBetween(d,e):0;return left&&days>0?Math.ceil(left/Math.max(1,days-1)):0}
+
 /* ---------- sessions ----------
  learn : new cards are fed in a few at a time until the deck is mastered
  review: each queued card is asked once from memory; misses are drilled back up */
@@ -172,6 +175,6 @@ function overturn(S,s,p,d){
  return answer(S,s,p,true,d);
 }
 const setExam=(S,p,exam,d)=>{mod(S,p.id).exam=exam;for(const c of p.cards){const x=S.cards[c.id];if(x&&x.lv>=4&&x.next>d){const n=nextDate(x.step||0,x.last||d,exam);x.next=n>d?n:addDays(d,1)}}};
-return {LEVELS,TIERS,STAGES,STEPS,day,addDays,daysBetween,norm,accepts,fills,mask,shuffle,mode,choiceOnly,options,optionText,strength,tally,weakCards,suggest,tookTurn,checkPack,freshState,checkState,mod,card,today,examOf,nextDate,counts,markStages,dueCards,learnSession,reviewSession,shortSession,LENGTH,REVIEW,pick,level,answer,overturn,setExam,modOf};
+return {LEVELS,TIERS,STAGES,STEPS,day,addDays,daysBetween,norm,accepts,fills,mask,shuffle,mode,choiceOnly,options,optionText,strength,tally,weakCards,suggest,tookTurn,checkPack,freshState,checkState,mod,card,today,examOf,nextDate,counts,markStages,dueCards,learnSession,reviewSession,shortSession,LENGTH,REVIEW,pick,level,answer,overturn,setExam,modOf,pace};
 })();
 if(typeof module!=='undefined')module.exports=Core;

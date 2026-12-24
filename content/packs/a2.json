@@ -2,7 +2,7 @@
  "kind": "revision-pack",
  "format": 1,
  "id": "a2",
- "version": 7,
+ "version": 8,
  "title": "Aerodynamics 2",
  "year": 2,
  "term": 1,
@@ -4537,6 +4537,396 @@
    ],
    "about": "In linear theory waves pass through each other unchanged.",
    "order": 62.06
+  },
+  {
+   "id": "a2-220",
+   "topic": "Fundamentals",
+   "tier": "K",
+   "q": "Skin-friction coefficient",
+   "a": "C_f = τ_w/(½ρU²)",
+   "accept": [],
+   "wrong": [
+    "C_f = τ_w/(ρU)",
+    "C_f = μU/L",
+    "C_f = D/(½ρU²)"
+   ],
+   "note": "Same dynamic pressure as every other coefficient, with the wall shear stress on top.",
+   "near": [
+    "C_f = τ_w/(ρU²)",
+    "C_f = p_w/(½ρU²)",
+    "C_f = τ_w/(½ρU)"
+   ],
+   "about": "The rubbing force of the fluid on a surface, made non-dimensional.",
+   "order": 60.0352
+  },
+  {
+   "id": "a2-221",
+   "topic": "Fundamentals",
+   "tier": "K",
+   "q": "Pressure at the centre of a Rankine vortex (core radius a, spin Ω)",
+   "a": "ρΩ²a² below p∞",
+   "accept": [],
+   "wrong": [
+    "½ρΩ²a² below p∞",
+    "equal to p∞",
+    "2ρΩ²a² below p∞"
+   ],
+   "note": "Half the drop is outside the core (Bernoulli) and half inside it (dp/dr = ρΩ²r).",
+   "near": [
+    "ρΩ²a² above p∞",
+    "ρΩa² below p∞",
+    "¼ρΩ²a² below p∞"
+   ],
+   "about": "A real vortex: a solid-body core joined to a free vortex outside.",
+   "order": 60.0354
+  },
+  {
+   "id": "a2-222",
+   "topic": "Fundamentals",
+   "tier": "K",
+   "q": "Loss of total pressure at a sudden expansion from u₁ to u₂",
+   "a": "½ρ(u₁ − u₂)²",
+   "accept": [],
+   "wrong": [
+    "½ρ(u₁² − u₂²)",
+    "ρu₁u₂",
+    "none, by Bernoulli"
+   ],
+   "note": "Bernoulli fails here because the flow separates. Get p₂ from momentum.",
+   "near": [
+    "ρ(u₁ − u₂)²",
+    "½ρ(u₁ + u₂)²",
+    "½ρ(u₁ − u₂)"
+   ],
+   "about": "What a duct loses when it opens out abruptly.",
+   "order": 60.0356
+  },
+  {
+   "id": "a2-223",
+   "topic": "Fundamentals",
+   "tier": "K",
+   "q": "Where does vorticity enter a uniform stream?",
+   "a": "at solid walls, from no-slip",
+   "accept": [],
+   "wrong": [
+    "at stagnation points",
+    "wherever the flow speeds up",
+    "in the free stream"
+   ],
+   "note": "Fluid that never touches a wall stays irrotational, so potential flow works outside the boundary layer.",
+   "near": [
+    "at solid walls, from high pressure",
+    "at free surfaces, from no-slip",
+    "at solid walls, from slip"
+   ],
+   "about": "Why inviscid theory is allowed outside the boundary layer.",
+   "order": 60.0358
+  },
+  {
+   "id": "a2-224",
+   "topic": "Incompressible",
+   "tier": "K",
+   "q": "Surface of the half-body from a source m in a stream U",
+   "a": "y = (m/(2πU))(π − θ)",
+   "accept": [],
+   "wrong": [
+    "y = m/(2πU)",
+    "y = (m/U) sin θ",
+    "y = (m/(2πU)) cos θ"
+   ],
+   "note": "From ψ = m/2 on the dividing streamline. θ = π is the nose, θ → 0 is far downstream.",
+   "near": [
+    "y = (m/(πU))(π − θ)",
+    "y = (m/(2πU))(π + θ)",
+    "y = (m/(2πU))(2π − θ)"
+   ],
+   "about": "The body shape a source makes in a stream.",
+   "order": 18.1102
+  },
+  {
+   "id": "a2-225",
+   "topic": "Incompressible",
+   "tier": "K",
+   "q": "Height of the half-body directly above the source",
+   "a": "m/(4U)",
+   "accept": [
+    "m/4u",
+    "m/(4u)"
+   ],
+   "wrong": [
+    "m/U",
+    "m/(2πU)",
+    "2m/U"
+   ],
+   "note": "Half of its final half-height, m/(2U).",
+   "near": [
+    "m/(2U)",
+    "m/(8U)",
+    "m/(4πU)"
+   ],
+   "about": "Put θ = π/2 in the half-body equation.",
+   "order": 18.1104
+  },
+  {
+   "id": "a2-226",
+   "topic": "Incompressible",
+   "tier": "K",
+   "q": "Distance of the stagnation point from a vortex Γ held in a stream U",
+   "a": "|Γ|/(2πU)",
+   "accept": [],
+   "wrong": [
+    "|Γ|/U",
+    "4πU/|Γ|",
+    "2πU|Γ|"
+   ],
+   "note": "It lies directly above an anticlockwise vortex and below a clockwise one, for a stream to the right.",
+   "near": [
+    "|Γ|/(4πU)",
+    "|Γ|/(πU)",
+    "|Γ|/(2U)"
+   ],
+   "about": "Where the swirl exactly cancels the stream.",
+   "order": 18.1106
+  },
+  {
+   "id": "a2-227",
+   "topic": "Incompressible",
+   "tier": "K",
+   "q": "Images of a vortex midway between two parallel walls",
+   "a": "an infinite row with alternating signs",
+   "accept": [],
+   "wrong": [
+    "one image of opposite sign",
+    "two images of the same sign",
+    "an infinite row, all the same sign"
+   ],
+   "note": "Each image upsets the other wall, so it needs an image too. For a source every image has the same sign.",
+   "near": [
+    "a finite row with alternating signs",
+    "an infinite row with alternating strengths",
+    "two images with alternating signs"
+   ],
+   "about": "A model in a wind tunnel has a wall on each side.",
+   "order": 18.1108
+  },
+  {
+   "id": "a2-228",
+   "topic": "Incompressible",
+   "tier": "K",
+   "q": "Angle from the front at which a turbulent boundary layer leaves a cylinder, roughly",
+   "a": "120°",
+   "accept": [
+    "120",
+    "120 degrees"
+   ],
+   "wrong": [
+    "60°",
+    "180°",
+    "30°"
+   ],
+   "note": "A laminar layer leaves at about 80°. Later separation means a narrower wake and less drag.",
+   "near": [
+    "80°",
+    "90°",
+    "150°"
+   ],
+   "about": "Why roughness or a trip wire can lower the drag of a cylinder.",
+   "order": 18.111
+  },
+  {
+   "id": "a2-229",
+   "topic": "Aerofoils",
+   "tier": "K",
+   "q": "What a conformal map leaves unchanged",
+   "a": "strengths of sources and vortices, and the far-field velocity",
+   "accept": [],
+   "wrong": [
+    "the surface pressure",
+    "the shape of the body",
+    "the speed everywhere"
+   ],
+   "note": "So Γ found in the circle plane goes straight into Kutta–Joukowski for the aerofoil.",
+   "near": [
+    "strengths of sources and vortices, and the surface velocity",
+    "the surface pressure, and the far-field velocity",
+    "the body shape, and the far-field velocity"
+   ],
+   "about": "Why the circle’s circulation gives the aerofoil’s lift.",
+   "order": 31.0352
+  },
+  {
+   "id": "a2-230",
+   "topic": "Compressible",
+   "tier": "K",
+   "q": "Where the shock sits in a supersonic tunnel that is running well",
+   "a": "just after the second throat",
+   "accept": [],
+   "wrong": [
+    "in the test section",
+    "at the first throat",
+    "just after the first throat"
+   ],
+   "note": "The Mach number is lowest there, so the loss is smallest. During starting it stands in the test section.",
+   "near": [
+    "just before the second throat",
+    "just after the test section",
+    "at the compressor"
+   ],
+   "about": "Starting a tunnel costs more power than running it.",
+   "order": 61.0952
+  },
+  {
+   "id": "a2-231",
+   "topic": "Supersonic",
+   "tier": "K",
+   "q": "Constant across a left-running wave (θ anticlockwise)",
+   "a": "θ + ν",
+   "accept": [
+    "theta+nu",
+    "nu+theta"
+   ],
+   "wrong": [
+    "θ × ν",
+    "ν only",
+    "θ only"
+   ],
+   "note": "Turning the flow up off a lower wall compresses it, so θ rises and ν falls. For a right-running wave it is θ − ν.",
+   "near": [
+    "θ − ν",
+    "θ + 2ν",
+    "θ + μ"
+   ],
+   "about": "Settles every ± sign. A left-running wave comes off a lower wall.",
+   "order": 62.0602
+  },
+  {
+   "id": "a2-232",
+   "topic": "Supersonic",
+   "tier": "K",
+   "q": "Two shocks of the same family, one behind the other",
+   "a": "meet and merge into one stronger shock",
+   "accept": [],
+   "wrong": [
+    "run parallel",
+    "cancel each other",
+    "spread apart"
+   ],
+   "note": "The second starts in slower, turned flow, so it is steeper. A slip line leaves the meeting point.",
+   "near": [
+    "meet and merge into one weaker shock",
+    "meet and pass through each other",
+    "meet and turn into a fan"
+   ],
+   "about": "Two ramps in a row on the same wall.",
+   "order": 62.0604
+  },
+  {
+   "id": "a2-233",
+   "topic": "Supersonic",
+   "tier": "K",
+   "q": "How a wall can avoid reflecting a shock",
+   "a": "turn by θ where the shock lands",
+   "accept": [],
+   "wrong": [
+    "be perfectly flat",
+    "be very smooth",
+    "turn by β where the shock lands"
+   ],
+   "note": "Then the flow is already parallel to the wall and nothing has to turn it back.",
+   "near": [
+    "turn by 2θ where the shock lands",
+    "turn by θ before the shock lands",
+    "turn by θ/2 where the shock lands"
+   ],
+   "about": "Used in the design of inlets and nozzles.",
+   "order": 62.0606
+  },
+  {
+   "id": "a2-234",
+   "topic": "Supersonic",
+   "tier": "K",
+   "q": "Largest turn an attached shock can give in air, as M → ∞",
+   "a": "about 45.6°",
+   "accept": [],
+   "wrong": [
+    "about 90°",
+    "about 130°",
+    "no limit"
+   ],
+   "note": "θ_max grows with M but levels off. A steeper wedge always has a detached bow shock.",
+   "near": [
+    "about 35.6°",
+    "about 55.6°",
+    "about 65.4°"
+   ],
+   "about": "The ceiling of the θ–β–M chart.",
+   "order": 62.0608
+  },
+  {
+   "id": "a2-235",
+   "topic": "Supersonic",
+   "tier": "K",
+   "q": "Best way to slow a supersonic stream in an inlet",
+   "a": "several oblique shocks, then a weak normal shock",
+   "accept": [],
+   "wrong": [
+    "one strong normal shock",
+    "an expansion fan, then a normal shock",
+    "a normal shock, then oblique shocks"
+   ],
+   "note": "At Mach 2.5, two 10° ramps and a normal shock keep 81 percent of p₀, against 50 percent for one normal shock.",
+   "near": [
+    "several normal shocks, then a weak oblique shock",
+    "one oblique shock, then a strong normal shock",
+    "several expansion fans, then a weak normal shock"
+   ],
+   "about": "Loss grows roughly as the cube of shock strength, so many weak shocks beat one strong one.",
+   "order": 62.061
+  },
+  {
+   "id": "a2-236",
+   "topic": "Supersonic",
+   "tier": "K",
+   "q": "Speed change across one weak expansion wave of turn dθ",
+   "a": "dV/V = dθ/√(M² − 1)",
+   "accept": [],
+   "wrong": [
+    "dV/V = M² dθ",
+    "dV/V = −dθ/M",
+    "dV/V = dθ √(M² − 1)"
+   ],
+   "note": "With Euler, dp/p = −γM² dV/V. Adding up small turns gives the Prandtl–Meyer function.",
+   "near": [
+    "dV/V = dθ/(M² − 1)",
+    "dV/V = dθ/√(M² + 1)",
+    "dV/V = 2 dθ/√(M² − 1)"
+   ],
+   "about": "The starting point for both Prandtl–Meyer and Ackeret.",
+   "order": 62.0612
+  },
+  {
+   "id": "a2-237",
+   "topic": "Supersonic",
+   "tier": "K",
+   "q": "Wave drag of a symmetric diamond at zero incidence (front p₂, rear p₃, thickness t)",
+   "a": "(p₂ − p₃) t",
+   "accept": [
+    "(p2-p3)t",
+    "(p2-p3)*t"
+   ],
+   "wrong": [
+    "(p₂ + p₃) t",
+    "(p₂ − p₃) c",
+    "zero"
+   ],
+   "note": "Per unit span. Each pair of panels has frontal height t.",
+   "near": [
+    "½(p₂ − p₃) t",
+    "2(p₂ − p₃) t",
+    "(p₃ − p₂) t"
+   ],
+   "about": "Pressure drag that exists even without friction.",
+   "order": 62.0614
   }
  ]
 }

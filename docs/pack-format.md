@@ -24,4 +24,4 @@ Each card: `id`, `topic`, `tier`, `q`, `a`, `accept`, `wrong`, `note`, `about`, 
 
 Write formulas as plain text, e.g. `ω_n = (nπ/L)² √(EI/ρA)`, `∂u/∂y`, `[a b; c d]` for a matrix. They are typeset automatically: `M_n1`, `p₀₂` and `C_p` get subscripts, and `a/b` becomes a fraction, with everything touching the slash on each side. Look at new cards in the app before releasing them.
 
-Then run `node tools/build.js` and `node --test tests/*.test.js`, commit everything including `content/`, and push to `main`. Phones pick it up within about six hours, or at once from Settings > Check for updates.
+Then run `node tools/build.js` and `node --test tests/*.test.js`, commit everything including `content/` to a branch, and merge to `main` once the workflow passes. Phones pick it up within about six hours, or at once from Settings > Check for updates.

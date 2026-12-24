@@ -111,7 +111,7 @@ const common={home:()=>home(),settings:()=>settings(),goal:()=>goalScreen(),stud
 const openUrl=u=>N?N.openUrl(u):window.open(u,'_blank','noopener');
 const tierName=(p,k)=>(p.tiers&&p.tiers[k])||Core.TIERS[k];
 const stagesHtml=p=>{const m=Core.mod(S,p.id);return Core.STAGES.map(([k,n])=>`<span class="${m.stages[k]?'on':''}">${m.stages[k]?'✓ ':''}${n}</span>`).join('')};
-function examText(p){const e=Core.examOf(S,p);if(!e)return plural(p.cards.length,'card');const n=Core.daysBetween(Core.day(),e);return n>1?`Exam in ${n} days`:n===1?'Exam tomorrow':n===0?'Exam today':'Exam done'}
+function examText(p){const e=Core.examOf(S,p);if(!e)return plural(p.cards.length,'card');const n=Core.daysBetween(Core.day(),e);return n>1?`Exam in ${n} days${n<=30&&Core.pace(S,p,Core.day())?`, ${plural(Core.pace(S,p,Core.day()),'card')} a day to master`:''}`:n===1?'Exam tomorrow':n===0?'Exam today':'Exam done'}
 /* green strong, amber learning, red weak, grey new */
 const KINDS=[['strong','strong'],['learning','learning'],['weak','weak'],['new','new']];
 const seg=t=>`<span class="seg" role="img" aria-label="${KINDS.map(([k,n])=>t[k]+' '+n).join(', ')}">${KINDS.map(([k])=>t[k]?`<i class="${k}" style="flex-grow:${t[k]}"></i>`:'').join('')}</span>`;

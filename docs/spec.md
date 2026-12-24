@@ -12,7 +12,7 @@ Stage 1 (built): three decks, see/practise/master stages, spaced reviews, backup
 - With the keyboard open the page is about 360 by 415 px. The question, hint, typing box and symbol bar must all fit.
 
 ### Tank
-- `web/tank/`: `models.js` species and colour forms, `scene.js` tank and plants, `sim.js` movement, `view.js` WebGL2 drawing and touch, `bios.js` facts, `test.js` clipping and pushing checks (`node web/tank/test.js`). **The user approved how it looks and moves: change it only when asked.**
+- `web/tank/`: `models.js` species and colour forms, `scene.js` tank and plants, `sim.js` movement, `view.js` WebGL2 drawing and touch, `bios.js` facts, `test.js` clipping and pushing checks (`node web/tank/test.js`). **The user approved how it looks and moves.** Change it only when asked, and show a preview before it goes to `main`.
 - `Scene.room(x,y,z)` is the distance to the nearest leaf, wood or stone, rebuilt whenever the planting changes. Animals steer by it, plan a route when they are stuck, and give way to bigger ones. Shoals follow an unseen leader. The stingray moves over the sand and up the front glass.
 - Tap an animal or plant to follow it and read about it. Drag turns, pinch zooms. One canvas is shared by the home and tank screens, and nothing opaque may overlap it. It stops when it is not on screen, and is rebuilt if the phone drops the graphics.
 - Sizes are true adult lengths, compressed by a power law so a stingray fits beside a tetra. Real-life compatibility does not matter.
@@ -28,11 +28,12 @@ Stage 1 (built): three decks, see/practise/master stages, spaced reviews, backup
 - The fish count on the tank page opens a list of who lives there; a row finds one of them. An animal's card can be folded down to its name and stays folded for the next.
 - Learning happens in short sessions (`Core.shortSession`): 15 steps, about 4 to 5 minutes, one bar segment for each, then stop. New ideas (at most 4) alternate with half-learned cards and due reviews, and each card comes back later in the same session. Cards need not be mastered in one sitting. Reviews come 12 at a time.
 - The Learn button on the home screen rotates between modules (`Core.suggest`): turns are shared by cards left over days to the exam squared, so every module comes up and the nearest exam most. A session counts as a turn after 5 answers, wherever it was started. A module drops out once mastered or once its exam has passed.
+- Each module shows the cards a day that would master it by the day before its exam (`Core.pace`), once the exam is within 30 days.
 - Unlock tokens: one for every 15 cards mastered (`Econ.EVERY`), one for every 2 hours of finished study timer sessions (`Econ.HOURS`), one for each module stage, one for every 7 days of a streak, and one for every 40 reviews answered right on or after their due day (`Econ.KEEP`, counted in `S.tank.kept`), so fish keep coming once everything is mastered.
 - **Challenges** (`Econ.CHALLENGES`), in their own section at the bottom of the shop: real colour forms, and the arapaima, that only come with one kind of effort: modules fully mastered, reviews kept, study timer hours or the best streak. Never fantasy colours. A challenge species needs no token once reached. Reached challenges are kept for good.
 - **Third set of species**: keyhole, firemouth, severum, eartheater, uaru and peacock bass cichlids; fahaka puffer; silver dollar; bichir; electric eel; alligator gar; red-tail catfish; arapaima; Amano and bamboo shrimp, sterbai and panda corys, mystery snail, pom pom crab. Only fully aquatic animals. Every model is checked against what the real animal looks like, and every one has visible eyes (eye rows must be whole numbers).
 - Symbols stand in for words where they are familiar (back, close, reset, streak, count). Anything that could be unclear keeps its words, and every symbol has a spoken label.
-- Pace: 45 minutes a day (cards and timer) earns about 900 XP. The medium tank comes in days, the large one in weeks, the giant one in about two months and the river tank after several. A mastered card asked before it is due earns 2 XP. Simulate before changing prices.
+- XP: 45 minutes a day (cards and timer) earns about 900 XP. The medium tank comes in days, the large one in weeks, the giant one in about two months and the river tank after several. A mastered card asked before it is due earns 2 XP. Simulate before changing prices.
 - XP is weighted towards recall. A daily goal of 5, 15 or 45 minutes pays XP and adds a streak day.
 - **Plants follow the streak**: one step for each day the goal is met, fully grown at 7. Freezes cover missed days for the streak and the plants. With none left, each missed day takes the plants back one step. Animals are never affected.
 - Every 7 streak days earns an unlock token, on top of the module stages. Shrimp breed at 14 days, the lily flowers at 30, the albino stingray arrives at 60.
@@ -49,7 +50,7 @@ Stage 1 (built): three decks, see/practise/master stages, spaced reviews, backup
 - Add the remaining year 2 modules, written from the material the user sends.
 
 ### Study timer
-- For work away from the app. The phone turns sideways and shows the whole chosen tank, with nothing to touch except holding a button to stop early. 15 to 90 minutes, 6 XP a minute, and the time counts towards the daily goal.
+- For work away from the app. The phone turns sideways and shows the whole chosen tank, with nothing to touch except holding a button to stop early. 15 to 90 minutes, 6 XP a minute. The time counts towards unlock tokens and is kept separate from the daily goal, which is only for revising in the app.
 - `S.study` holds the finishing time, so sleep, a restart or a closed app changes nothing. More than a minute in other apps, or stopping early, forfeits the reward and nothing else.
 - The shell (from version code 7) pins the app, turns on Do Not Disturb if allowed and puts it back afterwards, and measures time in other apps, ignoring sleep. **Music must keep playing**: never request audio focus.
 
