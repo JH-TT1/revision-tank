@@ -2,7 +2,7 @@
  "kind": "revision-pack",
  "format": 1,
  "id": "s2",
- "version": 4,
+ "version": 5,
  "title": "Structures 2",
  "year": 2,
  "term": 1,
@@ -2479,6 +2479,26 @@
    "note": "P_Y = σ_Y A. Rankine: 1/P = 1/P_crit + 1/P_Y.",
    "about": "The load that would yield a short, stocky strut.",
    "order": -27
+  },
+  {
+   "id": "s2-129",
+   "topic": "Free vibration",
+   "tier": "K",
+   "q": "2-DoF: det(K − λM) = Aλ² + Bλ + C. What are A and C?",
+   "a": "A = det M, C = det K",
+   "accept": [],
+   "wrong": [
+    "A = det K, C = det M",
+    "A = trace M, C = trace K",
+    "A = 1, C = det K"
+   ],
+   "note": "A quick check on the expansion before solving the quadratic.",
+   "near": [
+    "A = det M, C = −det K",
+    "A = −det M, C = det K",
+    "A = det M, C = trace K"
+   ],
+   "about": "Setting λ = 0 leaves det K; the λ² terms only come from M."
   }
  ]
 }

@@ -2,7 +2,7 @@
  "kind": "revision-pack",
  "format": 1,
  "id": "a2",
- "version": 5,
+ "version": 6,
  "title": "Aerodynamics 2",
  "year": 2,
  "term": 1,
@@ -3003,6 +3003,152 @@
    "note": "p*/p0 = 0.5283 and T*/T0 = 0.8333 for air.",
    "about": "Values where the flow is exactly at M = 1.",
    "order": -33
+  },
+  {
+   "id": "a2-153",
+   "topic": "Incompressible",
+   "tier": "K",
+   "q": "∫ h dx/(x² + h²) from −∞ to ∞",
+   "a": "π",
+   "accept": [
+    "pi"
+   ],
+   "wrong": [
+    "π/h",
+    "2π",
+    "π/2"
+   ],
+   "note": "It is [tan⁻¹(x/h)] from −π/2 to π/2. Gives the ρUΓ term of the wall force.",
+   "about": "A standard integral for the force from a vortex or source near a wall. Not on the datasheet."
+  },
+  {
+   "id": "a2-154",
+   "topic": "Incompressible",
+   "tier": "K",
+   "q": "∫ h² dx/(x² + h²)² from −∞ to ∞",
+   "a": "π/(2h)",
+   "accept": [
+    "pi/(2h)",
+    "pi/2h"
+   ],
+   "wrong": [
+    "π/h",
+    "π/2",
+    "π/(4h)"
+   ],
+   "note": "Substitute x = h tan φ to get (1/h)∫cos²φ dφ over ±π/2. Gives the ρΓ²/(4πh) term.",
+   "about": "The second wall-force integral, from squaring the induced speed. Not on the datasheet."
+  },
+  {
+   "id": "a2-155",
+   "topic": "Incompressible",
+   "tier": "K",
+   "q": "∫₀^π sin³θ dθ",
+   "a": "4/3",
+   "accept": [
+    "1.333"
+   ],
+   "wrong": [
+    "2/3",
+    "2",
+    "π/2"
+   ],
+   "note": "Write sin³θ = sinθ(1 − cos²θ), then u = cosθ.",
+   "about": "Comes up when integrating cylinder pressure, e.g. uplift on a semicircular roof."
+  },
+  {
+   "id": "a2-156",
+   "topic": "Incompressible",
+   "tier": "K",
+   "q": "∫₀^π sinθ dθ",
+   "a": "2",
+   "accept": [
+    " 2"
+   ],
+   "wrong": [
+    "0",
+    "1",
+    "π"
+   ],
+   "note": "Over 0 to 2π it would be 0.",
+   "about": "Comes up when integrating pressure over half a cylinder."
+  },
+  {
+   "id": "a2-157",
+   "topic": "Incompressible",
+   "tier": "K",
+   "q": "∫₀^{2π} sin²θ dθ",
+   "a": "π",
+   "accept": [
+    "pi"
+   ],
+   "wrong": [
+    "2π",
+    "π/2",
+    "0"
+   ],
+   "note": "Use sin²θ = (1 − cos 2θ)/2. Same for cos²θ.",
+   "about": "Comes up in cylinder force and circulation integrals."
+  },
+  {
+   "id": "a2-158",
+   "topic": "Incompressible",
+   "tier": "K",
+   "q": "Speed induced by a source m at distance r",
+   "a": "m/(2πr)",
+   "accept": [
+    "m/(2pir)",
+    "m/2pir"
+   ],
+   "wrong": [
+    "m/(4πr)",
+    "m/(πr)",
+    "mr/(2π)"
+   ],
+   "note": "Radially outward for m > 0; a sink (m < 0) pulls inward.",
+   "about": "How fast a source pushes fluid away from it. r is the distance from the source. The datasheet gives only F = (m/2π) ln z."
+  },
+  {
+   "id": "a2-159",
+   "topic": "Incompressible",
+   "tier": "K",
+   "q": "Lift per unit span from the surface pressure on a cylinder",
+   "a": "L = −∫₀^{2π} (p − p∞) sinθ R dθ",
+   "accept": [],
+   "wrong": [
+    "L = −∫₀^{2π} (p − p∞) cosθ R dθ",
+    "L = ∫₀^{2π} p R dθ",
+    "L = −∫₀^{2π} (p − p∞) R dθ"
+   ],
+   "note": "Pressure pushes inward, so an element’s upward share is −(p − p∞) sinθ R dθ. Drag picks out cosθ instead.",
+   "near": [
+    "L = ∫₀^{2π} (p − p∞) sinθ R dθ",
+    "L = −∫₀^{2π} (p − p∞) sinθ dθ",
+    "L = −∫₀^{π} (p − p∞) sinθ R dθ"
+   ],
+   "about": "How to get lift by integrating surface pressure. R dθ is the length of the element, so the answer is per metre of span."
+  },
+  {
+   "id": "a2-160",
+   "topic": "Fundamentals",
+   "tier": "K",
+   "q": "e^(iθ) = …",
+   "a": "cosθ + i sinθ",
+   "accept": [
+    "costheta+isintheta"
+   ],
+   "wrong": [
+    "cosθ − i sinθ",
+    "sinθ + i cosθ",
+    "i cosθ − sinθ"
+   ],
+   "note": "So e^(−iα) = cos α − i sin α, used for a stream at incidence α.",
+   "near": [
+    "−cosθ + i sinθ",
+    "cosθ + sinθ",
+    "i sinθ − cosθ"
+   ],
+   "about": "Euler’s formula. Turns the exponentials in complex potentials into cos and sin."
   }
  ]
 }

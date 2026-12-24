@@ -2,7 +2,7 @@
  "kind": "revision-pack",
  "format": 1,
  "id": "m2",
- "version": 4,
+ "version": 5,
  "title": "Maths 2 Paper 1",
  "year": 2,
  "term": 1,
@@ -2201,6 +2201,219 @@
    "note": "Heat flux = −k∇T.",
    "about": "How easily heat flows through the material.",
    "order": -37
+  },
+  {
+   "id": "m2-116",
+   "topic": "Year 1 basics",
+   "tier": "K",
+   "q": "cos 2t in terms of cos t and sin t",
+   "a": "cos²t − sin²t",
+   "accept": [
+    "cos^2t-sin^2t",
+    "2cos^2t-1",
+    "1-2sin^2t"
+   ],
+   "wrong": [
+    "sin²t − cos²t",
+    "2 sin t cos t",
+    "cos²t + sin²t"
+   ],
+   "note": "Also 2cos²t − 1 and 1 − 2sin²t. Not in the booklet.",
+   "near": [
+    "cos²t − 2sin²t",
+    "2cos²t + 1",
+    "1 + 2sin²t"
+   ],
+   "about": "The double-angle formula for cos. It turns cos²x − sin²x into one term you can integrate.",
+   "order": -76.9
+  },
+  {
+   "id": "m2-117",
+   "topic": "Year 1 basics",
+   "tier": "K",
+   "q": "sin 2t = …",
+   "a": "2 sin t cos t",
+   "accept": [
+    "2sintcost",
+    "2costsint"
+   ],
+   "wrong": [
+    "sin t cos t",
+    "cos²t − sin²t",
+    "2 sin t"
+   ],
+   "note": "Not in the booklet. Halve it to integrate sin t cos t.",
+   "near": [
+    "−2 sin t cos t",
+    "2 sin t cos 2t",
+    "sin 2t cos t"
+   ],
+   "about": "The double-angle formula for sin.",
+   "order": -76.8
+  },
+  {
+   "id": "m2-118",
+   "topic": "Year 1 basics",
+   "tier": "K",
+   "q": "sin²t + cos²t = …",
+   "a": "1",
+   "accept": [
+    " 1"
+   ],
+   "wrong": [
+    "0",
+    "2",
+    "cos 2t"
+   ],
+   "note": "Divide by cos²t to get 1 + tan²t = sec²t.",
+   "near": [
+    "−1",
+    "tan²t",
+    "sin 2t"
+   ],
+   "about": "The basic Pythagorean identity, behind most simplifications.",
+   "order": -76.7
+  },
+  {
+   "id": "m2-119",
+   "topic": "Year 1 basics",
+   "tier": "K",
+   "q": "1 + tan²t = …",
+   "a": "sec²t",
+   "accept": [
+    "sec^2t",
+    "1/cos^2t"
+   ],
+   "wrong": [
+    "cosec²t",
+    "cot²t",
+    "−sec²t"
+   ],
+   "note": "Why x = a tan t tidies x² + a² into a² sec²t.",
+   "near": [
+    "sec t",
+    "tan²t − 1",
+    "1 − sec²t"
+   ],
+   "about": "Comes from dividing sin²t + cos²t = 1 by cos²t.",
+   "order": -76.6
+  },
+  {
+   "id": "m2-120",
+   "topic": "Year 1 basics",
+   "tier": "K",
+   "q": "sin(a + b) = …",
+   "a": "sin a cos b + cos a sin b",
+   "accept": [
+    "sinacosb+cosasinb"
+   ],
+   "wrong": [
+    "sin a sin b + cos a cos b",
+    "sin a cos b − cos a sin b",
+    "cos a cos b − sin a sin b"
+   ],
+   "note": "For sin(a − b) the plus becomes minus. Set b = a to get sin 2a.",
+   "near": [
+    "cos a cos b + sin a sin b",
+    "cos a sin b − sin a cos b",
+    "sin a cos b + sin a sin b"
+   ],
+   "about": "The compound-angle formula for sin. Not in the booklet.",
+   "order": -76.5
+  },
+  {
+   "id": "m2-121",
+   "topic": "Year 1 basics",
+   "tier": "K",
+   "q": "cos(a + b) = …",
+   "a": "cos a cos b − sin a sin b",
+   "accept": [
+    "cosacosb-sinasinb"
+   ],
+   "wrong": [
+    "cos a cos b + sin a sin b",
+    "sin a cos b + cos a sin b",
+    "sin a sin b − cos a cos b"
+   ],
+   "note": "For cos(a − b) the minus becomes plus. Set b = a to get cos 2a.",
+   "near": [
+    "cos a sin b − sin a cos b",
+    "cos a cos b − cos a sin b",
+    "sin a cos b − cos a sin b"
+   ],
+   "about": "The compound-angle formula for cos. Not in the booklet.",
+   "order": -76.4
+  },
+  {
+   "id": "m2-122",
+   "topic": "Year 1 basics",
+   "tier": "K",
+   "q": "cosh t = …",
+   "a": "(e^t + e^(−t))/2",
+   "accept": [
+    "(e^t+e^-t)/2",
+    "(e^t+e^(-t))/2"
+   ],
+   "wrong": [
+    "(e^t − e^(−t))/2",
+    "e^t + e^(−t)",
+    "(e^(−t) − e^t)/2"
+   ],
+   "note": "Even: cosh(−t) = cosh t, and cosh 0 = 1.",
+   "near": [
+    "(e^t + e^(−t))/4",
+    "(e^(2t) + 1)/2",
+    "(e^t + e^(−t))/(2i)"
+   ],
+   "about": "Definition of the hyperbolic cosine.",
+   "order": -75.9
+  },
+  {
+   "id": "m2-123",
+   "topic": "Year 1 basics",
+   "tier": "K",
+   "q": "sinh t = …",
+   "a": "(e^t − e^(−t))/2",
+   "accept": [
+    "(e^t-e^-t)/2",
+    "(e^t-e^(-t))/2"
+   ],
+   "wrong": [
+    "(e^t + e^(−t))/2",
+    "e^t − e^(−t)",
+    "(e^(−t) − e^t)/2"
+   ],
+   "note": "Odd: sinh(−t) = −sinh t, and sinh 0 = 0.",
+   "near": [
+    "e^t + e^(−t)",
+    "(e^t − e^(−t))/4",
+    "(e^(2t) − 1)/2"
+   ],
+   "about": "Definition of the hyperbolic sine.",
+   "order": -75.8
+  },
+  {
+   "id": "m2-124",
+   "topic": "Year 1 basics",
+   "tier": "K",
+   "q": "Substitution for ∫ dx/(x² + a²)²",
+   "a": "x = a tan t",
+   "accept": [
+    "x=atant"
+   ],
+   "wrong": [
+    "x = a sin t",
+    "x = a sinh t",
+    "x = a sec t"
+   ],
+   "note": "Then x² + a² = a² sec²t and dx = a sec²t dt, leaving a cos²t integral.",
+   "near": [
+    "x = a cos t",
+    "x = a tanh t",
+    "x = a² tan t"
+   ],
+   "about": "The booklet only gives ∫ dx/(a² + x²); squared versions need this substitution.",
+   "order": -75.7
   }
  ]
 }
