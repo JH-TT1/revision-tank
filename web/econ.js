@@ -73,7 +73,7 @@ const STUDY=[15,25,45,60,90],GRACE=60,PER_MIN=6;
 function begin(S,mins,now){S.study={from:now,to:now+mins*6e4,mins,at:S.tank.at};return S.study}
 const left=(S,now)=>S.study?Math.max(0,S.study.to-now):0;
 /* away: longest spell in other apps, in seconds. Returns null while it is still going */
-function check(S,now,away,d){const q=S.study;if(!q)return null;if(away>GRACE){delete S.study;return{done:false,why:'left'}}if(now<q.to)return null;delete S.study;C.today(S,d).ms+=q.mins*6e4;const had=Math.floor((S.tank.studied||0)/HOURS);S.tank.studied=(S.tank.studied||0)+q.mins;return{done:true,mins:q.mins,token:Math.floor(S.tank.studied/HOURS)>had,xp:give(S,q.mins*PER_MIN),goal:tick(S,d)}}
+function check(S,now,away,d){const q=S.study;if(!q)return null;if(away>GRACE){delete S.study;return{done:false,why:'left'}}if(now<q.to)return null;delete S.study;const day=C.today(S,d);day.study=(day.study||0)+q.mins; /* study-timer minutes are kept apart from the daily goal, which is time spent revising in the app */const had=Math.floor((S.tank.studied||0)/HOURS);S.tank.studied=(S.tank.studied||0)+q.mins;return{done:true,mins:q.mins,token:Math.floor(S.tank.studied/HOURS)>had,xp:give(S,q.mins*PER_MIN),today:day.study}}
 const stop=S=>{delete S.study};
 /* ---------- daily goal and streak ---------- */
 function gifts(S,d){const got=[];for(const[n,id,text]of MILES)if(S.tank.best>=n&&!S.tank.gifts[id]){S.tank.gifts[id]=d;if(id==='shrimp'){S.tank.unlocked.shrimp=S.tank.unlocked.shrimp||d;add(S,'shrimp',0,3)}got.push(text)}return got}

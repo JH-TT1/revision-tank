@@ -225,7 +225,7 @@ function studySetup(){
  <div class="stack"><label class="tick"><input type="checkbox" id="quiet" ${quietPref&&can?'checked':''} ${ok?'':'disabled'}><span><b>Do Not Disturb</b><span class="mut small">Hides notifications. Music keeps playing.</span></span></label>
  <label class="tick"><input type="checkbox" id="awake" ${awakePref?'checked':''} ${ok?'':'disabled'}><span><b>Keep the screen on</b><span class="mut small">Otherwise the phone sleeps as usual and the timer carries on.</span></span></label></div>
  ${ok?'':`<div class="note"><p>Turning sideways, pinning the app and Do Not Disturb need version 1.6 of the app. The timer works without them.</p></div>`}
- <div class="stack"><button class="btn" data-a="begin">Start ${mins} minutes</button><p class="mut small">Finishing earns ${num(Math.round(mins*Econ.PER_MIN*Econ.boost(S)))} XP and counts towards your daily goal. Leaving for other apps for more than a minute, or stopping early, earns nothing.</p></div>
+ <div class="stack"><button class="btn" data-a="begin">Start ${mins} minutes</button><p class="mut small">Finishing earns ${num(Math.round(mins*Econ.PER_MIN*Econ.boost(S)))} XP and counts towards unlock tokens. It is kept separate from your daily goal, which is for revising in the app. Leaving for other apps for more than a minute, or stopping early, earns nothing.</p></div>
  <div class="tokens">${icon('key')}<span class="grow"><b>${toToken()}</b><span class="meter"><i style="width:${(S.tank.studied||0)%Econ.HOURS/Econ.HOURS*100}%"></i></span></span></div></div>`,studySetup,{tab:'revise'});
  const keep=()=>{quietPref=$('#quiet').checked;awakePref=$('#awake').checked;S.settings.study=[mins,quietPref,awakePref];save()};
  $('#awake').onchange=keep;$('#quiet').onchange=e=>{keep();if(e.target.checked&&ok&&!N.canQuiet()){toast('Allow Revision Tank in the list, then come back.');N.askQuiet()}};
@@ -246,8 +246,8 @@ function studyTick(){
 }
 function studyEnd(r){
  clearInterval(studyT);if(N&&N.study)N.study(false,false,false);
- show(`<div class="stack wide sum"><div><h1>${r.done?'Study session done':'Session ended'}</h1><p>${r.done?`${plural(r.mins,'minute')} of proper work.`:r.why==='left'?'You were in other apps for more than a minute, so this one earns no XP.':'Stopped early, so this one earns no XP. Your streak and tank are unchanged.'}</p></div>${r.done?`<p class="won">+${num(r.xp)} XP</p><p>${r.token?'You earned an unlock token.':toToken()+'.'}</p>`:''}${goalBar()}</div><div class="foot"><button class="btn" data-a="home">Done</button><button class="btn quiet" data-a="study">Start another</button></div>`,home,{drill:true,cls:'done'});
- view=home;on({});if(r.goal)goalDone(r.goal);
+ show(`<div class="stack wide sum"><div><h1>${r.done?'Study session done':'Session ended'}</h1><p>${r.done?`${plural(r.mins,'minute')} of proper work.`:r.why==='left'?'You were in other apps for more than a minute, so this one earns no XP.':'Stopped early, so this one earns no XP. Your streak and tank are unchanged.'}</p></div>${r.done?`<p class="won">+${num(r.xp)} XP</p><p>${r.token?'You earned an unlock token.':toToken()+'.'}</p><p class="mut">${plural(r.today,'minute')} on the study timer today.</p>`:''}</div><div class="foot"><button class="btn" data-a="home">Done</button><button class="btn quiet" data-a="study">Start another</button></div>`,home,{drill:true,cls:'done'});
+ view=home;on({});
 }
 
 /* ---------- daily goal and streak ---------- */
@@ -257,7 +257,7 @@ function goalScreen(){
  const t=S.tank,nx=Econ.next(S);
  show(`<div class="bar"><button class="ib back" data-a="home" aria-label="Back">${icon('back')}</button></div><div class="stack wide"><div><h1>${t.streak?t.streak+'-day streak':'Daily goal'}</h1><p class="mut">${t.best>t.streak?`Your best is ${plural(t.best,'day')}. `:''}Reach the goal to add a day.</p></div>
  <div class="pick3" role="group" aria-label="Minutes a day">${Econ.GOALS.map(n=>`<button data-a="set" data-v="${n}" aria-pressed="${n===t.goal}"><b>${n}</b><span>minutes</span><span class="mut small">+${Econ.GOAL_XP[n]} XP</span></button>`).join('')}</div>
- <p class="mut">Change it whenever you like. If you raise it later the same day, you get the difference.</p>
+ <p class="mut">Change it whenever you like. If you raise it later the same day, you get the difference. Only time revising in the app counts: the study timer is kept separate.</p>
  <div class="group"><h2>What a streak does</h2><p>Plants grow one step each day you reach the goal, and are fully grown after ${Econ.FULL}. They are at step ${t.grown} now.</p><p>Every ${Econ.WEEK} days in a row earns an unlock token.</p><p>Every day also adds 2 percent to the XP you earn, up to 40 percent. Right now it is ${Math.round((Econ.boost(S)-1)*100)} percent.</p>
  <p>You have ${plural(t.freezes,'streak freeze')}. One covers a missed day by itself, for the streak and the plants. You earn another every 7 days, up to 3.</p><p class="mut">With no freeze left, a missed day ends the streak and takes the plants back one step. Your animals always stay.</p></div>
  <div class="group"><h2>Milestones</h2>${Econ.MILES.map(([n,,x])=>`<div class="mile ${t.best>=n?'on':''}"><b>${n} days</b><span>${esc(x)}</span></div>`).join('')}${nx?`<p class="mut small">${plural(nx[0]-t.streak,'day')} to the next one.</p>`:''}</div></div>`,goalScreen,{tab:'revise'});
