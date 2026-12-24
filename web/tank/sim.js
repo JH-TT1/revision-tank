@@ -26,6 +26,7 @@ const HAB={
 const ORDER=['arapaima','redtail','gar','eel','arowana','peacock','pacu','mbu','oscar','knife','hatchet','halfbeak','archer','piranha','neon','rummy','discus','uaru','severum','dollar','fahaka','angelfish','betta','gourami','guppy','puffer','amazonpuffer','dwarfpuffer','cardinal','glass','pencil','ram','firemouth','keyhole','apisto','eartheater','cory','bichir','loach','kuhli','axolotl','crayfish','crab','shrimp','amano'];
 function make(T,stock){
 const{L,W,WATER,ground,floor,trunk,room:space,top}=T,all=[],leaders=[],movers=[],groups=[];
+const sub=(a,b)=>a.map((v,i)=>v-b[i]),cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],unit=a=>{const n=Math.hypot(...a)||1;return a.map(v=>v/n)};
 const fx=L/204,fz=W/116; /* how much smaller this tank is than the largest */
 const high=(h,x,z)=>{const g=ground(x,z);return g+h*(WATER-g)};
 /* points along an animal that must stay clear of leaves, and how much space each needs */
@@ -64,6 +65,9 @@ const mover=(kind,o)=>({kind,h:HAB[kind],yaw:rnd(0,6.28),om:0,vy:0,pitch:0,sp:0,
 const GIANTS=['arowana','oscar','knife','piranha','axolotl','ray','arapaima','redtail','gar','eel','peacock','fahaka','pacu','mbu'],sized=(m,form,i)=>{const h=n=>MODELS.hash(i*7+n,form*13+m.vox.length,n+3),t=(h(1)+h(2)+h(3))/3,k=GIANTS.includes(m.id)?(m.id==='ray'?1:.88+.12*t):Math.max(.84,Math.min(1.14,1+(t-.5)*.62));return{...m,base:m,k,s:m.s*k,len:m.len*k,hh:m.hh*k,hw:m.hw*k,zw:m.zw*k}};
 const want={};for(const q of stock)for(let i=0;i<q.n;i++)(want[q.kind]=want[q.kind]||[]).push(sized(M[q.kind].all[q.form||0]||M[q.kind],q.form||0,i));
 const rad=(kind,m)=>Math.max(m.hw,m.len*.17,['axolotl','hatchet','crayfish','crab'].includes(kind)?m.zw*.85:0)+.35;
+/* how far round the trunk each animal will go: shrimp hang on at any angle, even upside down */
+const REACH=k=>({shrimp:1,amano:1,bamboo:.9,snail:.85,mystery:.85,stick:.6,pleco:.6})[k]||.5;
+const PATCH={right:{o:[L/2-.8,0,0],n:[-1,0,0],a:[0,0,-1],b:[0,1,0],A:[-48*fz,2],B:[22,WATER-5]},front:{o:[0,0,W/2-.8],n:[0,0,-1],a:[1,0,0],b:[0,1,0],A:[-76*fx,76*fx],B:[24,WATER-5]},left:{o:[-L/2+.8,0,0],n:[1,0,0],a:[0,0,1],b:[0,1,0],A:[-40*fz,48*fz],B:[24,WATER-5]},wood:{path:trunk}};
 for(const kind of ORDER){const list=want[kind]||[],h=HAB[kind],M0=M[kind];if(!list.length)continue;const extra=kind==='shrimp'||kind==='amano'?list.splice(0,Math.ceil(list.length*.65)):[];
  const body=m=>({m,hh:m.hh,room:m.len/2,rad:rad(kind,m)});
  /* corydoras keep to their own kind: each species makes its own little shoal */
@@ -73,8 +77,14 @@ for(const kind of ORDER){const list=want[kind]||[],h=HAB[kind],M0=M[kind];if(!li
  else for(const m of list){const f=mover(kind,{...body(m),x:0,y:30,z:20});Object.assign(f,goal(f,1));aim(f);groups.push(f);all.push(f)}}
  extra.forEach((m,i)=>i%3===1?cling(kind,m,'wood',[.58+.13*(i%4),.62+.13*(i%4)]):grazer(m,kind))}
 /* animals that hold on to something: the glass, or the driftwood */
-function cling(kind,m,patch,range){const patches={right:{o:[L/2-.8,0,0],n:[-1,0,0],a:[0,0,-1],b:[0,1,0],A:[-48*fz,2],B:[22,WATER-5]},front:{o:[0,0,W/2-.8],n:[0,0,-1],a:[1,0,0],b:[0,1,0],A:[-76*fx,76*fx],B:[24,WATER-5]},left:{o:[-L/2+.8,0,0],n:[1,0,0],a:[0,0,1],b:[0,1,0],A:[-40*fz,48*fz],B:[24,WATER-5]},wood:{path:trunk}};
- const p=patches[patch],f={kind,m,hh:m.hh,h:HAB[kind],p,ph:rnd(0,6),t:0,still:true,rest:rnd(1,4),sp:0,amp:0,range,rad:m.zw,room:m.len/2};if(p.path){f.s=rnd(...range);f.dir=Math.random()<.5?1:-1;f.face=f.dir}else{f.a=rnd(p.A[0]+m.len,p.A[1]-m.len);f.b=rnd(p.B[0]+m.len,p.B[1]-m.len);f.ang=rnd(0,6.28);f.want=f.ang}all.push(f);return f}
+/* a frame round the trunk at s: its axis k, and e1, e2 at right angles to it, e1 as near to straight up as it can be */
+function ring(s){const c=trunk(s),q=trunk(Math.min(1,s+.01)),o=trunk(Math.max(0,s-.01)),k=unit([q.x-o.x,q.y-o.y,q.z-o.z]),d=k[1],e1=unit([-k[0]*d,1-k[1]*d,-k[2]*d]);return{c,k,e1,e2:cross(k,e1)}}
+/* the point a little off the bark at s, angle q round the trunk (0 on top), or null where that is under the sand or out of the water */
+function onLog(s,q,lift){const R=ring(s),n=R.e1.map((v,i)=>v*Math.cos(q)+R.e2[i]*Math.sin(q)),P=[0,1,2].map(i=>[R.c.x,R.c.y,R.c.z][i]+n[i]*(R.c.r+lift));if(P[1]<floor(P[0],P[2])+.6||P[1]>WATER-1.5)return null;return{P,n,R}}
+function cling(kind,m,patch,range){
+ /* on the wood each animal has a stretch of its own, wide enough to wander about in */
+ const p=PATCH[patch];if(p.path){const c=(range[0]+range[1])/2,w=Math.max((range[1]-range[0])/2,kind==='pleco'?.1:.13);range=[Math.max(.04,c-w),Math.min(.96,c+w)]}
+ const f={kind,m,hh:m.hh,h:HAB[kind],p,pk:patch,ph:rnd(0,6),t:0,still:true,rest:rnd(1,4),sp:0,amp:0,range,rad:m.zw,room:m.len/2,roamT:rnd(120,420)};if(p.path){for(let i=0;i<30;i++){f.s=rnd(...range);f.q=rnd(-1.2,1.2)*REACH(kind);if(onLog(f.s,f.q,.6))break}f.hd=rnd(0,6.28)}else{f.a=rnd(p.A[0]+m.len,p.A[1]-m.len);f.b=rnd(p.B[0]+m.len,p.B[1]-m.len);f.ang=rnd(0,6.28);f.want=f.ang}all.push(f);return f}
 (want.pleco||[]).forEach((m,i)=>cling('pleco',m,['wood','right','left','front'][i%4],[.1,.26]));(want.stick||[]).forEach((m,i)=>cling('stick',m,(L>204?['left','front','right']:['left','wood','front','right'])[i%(L>204?3:4)],[.2,.34]));(want.snail||[]).forEach((m,i)=>cling('snail',m,['front','right','wood','left'][i%4],[.4,.46]));(want.mystery||[]).forEach((m,i)=>cling('mystery',m,['left','front','right'][i%3],[.2,.26]));(want.bamboo||[]).forEach((m,i)=>(i%3===2?cling('bamboo',m,'left',[.3,.36]):cling('bamboo',m,'wood',[[.18,.22],[.46,.5]][i%3])));
 /* the top of a rock or plant to graze on, unless the sand has covered it */
 function perch(x,z){const t=top(x,z);return t>floor(x,z)-.2?t:0}
@@ -106,7 +116,6 @@ const SHAPE=(()=>{const h=new Map();for(const v of M.ray.vox){const x=Math.round
 const sheet=(u,s,up)=>{if(!up||s<ZC)return[u,ground(u,s)+1.1,s];const y=ground(u,ZC)+1.1,a=Math.min(1.5708,(s-ZC)/RAD),e=Math.max(0,s-ZC-RAD*1.5708);return[u,y+RAD*(1-Math.cos(a))+e,ZC+RAD*Math.sin(a)]};
 /* where the middle of the ray is when its snout just breaks the surface */
 const brim=u=>ZC+RAD*1.5708+WATER+3.2-RL*.5-(ground(u,ZC)+1.1+RAD);
-const sub=(a,b)=>a.map((v,i)=>v-b[i]),cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],unit=a=>{const n=Math.hypot(...a)||1;return a.map(v=>v/n)};
 /* what next: a rest, somewhere else on the floor, or the glass */
 /* room to lie down where it would come to rest, from snout to tail */
 function bare(f){const c=Math.cos(f.want),s=Math.sin(f.want),u=f.u+c*f.sp*.3,z=f.s+s*f.sp*.3;for(const[a,w]of SHAPE)for(let b=-w-.7;b<=w+.7;b+=Math.max(.9,w/6)){const x=u+c*a-s*b,y=z+s*a+c*b;if(T.cover(x,y)>3||T.tall(x,y)>0)return false}return true}
@@ -208,9 +217,26 @@ function clear(f,dt){if(f.slip||f.landing)return;let worst=0,at=null;const n=nee
  f.deep=worst>n*.3&&!f.ghost?(f.deep||0)+dt:0;if(f.deep>1.2&&walker(f)){f.deep=0;if(f.h===WALKS[f.kind]){f.jam=2;aim(f)}}else if(f.deep>1.2){f.deep=0;const o=nearest(f,.9);if(o)f.slip=o}
  for(const o of movers){if(f.ghost||f.y+f.hh<=o.y0||f.y-f.hh>=o.y1)continue;for(const[x,z]of spots(f)){const dx=x-o.x,dz=z-o.z,d=Math.hypot(dx,dz)||.01,p=o.r+f.rad-d;if(p>0){f.x+=dx/d*Math.min(p*.5,dt*5);f.z+=dz/d*Math.min(p*.5,dt*5)}}}}
 function apart(a,b,dt){if(Math.abs(a.y-b.y)>=a.hh+b.hh||Math.abs(a.x-b.x)>30)return;const wa=b.m.len/(a.m.len+b.m.len),most=dt*(a.lead&&a.lead===b.lead?1:2);for(const[ax,az]of spots(a))for(const[bx,bz]of spots(b)){const dx=ax-bx,dz=az-bz,d=Math.hypot(dx,dz)||.01,p=Math.min(most,a.rad+b.rad-d);if(p<=0)continue;a.x+=dx/d*p*wa;a.z+=dz/d*p*wa;b.x-=dx/d*p*(1-wa);b.z-=dz/d*p*(1-wa)}}
-function creep(f,dt){const p=f.p,m=f.m;f.rest-=dt;f.t+=dt;const slow=f.kind==='snail'||f.kind==='mystery';if(f.rest<0){f.still=!f.still;f.rest=f.still?(slow?rnd(1,4):f.kind==='stick'?rnd(10,26):f.kind==='bamboo'?rnd(20,50):rnd(3,9)):(slow?rnd(6,14):rnd(1,3.2));if(p.path){if(!f.still&&Math.random()<.5)f.dir*=-1}else if(!f.still)f.want=f.ang+rnd(-1.6,1.6)}
+/* where and how an animal sits on a patch: position, forwards and outwards */
+function seat(pk,f){const p=PATCH[pk];if(p.path){for(let i=0;i<30;i++){const s2=rnd(.06,.55),q2=rnd(-1.1,1.1),L1=onLog(s2,q2,.6);if(L1){const hd=rnd(0,6.28),t=L1.R.e1.map((v,i)=>-v*Math.sin(q2)+L1.R.e2[i]*Math.cos(q2));return{P:L1.P,X:unit(L1.R.k.map((v,i)=>v*Math.cos(hd)+t[i]*Math.sin(hd))),Y:L1.n,set:g=>{g.s=s2;g.q=q2;g.hd=hd;g.range=[Math.max(.04,s2-.1),Math.min(.96,s2+.1)]}}}}return null}
+ const m=f.m,a=rnd(p.A[0]+m.len+2,p.A[1]-m.len-2),b=rnd(p.B[0]+m.len+2,p.B[1]-m.len-2),ang=rnd(0,6.28);return{P:p.o.map((v,i)=>v+p.a[i]*a+p.b[i]*b),X:p.a.map((v,i)=>v*Math.cos(ang)+p.b[i]*Math.sin(ang)),Y:p.n,set:g=>{g.a=a;g.b=b;g.ang=ang;g.want=ang}}}
+/* now and then a pleco lets go and swims, in one sweeping arc above the plants, to another surface */
+function startTrip(f){const ks=Object.keys(PATCH).filter(k=>k!==f.pk&&(k!=='wood'||!T.tree||true));const pk=ks[Math.floor(Math.random()*ks.length)],S=seat(pk,f);if(!S){f.roamT=rnd(40,90);return}
+ const P0=[f.x,f.y,f.z],P2=S.P,mid=[(P0[0]+P2[0])/2*.55,Math.min(WATER-6,Math.max(P0[1],P2[1])+14),(P0[2]+P2[2])/2*.55],D=Math.hypot(...sub(P2,P0))+10;f.trip={u:0,T:D/6.5,P0,P1:mid,P2,X0:f.X,Y0:f.Y,X2:S.X,Y2:S.Y,pk,S};f.still=false}
+function swimTo(f,dt){const r=f.trip;r.u=Math.min(1,r.u+dt/r.T);const u=r.u,v=1-u,B=[0,1,2].map(i=>v*v*r.P0[i]+2*v*u*r.P1[i]+u*u*r.P2[i]),dB=unit([0,1,2].map(i=>2*v*(r.P1[i]-r.P0[i])+2*u*(r.P2[i]-r.P1[i])));
+ const sm=(a,b,x)=>{const t=cl((x-a)/(b-a),0,1);return t*t*(3-2*t)},w0=1-sm(0,.18,u),w2=sm(.78,1,u),wp=Math.max(0,1-w0-w2),up=unit([-dB[0]*dB[1],1-dB[1]*dB[1],-dB[2]*dB[1]]);
+ const X=unit([0,1,2].map(i=>r.X0[i]*w0+dB[i]*wp+r.X2[i]*w2)),Y0=[0,1,2].map(i=>r.Y0[i]*w0+up[i]*wp+r.Y2[i]*w2),Y=unit(Y0.map((q,i)=>q-X[i]*(Y0[0]*X[0]+Y0[1]*X[1]+Y0[2]*X[2])));
+ f.X=X;f.Y=Y;[f.x,f.y,f.z]=B;f.sp=4.5;f.amp+=((wp>.3?1:.35)-f.amp)*Math.min(1,dt*3);f.ph+=dt*(1+f.sp*1.6);f.step=0;
+ if(u>=1){f.p=PATCH[r.pk];f.pk=r.pk;r.S.set(f);f.trip=null;f.still=true;f.sp=0;f.rest=rnd(20,50);f.roamT=rnd(360,720);f.goal=null}}
+function creep(f,dt){if(f.kind==='pleco'){if(f.trip)return swimTo(f,dt);f.roamT-=dt;if(f.still&&f.roamT<0)startTrip(f);if(f.trip)return swimTo(f,dt)}const p=f.p,m=f.m;f.rest-=dt;f.t+=dt;const slow=f.kind==='snail'||f.kind==='mystery';if(f.rest<0){f.still=!f.still;f.rest=f.still?(slow?rnd(1,4):f.kind==='stick'?rnd(10,26):f.kind==='bamboo'?rnd(20,50):f.kind==='pleco'?rnd(15,45):rnd(3,9)):(slow?rnd(6,14):f.kind==='pleco'?rnd(.8,2.2):rnd(1,3.2));if(p.path){if(f.still)f.goal=null}else if(!f.still)f.want=f.ang+rnd(-1.6,1.6)}
  const fast=slow?.55:f.kind==='shrimp'?2.2:f.kind==='bamboo'?.7:f.kind==='stick'?2:4.6;f.sp+=((f.still?0:fast)-f.sp)*Math.min(1,dt*3);f.ph+=dt*(1+f.sp*2.2);f.amp=cl(f.sp/fast,0,1)*.8;f.step=cl(f.sp/fast,0,1);
- if(p.path){f.s+=f.dir*f.sp*dt/T.trunkLen;if(f.s<f.range[0]||f.s>f.range[1]){f.s=cl(f.s,...f.range);f.dir*=-1;if(f.kind==='bamboo'){f.still=true;f.rest=rnd(14,40)}}f.face+=cl(f.dir-f.face,-dt*2.2,dt*2.2);const c=p.path(f.s),q=p.path(f.s+.02),k=unit([q.x-c.x,q.y+q.r-c.y-c.r,q.z-c.z]),a=(1-f.face)/2*Math.PI,s=unit([-k[2],0,k[0]]);f.X=k.map((v,i)=>v*Math.cos(a)+s[i]*Math.sin(a));const up=cross(k,s),g=up[1]<0?-1:1;f.Y=up.map(v=>v*g);f.x=c.x;f.y=Math.max(c.y+c.r+.7,floor(c.x,c.z)+.7);f.z=c.z}
+ if(p.path){const len=T.trunkLen,lim=Math.PI*REACH(f.kind);
+  if(!f.still&&!f.goal){/* somewhere new: usually close by, sometimes further along or round the other side */for(let i=0;i<16;i++){const near=Math.random()<(f.kind==='pleco'?.85:.6),s2=cl(near?f.s+rnd(-.1,.1):rnd(...f.range),...f.range),q2=cl(near?f.q*.8+rnd(-1.1,1.1):(Math.random()<.5?-1:1)*lim*Math.pow(Math.random(),1.5),-lim,lim);if(onLog(s2,q2,.6)){f.goal=[s2,q2];break}}if(!f.goal){f.still=true;f.rest=rnd(1,3)}}
+  if(!f.still&&f.goal){const L0=onLog(f.s,f.q,.6),r=(L0?L0.R.c.r:3)+.6,ds=(f.goal[0]-f.s)*len,dq=wrap(f.goal[1]-f.q)*r,d=Math.hypot(ds,dq);
+   if(d<.6){f.goal=null;f.still=true;f.rest=f.kind==='pleco'?rnd(15,45):f.kind==='bamboo'?rnd(20,50):slow?rnd(2,6):f.kind==='stick'?rnd(10,26):rnd(2,7)}
+   else{const turn=slow?.5:1.8;f.hd+=cl(wrap(Math.atan2(dq,ds)-f.hd),-dt*turn,dt*turn);const s2=f.s+Math.cos(f.hd)*f.sp*dt/len,q2=f.q+Math.sin(f.hd)*f.sp*dt/r;if(onLog(s2,q2,.6)&&s2>=f.range[0]-.01&&s2<=f.range[1]+.01&&Math.abs(q2)<=lim+.05){f.s=s2;f.q=q2}else{f.goal=null;f.still=true;f.rest=rnd(.5,2)}}}
+  const L1=onLog(f.s,f.q,.6)||onLog(f.s,0,.6);if(!L1)return;const{P,n,R}=L1,t=R.e1.map((v,i)=>-v*Math.sin(f.q)+R.e2[i]*Math.cos(f.q));
+  f.X=unit(R.k.map((v,i)=>v*Math.cos(f.hd)+t[i]*Math.sin(f.hd)));f.Y=n;[f.x,f.y,f.z]=P}
  else{const e=m.len/2+1,ex=Math.abs(Math.cos(f.ang))*e+Math.abs(Math.sin(f.ang))*m.zw,ey=Math.abs(Math.sin(f.ang))*e+Math.abs(Math.cos(f.ang))*m.zw;f.ang+=cl(wrap(f.want-f.ang),-dt*(slow?.25:.9),dt*(slow?.25:.9));f.a+=Math.cos(f.ang)*f.sp*dt;f.b+=Math.sin(f.ang)*f.sp*dt;
   const a0=p.A[0]+ex,a1=p.A[1]-ex,b0=p.B[0]+ey,b1=p.B[1]-ey;if(f.a<a0||f.a>a1||f.b<b0||f.b>b1)f.want=Math.atan2((b0+b1)/2-f.b,(a0+a1)/2-f.a)+rnd(-.5,.5);f.a=cl(f.a,a0,a1);f.b=cl(f.b,b0,b1);f.X=p.a.map((v,i)=>v*Math.cos(f.ang)+p.b[i]*Math.sin(f.ang));f.Y=p.n;[f.x,f.y,f.z]=p.o.map((v,i)=>v+p.a[i]*f.a+p.b[i]*f.b)}}
 function graze(f,dt){f.rest-=dt;if(f.rest<0){f.still=!f.still;f.rest=f.still?rnd(2,7):rnd(1,3);if(!f.still)f.want=f.yaw+rnd(-1.4,1.4)}f.yaw+=cl(wrap(f.want-f.yaw),-dt*2.4,dt*2.4);f.sp+=((f.still?0:1.7)-f.sp)*Math.min(1,dt*4);
