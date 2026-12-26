@@ -34,7 +34,7 @@ Stage 1 (built): three decks, see/practise/master stages, spaced reviews, backup
 - **Third set of species**: keyhole, firemouth, severum, eartheater, uaru and peacock bass cichlids; fahaka puffer; silver dollar; bichir; electric eel; alligator gar; red-tail catfish; arapaima; Amano and bamboo shrimp, sterbai and panda corys, mystery snail, pom pom crab. Only fully aquatic animals. Every model is checked against what the real animal looks like, and every one has visible eyes (eye rows must be whole numbers).
 - Symbols stand in for words where they are familiar (back, close, reset, streak, count). Anything that could be unclear keeps its words, and every symbol has a spoken label.
 - XP: 45 minutes a day (cards and timer) earns about 900 XP. The medium tank comes in days, the large one in weeks, the giant one in about two months and the river tank after several. A mastered card asked before it is due earns 2 XP. Simulate before changing prices.
-- XP is weighted towards recall. A daily goal of 5, 15 or 45 minutes pays XP and adds a streak day.
+- XP is weighted towards recall. A daily goal pays XP and adds a streak day. It is chosen as about 5, 15 or 45 minutes but met by 8, 25 or 75 right answers (`Econ.RIGHTS`, counted in `day.done`), so neither an idle screen nor wrong answers can meet it. Reading a new card does not count, and a mastered card counts once a day.
 - **Plants follow the streak**: one step for each day the goal is met, fully grown at 7. Freezes cover missed days for the streak and the plants. With none left, each missed day takes the plants back one step. Animals are never affected.
 - Every 7 streak days earns an unlock token, on top of the module stages. Shrimp breed at 14 days, the lily flowers at 30, the albino stingray arrives at 60.
 
@@ -50,7 +50,7 @@ Stage 1 (built): three decks, see/practise/master stages, spaced reviews, backup
 - Add the remaining year 2 modules, written from the material the user sends.
 
 ### Study timer
-- For work away from the app. The phone turns sideways and shows the whole chosen tank, with nothing to touch except holding a button to stop early. 15 to 90 minutes, 6 XP a minute. The time counts towards unlock tokens and is kept separate from the daily goal, which is only for revising in the app.
+- For work away from the app. The phone turns sideways and shows the whole chosen tank, with nothing to touch except holding a button to stop early. 15 to 90 minutes, 6 XP a minute. The time counts towards unlock tokens and is kept separate from the daily goal, which only counts right answers in the app.
 - `S.study` holds the finishing time, so sleep, a restart or a closed app changes nothing. More than a minute in other apps, or stopping early, forfeits the reward and nothing else.
 - The shell (from version code 7) pins the app, turns on Do Not Disturb if allowed and puts it back afterwards, and measures time in other apps, ignoring sleep. **Music must keep playing**: never request audio focus.
 

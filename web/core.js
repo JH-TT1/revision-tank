@@ -145,11 +145,14 @@ function pick(S,s){
  }
  s.cur=id;s.isReview=review;return id;
 }
+/* right answers that count towards today's goal. Days from before this was kept have only the plain total */
+const goalCount=day=>day?day.done??day.right??0:0;
 const modOf=id=>id.replace(/-[^-]+$/,'');
 const level=(S,s)=>s.isReview?3:Math.min(3,card(S,s.cur).lv);
 
 function answer(S,s,p,ok,d){
- const id=s.cur,m=mod(S,p.id),x={...card(S,id)},log=today(S,d),exam=examOf(S,p),was=x.lv;
+ const id=s.cur,m=mod(S,p.id),x={...card(S,id)},log=today(S,d),exam=examOf(S,p),was=x.lv,again=s.isReview&&x.last===d;
+ log.done=goalCount(log);
  s.undo={id,x:S.cards[id]?{...S.cards[id]}:null,t:m.t,log:{...log},stages:{...m.stages},s:{t:s.t,asked:s.asked,right:s.right,first:s.first,at:s.at,relearn:s.relearn&&s.relearn.slice(),due:s.due&&{...s.due}},isReview:s.isReview};
  m.t++;x.seen=true;x.last=d;if(s.kind==='short')s.at++;
  if(s.isReview){
@@ -163,6 +166,8 @@ function answer(S,s,p,ok,d){
   if(s.kind==='review'){s.t++;s.due[id]=s.t+gap;if(x.lv>=4)s.relearn=s.relearn.filter(i=>i!==id)}
   if(x.lv>=4){x.step=0;x.next=nextDate(0,d,exam);if((x.best||0)<4)log.mastered++}
  }
+ /* the daily goal: right answers only. Reading a new card is not an answer, and a mastered card counts once a day */
+ if(ok&&was>0&&!again)log.done++;
  if(!ok)x.bad=true;else if(x.lv>=3)delete x.bad;
  x.best=Math.max(x.best||0,x.lv);
  S.cards[id]=x;
@@ -176,6 +181,6 @@ function overturn(S,s,p,d){
  return answer(S,s,p,true,d);
 }
 const setExam=(S,p,exam,d)=>{mod(S,p.id).exam=exam;for(const c of p.cards){const x=S.cards[c.id];if(x&&x.lv>=4&&x.next>d){const n=nextDate(x.step||0,x.last||d,exam);x.next=n>d?n:addDays(d,1)}}};
-return {LEVELS,TIERS,STAGES,STEPS,day,addDays,daysBetween,norm,accepts,fills,mask,shuffle,mode,choiceOnly,options,optionText,strength,tally,weakCards,suggest,tookTurn,checkPack,freshState,checkState,mod,card,today,examOf,nextDate,counts,markStages,dueCards,learnSession,reviewSession,shortSession,LENGTH,REVIEW,pick,level,answer,overturn,setExam,modOf,pace};
+return {LEVELS,TIERS,STAGES,STEPS,day,addDays,daysBetween,norm,accepts,fills,mask,shuffle,mode,choiceOnly,options,optionText,strength,tally,weakCards,suggest,tookTurn,checkPack,freshState,checkState,mod,card,today,examOf,nextDate,counts,markStages,dueCards,learnSession,reviewSession,shortSession,LENGTH,REVIEW,pick,level,answer,overturn,setExam,modOf,pace,goalCount};
 })();
 if(typeof module!=='undefined')module.exports=Core;

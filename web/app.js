@@ -225,7 +225,7 @@ function studySetup(){
  <div class="stack"><label class="tick"><input type="checkbox" id="quiet" ${quietPref&&can?'checked':''} ${ok?'':'disabled'}><span><b>Do Not Disturb</b><span class="mut small">Hides notifications. Music keeps playing.</span></span></label>
  <label class="tick"><input type="checkbox" id="awake" ${awakePref?'checked':''} ${ok?'':'disabled'}><span><b>Keep the screen on</b><span class="mut small">Otherwise the phone sleeps as usual and the timer carries on.</span></span></label></div>
  ${ok?'':`<div class="note"><p>Turning sideways, pinning the app and Do Not Disturb need version 1.6 of the app. The timer works without them.</p></div>`}
- <div class="stack"><button class="btn" data-a="begin">Start ${mins} minutes</button><p class="mut small">Finishing earns ${num(Math.round(mins*Econ.PER_MIN*Econ.boost(S)))} XP and counts towards unlock tokens. It is kept separate from your daily goal, which is for revising in the app. Leaving for other apps for more than a minute, or stopping early, earns nothing.</p></div>
+ <div class="stack"><button class="btn" data-a="begin">Start ${mins} minutes</button><p class="mut small">Finishing earns ${num(Math.round(mins*Econ.PER_MIN*Econ.boost(S)))} XP and counts towards unlock tokens. It is kept separate from your daily goal, which counts right answers in the app. Leaving for other apps for more than a minute, or stopping early, earns nothing.</p></div>
  <div class="tokens">${icon('key')}<span class="grow"><b>${toToken()}</b><span class="meter"><i style="width:${(S.tank.studied||0)%Econ.HOURS/Econ.HOURS*100}%"></i></span></span></div></div>`,studySetup,{tab:'revise'});
  const keep=()=>{quietPref=$('#quiet').checked;awakePref=$('#awake').checked;S.settings.study=[mins,quietPref,awakePref];save()};
  $('#awake').onchange=keep;$('#quiet').onchange=e=>{keep();if(e.target.checked&&ok&&!N.canQuiet()){toast('Allow Revision Tank in the list, then come back.');N.askQuiet()}};
@@ -251,13 +251,16 @@ function studyEnd(r){
 }
 
 /* ---------- daily goal and streak ---------- */
-const minsToday=()=>Math.floor(((S.days[Core.day()]||{}).ms||0)/6e4);
-function goalBar(){const t=S.tank,m=minsToday(),met=(S.days[Core.day()]||{}).met||0;return `<button class="goal" data-a="goal"><span class="row"><span>${met>=t.goal?`Goal done, ${plural(m,'minute')} today`:`${m} of ${t.goal} minutes today`}</span><span class="${t.streak?'streak':'mut'}">${t.streak?`<span class="nf" aria-label="${t.streak}-day streak">${icon('flame')}${t.streak}</span>`:'No streak yet'}</span></span><span class="meter"><i style="width:${Math.min(100,m/t.goal*100)}%"></i></span></button>`}
+const rightToday=()=>Core.goalCount(S.days[Core.day()]);
+function goalBar(){const t=S.tank,n=rightToday(),g=Econ.RIGHTS[t.goal],met=(S.days[Core.day()]||{}).met||0;return `<button class="goal" data-a="goal"><span class="row"><span>${met>=t.goal?`Goal done, ${plural(n,'right answer')} today`:`${n} of ${g} right answers today`}</span><span class="${t.streak?'streak':'mut'}">${t.streak?`<span class="nf" aria-label="${t.streak}-day streak">${icon('flame')}${t.streak}</span>`:'No streak yet'}</span></span><span class="meter"><i style="width:${met>=t.goal?100:Math.min(100,n/g*100)}%"></i></span></button>`}
+/* after every answer: a new day is noticed first, then the goal is paid if this answer met it */
+function newDay(d){if(d!==dayNow){dayNow=d;Econ.roll(S,d)}}
+function goalCheck(){const r=Econ.tick(S,Core.day());if(!r)return;if(sess){sess.xp+=r.xp;const e=$('#purse');if(e)e.textContent='+'+num(sess.xp)+' XP'}setTimeout(()=>goalDone(r),900)}
 function goalScreen(){
  const t=S.tank,nx=Econ.next(S);
  show(`<div class="bar"><button class="ib back" data-a="home" aria-label="Back">${icon('back')}</button></div><div class="stack wide"><div><h1>${t.streak?t.streak+'-day streak':'Daily goal'}</h1><p class="mut">${t.best>t.streak?`Your best is ${plural(t.best,'day')}. `:''}Reach the goal to add a day.</p></div>
- <div class="pick3" role="group" aria-label="Minutes a day">${Econ.GOALS.map(n=>`<button data-a="set" data-v="${n}" aria-pressed="${n===t.goal}"><b>${n}</b><span>minutes</span><span class="mut small">+${Econ.GOAL_XP[n]} XP</span></button>`).join('')}</div>
- <p class="mut">Change it whenever you like. If you raise it later the same day, you get the difference. Only time revising in the app counts: the study timer is kept separate.</p>
+ <div class="pick3" role="group" aria-label="Minutes a day">${Econ.GOALS.map(n=>`<button data-a="set" data-v="${n}" aria-pressed="${n===t.goal}"><b>${n}</b><span>minutes</span><span class="mut small">${Econ.RIGHTS[n]} right</span><span class="mut small">+${Econ.GOAL_XP[n]} XP</span></button>`).join('')}</div>
+ <p class="mut">Change it whenever you like. If you raise it later the same day, you get the difference. </p><p class="mut">The goal counts right answers, and the minutes are roughly how long they take. Wrong answers do not count against you. Reading a new card does not count, and a card you have already mastered counts once a day. The study timer is kept separate.</p>
  <div class="group"><h2>What a streak does</h2><p>Plants grow one step each day you reach the goal, and are fully grown after ${Econ.FULL}. They are at step ${t.grown} now.</p><p>Every ${Econ.WEEK} days in a row earns an unlock token.</p><p>Every day also adds 2 percent to the XP you earn, up to 40 percent. Right now it is ${Math.round((Econ.boost(S)-1)*100)} percent.</p>
  <p>You have ${plural(t.freezes,'streak freeze')}. One covers a missed day by itself, for the streak and the plants. You earn another every 7 days, up to 3.</p><p class="mut">With no freeze left, a missed day ends the streak and takes the plants back one step. Your animals always stay.</p></div>
  <div class="group"><h2>Milestones</h2>${Econ.MILES.map(([n,,x])=>`<div class="mile ${t.best>=n?'on':''}"><b>${n} days</b><span>${esc(x)}</span></div>`).join('')}${nx?`<p class="mut small">${plural(nx[0]-t.streak,'day')} to the next one.</p>`:''}</div></div>`,goalScreen,{tab:'revise'});
@@ -362,13 +365,13 @@ function symbols(i,live){
 }
 /* saves the answer and pays for it. A stage finished pays a bonus and, through the stage itself, a token */
 function pay(c,l,rev,was,stages){const now=Core.card(S,c.id);if((was||0)<4&&now.best>=4&&Econ.mastered(S)%Econ.EVERY===0)toast(`${Econ.mastered(S)} cards mastered. You earned an unlock token.`);let xp=Econ.give(S,Econ.worth(c,l,rev,(was||0)<4&&now.best>=4,sess.early));if(rev&&!sess.early){const k=Econ.keep(S);if(k.token)toast(`${num(S.tank.kept)} reviews answered on time. You earned an unlock token.`);for(const q of k.reached)toast(`Challenge reached: the ${q.name.toLowerCase()} is in the shop.`)}const p=packOf(c.id);for(const k of stages){const b=Econ.give(S,Econ.STAGE_XP[k]);xp+=b;toast(`${p.title}: ${Core.STAGES.find(s=>s[0]===k)[1].toLowerCase()} stage complete. +${num(b)} XP and an unlock token.`)}sess.xp+=xp;const e=$('#purse');if(e)e.textContent='+'+num(sess.xp)+' XP';return xp}
-function result(ok,c,l){const p=packOf(c.id),rev=sess.isReview,was=Core.card(S,c.id).best;sess.early=rev&&Core.card(S,c.id).next>Core.day();const g=Core.answer(S,sess,p,ok,Core.day()),xp=ok?pay(c,l,rev,was,g):0;if(sess.kind==='short'&&sess.at>=5&&!sess.turned){sess.turned=true;Core.tookTurn(S,packs,p.id,Core.day())}save();return xp}
+function result(ok,c,l){const p=packOf(c.id),rev=sess.isReview,was=Core.card(S,c.id).best;newDay(Core.day());sess.early=rev&&Core.card(S,c.id).next>Core.day();const g=Core.answer(S,sess,p,ok,Core.day()),xp=ok?pay(c,l,rev,was,g):0;if(sess.kind==='short'&&sess.at>=5&&!sess.turned){sess.turned=true;Core.tookTurn(S,packs,p.id,Core.day())}goalCheck();save();return xp}
 function verdict(ok,c,typed,l,give){
  const rev=sess.isReview,was=Core.card(S,c.id).best,xp=result(ok,c,l),done=ok&&Core.card(S,c.id).lv>=4;sess.log.push(ok);const last=sess.kind==='short'&&sess.at>=sess.length,dot=$('#dots .now');if(dot)dot.className=ok?'y':'n';
  $('#out').innerHTML=`<div class="fb ${ok?'ok':'no'}"><p>${ok?(rev?'Right, still mastered':done?'Right, card mastered':'Right'):give?'Here it is. You will see it again soon':rev?'Not quite. It goes back a step':'Not quite'}</p><span>${ok?'+'+xp+' XP':''}</span></div>${typed?`<div class="ans fit">${M(c.a,true)}</div>`:''}<p class="why">${M(c.note||c.about||'')}</p>`;
  if($('#dock'))$('#dock').classList.remove('dock');$('#foot').innerHTML=`<button class="btn" id="go">${last?'Finish':'Next'}</button>${typed&&!ok&&!give?'<button class="btn quiet" id="ovr">I was right, count it</button>':''}`;fit();
  choose=null;$('#go').onclick=step;enter=null;enterT=setTimeout(()=>enter=step,250);$('#go').focus({preventScroll:true});$('#go').scrollIntoView({block:'nearest'});
- const o=$('#ovr');if(o)o.onclick=()=>{const p=packOf(c.id),g=Core.overturn(S,sess,p,Core.day()),n=pay(c,l,rev,was,g);save();sess.log[sess.log.length-1]=true;if(dot)dot.className='y';const f=$('.fb');f.className='fb ok';f.innerHTML=`<p>Counted as right</p><span>+${n} XP</span>`;o.remove()};
+ const o=$('#ovr');if(o)o.onclick=()=>{const p=packOf(c.id),g=Core.overturn(S,sess,p,Core.day()),n=pay(c,l,rev,was,g);goalCheck();save();sess.log[sess.log.length-1]=true;if(dot)dot.className='y';const f=$('.fb');f.className='fb ok';f.innerHTML=`<p>Counted as right</p><span>+${n} XP</span>`;o.remove()};
 }
 function finished(){const s=sess,b=sessBack;sess=null;save();summary(s,b,true)}
 function summary(s,back,all){
@@ -397,7 +400,7 @@ function settings(){
  show(`<div class="bar"><button class="ib back" data-a="home" aria-label="Back">${icon('back')}</button></div><h1 class="ttl">Settings</h1>${updateNote()}
  ${pending?`<div class="note"><p>This backup has ${plural(n(pending),'mastered card')}. Restoring it replaces your current progress, which has ${n(S)}.</p><button class="btn warn" data-a="yes">Replace my progress</button><button class="btn quiet" data-a="no">Keep what I have</button></div>`:''}
  <div class="group"><h2>Appearance</h2><div class="chips" role="group" aria-label="Appearance">${[['auto','Match phone'],['light','Light'],['dark','Dark']].map(([k,n])=>`<button data-a="look" data-v="${k}" aria-pressed="${k===(S.settings.theme||'auto')}">${n}</button>`).join('')}</div></div>
- <div class="group"><h2>Daily goal</h2><p class="mut">${S.tank.goal} minutes a day.</p><button class="btn quiet" data-a="goal">Change it</button></div>
+ <div class="group"><h2>Daily goal</h2><p class="mut">${Econ.RIGHTS[S.tank.goal]} right answers a day, about ${S.tank.goal} minutes.</p><button class="btn quiet" data-a="goal">Change it</button></div>
  <div class="group"><h2>Backup</h2><p class="mut">Save a copy of your progress to your phone or cloud drive.</p><button class="btn" data-a="backup">Export a backup</button><button class="btn quiet" data-a="file">Open a backup or module file</button></div>
  <div class="group"><h2>Updates</h2><p class="mut">New modules and fixes download by themselves when you are online.</p><button class="btn quiet" data-a="check">Check for updates</button></div>
  <div class="group"><h2>Archived modules</h2>${old.length?old.map(p=>`<button class="btn quiet" data-a="back" data-v="${p.id}">Bring back ${esc(p.title)}</button>`).join(''):'<p class="mut">None. You can archive a module from its page after the exam.</p>'}</div>
@@ -408,7 +411,7 @@ function settings(){
 /* ---------- time, keys, back button ---------- */
 let touch=0,last=Date.now(),dayNow=Core.day();
 ['pointerdown','keydown','input'].forEach(e=>addEventListener(e,()=>touch=Date.now(),true));
-setInterval(()=>{const now=Date.now(),dt=Math.min(now-last,5000);last=now;if(sess&&!document.hidden&&now-touch<9e4){const d=Core.day();if(d!==dayNow){dayNow=d;Econ.roll(S,d)}Core.today(S,d).ms+=dt;const r=Econ.tick(S,d);if(r){sess.xp+=r.xp;save();goalDone(r)}}},1000);
+setInterval(()=>{const now=Date.now(),dt=Math.min(now-last,5000);last=now;if(sess&&!document.hidden&&now-touch<9e4){const d=Core.day();newDay(d);Core.today(S,d).ms+=dt}},1000);
 document.addEventListener('visibilitychange',()=>{if(document.hidden){save();if(tv)tv.stop()}else{if(!sess&&Core.day()!==dayNow){dayNow=Core.day();openTank()}if(S.study){if(tv)tv.start();studyTick()}else if(!sess&&view===home)home();else if(view===studySetup)studySetup();else if(tv&&$('#glass'))tv.start()}});
 addEventListener('resize',()=>fit());
 addEventListener('keydown',e=>{if(e.key==='Enter'&&enter&&!(e.target.closest&&e.target.closest('button'))){e.preventDefault();enter()}else if(/^[1-7]$/.test(e.key)&&choose&&choose.list)choose(choose.list[e.key-1])});

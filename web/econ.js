@@ -12,7 +12,9 @@ const SHOP={neon:[40,1],cardinal:[60,1],shrimp:[40,.5],snail:[40,.5],hatchet:[90
    room: how much fits. NEED: the smallest tank a species can live in; anything not listed is happy in all of them */
 const TANKS=[{price:0,room:20},{price:1500,room:42},{price:6000,room:75},{price:16000,room:135},{price:40000,room:240}];
 const NEED={halfbeak:1,angelfish:1,puffer:1,amazonpuffer:1,archer:1,pleco:1,stick:1,loach:1,axolotl:1,discus:2,oscar:2,piranha:2,knife:2,ray:3,arowana:3,firemouth:1,severum:1,eartheater:2,uaru:2,dollar:2,fahaka:2,bichir:2,peacock:3,pacu:3,mbu:3,eel:3,gar:3,redtail:4,arapaima:4};
-const GOALS=[5,15,45],GOAL_XP={5:25,15:70,45:200},STAGE_XP={see:50,practise:120,master:250};
+/* goals are named by the minutes they take but met by right answers, so an open screen or a run of wrong answers never
+   meets one. RIGHTS comes from simulated short sessions: 8 to 10 right answers in 5 minutes at 65 to 80 percent right */
+const GOALS=[5,15,45],RIGHTS={5:8,15:25,45:75},GOAL_XP={5:25,15:70,45:200},STAGE_XP={see:50,practise:120,master:250};
 const XP={see:1,spot:3,choose:4,type:7,knowChoose:6,knowType:10,reviewChoose:5,reviewType:8,early:2,mastered:10};
 /* streak rewards. They are kept for good once reached */
 /* plants: one step a day up to FULL. Every WEEK days of a streak earns an unlock token */
@@ -73,12 +75,12 @@ const STUDY=[15,25,45,60,90],GRACE=60,PER_MIN=6;
 function begin(S,mins,now){S.study={from:now,to:now+mins*6e4,mins,at:S.tank.at};return S.study}
 const left=(S,now)=>S.study?Math.max(0,S.study.to-now):0;
 /* away: longest spell in other apps, in seconds. Returns null while it is still going */
-function check(S,now,away,d){const q=S.study;if(!q)return null;if(away>GRACE){delete S.study;return{done:false,why:'left'}}if(now<q.to)return null;delete S.study;const day=C.today(S,d);day.study=(day.study||0)+q.mins; /* study-timer minutes are kept apart from the daily goal, which is time spent revising in the app */const had=Math.floor((S.tank.studied||0)/HOURS);S.tank.studied=(S.tank.studied||0)+q.mins;return{done:true,mins:q.mins,token:Math.floor(S.tank.studied/HOURS)>had,xp:give(S,q.mins*PER_MIN),today:day.study}}
+function check(S,now,away,d){const q=S.study;if(!q)return null;if(away>GRACE){delete S.study;return{done:false,why:'left'}}if(now<q.to)return null;delete S.study;const day=C.today(S,d);day.study=(day.study||0)+q.mins; /* study-timer minutes are kept apart from the daily goal, which counts right answers in the app */const had=Math.floor((S.tank.studied||0)/HOURS);S.tank.studied=(S.tank.studied||0)+q.mins;return{done:true,mins:q.mins,token:Math.floor(S.tank.studied/HOURS)>had,xp:give(S,q.mins*PER_MIN),today:day.study}}
 const stop=S=>{delete S.study};
 /* ---------- daily goal and streak ---------- */
 function gifts(S,d){const got=[];for(const[n,id,text]of MILES)if(S.tank.best>=n&&!S.tank.gifts[id]){S.tank.gifts[id]=d;if(id==='shrimp'){S.tank.unlocked.shrimp=S.tank.unlocked.shrimp||d;add(S,'shrimp',0,3)}got.push(text)}return got}
-/* call often: pays out once the day's minutes are done, and tops up if the goal is raised later the same day */
-function tick(S,d){const day=S.days[d],t=S.tank,g=t.goal;if(!day||day.ms<g*6e4||(day.met||0)>=g)return null;const first=!day.met;let token=false;const xp0=GOAL_XP[day.met]||0;day.met=g;if(first){t.streak++;t.grown=Math.min(FULL,t.grown+1);if(t.streak%WEEK===0){t.extra++;token=true}t.best=Math.max(t.best,t.streak);if(t.streak%7===0)t.freezes=Math.min(3,t.freezes+1)}
+/* call often: pays out once the day's right answers are in, and tops up if the goal is raised later the same day */
+function tick(S,d){const day=S.days[d],t=S.tank,g=t.goal;if(!day||C.goalCount(day)<RIGHTS[g]||(day.met||0)>=g)return null;const first=!day.met;let token=false;const xp0=GOAL_XP[day.met]||0;day.met=g;if(first){t.streak++;t.grown=Math.min(FULL,t.grown+1);if(t.streak%WEEK===0){t.extra++;token=true}t.best=Math.max(t.best,t.streak);if(t.streak%7===0)t.freezes=Math.min(3,t.freezes+1)}
  return{first,token,xp:give(S,GOAL_XP[g]-xp0),streak:t.streak,gifts:gifts(S,d)}}
 /* on opening: look back over the days since last time. A freeze covers a missed day by itself, for the streak and the plants.
    With none left the streak restarts, and the plants go back one step for each day missed. They never drop straight to nothing */
@@ -91,6 +93,6 @@ function mend(S,d){const t=S.tank;for(const k of['gained','spent','used','streak
  if(!Array.isArray(t.tanks)||!t.tanks.length)t.tanks=[t.show&&typeof t.show==='object'?t.show:{}];delete t.show;t.tanks=t.tanks.slice(0,TANKS.length).map(q=>q&&typeof q==='object'?q:{});if(!t.tanks[t.at])t.at=0;
  const used={};t.tanks.forEach((q,i)=>{let r=0;for(const id of Object.keys(q)){const[k,f]=id.split(':');if(!SHOP[k]){delete q[id];continue}let n=Math.min(Math.max(0,Math.floor(q[id])||0),owned(S,k,+f)-(used[id]||0));if(need(k)>i)n=0;n=Math.min(n,Math.floor((TANKS[i].room-r)/SHOP[k][1]));q[id]=n;used[id]=(used[id]||0)+n;r+=n*SHOP[k][1]}});
  if(S.study&&!(S.study.to>S.study.from&&S.study.mins>0))delete S.study;t.grown=Math.min(FULL,t.grown);if(!GOALS.includes(t.goal))t.goal=15;if(!/^\d{4}-\d\d-\d\d$/.test(t.checked||''))t.checked=d;t.unlocked.neon=t.unlocked.neon||d}
-return{KEEP,CHALLENGES,challenge,have,keep,HOURS,EVERY,mastered,SHOP,TANKS,NEED,GOALS,GOAL_XP,STAGE_XP,MILES,FULL,WEEK,XP,STUDY,GRACE,PER_MIN,ready,mend,balance,boost,give,worth,earned,tokens,unlock,price,locked,owned,shown,swimming,resting,need,size,room,fits,buy,display,stock,nextTank,upgrade,visit,bed,setBed,begin,left,check,stop,tick,roll,growth,next};
+return{KEEP,CHALLENGES,challenge,have,keep,HOURS,EVERY,mastered,SHOP,TANKS,NEED,GOALS,RIGHTS,GOAL_XP,STAGE_XP,MILES,FULL,WEEK,XP,STUDY,GRACE,PER_MIN,ready,mend,balance,boost,give,worth,earned,tokens,unlock,price,locked,owned,shown,swimming,resting,need,size,room,fits,buy,display,stock,nextTank,upgrade,visit,bed,setBed,begin,left,check,stop,tick,roll,growth,next};
 })();
 if(typeof module!=='undefined')module.exports=Econ;
