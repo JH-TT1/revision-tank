@@ -18,7 +18,8 @@ const SUP='⁰¹²³⁴⁵⁶⁷⁸⁹',SUB='₀₁₂₃₄₅₆₇₈₉';
 const GR=[[/⁻([⁰¹²³⁴⁵⁶⁷⁸⁹])/g,(_,c)=>'^-'+SUP.indexOf(c)],[/[⁰¹²³⁴⁵⁶⁷⁸⁹]/g,c=>'^'+SUP.indexOf(c)],[/[₀-₉]/g,c=>SUB.indexOf(c)],
  [/\u0304/g,'bar'],[/[∫∬∭∮]/g,'int'],[/Σ/g,'sum'],[/‖/g,'|'],[/ℓ/g,'l'],[/ⁿ/g,'^n'],[/ᵀ/g,'^t'],[/′/g,"'"],[/⁺/g,'+'],[/\u0307/g,'dot'],[/\u0308/g,'ddot'],[/½/g,'0.5'],[/\(1\/2\)/g,'0.5'],[/(^|[^\d.])1\/2(?!\d)/g,'$10.5'],[/¼/g,'1/4'],
  [/[Γγ]/g,'gamma'],[/[θϑ]/g,'theta'],[/[ωΩ]/g,'omega'],[/ρ/g,'rho'],[/μ/g,'mu'],[/[φϕΦ]/g,'phi'],[/ψ/g,'psi'],[/ν/g,'nu'],[/β/g,'beta'],[/ξ/g,'xi'],[/σ/g,'sigma'],[/λ/g,'lambda'],[/α/g,'alpha'],[/[δΔ]/g,'delta'],[/ε/g,'eps'],[/τ/g,'tau'],[/π/g,'pi'],[/∞/g,'inf'],[/∇/g,'del'],[/√/g,'sqrt'],[/∂/g,'d'],[/×/g,'x'],[/·/g,'.'],[/[−–]/g,'-'],[/≤/g,'<='],[/≥/g,'>='],[/≈/g,'='],[/ᵢ/g,'i']];
-const norm=s=>{s=String(s).normalize('NFD').replace(/\.(?=\^|²)/g,'dot').replace(/⁻(?=[^⁰¹²³⁴⁵⁶⁷⁸⁹])/g,'-');for(const [a,b] of GR)s=s.replace(a,b);return s.toLowerCase().replace(/0\.5/g,'½').replace(/\*\*/g,'^').replace(/[\s*._]/g,'').replace(/^(the|a)(?=[a-z])/,'')};
+/* a norm may be typed |x|, ||x|| or ‖x‖, so any run of bars counts as one */
+const norm=s=>{s=String(s).normalize('NFD').replace(/\.(?=\^|²)/g,'dot').replace(/⁻(?=[^⁰¹²³⁴⁵⁶⁷⁸⁹])/g,'-');for(const [a,b] of GR)s=s.replace(a,b);return s.toLowerCase().replace(/0\.5/g,'½').replace(/\*\*/g,'^').replace(/[\s*._]/g,'').replace(/\|+/g,'|').replace(/^(the|a)(?=[a-z])/,'')};
 const bare=s=>s.replace(/[()\[\]{}]/g,'');
 const accepts=(card,v)=>{const n=norm(v);if(!n)return false;const al=[card.a,...card.accept].map(norm);return al.includes(n)||al.some(a=>a.length>3&&bare(n)===bare(a))};
 /* only the hidden symbols of a hint, in order. Commas, spaces and "and" between them are fine, and a symbol hidden twice may be typed once */
