@@ -2,7 +2,7 @@
  "kind": "revision-pack",
  "format": 1,
  "id": "a2",
- "version": 9,
+ "version": 10,
  "title": "Aerodynamics 2",
  "year": 2,
  "term": 1,
@@ -5011,6 +5011,278 @@
    ],
    "about": "Shock-expansion theory. Each flat panel has one constant pressure, so the forces are just pressure times area, then split along and across the stream.",
    "order": 129.021
+  },
+  {
+   "id": "a2-242",
+   "topic": "Reading the question",
+   "tier": "K",
+   "q": "“Reservoir” or “settling chamber”: which pressure and temperature is that?",
+   "a": "stagnation: p₀ and T₀",
+   "accept": [],
+   "wrong": [
+    "critical: p* and T*",
+    "gauge: p − p_a",
+    "ambient: p_a and T_a"
+   ],
+   "note": "The gas there is almost still, so static and stagnation values are the same.",
+   "near": [
+    "static: p and T",
+    "dynamic: q and T",
+    "back: p_b and T"
+   ],
+   "about": "Words such as “total” also mean stagnation. A pressure measured by a hole in the wall is static.",
+   "order": -84.9993
+  },
+  {
+   "id": "a2-243",
+   "topic": "Reading the question",
+   "tier": "K",
+   "q": "“The nozzle is choked”: what do you know at the throat?",
+   "a": "M = 1 and A_t = A*",
+   "accept": [],
+   "wrong": [
+    "p = p₀",
+    "the flow stops",
+    "M = 0.3"
+   ],
+   "note": "Then ṁ is at its largest for that p₀ and T₀, and A/A* gives M anywhere else.",
+   "near": [
+    "M = 1 and A_t = A_e",
+    "M > 1 and A_t = A*",
+    "M < 1 and A_t = A*"
+   ],
+   "about": "Lowering the back pressure any further cannot push more mass through.",
+   "order": -83.9993
+  },
+  {
+   "id": "a2-244",
+   "topic": "Reading the question",
+   "tier": "K",
+   "q": "“Design condition” or “perfectly expanded” nozzle",
+   "a": "p_e = p_b, with no shocks or fans",
+   "accept": [],
+   "wrong": [
+    "p_e = 0",
+    "M_e = 1",
+    "a shock at the throat"
+   ],
+   "note": "The pressure term in the thrust is then zero.",
+   "near": [
+    "p_e = p₀, with no shocks or fans",
+    "p_e > p_b, with no shocks or fans",
+    "p_e = p*, with no shocks or fans"
+   ],
+   "about": "The jet leaves at exactly the pressure outside, so nothing has to adjust it.",
+   "order": -40.9993
+  },
+  {
+   "id": "a2-245",
+   "topic": "Reading the question",
+   "tier": "K",
+   "q": "“A normal shock stands at the exit plane”: p_b = …",
+   "a": "p₂, just behind a normal shock at the design exit M",
+   "accept": [],
+   "wrong": [
+    "p₀",
+    "p* at the throat",
+    "zero"
+   ],
+   "note": "p_b/p₀ = (p₁/p₀) × (p₂/p₁), both from the tables at the design exit M.",
+   "near": [
+    "p₁, just ahead of a normal shock at the design exit M",
+    "p₀₂, just behind a normal shock at the design exit M",
+    "p₂, just behind a normal shock at the throat M"
+   ],
+   "about": "One of the three critical back pressures. Slightly higher and the shock moves into the nozzle.",
+   "order": -40.9986
+  },
+  {
+   "id": "a2-246",
+   "topic": "Reading the question",
+   "tier": "K",
+   "q": "A/A* gives two Mach numbers. Which one do you use?",
+   "a": "subsonic before the throat; supersonic after it if there is no shock",
+   "accept": [],
+   "wrong": [
+    "the average of the two",
+    "always the larger",
+    "always the smaller"
+   ],
+   "note": "If the back pressure is too high for supersonic flow, it stays subsonic after the throat too.",
+   "near": [
+    "supersonic before the throat; subsonic after it if there is no shock",
+    "subsonic before the throat; subsonic after it if there is no shock",
+    "supersonic before the throat; supersonic after it if there is no shock"
+   ],
+   "about": "The same area ratio fits one subsonic and one supersonic flow. Where you are in the nozzle decides.",
+   "order": -83.9986
+  },
+  {
+   "id": "a2-247",
+   "topic": "Reading the question",
+   "tier": "K",
+   "q": "Isentropic pressure ratio at a point after a shock: which p₀ goes in?",
+   "a": "the p₀ behind the shock",
+   "accept": [],
+   "wrong": [
+    "p*",
+    "atmospheric pressure",
+    "the dynamic pressure"
+   ],
+   "note": "T₀ is the same on both sides, but p₀ falls.",
+   "near": [
+    "the p₀ ahead of the shock",
+    "the average of the two p₀",
+    "the p₀ in the reservoir"
+   ],
+   "about": "Each side of the shock is isentropic on its own, with its own p₀ and A*.",
+   "order": 61.0307
+  },
+  {
+   "id": "a2-248",
+   "topic": "Reading the question",
+   "tier": "K",
+   "q": "Aircraft flying at V through still air: how do you set up the flow?",
+   "a": "move with the aircraft: air arrives at V, with the static p and T of that height",
+   "accept": [],
+   "wrong": [
+    "use p₀ and T₀ from the ISA table",
+    "add V to the speed of sound",
+    "the air stays still"
+   ],
+   "note": "The ISA table gives static values. Work out p₀ and T₀ from them and M.",
+   "near": [
+    "move with the aircraft: air arrives at V, with the stagnation p and T of that height",
+    "move with the aircraft: air arrives at 2V, with the static p and T of that height",
+    "stay on the ground: air arrives at V, with the static p and T of that height"
+   ],
+   "about": "Riding along makes the flow steady. Changing your speed does not change static p or T.",
+   "order": -41.9993
+  },
+  {
+   "id": "a2-249",
+   "topic": "Reading the question",
+   "tier": "K",
+   "q": "“Linear theory” or “thin aerofoil, small angle” in supersonic flow: use …",
+   "a": "Ackeret, Cp = ±2θ/√(M² − 1)",
+   "accept": [],
+   "wrong": [
+    "Prandtl–Glauert",
+    "the normal-shock tables",
+    "2π sin α"
+   ],
+   "note": "“Shock-expansion theory” means the exact route with the tables instead.",
+   "near": [
+    "Ackeret, Cp = ±2θ/√(1 − M²)",
+    "Ackeret, Cp = ±4θ/√(M² − 1)",
+    "Ackeret, Cp = ±2θ√(M² − 1)"
+   ],
+   "about": "Every wave is treated as weak. θ is in radians: plus where the surface turns into the flow, minus where it turns away.",
+   "order": 75.0007
+  },
+  {
+   "id": "a2-250",
+   "topic": "Reading the question",
+   "tier": "K",
+   "q": "“Non-lifting” body: what is zero?",
+   "a": "Γ",
+   "accept": [
+    "circulation",
+    "gamma"
+   ],
+   "wrong": [
+    "U",
+    "ψ",
+    "p∞"
+   ],
+   "note": "L = −ρUΓ, so no circulation means no lift.",
+   "near": [],
+   "about": "The word tells you to leave the vortex out of the complex potential.",
+   "order": 8.0007
+  },
+  {
+   "id": "a2-251",
+   "topic": "Reading the question",
+   "tier": "K",
+   "q": "Lift per unit span is known. Lift of the whole wing?",
+   "a": "multiply by the span",
+   "accept": [],
+   "wrong": [
+    "multiply by the wing area",
+    "it is the same number",
+    "multiply by ½ρU²"
+   ],
+   "note": "Two-dimensional flow is the same at every section, so each metre of span gives the same lift.",
+   "near": [
+    "multiply by the chord",
+    "divide by the span",
+    "multiply by the span squared"
+   ],
+   "about": "L in N/m times a length in m gives N. Check the units you are asked for.",
+   "order": 8.0014
+  },
+  {
+   "id": "a2-252",
+   "topic": "Reading the question",
+   "tier": "K",
+   "q": "At a stagnation point, what is zero?",
+   "a": "both u and v",
+   "accept": [],
+   "wrong": [
+    "the pressure",
+    "the stream function",
+    "the circulation"
+   ],
+   "note": "So set the whole of dF/dz to zero, real and imaginary parts.",
+   "near": [
+    "u only",
+    "v only",
+    "u + v, but not each one"
+   ],
+   "about": "The fluid is brought to rest, so p there is p₀ and Cp = 1.",
+   "order": 4.0007
+  },
+  {
+   "id": "a2-253",
+   "topic": "Reading the question",
+   "tier": "K",
+   "q": "On a solid surface in potential flow: what is zero, and what is constant?",
+   "a": "normal velocity is zero; ψ is constant",
+   "accept": [],
+   "wrong": [
+    "pressure is zero; T is constant",
+    "Γ is zero; U is constant",
+    "vorticity is zero; Cp is constant"
+   ],
+   "note": "There is no no-slip condition, because the flow has no viscosity.",
+   "near": [
+    "tangential velocity is zero; ψ is constant",
+    "normal velocity is zero; φ is constant",
+    "normal velocity is zero; speed is constant"
+   ],
+   "about": "Fluid cannot go through a wall, so the wall is a streamline. That is how you find a body’s shape.",
+   "order": 18.0507
+  },
+  {
+   "id": "a2-254",
+   "topic": "Reading the question",
+   "tier": "K",
+   "q": "Cp is known on a wall with p∞ behind it. Net pressure on the wall",
+   "a": "Cp × ½ρU∞²",
+   "accept": [],
+   "wrong": [
+    "Cp × p∞",
+    "Cp × chord",
+    "p₀ − p∞"
+   ],
+   "note": "Positive pushes on the wall and negative sucks. If the pressure behind is not p∞, correct for it.",
+   "near": [
+    "p∞ + Cp × ½ρU∞²",
+    "Cp × ρU∞²",
+    "(1 − Cp) × ½ρU∞²"
+   ],
+   "about": "Cp is defined from p − p∞, which is exactly the difference across the wall.",
+   "order": 0.0007
   }
  ]
 }

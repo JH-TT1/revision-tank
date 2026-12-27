@@ -1,28 +1,28 @@
 {
  "web": {
-  "version": 87,
+  "version": 88,
   "minShell": 1,
   "path": "web/index.html",
-  "sha256": "46b80c15cb4b8a4d3d57d17c27ba0f592cf5e28901a92ad9cdc6c84b2a5d7831"
+  "sha256": "72f42da4985852f728a5f708c54e7e8e8620fa32285bac70b099e26bd74acc3f"
  },
  "packs": [
   {
    "id": "a2",
-   "version": 9,
+   "version": 10,
    "path": "packs/a2.json",
-   "sha256": "c243bccfd5beb5434a7fb398cf9103166d8c265d282d2bdc36516032ec545202"
+   "sha256": "96ab6c3d9d93bf2b9e508644092699221d7bcee02d9032ab953e0dd035b7faca"
   },
   {
    "id": "m2",
-   "version": 7,
+   "version": 8,
    "path": "packs/m2.json",
-   "sha256": "d75b40bf76b7ad223a7690da6b5c316c71c3b378dec0fc11d73d070d2577303d"
+   "sha256": "0a940a2a730f61aff14b7adf6eb4cec0534ec54a3a224d769db8bcbfb3db0c57"
   },
   {
    "id": "s2",
-   "version": 9,
+   "version": 10,
    "path": "packs/s2.json",
-   "sha256": "5f7b9dc4343f2e24571dbe93630256fb35ec36da9607a80f541c0ab9967bf177"
+   "sha256": "9c59d630ce4b42b8776399d58d1182aed89cfdef5dc82be3876b964fd611028b"
   }
  ]
 }

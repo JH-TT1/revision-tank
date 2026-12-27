@@ -2,7 +2,7 @@
  "kind": "revision-pack",
  "format": 1,
  "id": "m2",
- "version": 7,
+ "version": 8,
  "title": "Maths 2 Paper 1",
  "year": 2,
  "term": 1,
@@ -4437,6 +4437,338 @@
    ],
    "about": "Three things earn the marks: the right shape, the end points, and the direction of travel.",
    "order": 100.021
+  },
+  {
+   "id": "m2-213",
+   "topic": "Reading the question",
+   "tier": "K",
+   "q": "“Arc length” or “distance travelled”: what goes in ∫ f ds?",
+   "a": "f = 1, so integrate the speed: ∫ ‖c′(t)‖ dt",
+   "accept": [],
+   "wrong": [
+    "f = x + y",
+    "f = the potential",
+    "f = the curvature"
+   ],
+   "note": "With f = 1 there is nothing to substitute x and y into. The speed is the whole integrand.",
+   "near": [
+    "f = 1, so integrate the velocity: ∫ c′(t) dt",
+    "f = t, so integrate t × speed: ∫ t ‖c′(t)‖ dt",
+    "f = 1, so integrate the position: ∫ ‖c(t)‖ dt"
+   ],
+   "about": "Arc length just adds up the little lengths ds. It is distance = speed integrated over time.",
+   "order": 30.0007
+  },
+  {
+   "id": "m2-214",
+   "topic": "Reading the question",
+   "tier": "K",
+   "q": "∫ f ds with a plain function f, e.g. ∫ (x² + y²) ds: multiply by …",
+   "a": "the speed ‖c′(t)‖, a number",
+   "accept": [],
+   "wrong": [
+    "the normal N",
+    "the density ρ",
+    "the Jacobian"
+   ],
+   "note": "ds = √(dx² + dy²), so the x and y parts cannot be split up.",
+   "near": [
+    "the velocity c′(t), a vector",
+    "the distance ‖c(t)‖, a number",
+    "the acceleration ‖c″(t)‖, a number"
+   ],
+   "about": "A plain ds is a length, so it needs the length of c′(t). Write f in terms of t as well.",
+   "order": 30.0014
+  },
+  {
+   "id": "m2-215",
+   "topic": "Reading the question",
+   "tier": "K",
+   "q": "“Mass of a wire” with density ρ(x, y, z) along c(t)",
+   "a": "∫ ρ(c(t)) ‖c′(t)‖ dt",
+   "accept": [],
+   "wrong": [
+    "∭ ρ dV",
+    "∬ ρ dA",
+    "ρ(b) − ρ(a)"
+   ],
+   "note": "The same as ∫ f ds with f = ρ.",
+   "near": [
+    "∫ ρ(c(t)) dt",
+    "∫ ρ(c(t)) c′(t) dt",
+    "∫ ρ(c(t)) ‖c(t)‖ dt"
+   ],
+   "about": "Mass is density times length, added up along the wire.",
+   "order": 30.0021
+  },
+  {
+   "id": "m2-216",
+   "topic": "Reading the question",
+   "tier": "K",
+   "q": "dx, dy, dz written out, e.g. ∫ y dx + x dy: which integral is it?",
+   "a": "a work integral: put in dx = x′ dt and dy = y′ dt, then add",
+   "accept": [],
+   "wrong": [
+    "a double integral in x and y",
+    "a surface integral",
+    "a triple integral"
+   ],
+   "note": "It is F · ds with the dot product written out, so the parts can be done separately.",
+   "near": [
+    "an arc length: put in dx = x′ dt and dy = y′ dt, then square and add",
+    "a work integral: put in dx = x dt and dy = y dt, then add",
+    "a work integral: put in dx = x′ dt and dy = y′ dt, then multiply"
+   ],
+   "about": "This is called the differential form. The number in front of dx is F1, the one in front of dy is F2.",
+   "order": 31.0007
+  },
+  {
+   "id": "m2-217",
+   "topic": "Reading the question",
+   "tier": "K",
+   "q": "“Circulation” of F round a closed curve C",
+   "a": "∮_C F · ds",
+   "accept": [],
+   "wrong": [
+    "∭ ∇·F dV",
+    "∬ F · dS",
+    "∇ × F"
+   ],
+   "note": "If F = ∇f with no holes, it is zero.",
+   "near": [
+    "∮_C ‖F‖ ds",
+    "∮_C F × ds",
+    "∮_C ∇·F ds"
+   ],
+   "about": "The work integral round a closed loop. Green or Stokes is often quicker than doing it directly.",
+   "order": 31.0014
+  },
+  {
+   "id": "m2-218",
+   "topic": "Reading the question",
+   "tier": "K",
+   "q": "Where do the limits come from in ∫_c?",
+   "a": "the values of t at the start and end of the path",
+   "accept": [],
+   "wrong": [
+    "the area of the region",
+    "the zeros of F",
+    "always 0 to 2π"
+   ],
+   "note": "Put each end point into c(t) and solve for t if they are not given.",
+   "near": [
+    "the values of x at the start and end of the path",
+    "the values of ‖c‖ at the start and end of the path",
+    "the smallest and largest values of t for the full curve"
+   ],
+   "about": "Once everything is written in t, it is an ordinary integral in t.",
+   "order": 31.0021
+  },
+  {
+   "id": "m2-219",
+   "topic": "Reading the question",
+   "tier": "K",
+   "q": "Acceleration of a particle at c(t)",
+   "a": "c″(t)",
+   "accept": [
+    "c''(t)"
+   ],
+   "wrong": [
+    "c′(t)",
+    "‖c′(t)‖",
+    "‖c″(t)‖"
+   ],
+   "note": "Differentiate each component twice.",
+   "near": [],
+   "about": "Velocity is the first derivative of position and acceleration is the second.",
+   "order": 8.0007
+  },
+  {
+   "id": "m2-220",
+   "topic": "Reading the question",
+   "tier": "K",
+   "q": "x² + y² in the integrand, or a round region in the plane: which coordinates?",
+   "a": "polar",
+   "accept": [
+    "polars",
+    "polar coordinates"
+   ],
+   "wrong": [
+    "spherical",
+    "Cartesian",
+    "elliptic"
+   ],
+   "note": "x² + y² becomes r², and dA = r dr dθ.",
+   "near": [],
+   "about": "Round edges give constant limits in polars, which is much easier than square roots.",
+   "order": 24.0007
+  },
+  {
+   "id": "m2-221",
+   "topic": "Reading the question",
+   "tier": "K",
+   "q": "x² + y² + z² in the integrand, or a ball: which coordinates?",
+   "a": "spherical",
+   "accept": [
+    "spherical polars",
+    "spherical coordinates",
+    "spherical polar"
+   ],
+   "wrong": [
+    "cylindrical",
+    "Cartesian",
+    "plane polar"
+   ],
+   "note": "x² + y² + z² becomes r², and dV = r² sinφ dr dφ dθ.",
+   "near": [],
+   "about": "A ball has constant limits in spherical coordinates.",
+   "order": 25.0007
+  },
+  {
+   "id": "m2-222",
+   "topic": "Reading the question",
+   "tier": "K",
+   "q": "A cylinder or paraboloid about the z-axis: which coordinates?",
+   "a": "cylindrical",
+   "accept": [
+    "cylindrical polars",
+    "cylindrical coordinates",
+    "cylindrical polar"
+   ],
+   "wrong": [
+    "spherical",
+    "Cartesian",
+    "elliptic"
+   ],
+   "note": "dV = r dr dθ dz.",
+   "near": [],
+   "about": "Polars in the plane, with z left alone. For shapes that are round about the z-axis but not balls.",
+   "order": 25.0014
+  },
+  {
+   "id": "m2-223",
+   "topic": "Reading the question",
+   "tier": "K",
+   "q": "“Volume of a solid W”: what goes in the triple integral?",
+   "a": "1, so ∭_W dV",
+   "accept": [],
+   "wrong": [
+    "the divergence of F",
+    "the density",
+    "the surface area"
+   ],
+   "note": "In the same way, 1 in a double integral gives area.",
+   "near": [
+    "z, so ∭_W z dV",
+    "r, so ∭_W r dV",
+    "x + y + z, so ∭_W (x + y + z) dV"
+   ],
+   "about": "Adding up every little piece of volume. The shape only appears in the limits.",
+   "order": 63.0057
+  },
+  {
+   "id": "m2-224",
+   "topic": "Reading the question",
+   "tier": "K",
+   "q": "“Area of a surface”: what goes in the surface integral?",
+   "a": "1, so ∬ ‖T_u × T_v‖ du dv",
+   "accept": [],
+   "wrong": [
+    "F, so ∬ F · dS",
+    "∇·F, so ∭ ∇·F dV",
+    "z, so ∬ z dA"
+   ],
+   "note": "The same idea as arc length: put 1 in, and only the stretch factor is left.",
+   "near": [
+    "1, so ∬ du dv",
+    "1, so ∬ (T_u × T_v) du dv",
+    "1, so ∬ ‖T_u‖ + ‖T_v‖ du dv"
+   ],
+   "about": "Each small du dv covers a real area ‖T_u × T_v‖ du dv.",
+   "order": 41.0007
+  },
+  {
+   "id": "m2-225",
+   "topic": "Reading the question",
+   "tier": "K",
+   "q": "In a flux integral, do you divide N = T_u × T_v by its length?",
+   "a": "no: the length cancels, so use N as it is",
+   "accept": [],
+   "wrong": [
+    "only for a sphere",
+    "only if F is constant",
+    "N is not needed"
+   ],
+   "note": "dS = n dA = (N/‖N‖) ‖N‖ du dv = N du dv.",
+   "near": [
+    "yes: a flux always needs the unit vector",
+    "no: but multiply by the length as well",
+    "yes: unless the surface is flat"
+   ],
+   "about": "You only need the unit normal if the question asks for it by name.",
+   "order": 43.0007
+  },
+  {
+   "id": "m2-226",
+   "topic": "Reading the question",
+   "tier": "K",
+   "q": "Direction in which f increases fastest",
+   "a": "∇f",
+   "accept": [
+    "grad f",
+    "gradf"
+   ],
+   "wrong": [
+    "−∇f",
+    "∇ × ∇f",
+    "∇²f"
+   ],
+   "note": "Fastest decrease is −∇f. Divide by ‖∇f‖ if a unit vector is asked for.",
+   "near": [],
+   "about": "Words such as “steepest ascent” mean this.",
+   "order": 11.0007
+  },
+  {
+   "id": "m2-227",
+   "topic": "Reading the question",
+   "tier": "K",
+   "q": "∬ (∇ × F) · dS over an open surface: two easier routes",
+   "a": "the work round its edge, or a flatter surface with the same edge",
+   "accept": [],
+   "wrong": [
+    "set it to zero",
+    "∭ ∇·F dV inside it",
+    "the area times ‖F‖"
+   ],
+   "note": "Keep the direction of the normal matched to the edge.",
+   "near": [
+    "the flux through its edge, or a flatter surface with the same edge",
+    "the work round its edge, or a flatter surface with the same area",
+    "the work round its edge, or a flatter surface with the same normal"
+   ],
+   "about": "Stokes’ theorem says that only the edge matters, so choose the easiest surface with that edge.",
+   "order": 49.0007
+  },
+  {
+   "id": "m2-228",
+   "topic": "Reading the question",
+   "tier": "K",
+   "q": "Flux through an open surface when ∇·F is simple: shortcut",
+   "a": "close it with a lid, use Gauss, then subtract the outward flux through the lid",
+   "accept": [],
+   "wrong": [
+    "use Stokes on the edge",
+    "the flux is zero",
+    "use the potential of F"
+   ],
+   "note": "For a hemisphere the lid is the flat disc. Its outward normal points away from the solid.",
+   "near": [
+    "close it with a lid, use Gauss, then add the outward flux through the lid",
+    "close it with a lid, use Stokes, then subtract the outward flux through the lid",
+    "close it with a lid, use Gauss, then halve the answer"
+   ],
+   "about": "Gauss’ theorem needs a closed surface. Adding a flat piece makes one, and the flat piece is easy to do by hand.",
+   "order": 51.0007
   }
  ]
 }

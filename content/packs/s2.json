@@ -2,7 +2,7 @@
  "kind": "revision-pack",
  "format": 1,
  "id": "s2",
- "version": 9,
+ "version": 10,
  "title": "Structures 2",
  "year": 2,
  "term": 1,
@@ -4247,29 +4247,6 @@
    "order": 28.026
   },
   {
-   "id": "s2-207",
-   "topic": "Free vibration",
-   "tier": "K",
-   "q": "Two DoFs: φ₂ from λ, taking φ₁ = 1",
-   "a": "φ₂ = −(K₁₁ − λM₁₁)/(K₁₂ − λM₁₂)",
-   "accept": [
-    "-(K11-λM11)/(K12-λM12)"
-   ],
-   "wrong": [
-    "φ₂ = λ",
-    "φ₂ = K₁₁/M₁₁",
-    "φ₂ = −1 always"
-   ],
-   "note": "It is the first row of (K − λM)φ = 0. Check your answer in the second row.",
-   "near": [
-    "φ₂ = (K₁₁ − λM₁₁)/(K₁₂ − λM₁₂)",
-    "φ₂ = −(K₁₂ − λM₁₂)/(K₁₁ − λM₁₁)",
-    "φ₂ = −(K₁₁ + λM₁₁)/(K₁₂ + λM₁₂)"
-   ],
-   "about": "Do it once for each λ. Only the ratio of the two numbers matters.",
-   "order": 28.046
-  },
-  {
    "id": "s2-208",
    "topic": "Forced response",
    "tier": "K",
@@ -4400,6 +4377,360 @@
    ],
    "about": "The shape of the moment diagram for a uniform load on a cantilever.",
    "order": 9.041
+  },
+  {
+   "id": "s2-214",
+   "topic": "Reading the question",
+   "tier": "K",
+   "q": "“Free vibration”: what do you set to zero?",
+   "a": "the loads: R = 0",
+   "accept": [],
+   "wrong": [
+    "the frequency: ω = 0",
+    "the time: t = 0",
+    "the area: A = 0"
+   ],
+   "note": "If it says undamped, C = 0 too.",
+   "near": [
+    "the displacements: r = 0",
+    "the stiffness: K = 0",
+    "the accelerations: r̈ = 0"
+   ],
+   "about": "The structure moves on its own after being let go. Its natural frequencies come from this.",
+   "order": 19.0007
+  },
+  {
+   "id": "s2-215",
+   "topic": "Reading the question",
+   "tier": "K",
+   "q": "“Released from rest” at a displacement r₀: starting conditions",
+   "a": "r(0) = r₀, ṙ(0) = 0",
+   "accept": [],
+   "wrong": [
+    "r(0) = 0, r(T) = r₀",
+    "R(0) = 0, k = 0",
+    "r(0) = r₀, ω = 0"
+   ],
+   "note": "“At rest” by itself, with no displacement, means that both are zero.",
+   "near": [
+    "r(0) = 0, ṙ(0) = r₀",
+    "r(0) = 0, ṙ(0) = 0",
+    "r(0) = r₀, r̈(0) = 0"
+   ],
+   "about": "“From rest” is about velocity. You need one displacement and one velocity to find A and B.",
+   "order": 28.0207
+  },
+  {
+   "id": "s2-216",
+   "topic": "Reading the question",
+   "tier": "K",
+   "q": "“Struck by an impulse I while at rest”: starting conditions",
+   "a": "r(0) = 0, ṙ(0) = I/m",
+   "accept": [],
+   "wrong": [
+    "r(0) = I, ṙ(0) = I",
+    "r(0) = 0, r̈(0) = 0",
+    "R = I for all t"
+   ],
+   "note": "The hit is over before the mass has moved.",
+   "near": [
+    "r(0) = 0, ṙ(0) = I/k",
+    "r(0) = I/m, ṙ(0) = 0",
+    "r(0) = 0, ṙ(0) = mI"
+   ],
+   "about": "An impulse is a sudden change of momentum, mṙ. After it the motion is free vibration.",
+   "order": 36.0457
+  },
+  {
+   "id": "s2-217",
+   "topic": "Reading the question",
+   "tier": "K",
+   "q": "“Steady state” under a harmonic load: what can you ignore?",
+   "a": "the free vibration: r then moves at the load’s frequency",
+   "accept": [],
+   "wrong": [
+    "the stiffness",
+    "the mass",
+    "the amplitude"
+   ],
+   "note": "So assume r = r₀ cos ωt and solve for r₀.",
+   "near": [
+    "the free vibration: r then moves at the natural frequency",
+    "the load: r then moves at the natural frequency",
+    "the damping: r then moves at twice the load’s frequency"
+   ],
+   "about": "Any real damping kills the free part after a while.",
+   "order": 29.0007
+  },
+  {
+   "id": "s2-218",
+   "topic": "Reading the question",
+   "tier": "K",
+   "q": "“Amplitude” or “dynamic amplification”: what is the difference?",
+   "a": "amplitude is in metres; amplification is amplitude ÷ (R₀/k)",
+   "accept": [],
+   "wrong": [
+    "they are the same",
+    "one is damped, the other is not",
+    "one is in Hz"
+   ],
+   "note": "R₀/k is the static deflection.",
+   "near": [
+    "amplitude is in metres; amplification is amplitude × (R₀/k)",
+    "amplitude has no units; amplification is in metres",
+    "amplitude is in metres; amplification is amplitude ÷ (R₀/m)"
+   ],
+   "about": "Amplification has no units: it is how many times bigger the motion is than for a slow load.",
+   "order": 36.0057
+  },
+  {
+   "id": "s2-219",
+   "topic": "Reading the question",
+   "tier": "K",
+   "q": "Ω in a question: is it a frequency or a ratio?",
+   "a": "cos Ωt or Ω² = k/m: frequency; 1 − Ω² or 2ξΩ: ratio",
+   "accept": [],
+   "wrong": [
+    "always a frequency",
+    "always a ratio",
+    "it is the damping"
+   ],
+   "note": "You can only take something from 1 if it has no units.",
+   "near": [
+    "cos Ωt or Ω² = k/m: ratio; 1 − Ω² or 2ξΩ: frequency",
+    "cos Ωt or 2ξΩ: frequency; 1 − Ω² or Ω² = k/m: ratio",
+    "cos Ωt or 1 − Ω²: frequency; Ω² = k/m or 2ξΩ: ratio"
+   ],
+   "about": "The lectures use Ω = ω/ω_u, but a tutorial writes the driving frequency as Ω.",
+   "order": -93.9993
+  },
+  {
+   "id": "s2-220",
+   "topic": "Reading the question",
+   "tier": "K",
+   "q": "“Resonance”: what are you told?",
+   "a": "ω = ω_u",
+   "accept": [
+    "Ω = 1",
+    "ω=ω_n",
+    "w=w_u"
+   ],
+   "wrong": [
+    "ω = 0",
+    "ω = 2ω_u",
+    "ξ = 1"
+   ],
+   "note": "Then k − ω²m = 0, and only damping limits the motion.",
+   "near": [],
+   "about": "The load is shaking the structure at its own natural frequency.",
+   "order": 30.0007
+  },
+  {
+   "id": "s2-221",
+   "topic": "Reading the question",
+   "tier": "K",
+   "q": "“Load on DoF 1 only” in a two-DoF system: R = …",
+   "a": "[R₀, 0]ᵀ",
+   "accept": [],
+   "wrong": [
+    "R₀",
+    "[1, 1]ᵀ",
+    "[0, 0]ᵀ"
+   ],
+   "note": "Its modal loads are Q_i = φ_iᵀR = φ_1i R₀.",
+   "near": [
+    "[0, R₀]ᵀ",
+    "[R₀, R₀]ᵀ",
+    "[R₀, −R₀]ᵀ"
+   ],
+   "about": "A load on one mass still moves both, because it feeds every mode with a non-zero first entry.",
+   "order": 46.0007
+  },
+  {
+   "id": "s2-222",
+   "topic": "Reading the question",
+   "tier": "K",
+   "q": "Symmetric two-DoF system with the same load on both: what can you say?",
+   "a": "r₁ = r₂",
+   "accept": [
+    "r1=r2"
+   ],
+   "wrong": [
+    "r₁ = −r₂",
+    "r₁ = 0",
+    "r₁ = 2r₂"
+   ],
+   "note": "Useful when K − ω²M cannot be inverted.",
+   "near": [],
+   "about": "The two halves see exactly the same thing, so they must move the same way.",
+   "order": 27.0007
+  },
+  {
+   "id": "s2-223",
+   "topic": "Reading the question",
+   "tier": "K",
+   "q": "“Built in”, “clamped”, “encastré” or “welded” end: what is zero?",
+   "a": "displacement and rotation",
+   "accept": [],
+   "wrong": [
+    "nothing",
+    "stress and strain",
+    "axial force only"
+   ],
+   "note": "The wall can give both a force and a moment there.",
+   "near": [
+    "displacement and bending moment",
+    "bending moment and shear force",
+    "rotation and shear force"
+   ],
+   "about": "Two things are prevented, so there are two unknown reactions (three with axial force).",
+   "order": 43.0007
+  },
+  {
+   "id": "s2-224",
+   "topic": "Reading the question",
+   "tier": "K",
+   "q": "“Pinned”, “hinged” or “simply supported” end: what is zero?",
+   "a": "displacement and bending moment",
+   "accept": [],
+   "wrong": [
+    "nothing",
+    "stress and strain",
+    "axial force only"
+   ],
+   "note": "The end is free to rotate, so no moment can build up.",
+   "near": [
+    "displacement and rotation",
+    "bending moment and shear force",
+    "rotation and shear force"
+   ],
+   "about": "The support gives a force but no moment.",
+   "order": 48.0057
+  },
+  {
+   "id": "s2-225",
+   "topic": "Reading the question",
+   "tier": "K",
+   "q": "“Free” end: what is zero?",
+   "a": "bending moment and shear force",
+   "accept": [],
+   "wrong": [
+    "nothing",
+    "stress and strain",
+    "axial force only"
+   ],
+   "note": "A mass or spring fixed to the end changes the shear condition.",
+   "near": [
+    "displacement and rotation",
+    "displacement and bending moment",
+    "rotation and shear force"
+   ],
+   "about": "Nothing is holding it, so there is nothing to supply a force or a moment.",
+   "order": 44.0007
+  },
+  {
+   "id": "s2-226",
+   "topic": "Reading the question",
+   "tier": "K",
+   "q": "“Pin-jointed frame”: what can each bar carry?",
+   "a": "axial force only",
+   "accept": [],
+   "wrong": [
+    "nothing",
+    "shear force only",
+    "torsion only"
+   ],
+   "note": "So each bar has one unknown, and each plane joint gives two equations.",
+   "near": [
+    "axial force and bending moment",
+    "axial force and shear force",
+    "bending moment only"
+   ],
+   "about": "Pins cannot pass on a moment, and loads act only at the joints.",
+   "order": 15.0007
+  },
+  {
+   "id": "s2-227",
+   "topic": "Reading the question",
+   "tier": "K",
+   "q": "A “rigid” bar or strut: what does that tell you?",
+   "a": "it does not bend or stretch: it only moves and rotates",
+   "accept": [],
+   "wrong": [
+    "it cannot move",
+    "it has no mass",
+    "it cannot buckle"
+   ],
+   "note": "All the energy is in the springs.",
+   "near": [
+    "it does not bend but can stretch: use EA",
+    "it does not stretch but can bend: use EI",
+    "it does not move: only its ends rotate"
+   ],
+   "about": "One or two coordinates, usually angles, describe the whole thing.",
+   "order": 57.0007
+  },
+  {
+   "id": "s2-228",
+   "topic": "Reading the question",
+   "tier": "K",
+   "q": "A strut question gives σ_Y as well as E. Why?",
+   "a": "check yielding, P_Y = σ_Y A, as well as buckling",
+   "accept": [],
+   "wrong": [
+    "σ_Y goes in the Euler formula",
+    "to find the mode shape",
+    "it is not needed"
+   ],
+   "note": "The lower load is the one that fails it.",
+   "near": [
+    "check yielding, P_Y = σ_Y L, as well as buckling",
+    "check yielding, P_Y = σ_Y A, instead of buckling",
+    "check yielding, P_Y = σ_Y/A, as well as buckling"
+   ],
+   "about": "A short strut squashes before it buckles.",
+   "order": 54.0007
+  },
+  {
+   "id": "s2-229",
+   "topic": "Reading the question",
+   "tier": "K",
+   "q": "What does the raised T mean in Φᵀ?",
+   "a": "transpose: rows and columns are swapped",
+   "accept": [],
+   "wrong": [
+    "time",
+    "temperature",
+    "transverse"
+   ],
+   "note": "[1, −1]ᵀ in a question is just a column written sideways.",
+   "near": [
+    "inverse: rows and columns are divided",
+    "transpose: the signs are swapped",
+    "time derivative: every entry is differentiated"
+   ],
+   "about": "It turns a column into a row, so that a row times a column gives one number.",
+   "order": -90.9993
+  },
+  {
+   "id": "s2-230",
+   "topic": "Year 1 basics",
+   "tier": "K",
+   "q": "Size of the product of an m × n matrix and an n × p matrix",
+   "a": "m × p",
+   "accept": [
+    "mxp",
+    "m by p"
+   ],
+   "wrong": [
+    "n × n",
+    "p × m",
+    "m × n"
+   ],
+   "note": "The inside sizes must match. The outside sizes are what is left.",
+   "near": [],
+   "about": "So φᵀMφ is (1 × 2)(2 × 2)(2 × 1), a single number, and ΦᵀMΦ is 2 × 2.",
+   "order": -77.9943
   }
  ]
 }
