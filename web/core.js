@@ -21,7 +21,11 @@ const GR=[[/⁻([⁰¹²³⁴⁵⁶⁷⁸⁹])/g,(_,c)=>'^-'+SUP.indexOf(c)],[/[
 /* a norm may be typed |x|, ||x|| or ‖x‖, so any run of bars counts as one */
 const norm=s=>{s=String(s).normalize('NFD').replace(/\.(?=\^|²)/g,'dot').replace(/⁻(?=[^⁰¹²³⁴⁵⁶⁷⁸⁹])/g,'-');for(const [a,b] of GR)s=s.replace(a,b);return s.toLowerCase().replace(/0\.5/g,'½').replace(/\*\*/g,'^').replace(/[\s*._]/g,'').replace(/\|+/g,'|').replace(/^(the|a)(?=[a-z])/,'')};
 const bare=s=>s.replace(/[()\[\]{}]/g,'');
-const accepts=(card,v)=>{const n=norm(v);if(!n)return false;const al=[card.a,...card.accept].map(norm);return al.includes(n)||al.some(a=>a.length>3&&bare(n)===bare(a))};
+/* "r = …" may be answered with the right side alone when the left is only a name. Never for "… = 0" or "… = 1", where the right side says nothing,
+   nor when a wrong option has the same right side, as the name is then what is being tested.
+   The '=' stays on while tidying so that a leading "a" is not dropped as an article */
+const rightSide=(card,v)=>{const m=/^\s*([^\s=+\-−*\/·×√∫∬∭∮Σ∂∇|<>≤≥≈,]+)\s*=([^=]+)$/.exec(card.a);if(!m)return false;const r=bare(norm('='+m[2]));return r.length>2&&!(card.wrong||[]).some(w=>w.includes('=')&&bare(norm(w.slice(w.indexOf('='))))===r)&&bare(norm('='+v))===r};
+const accepts=(card,v)=>{const n=norm(v);if(!n)return false;const al=[card.a,...card.accept].map(norm);return al.includes(n)||al.some(a=>a.length>3&&bare(n)===bare(a))||rightSide(card,v)};
 /* only the hidden symbols of a hint, in order. Commas, spaces and "and" between them are fine, and a symbol hidden twice may be typed once */
 const fills=(gaps,v)=>{if(!gaps.length)return false;const n=norm('='+String(v).replace(/[,;]|\band\b/gi,' '));return n===norm('='+gaps.join(' '))||n===norm('='+[...new Set(gaps)].join(' '))};
 const mask=a=>{let k=0;return [...a].map((c,j)=>/[A-Za-z0-9α-ωΑ-Ω]/.test(c)?((k++%2===0||j===0)?c:'_'):c).join('')};

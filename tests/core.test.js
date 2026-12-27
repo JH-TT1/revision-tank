@@ -34,3 +34,9 @@ test('the Learn button rotates between modules, nearest exam most often',()=>{co
 test('the rotation starts with the modules left behind',()=>{const S=C.freshState();C.mod(S,'s2').t=150;C.mod(S,'m2').t=8;const got=turns(S,4,'2026-12-23');A.notEqual(got[0],'s2');A.notEqual(got[1],'s2');A.ok(got.includes('s2'))});
 test('a module leaves the rotation when mastered, archived or past its exam',()=>{let S=C.freshState();A.ok(!turns(S,12,'2027-01-05').includes('s2'));A.ok(turns(S,4,'2027-01-08').every(x=>x==='a2'));A.equal(C.suggest(S,YEAR,'2027-01-09'),null);S=C.freshState();learn(S,YEAR[0]);A.ok(!turns(S,8,'2026-12-23').includes('s2'));S=C.freshState();C.mod(S,'m2').archived=true;A.ok(!turns(S,8,'2026-12-23').includes('m2'))});
 test('the daily pace finishes a module the day before its exam',()=>{const p={...packs[0],exam:'2027-01-04'},S=C.freshState(),n=p.cards.length;A.equal(C.pace(S,p,'2026-12-24'),Math.ceil(n/10));A.equal(C.pace(S,p,'2027-01-03'),n);A.equal(C.pace(S,p,'2027-01-04'),0);A.equal(C.pace(S,{...p,exam:''},'2026-12-24'),0);learn(S,p);A.equal(C.pace(S,p,'2026-12-24'),0)});
+
+test('a formula may be typed without its "r ="',()=>{const all=packs.flatMap(p=>p.cards),by=id=>all.find(c=>c.id===id);
+ A.ok(C.accepts(by('s2-009'),'ΣN_b N̄_b L_b/(E_b A_b)'));A.ok(C.accepts(by('m2-134'),'2a cosθ'));A.ok(C.accepts(by('m2-124'),'a tan t'));
+ A.ok(!C.accepts(by('m2-124'),'tan t'));A.ok(!C.accepts(by('m2-133'),'π/4'));A.ok(!C.accepts(by('s2-009'),'ΣN_b L_b/(E_b A_b)'));
+ for(const id of ['a2-125','m2-055','m2-126','s2-022'])for(const v of ['0','1'])A.ok(!C.accepts(by(id),v),id);
+ for(const c of all)if(!C.choiceOnly(c))for(const w of c.wrong){const i=w.indexOf('=');const v=w.slice(i+1);if(i>0&&!c.accept.some(a=>C.norm(a)===C.norm(v)))A.ok(!C.accepts(c,v),c.id+' accepts part of '+w)}});

@@ -2,7 +2,7 @@
  "kind": "revision-pack",
  "format": 1,
  "id": "s2",
- "version": 7,
+ "version": 8,
  "title": "Structures 2",
  "year": 2,
  "term": 1,
@@ -217,7 +217,7 @@
    "q": "Unit load method for pin-jointed frames",
    "a": "r = Σ N_b N̄_b L_b /(E_b A_b)",
    "accept": [
-    "sumnbnbarlb/eaab",
+    "sumnbnbarlb/ebab",
     "sumnnbarl/ea"
    ],
    "wrong": [
