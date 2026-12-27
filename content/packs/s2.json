@@ -2,7 +2,7 @@
  "kind": "revision-pack",
  "format": 1,
  "id": "s2",
- "version": 8,
+ "version": 9,
  "title": "Structures 2",
  "year": 2,
  "term": 1,
@@ -4119,6 +4119,287 @@
    ],
    "about": "Different routes to the same critical load.",
    "order": 57.0656
+  },
+  {
+   "id": "s2-201",
+   "topic": "Exam methods",
+   "tier": "K",
+   "q": "Stiffness term of a pin-jointed frame by unit displacements: method",
+   "a": "set r_j = 1, others 0; stretch Δℓ of each bar; N = EA Δℓ/ℓ; equilibrium at node i gives K_ij",
+   "accept": [],
+   "wrong": [
+    "invert the mass matrix",
+    "apply a unit load and find the displacement",
+    "count m = b + r − 2j"
+   ],
+   "note": "A bar in tension pulls the node towards its far end. The external force balances that pull.",
+   "near": [
+    "set r_j = 1, others 0; stretch Δℓ of each bar; N = EA ℓ/Δℓ; equilibrium at node i gives K_ij",
+    "set R_j = 1, others 0; stretch Δℓ of each bar; N = EA Δℓ/ℓ; equilibrium at node i gives K_ij",
+    "set r_j = 1, others 0; stretch Δℓ of each bar; N = EA Δℓ; equilibrium at node i gives K_ij"
+   ],
+   "about": "K_ij is the force needed at DoF i when only DoF j moves by 1. Making a small table of the bars keeps the signs safe.",
+   "order": 96.021
+  },
+  {
+   "id": "s2-202",
+   "topic": "Exam methods",
+   "tier": "K",
+   "q": "One redundant bar: method",
+   "a": "cut it; N_A from the loads; N_B from a unit pair at the cut; X = −δ_A/δ_B; N = N_A + X N_B",
+   "accept": [],
+   "wrong": [
+    "set the redundant bar force to zero",
+    "use joint equilibrium only",
+    "remove a support until it is a mechanism"
+   ],
+   "note": "δ_A = Σ N_A N_B L/EA and δ_B = Σ N_B² L/EA. The cut bar counts in δ_B.",
+   "near": [
+    "cut it; N_A from the loads; N_B from a unit pair at the cut; X = δ_A/δ_B; N = N_A + X N_B",
+    "cut it; N_A from the loads; N_B from a unit pair at the cut; X = −δ_B/δ_A; N = N_A + X N_B",
+    "cut it; N_A from the loads; N_B from a unit pair at the cut; X = −δ_A/δ_B; N = N_A + N_B"
+   ],
+   "about": "The cut opens under the loads. X is the force that closes it again.",
+   "order": 97.021
+  },
+  {
+   "id": "s2-203",
+   "topic": "Exam methods",
+   "tier": "K",
+   "q": "Framework with n redundancies: order of steps",
+   "a": "count n; choose a determinate base; forces from the loads and from each unit X; find δ_0i and δ_ij; solve for the X_i; superpose",
+   "accept": [],
+   "wrong": [
+    "find each X_i on its own, then add",
+    "assemble K and delete rows",
+    "apply unit displacements one at a time"
+   ],
+   "note": "The equations are δ_0i + Σ X_j δ_ij = 0, one for each release, and they must be solved together.",
+   "near": [
+    "count n; choose a mechanism as base; forces from the loads and from each unit X; find δ_0i and δ_ij; solve for the X_i; superpose",
+    "count n; choose a determinate base; forces from the loads only; find δ_0i; solve for the X_i; superpose",
+    "count n; choose a determinate base; forces from the loads and from each unit X; find δ_0i and δ_ij; set the X_i to zero; superpose"
+   ],
+   "about": "A question can ask for this procedure in words, with no numbers. Each step is worth marks.",
+   "order": 97.041
+  },
+  {
+   "id": "s2-204",
+   "topic": "Exam methods",
+   "tier": "K",
+   "q": "Beam built in at both ends: method",
+   "a": "release one end; tip movement and rotation from the load; add those from R and M; set both totals to zero",
+   "accept": [],
+   "wrong": [
+    "treat it as simply supported",
+    "use ΣF and ΣM only",
+    "set the wall moments to zero"
+   ],
+   "note": "The R and M parts are the same every time. Only the load part changes.",
+   "near": [
+    "release one end; tip movement and rotation from the load; add those from R and M; set only the movement to zero",
+    "release both ends; tip movement and rotation from the load; add those from R and M; set both totals to zero",
+    "release one end; tip movement and rotation from the load; add those from R and M; set both totals to one"
+   ],
+   "about": "A built-in end can neither move nor rotate. Those are two conditions for the two unknowns R and M.",
+   "order": 97.061
+  },
+  {
+   "id": "s2-205",
+   "topic": "Exam methods",
+   "tier": "K",
+   "q": "Will a strut buckle or yield? Method",
+   "a": "P_crit = π²EI/L_eff² with the smallest I; P_Y = σ_Y A; the lower load happens first",
+   "accept": [],
+   "wrong": [
+    "always buckles",
+    "compare E with σ_Y",
+    "compare the length with the width"
+   ],
+   "note": "If the supports differ between the two planes, check I/L_eff² for each.",
+   "near": [
+    "P_crit = π²EI/L_eff² with the largest I; P_Y = σ_Y A; the lower load happens first",
+    "P_crit = π²EI/L_eff² with the smallest I; P_Y = σ_Y A; the higher load happens first",
+    "P_crit = π²EI/L_eff² with the smallest I; P_Y = σ_Y I; the lower load happens first"
+   ],
+   "about": "Long thin struts buckle; short thick ones yield. Work out both loads and compare them.",
+   "order": 103.021
+  },
+  {
+   "id": "s2-206",
+   "topic": "Free vibration",
+   "tier": "K",
+   "q": "K = k[…] and M = m[…]: quick way to set up det(K − λM) = 0",
+   "a": "use the numbers only, [K] − λ[M]; the answers for λ are in units of k/m",
+   "accept": [],
+   "wrong": [
+    "set k = m, so ω = 1",
+    "ignore M",
+    "divide [K] by [M] entry by entry"
+   ],
+   "note": "Then ω = √λ × √(k/m).",
+   "near": [
+    "use the numbers only, [K] − λ[M]; the answers for λ are in units of m/k",
+    "use the numbers only, [K] − λ[M]; the answers for λ are in units of √(k/m)",
+    "use the numbers only, λ[K] − [M]; the answers for λ are in units of k/m"
+   ],
+   "about": "Writing λ as a number times k/m makes the m cancel and leaves a k in every entry, which divides out.",
+   "order": 28.026
+  },
+  {
+   "id": "s2-207",
+   "topic": "Free vibration",
+   "tier": "K",
+   "q": "Two DoFs: φ₂ from λ, taking φ₁ = 1",
+   "a": "φ₂ = −(K₁₁ − λM₁₁)/(K₁₂ − λM₁₂)",
+   "accept": [
+    "-(K11-λM11)/(K12-λM12)"
+   ],
+   "wrong": [
+    "φ₂ = λ",
+    "φ₂ = K₁₁/M₁₁",
+    "φ₂ = −1 always"
+   ],
+   "note": "It is the first row of (K − λM)φ = 0. Check your answer in the second row.",
+   "near": [
+    "φ₂ = (K₁₁ − λM₁₁)/(K₁₂ − λM₁₂)",
+    "φ₂ = −(K₁₂ − λM₁₂)/(K₁₁ − λM₁₁)",
+    "φ₂ = −(K₁₁ + λM₁₁)/(K₁₂ + λM₁₂)"
+   ],
+   "about": "Do it once for each λ. Only the ratio of the two numbers matters.",
+   "order": 28.046
+  },
+  {
+   "id": "s2-208",
+   "topic": "Forced response",
+   "tier": "K",
+   "q": "Undamped, and det(K − ω²M) = 0 at the forcing frequency. What does it mean?",
+   "a": "ω is a natural frequency: infinite response, unless the load cannot excite that mode",
+   "accept": [],
+   "wrong": [
+    "the structure does not move",
+    "the matrix was set up wrongly",
+    "the damping is critical"
+   ],
+   "note": "The load cannot excite the mode when φᵀR = 0. Then use symmetry or the modal method.",
+   "near": [
+    "ω is a natural frequency: zero response, unless the load cannot excite that mode",
+    "ω is a natural frequency: infinite response, whatever the shape of the load",
+    "ω is above every natural frequency: infinite response, unless the load cannot excite that mode"
+   ],
+   "about": "You cannot invert the matrix here. Check φᵀR for that mode before saying that the response is infinite.",
+   "order": 33.021
+  },
+  {
+   "id": "s2-209",
+   "topic": "Standard results",
+   "tier": "K",
+   "q": "Cantilever tip rotation under end load P",
+   "a": "PL²/(2EI)",
+   "accept": [
+    "PL^2/2EI"
+   ],
+   "wrong": [
+    "PL³/(3EI)",
+    "PL³/(48EI)",
+    "PL/(2EI)"
+   ],
+   "note": "The same L²/(2EI) as the deflection from a unit end moment.",
+   "near": [
+    "PL²/(3EI)",
+    "PL²/(6EI)",
+    "PL³/(2EI)"
+   ],
+   "about": "How much the free end tilts. Needed for a built-in beam, where the tilt must be cancelled.",
+   "order": 61.021
+  },
+  {
+   "id": "s2-210",
+   "topic": "Standard results",
+   "tier": "K",
+   "q": "Cantilever tip rotation under end moment M",
+   "a": "ML/(EI)",
+   "accept": [
+    "ML/EI"
+   ],
+   "wrong": [
+    "ML²/(2EI)",
+    "ML²/(8EI)",
+    "M/(EI)"
+   ],
+   "note": "The moment is the same all along, so the curvature M/EI just adds up over L.",
+   "near": [
+    "ML/(2EI)",
+    "ML²/(EI)",
+    "ML/(3EI)"
+   ],
+   "about": "How much the free end tilts when it is twisted by a moment.",
+   "order": 61.041
+  },
+  {
+   "id": "s2-211",
+   "topic": "Standard results",
+   "tier": "K",
+   "q": "Cantilever tip rotation under uniform load w",
+   "a": "wL³/(6EI)",
+   "accept": [
+    "wL^3/6EI"
+   ],
+   "wrong": [
+    "wL⁴/(8EI)",
+    "wL²/8",
+    "wL²/(6EI)"
+   ],
+   "note": "The integral of ws²/2 from the tip to the wall.",
+   "near": [
+    "wL³/(8EI)",
+    "wL³/(3EI)",
+    "wL⁴/(6EI)"
+   ],
+   "about": "Goes with the tip deflection wL⁴/(8EI) in built-in beam questions.",
+   "order": 91.021
+  },
+  {
+   "id": "s2-212",
+   "topic": "Flexibility",
+   "tier": "K",
+   "q": "Cantilever tip rotation and deflection from the area A of the M diagram (constant EI)",
+   "a": "rotation = A/EI; deflection = A × (centroid to tip)/EI",
+   "accept": [],
+   "wrong": [
+    "both equal A/EI",
+    "rotation = height/EI",
+    "deflection = A²/EI"
+   ],
+   "note": "The unit-load integral with M̄ = 1 or M̄ = s, done by areas. If EI varies, integrate.",
+   "near": [
+    "rotation = A/EI; deflection = A × (centroid to wall)/EI",
+    "rotation = A × (centroid to tip)/EI; deflection = A/EI",
+    "rotation = A/EI; deflection = A × (centroid to tip)²/EI"
+   ],
+   "about": "A quick way to evaluate the unit load integral. The distance is measured from the free end.",
+   "order": 9.021
+  },
+  {
+   "id": "s2-213",
+   "topic": "Flexibility",
+   "tier": "K",
+   "q": "Area and centroid (from the pointed end) of a diagram growing as s², base L and height h",
+   "a": "area hL/3; centroid at 3L/4",
+   "accept": [],
+   "wrong": [
+    "area hL; centroid at L/2",
+    "area hL/2; centroid at 2L/3",
+    "area hL/4; centroid at 4L/5"
+   ],
+   "note": "Rectangle: hL and L/2. Triangle: hL/2 and 2L/3.",
+   "near": [
+    "area hL/3; centroid at 2L/3",
+    "area hL/3; centroid at L/4",
+    "area hL/2; centroid at 3L/4"
+   ],
+   "about": "The shape of the moment diagram for a uniform load on a cantilever.",
+   "order": 9.041
   }
  ]
 }

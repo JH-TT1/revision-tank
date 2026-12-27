@@ -2,7 +2,7 @@
  "kind": "revision-pack",
  "format": 1,
  "id": "m2",
- "version": 6,
+ "version": 7,
  "title": "Maths 2 Paper 1",
  "year": 2,
  "term": 1,
@@ -4311,6 +4311,132 @@
    ],
    "about": "A quick check on a triple integral or a divergence-theorem answer.",
    "order": 63.69
+  },
+  {
+   "id": "m2-207",
+   "topic": "Exam methods",
+   "tier": "K",
+   "q": "Scalar line integral ∫ f ds along a curve: method",
+   "a": "parametrise c(t); find ‖c′(t)‖; f(c(t)) ‖c′(t)‖; integrate in t",
+   "accept": [],
+   "wrong": [
+    "f(end) − f(start)",
+    "∬ f dA over the region",
+    "parametrise c(t); integrate f(c(t)) in t"
+   ],
+   "note": "It needs the speed ‖c′‖, a number. The work integral uses the vector c′ in a dot product instead.",
+   "near": [
+    "parametrise c(t); find ‖c″(t)‖; f(c(t)) ‖c″(t)‖; integrate in t",
+    "parametrise c(t); find ‖c(t)‖; f(c(t)) ‖c(t)‖; integrate in t",
+    "parametrise c(t); find c′(t); f(c(t)) c′(t); integrate in t"
+   ],
+   "about": "Adds up a quantity along a curve, such as mass along a wire. Put x(t), y(t), z(t) into f, multiply by the speed, then integrate between the start and end values of t.",
+   "order": 93.021
+  },
+  {
+   "id": "m2-208",
+   "topic": "Exam methods",
+   "tier": "K",
+   "q": "Work ∫ F·ds when ∇ × F = 0 (no holes): quickest route",
+   "a": "find f with ∇f = F; then f(end) − f(start)",
+   "accept": [],
+   "wrong": [
+    "the answer is always zero",
+    "∬ (∇ × F)·dS",
+    "parametrise with a longer path"
+   ],
+   "note": "It is only zero when the path is closed, so that the start and end are the same point.",
+   "near": [
+    "find f with ∇f = F; then f(start) − f(end)",
+    "find f with ∇·F = f; then f(end) − f(start)",
+    "find f with ∇f = F; then f(end) + f(start)"
+   ],
+   "about": "Zero curl means the path does not matter, only its two ends. Finding the potential avoids the line integral altogether.",
+   "order": 93.041
+  },
+  {
+   "id": "m2-209",
+   "topic": "Exam methods",
+   "tier": "K",
+   "q": "Area of a parametrised surface: method",
+   "a": "N = T_u × T_v; find its length ‖N‖; ∬ ‖N‖ du dv",
+   "accept": [],
+   "wrong": [
+    "∬ du dv",
+    "∬ F·N du dv",
+    "∭ dV"
+   ],
+   "note": "Area needs the length of N. Flux needs N itself.",
+   "near": [
+    "N = T_u × T_v; find its length ‖N‖; ∬ ‖N‖² du dv",
+    "N = r × T_u; find its length ‖N‖; ∬ ‖N‖ du dv",
+    "N = T_u + T_v; find its length ‖N‖; ∬ ‖N‖ du dv"
+   ],
+   "about": "T_u and T_v are the derivatives of r(u, v). The length of their cross product is how much real area each small du dv covers.",
+   "order": 94.021
+  },
+  {
+   "id": "m2-210",
+   "topic": "Exam methods",
+   "tier": "K",
+   "q": "Double integral between two curves: method",
+   "a": "set the curves equal for the outer limits; inner limits run from the lower curve to the upper curve",
+   "accept": [],
+   "wrong": [
+    "integrate each curve and add",
+    "use the largest and smallest x and y as four numbers",
+    "change to polars"
+   ],
+   "note": "Draw one strip across the region. Split only if the top or bottom of the strip changes curve part way.",
+   "near": [
+    "set the curves equal for the inner limits; outer limits run from the lower curve to the upper curve",
+    "set the curves equal for the outer limits; inner limits run from the upper curve to the lower curve",
+    "set the derivatives equal for the outer limits; inner limits run from the lower curve to the upper curve"
+   ],
+   "about": "The region is the closed patch whose edge is made of the two curves. Where they cross gives the first and last strip.",
+   "order": 98.021
+  },
+  {
+   "id": "m2-211",
+   "topic": "Exam methods",
+   "tier": "K",
+   "q": "Swapping the order of a double integral: method",
+   "a": "sketch the region; outer limits are the full range of the new outer variable; inner limits come from the curves",
+   "accept": [],
+   "wrong": [
+    "swap dx and dy and keep the limits",
+    "multiply by |det J|",
+    "swap the two pairs of limits as they are"
+   ],
+   "note": "The outer limits must be numbers. Rearrange each curve for the new inner variable.",
+   "near": [
+    "sketch the region; outer limits come from the curves; inner limits are the full range of the new inner variable",
+    "sketch the region; outer limits are the old outer limits; inner limits come from the curves",
+    "sketch the region; outer limits are the full range of the new outer variable; inner limits are the old outer limits"
+   ],
+   "about": "Needed when the inner integral cannot be done, such as e^(y²) dy. The region stays the same: only the direction of the strips changes.",
+   "order": 98.041
+  },
+  {
+   "id": "m2-212",
+   "topic": "Exam methods",
+   "tier": "K",
+   "q": "Sketching a curve c(t): method",
+   "a": "eliminate t to find what it lies on; mark the start and end; add arrows for increasing t",
+   "accept": [],
+   "wrong": [
+    "differentiate twice and plot",
+    "find the potential first",
+    "plot x against t only"
+   ],
+   "note": "For example cos²t + sin²t = 1 shows that a helix lies on a cylinder.",
+   "near": [
+    "set t = 0 to find what it lies on; mark the start and end; add arrows for increasing t",
+    "eliminate t to find what it lies on; mark the start and end; add arrows for decreasing t",
+    "eliminate t to find its speed; mark the start and end; add arrows for increasing t"
+   ],
+   "about": "Three things earn the marks: the right shape, the end points, and the direction of travel.",
+   "order": 100.021
   }
  ]
 }

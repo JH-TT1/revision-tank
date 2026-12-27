@@ -2,7 +2,7 @@
  "kind": "revision-pack",
  "format": 1,
  "id": "a2",
- "version": 8,
+ "version": 9,
  "title": "Aerodynamics 2",
  "year": 2,
  "term": 1,
@@ -4927,6 +4927,90 @@
    ],
    "about": "Pressure drag that exists even without friction.",
    "order": 62.0614
+  },
+  {
+   "id": "a2-238",
+   "topic": "Exam methods",
+   "tier": "K",
+   "q": "Force on a nozzle or duct: method",
+   "a": "V₂ from continuity; p₂ from Bernoulli; ΣF = ṁ(V₂ − V₁) with gauge pressures; reverse the sign for the duct",
+   "accept": [],
+   "wrong": [
+    "F = p₁A₁ − p₂A₂ only",
+    "F = ½ρV²A",
+    "F = ṁV₂ only"
+   ],
+   "note": "Bernoulli only works if there is no loss. For a sudden expansion use momentum for p₂.",
+   "near": [
+    "V₂ from continuity; p₂ from Bernoulli; ΣF = ṁ(V₂ − V₁) with absolute pressures; reverse the sign for the duct",
+    "V₂ from continuity; p₂ from Bernoulli; ΣF = ṁ(V₁ − V₂) with gauge pressures; reverse the sign for the duct",
+    "V₂ from continuity; p₂ from Bernoulli; ΣF = ṁ(V₂ − V₁) with gauge pressures; keep the sign for the duct"
+   ],
+   "about": "The momentum equation gives the force on the fluid. The force on the metal is equal and opposite.",
+   "order": 132.021
+  },
+  {
+   "id": "a2-239",
+   "topic": "Exam methods",
+   "tier": "K",
+   "q": "Wind tunnel model test: method",
+   "a": "equal Re (and M if fast) gives the tunnel speed; C_D is then the same; scale drag by ρV²L²",
+   "accept": [],
+   "wrong": [
+    "use the same speed and the same drag",
+    "scale drag by the length ratio",
+    "scale C_D by the length ratio"
+   ],
+   "note": "In a compressed-air tunnel ρ changes but μ hardly does.",
+   "near": [
+    "equal Re (and M if fast) gives the tunnel speed; C_D is then the same; scale drag by ρVL",
+    "equal Re (and M if fast) gives the tunnel speed; C_D is then the same; scale drag by ρV²L³",
+    "equal V (and M if fast) gives the tunnel speed; C_D is then the same; scale drag by ρV²L²"
+   ],
+   "about": "If the shape and the dimensionless numbers match, the flow pattern matches, so the coefficients do too.",
+   "order": 132.041
+  },
+  {
+   "id": "a2-240",
+   "topic": "Exam methods",
+   "tier": "K",
+   "q": "Shock reflecting off a flat wall: method",
+   "a": "first shock gives M₂; use the same θ at M₂ for the second shock; multiply the pressure ratios",
+   "accept": [],
+   "wrong": [
+    "use the same β twice",
+    "the reflected wave is always a fan",
+    "the second shock is normal"
+   ],
+   "note": "Check θ against θ_max at M₂. If θ is larger, a regular reflection is impossible.",
+   "near": [
+    "first shock gives M₂; use the same β at M₂ for the second shock; multiply the pressure ratios",
+    "first shock gives M₂; use the same θ at M₁ for the second shock; multiply the pressure ratios",
+    "first shock gives M₂; use the same θ at M₂ for the second shock; add the pressure ratios"
+   ],
+   "about": "The first shock turns the flow into the wall by θ, so the second must turn it back by the same θ, starting from the slower flow.",
+   "order": 128.021
+  },
+  {
+   "id": "a2-241",
+   "topic": "Exam methods",
+   "tier": "K",
+   "q": "Straight-sided aerofoil in supersonic flow: method",
+   "a": "list panel angles; a shock where the surface turns into the flow, a fan where it turns away; pressures over p∞; resolve for L and D",
+   "accept": [],
+   "wrong": [
+    "one normal shock at the nose",
+    "thin-aerofoil theory, C_L = 2πα",
+    "Bernoulli on each panel"
+   ],
+   "note": "Do the top and bottom separately. p₀ falls through each shock and stays the same through a fan.",
+   "near": [
+    "list panel angles; a fan where the surface turns into the flow, a shock where it turns away; pressures over p∞; resolve for L and D",
+    "list panel angles; a shock where the surface turns into the flow, a fan where it turns away; pressures over p₀; add for L and D",
+    "list panel angles; a shock at every corner whichever way the surface turns; pressures over p∞; resolve for L and D"
+   ],
+   "about": "Shock-expansion theory. Each flat panel has one constant pressure, so the forces are just pressure times area, then split along and across the stream.",
+   "order": 129.021
   }
  ]
 }
