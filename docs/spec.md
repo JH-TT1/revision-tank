@@ -35,7 +35,7 @@ Stage 1 (built): three decks, see/practise/master stages, spaced reviews, backup
 - Symbols stand in for words where they are familiar (back, close, reset, streak, count). Anything that could be unclear keeps its words, and every symbol has a spoken label.
 - XP: 45 minutes a day (cards and timer) earns about 900 XP. The medium tank comes in days, the large one in weeks, the giant one in about two months and the river tank after several. A mastered card asked before it is due earns 2 XP. Simulate before changing prices.
 - XP is weighted towards recall. A daily goal pays XP and adds a streak day. It is chosen as about 5, 15 or 45 minutes but met by 8, 25 or 75 right answers (`Econ.RIGHTS`, counted in `day.done`), so neither an idle screen nor wrong answers can meet it. Reading a new card does not count, and a mastered card counts once a day.
-- **Plants follow the streak**: one step for each day the goal is met, fully grown at 7. Freezes cover missed days for the streak and the plants. With none left, each missed day takes the plants back one step. Animals are never affected.
+- **Plants follow the streak**: each day the goal is met adds growth, more for a bigger goal, so they are fully grown after 7 days at 45 minutes, 14 at 15 or 21 at 5 (`Econ.GROW` out of `Econ.FULL`, kept in `S.tank.plants`). Goals can be mixed. Freezes cover missed days for the streak and the plants. With none left, each missed day takes back one day's growth at the current goal. Saves from before this hold `grown`, 0 to 7, which `Econ.mend` converts. Animals are never affected.
 - Every 7 streak days earns an unlock token, on top of the module stages. Shrimp breed at 14 days, the lily flowers at 30, the albino stingray arrives at 60.
 
 ### Look

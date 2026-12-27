@@ -17,9 +17,11 @@ const NEED={halfbeak:1,angelfish:1,puffer:1,amazonpuffer:1,archer:1,pleco:1,stic
 const GOALS=[5,15,45],RIGHTS={5:8,15:25,45:75},GOAL_XP={5:25,15:70,45:200},STAGE_XP={see:50,practise:120,master:250};
 const XP={see:1,spot:3,choose:4,type:7,knowChoose:6,knowType:10,reviewChoose:5,reviewType:8,early:2,mastered:10};
 /* streak rewards. They are kept for good once reached */
-/* plants: one step a day up to FULL. Every WEEK days of a streak earns an unlock token */
-const FULL=7,WEEK=7;
-const MILES=[[7,'stems','Plants are fully grown and reach out of the water'],[14,'shrimp','Your shrimp breed: three free cherry shrimp'],[30,'flower','The giant water lily flowers'],[60,'rare','The albino stingray appears in the shop'],[100,'platinum','The platinum alligator gar appears in the shop']];
+/* plants: each day the goal is met adds GROW, so they are full after 7 days at 45 minutes, 14 at 15 and 21 at 5.
+   A missed day takes back one day's growth at the goal that was missed. STAGE is one of the seven stages the tank draws.
+   Every WEEK days of a streak earns an unlock token, whatever the goal */
+const FULL=42,GROW={5:2,15:3,45:6},STAGE=6,WEEK=7;
+const MILES=[[14,'shrimp','Your shrimp breed: three free cherry shrimp'],[30,'flower','The giant water lily flowers'],[60,'rare','The albino stingray appears in the shop'],[100,'platinum','The platinum alligator gar appears in the shop']];
 /* challenges: real colour forms, and one species, that only come with a particular kind of effort. They are kept for good once reached.
    streak: best streak in days. kept: reviews answered right on the day they were due or later. hours: study timer hours. modules: modules with every card mastered */
 const CHALLENGES=[{k:'severum',f:1,by:'modules',n:1,name:'Gold severum'},{k:'peacock',f:1,by:'kept',n:150,name:'Speckled peacock bass'},{k:'bichir',f:1,by:'hours',n:25,name:'Albino Senegal bichir'},{k:'ray',f:2,by:'streak',n:60,name:'Albino river stingray'},{k:'gar',f:1,by:'streak',n:100,name:'Platinum alligator gar'},{k:'arapaima',f:0,by:'kept',n:400,name:'Arapaima'},{k:'arapaima',f:1,by:'kept',n:1000,name:'Albino arapaima'}];
@@ -29,7 +31,7 @@ const challenge=(k,f)=>CHALLENGES.find(c=>c.k===k&&c.f===(f||0))||null;
 const KEEP=40;
 const key=(k,f)=>k+':'+(f||0);
 function ready(S,d){if(S.tank)return false;let xp=0;for(const q of Object.values(S.days))xp+=(q.right||0)*4+(q.mastered||0)*10;for(const m of Object.values(S.modules))for(const k in m.stages||{})xp+=STAGE_XP[k]||0;
- S.tank={v:1,gained:xp,spent:0,unlocked:{neon:d},used:0,own:{'neon:0':10},tanks:[{'neon:0':10}],at:0,goal:15,streak:0,best:0,grown:0,extra:0,freezes:2,checked:d,gifts:{}};return xp}
+ S.tank={v:1,gained:xp,spent:0,unlocked:{neon:d},used:0,own:{'neon:0':10},tanks:[{'neon:0':10}],at:0,goal:15,streak:0,best:0,plants:0,extra:0,freezes:2,checked:d,gifts:{}};return xp}
 const balance=S=>S.tank.gained-S.tank.spent;
 const boost=S=>1+Math.min(20,S.tank.streak)*.02;
 const give=(S,n)=>{const x=Math.round(n*boost(S));S.tank.gained+=x;return x};
@@ -80,19 +82,23 @@ const stop=S=>{delete S.study};
 /* ---------- daily goal and streak ---------- */
 function gifts(S,d){const got=[];for(const[n,id,text]of MILES)if(S.tank.best>=n&&!S.tank.gifts[id]){S.tank.gifts[id]=d;if(id==='shrimp'){S.tank.unlocked.shrimp=S.tank.unlocked.shrimp||d;add(S,'shrimp',0,3)}got.push(text)}return got}
 /* call often: pays out once the day's right answers are in, and tops up if the goal is raised later the same day */
-function tick(S,d){const day=S.days[d],t=S.tank,g=t.goal;if(!day||C.goalCount(day)<RIGHTS[g]||(day.met||0)>=g)return null;const first=!day.met;let token=false;const xp0=GOAL_XP[day.met]||0;day.met=g;if(first){t.streak++;t.grown=Math.min(FULL,t.grown+1);if(t.streak%WEEK===0){t.extra++;token=true}t.best=Math.max(t.best,t.streak);if(t.streak%7===0)t.freezes=Math.min(3,t.freezes+1)}
- return{first,token,xp:give(S,GOAL_XP[g]-xp0),streak:t.streak,gifts:gifts(S,d)}}
+function tick(S,d){const day=S.days[d],t=S.tank,g=t.goal;if(!day||C.goalCount(day)<RIGHTS[g]||(day.met||0)>=g)return null;const first=!day.met,had=t.plants;let token=false;const xp0=GOAL_XP[day.met]||0;t.plants=Math.min(FULL,had+Math.max(0,GROW[g]-(GROW[day.met]||0)));day.met=g;if(first){t.streak++;if(t.streak%WEEK===0){t.extra++;token=true}t.best=Math.max(t.best,t.streak);if(t.streak%7===0)t.freezes=Math.min(3,t.freezes+1)}
+ return{first,token,grew:t.plants>had,full:t.plants>had&&t.plants===FULL,xp:give(S,GOAL_XP[g]-xp0),streak:t.streak,gifts:gifts(S,d)}}
 /* on opening: look back over the days since last time. A freeze covers a missed day by itself, for the streak and the plants.
-   With none left the streak restarts, and the plants go back one step for each day missed. They never drop straight to nothing */
-function roll(S,d){const t=S.tank,out={froze:0,lost:0,back:0};if(d<=t.checked)return out;let q=t.checked,n=0;while(q<d&&n++<4000){const day=S.days[q];if((t.streak>0||t.grown>0)&&!(day&&day.met)){if(t.freezes>0){t.freezes--;out.froze++}else{if(t.streak){out.lost=t.streak;t.streak=0}if(t.grown){t.grown--;out.back++}}}q=C.addDays(q,1)}t.checked=d;return out}
-const growth=(S,i=S.tank.at)=>({size:i,days:Math.min(FULL-1,S.tank.grown),stems:S.tank.grown>=FULL,flower:S.tank.best>=30});
+   With none left the streak restarts, and each day missed takes back one day's growth at the present goal. The plants never drop straight to nothing.
+   back: how many days' growth went */
+function roll(S,d){const t=S.tank,out={froze:0,lost:0,back:0};if(d<=t.checked)return out;let q=t.checked,n=0;while(q<d&&n++<4000){const day=S.days[q];if((t.streak>0||t.plants>0)&&!(day&&day.met)){if(t.freezes>0){t.freezes--;out.froze++}else{if(t.streak){out.lost=t.streak;t.streak=0}if(t.plants){t.plants=Math.max(0,t.plants-GROW[t.goal]);out.back++}}}q=C.addDays(q,1)}t.checked=d;return out}
+const growth=(S,i=S.tank.at)=>({size:i,days:Math.min(6,S.tank.plants/STAGE),stems:S.tank.plants>=FULL,flower:S.tank.best>=30});
 const next=S=>MILES.find(([n])=>n>S.tank.best)||null;
 /* a spare that is wrong is worse than none: repair odd values, keep everything the user has */
-function mend(S,d){const t=S.tank;for(const k of['gained','spent','used','streak','best','grown','extra','freezes','studied','kept'])if(!Number.isFinite(t[k])||t[k]<0)t[k]=0;for(const k of['unlocked','own','gifts'])if(!t[k]||typeof t[k]!=='object')t[k]={};
+function mend(S,d){const t=S.tank;
+ /* plants used to be counted in seven whole steps, as grown: the same growth carries over */
+ if(!Number.isFinite(t.plants))t.plants=Math.min(7,Math.max(0,+t.grown||0))*STAGE;delete t.grown;
+ for(const k of['gained','spent','used','streak','best','plants','extra','freezes','studied','kept'])if(!Number.isFinite(t[k])||t[k]<0)t[k]=0;for(const k of['unlocked','own','gifts'])if(!t[k]||typeof t[k]!=='object')t[k]={};
  /* before there were several tanks, one list held them all: it becomes the first tank, and whatever no longer fits rests until there is a larger one */
  if(!Array.isArray(t.tanks)||!t.tanks.length)t.tanks=[t.show&&typeof t.show==='object'?t.show:{}];delete t.show;t.tanks=t.tanks.slice(0,TANKS.length).map(q=>q&&typeof q==='object'?q:{});if(!t.tanks[t.at])t.at=0;
  const used={};t.tanks.forEach((q,i)=>{let r=0;for(const id of Object.keys(q)){const[k,f]=id.split(':');if(!SHOP[k]){delete q[id];continue}let n=Math.min(Math.max(0,Math.floor(q[id])||0),owned(S,k,+f)-(used[id]||0));if(need(k)>i)n=0;n=Math.min(n,Math.floor((TANKS[i].room-r)/SHOP[k][1]));q[id]=n;used[id]=(used[id]||0)+n;r+=n*SHOP[k][1]}});
- if(S.study&&!(S.study.to>S.study.from&&S.study.mins>0))delete S.study;t.grown=Math.min(FULL,t.grown);if(!GOALS.includes(t.goal))t.goal=15;if(!/^\d{4}-\d\d-\d\d$/.test(t.checked||''))t.checked=d;t.unlocked.neon=t.unlocked.neon||d}
-return{KEEP,CHALLENGES,challenge,have,keep,HOURS,EVERY,mastered,SHOP,TANKS,NEED,GOALS,RIGHTS,GOAL_XP,STAGE_XP,MILES,FULL,WEEK,XP,STUDY,GRACE,PER_MIN,ready,mend,balance,boost,give,worth,earned,tokens,unlock,price,locked,owned,shown,swimming,resting,need,size,room,fits,buy,display,stock,nextTank,upgrade,visit,bed,setBed,begin,left,check,stop,tick,roll,growth,next};
+ if(S.study&&!(S.study.to>S.study.from&&S.study.mins>0))delete S.study;t.plants=Math.min(FULL,t.plants);if(!GOALS.includes(t.goal))t.goal=15;if(!/^\d{4}-\d\d-\d\d$/.test(t.checked||''))t.checked=d;t.unlocked.neon=t.unlocked.neon||d}
+return{KEEP,CHALLENGES,challenge,have,keep,HOURS,EVERY,mastered,SHOP,TANKS,NEED,GOALS,RIGHTS,GOAL_XP,STAGE_XP,MILES,FULL,GROW,WEEK,XP,STUDY,GRACE,PER_MIN,ready,mend,balance,boost,give,worth,earned,tokens,unlock,price,locked,owned,shown,swimming,resting,need,size,room,fits,buy,display,stock,nextTank,upgrade,visit,bed,setBed,begin,left,check,stop,tick,roll,growth,next};
 })();
 if(typeof module!=='undefined')module.exports=Econ;

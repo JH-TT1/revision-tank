@@ -1,5 +1,5 @@
 /* The Amazon tank. x runs along the long side, z across (front glass is +z), y is up.
-   makeScene(growth) plants it: growth.days 0-6 fills the beds in, growth.stems sends plants out of the water,
+   makeScene(growth) plants it: growth.days 0-6, in fractions too, fills the beds in, growth.stems sends plants out of the water,
    growth.flower opens the lily, growth.size (0 to 4) is which tank it is. The same plant always grows in the same place. */
 const Scene=(()=>{
 const hash=(typeof Models!=='undefined'?Models:require('./models.js')).hash;

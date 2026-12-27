@@ -43,8 +43,8 @@ function installPack(p){
 function openTank(){
  const d=Core.day(),xp=Econ.ready(S,d);if(xp!==false)welcome=xp;Econ.mend(S,d);
  const r=Econ.roll(S,d);save();
- if(r.lost)setTimeout(()=>toast(`Your ${r.lost}-day streak has ended${r.back?` and the plants went back ${plural(r.back,'step')}`:''}. Your animals are all still here.`),600);
- else if(r.back)setTimeout(()=>toast(`The plants went back ${plural(r.back,'step')} while you were away. Reach a goal to grow them again.`),600);
+ if(r.lost)setTimeout(()=>toast(`Your ${r.lost}-day streak has ended${r.back?` and the plants lost ${plural(r.back,'day')} of growth`:''}. Your animals are all still here.`),600);
+ else if(r.back)setTimeout(()=>toast(`The plants lost ${plural(r.back,'day')} of growth while you were away. Reach a goal to grow them again.`),600);
  else if(r.froze)setTimeout(()=>toast(`${r.froze===1?'A streak freeze':r.froze+' streak freezes'} covered the ${r.froze===1?'day':'days'} you missed.`),600);
 }
 
@@ -261,12 +261,12 @@ function goalScreen(){
  show(`<div class="bar"><button class="ib back" data-a="home" aria-label="Back">${icon('back')}</button></div><div class="stack wide"><div><h1>${t.streak?t.streak+'-day streak':'Daily goal'}</h1><p class="mut">${t.best>t.streak?`Your best is ${plural(t.best,'day')}. `:''}Reach the goal to add a day.</p></div>
  <div class="pick3" role="group" aria-label="Minutes a day">${Econ.GOALS.map(n=>`<button data-a="set" data-v="${n}" aria-pressed="${n===t.goal}"><b>${n}</b><span>minutes</span><span class="mut small">${Econ.RIGHTS[n]} right</span><span class="mut small">+${Econ.GOAL_XP[n]} XP</span></button>`).join('')}</div>
  <p class="mut">Change it whenever you like. If you raise it later the same day, you get the difference. </p><p class="mut">The goal counts right answers, and the minutes are roughly how long they take. Wrong answers do not count against you. Reading a new card does not count, and a card you have already mastered counts once a day. The study timer is kept separate.</p>
- <div class="group"><h2>What a streak does</h2><p>Plants grow one step each day you reach the goal, and are fully grown after ${Econ.FULL}. They are at step ${t.grown} now.</p><p>Every ${Econ.WEEK} days in a row earns an unlock token.</p><p>Every day also adds 2 percent to the XP you earn, up to 40 percent. Right now it is ${Math.round((Econ.boost(S)-1)*100)} percent.</p>
- <p>You have ${plural(t.freezes,'streak freeze')}. One covers a missed day by itself, for the streak and the plants. You earn another every 7 days, up to 3.</p><p class="mut">With no freeze left, a missed day ends the streak and takes the plants back one step. Your animals always stay.</p></div>
+ <div class="group"><h2>What a streak does</h2><p>Plants grow each day you reach the goal, and a bigger goal grows them faster: ${Econ.GOALS.slice().reverse().map((n,i)=>`${plural(Econ.FULL/Econ.GROW[n]/7,'week')} to full size at ${n}${i?'':' minutes a day'}`).join(', ')}. They are ${t.plants>=Econ.FULL?'fully grown':Math.round(t.plants/Econ.FULL*100)+' percent grown'} now.</p><p>Every ${Econ.WEEK} days in a row earns an unlock token.</p><p>Every day also adds 2 percent to the XP you earn, up to 40 percent. Right now it is ${Math.round((Econ.boost(S)-1)*100)} percent.</p>
+ <p>You have ${plural(t.freezes,'streak freeze')}. One covers a missed day by itself, for the streak and the plants. You earn another every 7 days, up to 3.</p><p class="mut">With no freeze left, a missed day ends the streak and takes back one day of growth at your current goal: ${Math.round(Econ.GROW[t.goal]/Econ.FULL*100)} percent of full size. Your animals always stay.</p></div>
  <div class="group"><h2>Milestones</h2>${Econ.MILES.map(([n,,x])=>`<div class="mile ${t.best>=n?'on':''}"><b>${n} days</b><span>${esc(x)}</span></div>`).join('')}${nx?`<p class="mut small">${plural(nx[0]-t.streak,'day')} to the next one.</p>`:''}</div></div>`,goalScreen,{tab:'revise'});
  on({set:v=>{S.tank.goal=+v;const r=Econ.tick(S,Core.day());save();goalScreen();if(r)goalDone(r)}});
 }
-function goalDone(r){toast(`Daily goal done, +${num(r.xp)} XP.${r.first?` ${r.streak}-day streak${S.tank.grown<Econ.FULL||r.streak<=Econ.FULL?', and your plants have grown':''}.`:''}${r.token?' You earned an unlock token.':''}${r.gifts.length?' '+r.gifts.join('. ')+'.':''}`)}
+function goalDone(r){toast(`Daily goal done, +${num(r.xp)} XP.${r.first?` ${r.streak}-day streak${r.grew&&!r.full?', and your plants have grown':''}.`:''}${r.full?' Your plants are fully grown and reach out of the water.':''}${r.token?' You earned an unlock token.':''}${r.gifts.length?' '+r.gifts.join('. ')+'.':''}`)}
 
 /* ---------- home ---------- */
 function home(){
