@@ -318,7 +318,8 @@ function module(id,keep){
  <div class="stack">${tiers.length>2?`<div class="chips" role="group" aria-label="Which cards">${tiers.map(k=>`<button data-a="tier" data-v="${k}" aria-pressed="${k===tier}">${k==='all'?'All cards':tierName(p,k)}</button>`).join('')}</div>`:''}
  ${due.length?`<button class="btn" data-a="due">Review ${plural(due.length,'card')} due</button>`:''}
  ${sn.now<sn.total?`<button class="btn ${due.length?'quiet':''}" data-a="learn">${sn.seen?'Keep learning':'Start learning'}</button>${untilBtn(p)}`:'<p>Every card here is mastered.</p>'}
- ${weak.length?`<button class="btn quiet weakb" data-a="weak">Practise ${plural(weak.length,'weak card')}</button>`:''}</div>
+ ${weak.length?`<button class="btn quiet weakb" data-a="weak">Practise ${plural(weak.length,'weak card')}</button>`:''}
+ <button class="btn quiet" data-a="readall">Read all cards</button></div>
  <div><h2>Topics</h2><div class="rows">${topics.map((t,i)=>{const y=Core.tally(S,of(t));return `<button class="rowb topic" data-a="topic" data-v="${i}"><span class="grow"><b>${esc(t)}</b>${seg(y)}<span class="mut small">${y.strong} of ${y.total} mastered${y.weak?`, <span class="weakt">${y.weak} weak</span>`:''}</span></span>${go_}</button>`}).join('')}</div></div>
  <div class="group"><h2>Stages</h2><div class="ladder">${Core.STAGES.map(([k,name])=>`<div class="r ${m.stages[k]?'on':''}"><span>${name}</span><span class="t"><i style="width:${n[k]/n.total*100}%"></i></span><span class="n">${m.stages[k]?'Done':n[k]+'/'+n.total}</span></div>`).join('')}</div><p class="mut small">Finishing a stage earns an unlock token and up to ${Econ.STAGE_XP.master} XP.</p>${mastered.length?`<button class="btn quiet" data-a="all">Test me on all ${mastered.length} mastered</button>`:''}</div>
  <div class="group"><h2>Cards</h2><p class="mut">${esc(p.intro||'')}</p>${topics.map(t=>`<details class="tlist"><summary><h3>${esc(t)}</h3><span class="mut small">${of(t).length}</span></summary>${of(t).map(c=>`<details class="card" data-c="${c.id}"><summary><span>${esc(c.q)}</span>${st(c)}</summary></details>`).join('')}</details>`).join('')}</div>
@@ -327,10 +328,38 @@ function module(id,keep){
  /* card text is only typeset when it is opened */
  app.querySelectorAll('.tlist').forEach(e=>e.ontoggle=ev=>{if(ev.target!==e||e.done)return;e.done=1;e.querySelectorAll('.card').forEach(x=>{const c=p.cards.find(c=>c.id===x.dataset.c);x.querySelector('summary span').innerHTML=M(c.q);x.ontoggle=()=>{if(!x.done){x.done=1;x.insertAdjacentHTML('beforeend',body(c));fit()}}})});
  const back=()=>module(id,true);
- on({tier:k=>{tier=k;const y=scrollY;module(id,true);window.scrollTo(0,y)},due:()=>review([p],back),learn:()=>short(p,tier,null,back),until:()=>until(p,back),weak:()=>{const w=new Set(weak.map(c=>c.id));short(p,'all',c=>w.has(c.id),back)},all:()=>start(Core.reviewSession(mastered),back),
+ on({readall:()=>readAll(id),tier:k=>{tier=k;const y=scrollY;module(id,true);window.scrollTo(0,y)},due:()=>review([p],back),learn:()=>short(p,tier,null,back),until:()=>until(p,back),weak:()=>{const w=new Set(weak.map(c=>c.id));short(p,'all',c=>w.has(c.id),back)},all:()=>start(Core.reviewSession(mastered),back),
   topic:i=>{const l=of(topics[i]),left=l.some(c=>Core.card(S,c.id).lv<4);left?short(p,tier,c=>c.topic===topics[i],back):start(Core.reviewSession(l),back)},
   arch:()=>{m.archived=!m.archived;save();toast(m.archived?p.title+' archived.':p.title+' is back.');home()}});
  $('#exam').onchange=e=>{Core.setExam(S,p,e.target.value,d);save();toast(e.target.value?'Exam set for '+nice(e.target.value)+'.':'Exam date removed.')};
+}
+/* every card in a module, to read or to test yourself from. Nothing here touches progress */
+let hideAns=false;
+const readItem=c=>`<article class="read" data-c="${c.id}"><h3>${M(c.q)}</h3><div class="ans fit">${M(c.a,true)}</div>${hideAns?'<button class="btn quiet shut">Show answer</button>':''}${c.about||c.note?`<details><summary>Explain</summary>${c.about?`<p>${M(c.about)}</p>`:''}${c.note?`<p class="why">${M(c.note)}</p>`:''}</details>`:''}</article>`;
+const readTabs=()=>`<div class="chips" role="group" aria-label="Answers"><button data-a="ans" data-v="" aria-pressed="${!hideAns}">Show answers</button><button data-a="ans" data-v="1" aria-pressed="${hideAns}">Hide answers</button></div>`;
+/* with answers hidden, each one opens by itself */
+function readWire(){app.querySelectorAll('.read').forEach(e=>{const b=e.querySelector('.shut');e.classList.toggle('hid',!!b);if(b)b.onclick=()=>{e.classList.remove('hid');b.remove();fit()}});fit()}
+/* the same order the cards are taught in, so related ones sit together */
+const inOrder=p=>p.cards.map((c,i)=>[c.order==null?i:c.order,c]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
+const topicsOf=p=>[...new Set(p.cards.map(c=>c.topic))];
+const flat=t=>String(t).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[’‘]/g,"'");
+function readAll(id,find=''){
+ const p=packs.find(p=>p.id===id);if(!p)return home();const ts=topicsOf(p);
+ show(`<div class="bar"><button class="ib back" data-a="up" aria-label="Back">${icon('back')}</button><span class="mut">${esc(p.title)}</span></div>
+ <div class="stack wide"><div><h1>All cards</h1><p class="mut">Read them here or test yourself. This does not change your progress.</p></div>
+ <input class="find" type="search" aria-label="Search the cards" placeholder="Search ${p.cards.length} cards" value="${esc(find)}"><div id="found"></div></div>`,()=>readAll(id,$('.find')?$('.find').value:''),{tab:'revise'});
+ const box=$('#found'),inp=$('.find'),acts={up:()=>module(id,true),read:i=>readTopic(id,+i),ans:v=>{hideAns=!!v;draw()}};
+ function draw(){const f=flat(inp.value.trim()),hit=f.length>1?p.cards.filter(c=>f.split(/\s+/).every(w=>flat([c.q,c.a,c.topic,c.note,c.about].join(' ')).includes(w))):null;
+  box.innerHTML=!hit?`<div class="rows">${ts.map((t,i)=>`<button class="rowb topic" data-a="read" data-v="${i}"><span class="grow"><b>${esc(t)}</b></span><span class="mut small">${p.cards.filter(c=>c.topic===t).length}</span>${go_}</button>`).join('')}</div>`:hit.length?`${readTabs()}<p class="mut small" aria-live="polite">${plural(hit.length,'card')}${hit.length>40?', showing the first 40':''}</p>${hit.slice(0,40).map(readItem).join('')}`:'<p class="mut" aria-live="polite">No card has those words. Try a shorter word.</p>';
+  on(acts);readWire()}
+ let t;inp.oninput=()=>{clearTimeout(t);t=setTimeout(draw,180)};draw();
+}
+function readTopic(id,i){
+ const p=packs.find(p=>p.id===id);if(!p)return home();const ts=topicsOf(p),t=ts[i],l=inOrder(p).filter(c=>c.topic===t);if(!t)return readAll(id);
+ show(`<div class="bar"><button class="ib back" data-a="up" aria-label="Back">${icon('back')}</button><span class="mut">${esc(p.title)}</span></div>
+ <div class="stack wide"><div><h1>${esc(t)}</h1><p class="mut">${plural(l.length,'card')}</p></div>${readTabs()}<div>${l.map(readItem).join('')}</div>
+ ${ts[i+1]?`<button class="btn quiet" data-a="read" data-v="${i+1}">Next: ${esc(ts[i+1])}</button>`:''}</div>`,()=>readTopic(id,i),{tab:'revise'});
+ on({up:()=>readAll(id),read:n=>readTopic(id,+n),ans:v=>{hideAns=!!v;const y=scrollY;readTopic(id,i);window.scrollTo(0,y)}});readWire();
 }
 const body=c=>`<div class="ans fit">${M(c.a,true)}</div>${c.about?`<p>${M(c.about)}</p>`:''}${c.note?`<p class="why">${M(c.note)}</p>`:''}`;
 
@@ -440,7 +469,7 @@ setInterval(()=>{const now=Date.now(),dt=Math.min(now-last,5000);last=now;if(ses
 document.addEventListener('visibilitychange',()=>{if(document.hidden){save();if(tv)tv.stop()}else{if(!sess&&Core.day()!==dayNow){dayNow=Core.day();openTank()}if(S.study){if(tv)tv.start();studyTick()}else if(!sess&&view===home)home();else if(view===studySetup)studySetup();else if(tv&&$('#glass'))tv.start()}});
 addEventListener('resize',()=>fit());
 addEventListener('keydown',e=>{if(e.key==='Enter'&&enter&&!(e.target.closest&&e.target.closest('button'))){e.preventDefault();enter()}else if(/^[1-7]$/.test(e.key)&&choose&&choose.list)choose(choose.list[e.key-1])});
-window.onBack=()=>{if(S.study)return true;if(sess){leave();return true}if(view===tankScreen&&$('#sheet')&&!$('#sheet').hidden){tankScreen();return true}if(view===tankScreen&&(roster(false)||bare(false)))return true;if(view!==home){pending=null;home();return true}return false};
+window.onBack=()=>{if(S.study)return true;if(sess){leave();return true}if(view===tankScreen&&$('#sheet')&&!$('#sheet').hidden){tankScreen();return true}if(view===tankScreen&&(roster(false)||bare(false)))return true;const up=$('[data-a=up]');if(up){up.click();return true}if(view!==home){pending=null;home();return true}return false};
 
 loadState();loadPacks();openTank();
 /* a session survives the phone closing the app while it slept */
