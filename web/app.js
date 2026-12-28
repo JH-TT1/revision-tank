@@ -233,19 +233,26 @@ function species(k,f){
 /* ---------- study timer ---------- */
 let quietPref=true,awakePref=false,mins=25,studyT=0;
 const toToken=()=>`${(S.tank.studied||0)%Econ.HOURS} of ${Econ.HOURS} minutes to your next token`;
+const xpFor=()=>num(Math.round(mins*Econ.PER_MIN*Econ.boost(S)));
 function studySetup(){
  const ok=!!(N&&N.study),can=ok&&N.canQuiet();if(S.settings.study)[mins,quietPref,awakePref]=S.settings.study;
  show(`<div class="bar"><button class="ib back" data-a="home" aria-label="Back">${icon('back')}</button></div><div class="stack wide"><div><h1>Study timer</h1><p class="mut">For work away from the app, such as past papers. Put the phone down and the tank keeps you company.</p></div>
  <div class="chips" role="group" aria-label="Minutes">${Econ.STUDY.map(n=>`<button data-a="mins" data-v="${n}" aria-pressed="${n===mins}">${n} min</button>`).join('')}</div>
+ <div class="own"><label for="own"><b>Your own time</b><span class="mut small">${Econ.SHORT} to ${Econ.LONG} minutes. A 1 h 45 paper is 105.</span></label><button data-a="nudge" data-v="-1" aria-label="5 minutes less" ${mins<=Econ.SHORT?'disabled':''}>−</button><input id="own" type="text" inputmode="numeric" maxlength="3" value="${mins}"><button data-a="nudge" data-v="1" aria-label="5 minutes more" ${mins>=Econ.LONG?'disabled':''}>+</button></div>
  ${S.tank.tanks.length>1?`<div class="stack"><b>Tank to watch</b><div class="chips" role="group" aria-label="Tank">${tankChips()}</div></div>`:''}
  <div class="stack"><label class="tick"><input type="checkbox" id="quiet" ${quietPref&&can?'checked':''} ${ok?'':'disabled'}><span><b>Do Not Disturb</b><span class="mut small">Hides notifications. Music keeps playing.</span></span></label>
  <label class="tick"><input type="checkbox" id="awake" ${awakePref?'checked':''} ${ok?'':'disabled'}><span><b>Keep the screen on</b><span class="mut small">Otherwise the phone sleeps as usual and the timer carries on.</span></span></label></div>
  ${ok?'':`<div class="note"><p>Turning sideways, pinning the app and Do Not Disturb need version 1.6 of the app. The timer works without them.</p></div>`}
- <div class="stack"><button class="btn" data-a="begin">Start ${mins} minutes</button><p class="mut small">Finishing earns ${num(Math.round(mins*Econ.PER_MIN*Econ.boost(S)))} XP and counts towards unlock tokens. It is kept separate from your daily goal, which counts right answers in the app. Leaving for other apps for more than a minute, or stopping early, earns nothing.</p></div>
+ <div class="stack"><button class="btn" data-a="begin">Start ${mins} minutes</button><p class="mut small">Finishing earns <span id="xpfor">${xpFor()}</span> XP and counts towards unlock tokens. It is kept separate from your daily goal, which counts right answers in the app. Leaving for other apps for more than a minute, or stopping early, earns nothing.</p></div>
  <div class="tokens">${icon('key')}<span class="grow"><b>${toToken()}</b><span class="meter"><i style="width:${(S.tank.studied||0)%Econ.HOURS/Econ.HOURS*100}%"></i></span></span></div></div>`,studySetup,{tab:'revise'});
  const keep=()=>{quietPref=$('#quiet').checked;awakePref=$('#awake').checked;S.settings.study=[mins,quietPref,awakePref];save()};
  $('#awake').onchange=keep;$('#quiet').onchange=e=>{keep();if(e.target.checked&&ok&&!N.canQuiet()){toast('Allow Revision Tank in the list, then come back.');N.askQuiet()}};
- on({mins:n=>{mins=+n;S.settings.study=[mins,quietPref,awakePref];save();studySetup()},visit:i=>{Econ.visit(S,+i);save();studySetup()},begin:()=>{keep();Econ.begin(S,mins,Date.now());save();studying()}});
+ const own=$('#own'),press=(a,v)=>app.querySelector(`[data-a=${a}][data-v="${v}"]`);
+ /* changed in place: a redraw between touching a button and letting go would lose the tap */
+ const pick=n=>{mins=Econ.length(n);S.settings.study=[mins,quietPref,awakePref];save();own.value=mins;app.querySelectorAll('[data-a=mins]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.v===mins));press('nudge',-1).disabled=mins<=Econ.SHORT;press('nudge',1).disabled=mins>=Econ.LONG;app.querySelector('[data-a=begin]').textContent=`Start ${mins} minutes`;$('#xpfor').textContent=xpFor()};
+ /* a typed time is taken when the box is left, on Enter, or by pressing start */
+ own.onfocus=()=>own.select();own.oninput=()=>{own.value=own.value.replace(/\D/g,'')};own.onchange=()=>pick(own.value||mins);own.onkeydown=e=>{if(e.key==='Enter')own.blur()};
+ on({mins:pick,nudge:v=>pick(v>0?Math.floor(mins/5)*5+5:Math.ceil(mins/5)*5-5),visit:i=>{Econ.visit(S,+i);save();studySetup()},begin:()=>{if(own.value)mins=Econ.length(own.value);keep();Econ.begin(S,mins,Date.now());save();studying()}});
 }
 /* the whole tank, sideways, with nothing to press except the way out */
 function studying(){

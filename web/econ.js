@@ -73,8 +73,10 @@ function setBed(S,n,i=S.tank.at){if(!Array.isArray(S.tank.beds))S.tank.beds=[];f
 function visit(S,i){if(S.tank.tanks[i])S.tank.at=i}
 /* ---------- study timer ----------
    It runs on the clock, not on the screen, so a sleeping phone changes nothing. Leaving for other apps for longer than GRACE ends it unpaid */
-const STUDY=[15,25,45,60,90],GRACE=60,PER_MIN=6;
-function begin(S,mins,now){S.study={from:now,to:now+mins*6e4,mins,at:S.tank.at};return S.study}
+const STUDY=[15,25,45,60,90],GRACE=60,PER_MIN=6,SHORT=5,LONG=240;
+/* any whole number of minutes from SHORT to LONG */
+const length=n=>Math.min(LONG,Math.max(SHORT,Math.round(+n)||SHORT));
+function begin(S,mins,now){mins=length(mins);S.study={from:now,to:now+mins*6e4,mins,at:S.tank.at};return S.study}
 const left=(S,now)=>S.study?Math.max(0,S.study.to-now):0;
 /* away: longest spell in other apps, in seconds. Returns null while it is still going */
 function check(S,now,away,d){const q=S.study;if(!q)return null;if(away>GRACE){delete S.study;return{done:false,why:'left'}}if(now<q.to)return null;delete S.study;const day=C.today(S,d);day.study=(day.study||0)+q.mins; /* study-timer minutes are kept apart from the daily goal, which counts right answers in the app */const had=Math.floor((S.tank.studied||0)/HOURS);S.tank.studied=(S.tank.studied||0)+q.mins;return{done:true,mins:q.mins,token:Math.floor(S.tank.studied/HOURS)>had,xp:give(S,q.mins*PER_MIN),today:day.study}}
@@ -99,6 +101,6 @@ function mend(S,d){const t=S.tank;
  if(!Array.isArray(t.tanks)||!t.tanks.length)t.tanks=[t.show&&typeof t.show==='object'?t.show:{}];delete t.show;t.tanks=t.tanks.slice(0,TANKS.length).map(q=>q&&typeof q==='object'?q:{});if(!t.tanks[t.at])t.at=0;
  const used={};t.tanks.forEach((q,i)=>{let r=0;for(const id of Object.keys(q)){const[k,f]=id.split(':');if(!SHOP[k]){delete q[id];continue}let n=Math.min(Math.max(0,Math.floor(q[id])||0),owned(S,k,+f)-(used[id]||0));if(need(k)>i)n=0;n=Math.min(n,Math.floor((TANKS[i].room-r)/SHOP[k][1]));q[id]=n;used[id]=(used[id]||0)+n;r+=n*SHOP[k][1]}});
  if(S.study&&!(S.study.to>S.study.from&&S.study.mins>0))delete S.study;t.plants=Math.min(FULL,t.plants);if(!GOALS.includes(t.goal))t.goal=15;if(!/^\d{4}-\d\d-\d\d$/.test(t.checked||''))t.checked=d;t.unlocked.neon=t.unlocked.neon||d}
-return{KEEP,CHALLENGES,challenge,have,keep,HOURS,EVERY,mastered,SHOP,TANKS,NEED,GOALS,RIGHTS,GOAL_XP,STAGE_XP,MILES,FULL,GROW,WEEK,XP,STUDY,GRACE,PER_MIN,ready,mend,balance,boost,give,worth,earned,tokens,unlock,price,locked,owned,shown,swimming,resting,need,size,room,fits,buy,display,stock,nextTank,upgrade,visit,bed,setBed,begin,left,check,stop,tick,roll,growth,next};
+return{KEEP,CHALLENGES,challenge,have,keep,HOURS,EVERY,mastered,SHOP,TANKS,NEED,GOALS,RIGHTS,GOAL_XP,STAGE_XP,MILES,FULL,GROW,WEEK,XP,STUDY,SHORT,LONG,length,GRACE,PER_MIN,ready,mend,balance,boost,give,worth,earned,tokens,unlock,price,locked,owned,shown,swimming,resting,need,size,room,fits,buy,display,stock,nextTank,upgrade,visit,bed,setBed,begin,left,check,stop,tick,roll,growth,next};
 })();
 if(typeof module!=='undefined')module.exports=Econ;

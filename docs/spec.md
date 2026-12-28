@@ -50,7 +50,7 @@ Stage 1 (built): three decks, see/practise/master stages, spaced reviews, backup
 - Add the remaining year 2 modules, written from the material the user sends.
 
 ### Study timer
-- For work away from the app. The phone turns sideways and shows the whole chosen tank, with nothing to touch except holding a button to stop early. 15 to 90 minutes, 6 XP a minute. The time counts towards unlock tokens and is kept separate from the daily goal, which only counts right answers in the app.
+- For work away from the app. The phone turns sideways and shows the whole chosen tank, with nothing to touch except holding a button to stop early. Set lengths from 15 to 90 minutes, or any time from 5 to 240, at 6 XP a minute. The time counts towards unlock tokens and is kept separate from the daily goal, which only counts right answers in the app.
 - `S.study` holds the finishing time, so sleep, a restart or a closed app changes nothing. More than a minute in other apps, or stopping early, forfeits the reward and nothing else.
 - The shell (from version code 7) pins the app, turns on Do Not Disturb if allowed and puts it back afterwards, and measures time in other apps, ignoring sleep. **Music must keep playing**: never request audio focus.
 

@@ -1,9 +1,9 @@
 {
  "web": {
-  "version": 99,
+  "version": 101,
   "minShell": 1,
   "path": "web/index.html",
-  "sha256": "9e126bc8b9a21f37929663ab51d4c53537c34eb37b0a4f3ecf09261da980dc67"
+  "sha256": "b01c0e831a20c35c10e2c05c7ef8a539f396d710c457474dd2e67691f54e7e22"
  },
  "packs": [
   {

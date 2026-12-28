@@ -79,6 +79,7 @@ body.tankpage{overflow:hidden;background:var(--room)}
 .cost{color:var(--accent);font-weight:600;white-space:nowrap}.item.shut .cost{color:var(--mut);font-weight:400}
 .roomy{display:grid;gap:6px;margin-bottom:14px}.tokens{color:var(--mut);margin-bottom:14px}.tokens.has{color:var(--ink);padding:12px 14px;background:var(--good);border-radius:10px}
 .step{display:grid;grid-template-columns:1fr 54px 54px;gap:8px;align-items:center}.step button{height:52px;font-size:24px;background:none;border:1.5px solid var(--line);border-radius:10px}.step button:disabled{opacity:.4}
+.own{display:grid;grid-template-columns:1fr 50px 66px 50px;gap:8px;align-items:center}.own label{display:grid}.own button{height:52px;font-size:24px;background:none;border:1.5px solid var(--line);border-radius:10px}.own button:disabled{opacity:.4}.own input{width:100%;min-width:0;height:52px;padding:0;text-align:center;font:600 21px var(--serif);color:var(--ink);background:var(--page);border:1.5px solid var(--line);border-radius:10px}
 .pick3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.pick3 button{display:grid;justify-items:center;padding:14px 4px;background:none;border:1.5px solid var(--line);border-radius:12px}.pick3 b{font:600 34px/1.15 var(--serif)}
 .pick3 [aria-pressed=true]{border-color:var(--accent);background:var(--soft)}.pick3 [aria-pressed=true] b{color:var(--accent)}
 .mile{display:grid;grid-template-columns:78px 1fr;gap:10px;color:var(--mut)}.mile.on b{color:var(--strong)}.mile.on{color:var(--ink)}
