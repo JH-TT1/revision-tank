@@ -63,3 +63,14 @@ test('from memory, every typed card says what to give without giving it away',()
  A.equal(C.cue(by('m2-084')),'x = …, y = …, using r and θ');A.equal(C.cue(by('a2-020')),'Formula using ρ, V, L and μ');A.equal(C.cue(by('m2-137')),'One word');
  const p=by('m2-084');for(const v of ['x = r cos θ, y = r sin θ','r cos θ, r sin θ','rcostheta and rsintheta','x=rcosθ; y=rsinθ'])A.ok(C.accepts(p,v),v);
  for(const v of ['r sin θ, r cos θ','y = r cos θ, x = r sin θ','r cos θ','x = r cos θ'])A.ok(!C.accepts(p,v),v)});
+
+test('the order of terms and factors does not matter, but signs, divisions and vectors do',()=>{
+ const all=packs.flatMap(p=>p.cards),by=id=>all.find(c=>c.id===id);
+ const yes={'m2-120':['cos a sin b + cos b sin a','cosasinb+cosbsina','cos(b) sin(a) + sin(b) cos(a)','sin b cos a + sin a cos b'],'s2-014':['r + b − 2j','m = r − 2j + b','b + r − 2j = m'],'m2-121':['−sin a sin b + cos a cos b','cos b cos a − sin b sin a'],'m2-180':['√(b² + a²)'],'a2-195':['2/(1 + γ)'],'a2-193':['½V² + c_pT'],'a2-119':['½ρV² + p = p₀','p₀ = p + ½ρV²','p + ½V²ρ = p₀'],'a2-160':['i sinθ + cosθ'],'m2-089':['(cos 2t + 1)/2']};
+ const no={'m2-120':['cos a sin b − cos b sin a','cos a sin a + cos b sin b','sin b sin a + cos b cos a'],'m2-121':['sin a sin b − cos a cos b'],'s2-014':['2j − b − r','r − b − 2j'],'a2-195':['(1 + γ)/2'],'a2-119':['p₀ + ½ρV² = p']};
+ for(const id in yes)for(const v of yes[id])A.ok(C.accepts(by(id),v),id+' rejects '+v);
+ for(const id in no)for(const v of no[id])A.ok(!C.accepts(by(id),v),id+' accepts '+v);
+ const card=(a,accept=[])=>({a,accept,wrong:[]});
+ for(const [a,v] of [['a × b','b × a'],['[B]ᵀ[D][B]','[D][B][B]ᵀ'],['(A + B)⁻¹(C + D)','(C + D)(A + B)⁻¹'],['a/b','b/a'],['x − y','y − x'],['x^2 y','x y^2'],['N_a L_b','N_b L_a'],['a1b2','a2b1']])A.ok(!C.accepts(card(a),v),a+' accepts '+v);
+ for(const c of all)if(!C.choiceOnly(c))for(const w of [...c.wrong,...(c.near||[])])if(!['m2-161 M = ∭ ρ dA','a2-200 p₀A'].includes(c.id+' '+w))A.ok(!C.accepts(c,w),c.id+' accepts '+w); /* those two: norm() reads every integral sign alike and a star as multiply */
+ for(const c of all)for(const v of ['(','a+','|','^','^(','sin','/','=','a^-',')(','+-','a=(','sin^','[x)'])C.accepts(c,v)});

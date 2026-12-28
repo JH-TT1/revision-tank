@@ -30,7 +30,42 @@ const sideOf=q=>{const m=NAMED.exec(q);if(!m)return null;const r=bare(norm('='+m
 const sidesOf=a=>{const one=sideOf(a);if(one)return [one];const l=a.split(/,\s+/).map(sideOf);return l.length>1&&l.every(Boolean)?l:null};
 const named=card=>{const l=sidesOf(card.a),key=l&&l.map(p=>p.r).join();return l&&!(card.wrong||[]).some(w=>w.includes('=')&&(bare(norm(w.slice(w.indexOf('='))))===key||(sidesOf(w)||[]).map(p=>p.r).join()===key))?l:null};
 const rightSide=(card,v)=>{const l=named(card);if(!l)return false;if(l.length===1)return bare(norm('='+v))===l[0].r;const w=String(v).split(/[,;]|\band\b/i).filter(q=>q.trim());return w.length===l.length&&w.every((q,i)=>{const m=/^\s*([^=]+)=([^=]+)$/.exec(q);return m?norm(m[1])===norm(l[i].name)&&bare(norm('='+m[2]))===l[i].r:bare(norm('='+q))===l[i].r})};
-const accepts=(card,v)=>{const n=norm(v);if(!n)return false;const al=[card.a,...card.accept].map(norm);return al.includes(n)||al.some(a=>a.length>3&&bare(n)===bare(a))||rightSide(card,v)};
+/* ---------- the same sum or product in another order ----------
+   canon() rewrites a tidied answer with its terms, and the factors of each term, in a fixed order, so that
+   "cos a sin b + cos b sin a" is "sin a cos b + cos a sin b". Signs stay with their terms and nothing crosses a division.
+   how: -1 leave alone (integrals, sums, answers in words), 0 terms only, 1 also whole factors such as sin a or (x + y), 2 also single symbols. orderOf() picks it from the card's own
+   answer, because matrices, cross products, derivatives and lettered subscripts do not survive being swapped round */
+const FUNC='sinh|cosh|tanh|sin|cos|tan|sec|cot|sqrt|ln|exp',GREEK='gamma|theta|omega|rho|mu|phi|psi|nu|beta|xi|sigma|lambda|alpha|delta|eps|tau|pi|inf';
+const orderOf=a=>/[∫∬∭∮Σ]|\b(int|sum|lim)|(^|\s)(to|and|or|of|in|on|at|by|is|the|with|from|for)\s/.test(a)?-1:/[×∇∂ᵀ\[]|⁻¹|\^\(?[-−]1|\b(det|div|curl|grad)\b|d\/d/.test(a)?0:/[_′″⁗'"ᵢ\u0304\u0307\u0308]|\bd[A-Za-z]/.test(a.normalize('NFD'))||/[A-Za-z]{4}|[A-Za-z]{3}/.test(a.replace(/sinh?|cosh?|tanh?|sec|cot|sqrt|ln|exp/g,' '))?1:2;
+/* index just past the bracket or bar that opens at i, or -1 */
+const shut=(s,i)=>{if(s[i]==='|'){const j=s.indexOf('|',i+1);return j<0?-1:j+1}let d=0;for(let j=i;j<s.length;j++){if('([{'.includes(s[j]))d++;else if(')]}'.includes(s[j])&&!--d)return j+1}return -1};
+/* cut at the top level, before each character that at() picks */
+const cut=(s,at)=>{const out=[];let from=0;for(let i=0;i<s.length;){if('([{|'.includes(s[i])){const j=shut(s,i);if(j<0)return null;i=j;continue}if(at(s,i)){out.push(s.slice(from,i));from=i}i++}out.push(s.slice(from));return out};
+const inside=(s,how)=>{const c=canon(s.slice(1,-1),how);return s[0]==='|'?'|'+c+'|':/^\+[^+\-/=<>,]*$/.test(c)?c.slice(1):'('+c+')'};
+const factors=(s,how)=>{
+ const out=[],fn=new RegExp('^('+FUNC+')'),sym=new RegExp('^('+GREEK+'|½|\\d+|[a-z]\\d*)');let i=0;
+ const power=()=>{if(s[i]!=='^')return '';let j=i+1;if(s[j]==='-')j++;if(s[j]==='('){const k=shut(s,j),t='^'+s.slice(i+1,j)+inside(s.slice(j,k),how);i=k;return t}const m=/^(\d+|[a-z]+)/.exec(s.slice(j)),k=j+(m?m[0].length:0),t=s.slice(i,k);i=k||i+1;return t};
+ while(i<s.length){
+  const at=i,rest=s.slice(i);let m;
+  if('([{|'.includes(s[i])){const k=shut(s,i);let t=inside(s.slice(i,k),how);i=k;t+=power();out.push(t)}
+  else if(m=fn.exec(rest)){i+=m[0].length;let t=m[0]+power();if('([{|'.includes(s[i]||' ')){const k=shut(s,i);t+=inside(s.slice(i,k),how);i=k}else{const from=i;while(i<s.length&&!'([{|'.includes(s[i])&&!fn.test(s.slice(i)))i++;t+=s.slice(from,i)}out.push(t+power())}
+  else if(how===2&&(m=sym.exec(rest))){i+=m[0].length;out.push(m[0]+power())}
+  else{let t='';while(i<s.length&&!'([{|'.includes(s[i])&&!fn.test(s.slice(i))){if(s[i]==='^')t+=power();else t+=s[i++]}out.push(t)}
+  if(i<=at)return [s];
+ }
+ return out};
+function canon(s,how){
+ const rel=cut(s,(s,i)=>/[=<>,]/.test(s[i])&&!(s[i]==='='&&/[<>]/.test(s[i-1]||'')));if(!rel)return s;
+ const sides=rel.map(r=>{const op=(/^(<=|>=|[=<>,])/.exec(r)||[''])[0],terms=cut(r.slice(op.length),(s,i)=>/[+-]/.test(s[i])&&i>0&&!/[\^/]/.test(s[i-1]));
+  if(!terms)return {op,t:r.slice(op.length)};
+  return {op,t:terms.filter(Boolean).map(t=>{const sign=t[0]==='-'?'-':'+',parts=cut(t.replace(/^[+-]/,''),(s,i)=>s[i]==='/');
+   return sign+(parts?parts.map((q,i)=>{const f=how>0?factors(i?q.slice(1):q,how):[i?q.slice(1):q];return (i?'/':'')+(i?f:f.sort()).join('*')}).join(''):t)}).sort().join('')}});
+ /* an equation may be written either way round */
+ if(sides.length===2&&sides[1].op==='=')return sides.map(x=>x.t).sort().join('=');
+ return sides.map(x=>x.op+x.t).join('')}
+const reordered=(card,v)=>{const how=orderOf(card.a);if(how<0)return false;const c=s=>canon(norm('='+s).slice(1),how),n=c(v),l=named(card);
+ return [card.a,...card.accept].some(a=>c(a)===n)||!!l&&l.length===1&&!String(v).includes('=')&&c(card.a.slice(card.a.indexOf('=')+1))===n};
+const accepts=(card,v)=>{const n=norm(v);if(!n)return false;const al=[card.a,...card.accept].map(norm);return al.includes(n)||al.some(a=>a.length>3&&bare(n)===bare(a))||rightSide(card,v)||reordered(card,v)};
 /* only the hidden symbols of a hint, in order. Commas, spaces and "and" between them are fine, and a symbol hidden twice may be typed once */
 const fills=(gaps,v)=>{if(!gaps.length)return false;const n=norm('='+String(v).replace(/[,;]|\band\b/gi,' '));return n===norm('='+gaps.join(' '))||n===norm('='+[...new Set(gaps)].join(' '))};
 const mask=a=>{let k=0;return [...a].map((c,j)=>/[A-Za-z0-9α-ωΑ-Ω]/.test(c)?((k++%2===0||j===0)?c:'_'):c).join('')};
@@ -224,6 +259,6 @@ function overturn(S,s,p,d){
  return answer(S,s,p,true,d);
 }
 const setExam=(S,p,exam,d)=>{mod(S,p.id).exam=exam;for(const c of p.cards){const x=S.cards[c.id];if(x&&x.lv>=4&&x.next>d){const n=nextDate(x.step||0,x.last||d,exam);x.next=n>d?n:addDays(d,1)}}};
-return {LEVELS,TIERS,STAGES,STEPS,day,addDays,daysBetween,norm,accepts,fills,cue,mask,shuffle,mode,choiceOnly,options,optionText,strength,tally,weakCards,suggest,tookTurn,checkPack,freshState,checkState,mod,card,today,examOf,nextDate,counts,markStages,dueCards,learnSession,reviewSession,shortSession,untilSession,reached,LENGTH,REVIEW,pick,level,answer,overturn,setExam,modOf,pace,quota,goalCount};
+return {LEVELS,TIERS,STAGES,STEPS,day,addDays,daysBetween,norm,canon,accepts,fills,cue,mask,shuffle,mode,choiceOnly,options,optionText,strength,tally,weakCards,suggest,tookTurn,checkPack,freshState,checkState,mod,card,today,examOf,nextDate,counts,markStages,dueCards,learnSession,reviewSession,shortSession,untilSession,reached,LENGTH,REVIEW,pick,level,answer,overturn,setExam,modOf,pace,quota,goalCount};
 })();
 if(typeof module!=='undefined')module.exports=Core;
