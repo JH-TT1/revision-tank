@@ -92,6 +92,7 @@ body.drill #app{min-height:100vh;display:flex;flex-direction:column;padding-top:
 .ask{padding:4px 0 20px}.ask.see{display:grid;gap:16px}.ask.see>*{min-width:0}
 .lv{color:var(--accent);font-size:14.5px;font-weight:600;margin-bottom:6px}.see .lv{margin:0 0 -10px}
 .q{font-family:var(--serif);font-size:22px;line-height:1.42;font-weight:400;text-wrap:balance;letter-spacing:0}
+.cue{margin:-8px 0 14px;color:var(--mut);font-size:17px;line-height:1.5}
 .about,.why,.card>p{font-family:var(--serif);font-size:17px;line-height:1.55}
 .ans{font-family:var(--serif);font-size:21px;line-height:1.5;background:var(--soft);padding:16px;border-radius:12px;text-align:center}
 .fit{overflow-x:auto;overflow-y:hidden;scrollbar-width:none}.fit::-webkit-scrollbar{display:none}
@@ -119,7 +120,7 @@ body.drill #app{min-height:100vh;display:flex;flex-direction:column;padding-top:
 .sum{justify-items:center;text-align:center;padding-top:34px}.sum>.goal,.sum>div:first-child{width:100%}.sum .won{font:600 40px/1 var(--serif);color:var(--accent)}
 .katex{font-size:1.06em}
 /* short screen: the keyboard is open, so make room for the question */
-@media(max-height:520px){.where{margin:8px 0}.ask{padding:2px 0 10px}body.drill:has(.dock) .qh,body.drill:has(.dock) .where,body.drill:has(.dock) .lv{display:none}body.drill:has(.dock) .seg,body.drill:has(.dock) .meter{margin-bottom:10px}.hint{margin-bottom:2px;font-size:18px;padding:0}.dock .in{min-height:46px;padding:8px 12px}.dock .btn{min-height:42px;padding:6px}.dock .tabs button{min-height:34px}.dock .keys{padding:4px 0 0}.dock .keys button{height:42px}.q{font-size:18px}.live{min-height:40px;padding:4px 2px}.live .small{display:none}}
+@media(max-height:520px){.where{margin:8px 0}.ask{padding:2px 0 10px}body.drill:has(.dock) .qh,body.drill:has(.dock) .where,body.drill:has(.dock) .lv{display:none}body.drill:has(.dock) .seg,body.drill:has(.dock) .meter{margin-bottom:10px}.cue{margin:-6px 0 4px;font-size:15.5px}.hint{margin-bottom:2px;font-size:18px;padding:0}.dock .in{min-height:46px;padding:8px 12px}.dock .btn{min-height:42px;padding:6px}.dock .tabs button{min-height:34px}.dock .keys{padding:4px 0 0}.dock .keys button{height:42px}.q{font-size:18px}.live{min-height:40px;padding:4px 2px}.live .small{display:none}}
 /* lists and settings */
 .group{display:grid;gap:12px;padding:22px 0;border-top:1px solid var(--line)}
 summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:48px}summary::-webkit-details-marker{display:none}

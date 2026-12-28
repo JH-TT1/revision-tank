@@ -2,7 +2,7 @@
  "kind": "revision-pack",
  "format": 1,
  "id": "s2",
- "version": 11,
+ "version": 12,
  "title": "Structures 2",
  "year": 2,
  "term": 1,
@@ -18,6 +18,7 @@
    "tier": "K",
    "q": "Stiffness form: loads R in terms of displacements r",
    "a": "R = K r",
+   "ask": "using K and r",
    "accept": [
     "kr"
    ],
@@ -35,6 +36,7 @@
    "tier": "K",
    "q": "Flexibility form: displacements r in terms of loads R",
    "a": "r = F R",
+   "ask": "using F and R",
    "accept": [
     "fr"
    ],
@@ -52,6 +54,7 @@
    "tier": "K",
    "q": "Flexibility matrix F in terms of the stiffness matrix K",
    "a": "F = K⁻¹",
+   "ask": "using K",
    "accept": [
     "k^-1",
     "1/k",
@@ -95,6 +98,7 @@
    "tier": "K",
    "q": "Axial stiffness of a bar",
    "a": "EA/ℓ",
+   "ask": "using E, A and ℓ",
    "accept": [
     "ea/l",
     "ea/ell"
@@ -179,6 +183,7 @@
    "tier": "K",
    "q": "Bar with varying section EA(s): N = …",
    "a": "δ / ∫ ds/EA(s)",
+   "ask": "using the extension δ and an integral of EA(s)",
    "accept": [
     "delta/intds/ea",
     "delta/(intds/ea)"
@@ -197,6 +202,7 @@
    "tier": "K",
    "q": "Unit load method for beams: F_ij = …",
    "a": "∫ M_i M̄_j / EI dz",
+   "ask": "Integral along z, using M_i, M̄_j and EI",
    "accept": [
     "intmimj/eidz",
     "int(mi*mj/ei)dz",
@@ -216,6 +222,7 @@
    "tier": "K",
    "q": "Unit load method for pin-jointed frames",
    "a": "r = Σ N_b N̄_b L_b /(E_b A_b)",
+   "ask": "as a sum over bars, using N_b, N̄_b, L_b, E_b and A_b",
    "accept": [
     "sumnbnbarlb/ebab",
     "sumnnbarl/ea"
@@ -234,6 +241,7 @@
    "tier": "K",
    "q": "Engineers’ theory of bending: curvature = …",
    "a": "M/EI",
+   "ask": "using M, E and I",
    "accept": [
     "m/ei"
    ],
@@ -251,6 +259,7 @@
    "tier": "K",
    "q": "Units of a flexibility coefficient for displacement/force",
    "a": "length³/EI",
+   "ask": "using length and EI",
    "accept": [
     "l^3/ei",
     "length^3/ei"
@@ -269,6 +278,7 @@
    "tier": "K",
    "q": "Maxwell’s reciprocal theorem: F_ij vs F_ji",
    "a": "F_ij = F_ji (F is symmetric)",
+   "ask": "Whole equation",
    "accept": [
     "fij=fji",
     "symmetric"
@@ -287,6 +297,7 @@
    "tier": "K",
    "q": "Inverse of [a b; b d]",
    "a": "1/(ad − b²) [d −b; −b a]",
+   "ask": "A factor times a matrix, written [p q; r s]",
    "accept": [
     "1/(ad-b^2)[d-b;-ba]"
    ],
@@ -304,6 +315,7 @@
    "tier": "K",
    "q": "Degree of indeterminacy of a pin-jointed plane frame",
    "a": "m = b + r − 2j",
+   "ask": "using b bars, r reactions and j joints",
    "accept": [
     "b+r-2j",
     "m=b+r-2j"
@@ -322,6 +334,7 @@
    "tier": "K",
    "q": "Condensed flexibility after releasing redundancies: G = …",
    "a": "F_nn − F_nm F_mm⁻¹ F_mn",
+   "ask": "using F_nn, F_nm, F_mm and F_mn",
    "accept": [
     "fnn-fnmfmm^-1fmn"
    ],
@@ -339,6 +352,7 @@
    "tier": "K",
    "q": "Redundant forces from compatibility",
    "a": "R_m = −F_mm⁻¹ F_mn R_n",
+   "ask": "using F_mm, F_mn and R_n",
    "accept": [
     "rm=-fmm^-1fmnrn",
     "-fmm^-1fmnrn"
@@ -380,6 +394,7 @@
    "tier": "K",
    "q": "Natural frequency of a mass–spring system",
    "a": "ω = √(k/m)",
+   "ask": "using k and m",
    "accept": [
     "sqrt(k/m)",
     "omega=sqrt(k/m)"
@@ -420,6 +435,7 @@
    "tier": "K",
    "q": "Damping ratio ξ",
    "a": "c/(2√(km))",
+   "ask": "using c, k and m",
    "accept": [
     "c/(2sqrt(km))",
     "c/2sqrt(km)",
@@ -440,6 +456,7 @@
    "tier": "K",
    "q": "Damped natural frequency",
    "a": "ω_d = ω_u√(1 − ξ²)",
+   "ask": "using ω_u and ξ",
    "accept": [
     "omegasqrt(1-xi^2)",
     "omegad=omegasqrt(1-xi^2)"
@@ -458,6 +475,7 @@
    "tier": "K",
    "q": "MDOF natural frequencies come from …",
    "a": "det(K − ω²M) = 0",
+   "ask": "Whole equation, using K, M and ω",
    "accept": [
     "det(k-omega^2m)=0",
     "det(k-lambdam)=0"
@@ -476,6 +494,7 @@
    "tier": "K",
    "q": "Orthogonality of mode shapes with the mass matrix (i ≠ j)",
    "a": "φ_iᵀ M φ_j = 0",
+   "ask": "Whole equation, using φ_i, φ_j and M",
    "accept": [
     "phiitmphij=0"
    ],
@@ -493,6 +512,7 @@
    "tier": "K",
    "q": "Orthogonality of mode shapes with the stiffness matrix (i ≠ j)",
    "a": "φ_iᵀ K φ_j = 0",
+   "ask": "Whole equation, using φ_i, φ_j and K",
    "accept": [
     "phiitkphij=0"
    ],
@@ -510,6 +530,7 @@
    "tier": "K",
    "q": "Modal mass of mode i",
    "a": "m_i = φ_iᵀ M φ_i",
+   "ask": "using φ_i and M",
    "accept": [
     "phiitmphii"
    ],
@@ -590,6 +611,7 @@
    "tier": "K",
    "q": "Dynamic magnification at resonance (Ω = 1)",
    "a": "1/(2ξ)",
+   "ask": "using ξ",
    "accept": [
     "1/(2xi)",
     "1/2xi"
@@ -608,6 +630,7 @@
    "tier": "K",
    "q": "Phase of the response at resonance",
    "a": "90° lag",
+   "ask": "Give the angle in degrees, and say lead or lag",
    "accept": [
     "90",
     "-90",
@@ -628,6 +651,7 @@
    "tier": "K",
    "q": "MDOF receptance matrix in modal form",
    "a": "H(ω) = Φ D(ω) Φᵀ",
+   "ask": "using Φ and D(ω)",
    "accept": [
     "phidphit",
     "h=phidphit"
@@ -646,6 +670,7 @@
    "tier": "K",
    "q": "Undamped forced response, direct method",
    "a": "r0 = (K − ω²M)⁻¹ R0",
+   "ask": "using K, M, ω and R0",
    "accept": [
     "(k-omega^2m)^-1r0"
    ],
@@ -725,6 +750,7 @@
    "tier": "K",
    "q": "Beam statics: shear force S and distributed load w",
    "a": "dS/dz = −w",
+   "ask": "Whole equation, for dS/dz",
    "accept": [
     "-w"
    ],
@@ -742,6 +768,7 @@
    "tier": "K",
    "q": "Beam statics: bending moment M and shear force S",
    "a": "dM/dz = S",
+   "ask": "Whole equation, for dM/dz",
    "accept": [
     "s"
    ],
@@ -759,6 +786,7 @@
    "tier": "K",
    "q": "Beam bending: moment M in terms of deflection v",
    "a": "M = −EI v″",
+   "ask": "using E, I and v",
    "accept": [
     "-eiv\""
    ],
@@ -776,6 +804,7 @@
    "tier": "K",
    "q": "Beam vibration equation",
    "a": "ρA v̈ + EI v⁗ = w",
+   "ask": "Whole equation, using ρA, EI, v and w",
    "accept": [
     "rhoav..+eiv\"\"=w"
    ],
@@ -793,6 +822,7 @@
    "tier": "K",
    "q": "General solution of V⁗ = λ⁴V",
    "a": "C1 sinh λz + C2 cosh λz + C3 sin λz + C4 cos λz",
+   "ask": "Four terms in λz, with constants C1 to C4",
    "accept": [
     "sinh,cosh,sin,cos"
    ],
@@ -832,6 +862,7 @@
    "tier": "K",
    "q": "Boundary conditions: clamped end",
    "a": "V = 0, V′ = 0",
+   "ask": "Two conditions on V or its derivatives",
    "accept": [
     "v=0,v'=0",
     "v=0andv'=0"
@@ -850,6 +881,7 @@
    "tier": "K",
    "q": "Boundary conditions: free end",
    "a": "V″ = 0, V‴ = 0",
+   "ask": "Two conditions on V or its derivatives",
    "accept": [
     "v\"=0,v'\"=0",
     "v''=0,v'''=0",
@@ -891,6 +923,7 @@
    "tier": "K",
    "q": "Generalised forces when r = Φq",
    "a": "Q = Φᵀ R",
+   "ask": "using Φ and R",
    "accept": [
     "q=phitr",
     "phitr"
@@ -909,6 +942,7 @@
    "tier": "K",
    "q": "Gravity potential of a pendulum of length ℓ for small θ",
    "a": "U = mgℓθ²/2",
+   "ask": "using m, g, ℓ and θ",
    "accept": [
     "mglthe^2/2",
     "mgltheta^2/2",
@@ -951,6 +985,7 @@
    "tier": "K",
    "q": "Euler buckling load (pinned–pinned)",
    "a": "P_crit = π²EI/L²",
+   "ask": "using E, I and L",
    "accept": [
     "pi^2ei/l^2"
    ],
@@ -968,6 +1003,7 @@
    "tier": "K",
    "q": "Buckling ODE for a pinned strut",
    "a": "EI v″ + P v = 0, μ² = P/EI",
+   "ask": "Whole equation, using E, I, v and P",
    "accept": [
     "eiv\"+pv=0"
    ],
@@ -985,6 +1021,7 @@
    "tier": "K",
    "q": "Effective length: clamped–free (flagpole)",
    "a": "2L",
+   "ask": "A multiple of L",
    "accept": [
     "2l"
    ],
@@ -1002,6 +1039,7 @@
    "tier": "K",
    "q": "Effective length: clamped–clamped",
    "a": "0.5L",
+   "ask": "A multiple of L",
    "accept": [
     "0.5l",
     "l/2"
@@ -1020,8 +1058,10 @@
    "tier": "K",
    "q": "Critical stress and slenderness",
    "a": "σ_crit = π²E/(L_eff/r)², r = √(I/A)",
+   "ask": "using E, L_eff, I and A",
    "accept": [
-    "pi^2e/(leff/r)^2"
+    "pi^2e/(leff/r)^2",
+    "σ_crit = π²E/(L_eff/r)²"
    ],
    "wrong": [
     "σ_crit = πE/(L_eff/r)",
@@ -1037,6 +1077,7 @@
    "tier": "K",
    "q": "Transition slenderness ratio",
    "a": "R_trans = π√(2E/σ_Y)",
+   "ask": "using E and σ_Y",
    "accept": [
     "pisqrt(2e/sigmay)"
    ],
@@ -1054,6 +1095,7 @@
    "tier": "K",
    "q": "Rankine (interaction) formula",
    "a": "1/P = 1/P_crit + 1/P_Y",
+   "ask": "Whole equation, using P, P_crit and P_Y",
    "accept": [
     "1/p=1/pcrit+1/py"
    ],
@@ -1207,6 +1249,7 @@
    "tier": "Q",
    "q": "Moment of inertia of a uniform rod (mass M) about its end",
    "a": "ML²/3",
+   "ask": "using M and L",
    "accept": [
     "ml^2/3"
    ],
@@ -1224,6 +1267,7 @@
    "tier": "Q",
    "q": "Rotational kinetic energy",
    "a": "½Jθ̇²",
+   "ask": "using J and θ̇",
    "accept": [
     "1/2jthetadot^2",
     "0.5jthetadot^2",
@@ -1243,6 +1287,7 @@
    "tier": "Q",
    "q": "Small-angle approximations",
    "a": "sinθ ≈ θ, cosθ ≈ 1 − θ²/2",
+   "ask": "Give both sinθ and cosθ",
    "accept": [
     "theta,1-theta^2/2"
    ],
@@ -1415,6 +1460,7 @@
    "tier": "K",
    "q": "Frequency ratio Ω in forced vibration",
    "a": "Ω = ω/ω_u",
+   "ask": "using ω and ω_u",
    "accept": [
     "w/wu",
     "omega/omegau"
@@ -1495,6 +1541,7 @@
    "tier": "K",
    "q": "Bending stress at distance y from the neutral axis",
    "a": "σ = My/I",
+   "ask": "using M, y and I",
    "accept": [
     "my/i"
    ],
@@ -1513,6 +1560,7 @@
    "tier": "K",
    "q": "Hooke’s law for a material",
    "a": "σ = Eε",
+   "ask": "using E and ε",
    "accept": [
     "e*eps",
     "e epsilon",
@@ -1570,6 +1618,7 @@
    "tier": "K",
    "q": "Parallel axis theorem for a section",
    "a": "I = I_c + Ad²",
+   "ask": "using I_c, A and d",
    "accept": [
     "ic+ad^2",
     "ic+ad²"
@@ -1589,6 +1638,7 @@
    "tier": "K",
    "q": "Two springs in series",
    "a": "1/k = 1/k₁ + 1/k₂",
+   "ask": "using k₁ and k₂",
    "accept": [
     "1/k1+1/k2"
    ],
@@ -1607,6 +1657,7 @@
    "tier": "K",
    "q": "Two springs in parallel",
    "a": "k = k₁ + k₂",
+   "ask": "using k₁ and k₂",
    "accept": [
     "k1+k2"
    ],
@@ -1625,6 +1676,7 @@
    "tier": "K",
    "q": "Strain energy in a spring stretched by x",
    "a": "U = ½kx²",
+   "ask": "using k and x",
    "accept": [
     "0.5kx^2",
     "0.5kx²",
@@ -1649,6 +1701,7 @@
    "tier": "K",
    "q": "Strain energy in a bar with tension N",
    "a": "U = N²L/(2EA)",
+   "ask": "using N, L, E and A",
    "accept": [
     "n^2l/(2ea)",
     "n²l/(2ea)",
@@ -1670,6 +1723,7 @@
    "tier": "K",
    "q": "Strain energy in a beam in bending",
    "a": "U = ∫ M²/(2EI) dz",
+   "ask": "as an integral along z, using M, E and I",
    "accept": [
     "∫m^2/(2ei)dz",
     "∫m²/(2ei)dz",
@@ -1709,6 +1763,7 @@
    "tier": "K",
    "q": "Effective length: clamped–pinned",
    "a": "0.7L",
+   "ask": "A multiple of L",
    "accept": [
     "0.699l",
     "0.7l"
@@ -1728,6 +1783,7 @@
    "tier": "K",
    "q": "Slenderness ratio",
    "a": "L_eff/r",
+   "ask": "using L_eff and r",
    "accept": [
     "leff/r"
    ],
@@ -2062,10 +2118,14 @@
    "tier": "K",
    "q": "In the bar element, what are c and s?",
    "a": "cos α and sin α",
+   "ask": "Say what each one equals",
    "accept": [
     " cos α and sin α",
     "cosalpha and sinalpha",
-    "cos and sin"
+    "cos and sin",
+    "cos α, sin α",
+    "c = cos α, s = sin α",
+    "c = cos α and s = sin α"
    ],
    "wrong": [
     "chord and span",
@@ -2183,6 +2243,7 @@
    "tier": "K",
    "q": "What is λ in det(K − λM) = 0?",
    "a": "ω²",
+   "ask": "in terms of ω",
    "accept": [
     " ω²",
     "omega^2",
@@ -2406,6 +2467,7 @@
    "tier": "K",
    "q": "What is μ in v″ + μ²v = 0 for a strut?",
    "a": "√(P/EI)",
+   "ask": "using P, E and I",
    "accept": [
     " √(P/EI)",
     "sqrt(p/ei)",
@@ -2643,6 +2705,7 @@
    "tier": "K",
    "q": "Units of a flexibility coefficient for rotation/moment",
    "a": "length/EI",
+   "ask": "using length and EI",
    "accept": [
     "l/ei",
     "length/(ei)"
@@ -2760,6 +2823,7 @@
    "tier": "K",
    "q": "Critical damping coefficient",
    "a": "2√(km)",
+   "ask": "using k and m",
    "accept": [
     "2sqrt(km)"
    ],
@@ -2783,6 +2847,7 @@
    "tier": "K",
    "q": "Decay rate α in the free response e^(−αt)",
    "a": "ξω_u",
+   "ask": "using ξ and ω_u",
    "accept": [
     "xiomegau",
     "c/2m",
@@ -2850,6 +2915,7 @@
    "tier": "K",
    "q": "Modal stiffness over modal mass, k_i/m_i = …",
    "a": "λ_i",
+   "ask": "Give the symbol",
    "accept": [
     "lambdai",
     "ω_i²",
@@ -3059,6 +3125,7 @@
    "tier": "K",
    "q": "Rayleigh (proportional) damping matrix",
    "a": "C = αM + βK",
+   "ask": "using M, K and constants α and β",
    "accept": [
     "alpham+betak",
     "αM + βK"
@@ -3173,6 +3240,7 @@
    "tier": "K",
    "q": "Boundary conditions: simply supported end",
    "a": "V = 0, V″ = 0",
+   "ask": "Two conditions on V or its derivatives",
    "accept": [
     "v=0,v''=0"
    ],
@@ -3261,6 +3329,7 @@
    "tier": "K",
    "q": "Mode shapes of a simply supported beam",
    "a": "sin(nπz/L)",
+   "ask": "using n, z and L",
    "accept": [
     "sin(npiz/l)"
    ],
@@ -3284,6 +3353,7 @@
    "tier": "K",
    "q": "Cantilever beam: frequency equation",
    "a": "1 + cos λL cosh λL = 0",
+   "ask": "Whole equation, in λL",
    "accept": [
     "cosλLcoshλL=-1"
    ],
@@ -3353,6 +3423,7 @@
    "tier": "K",
    "q": "Gravity terms in Lagrange: height risen by a pendulum bob, to second order",
    "a": "ℓθ²/2",
+   "ask": "using ℓ and θ",
    "accept": [
     "ltheta^2/2"
    ],
@@ -3445,6 +3516,7 @@
    "tier": "K",
    "q": "Hamilton’s principle (conservative system)",
    "a": "δ∫(T − U) dt = 0",
+   "ask": "Whole equation, using T and U",
    "accept": [
     "δ∫(T-U)dt=0"
    ],
@@ -3556,6 +3628,7 @@
    "tier": "K",
    "q": "Buckling load of mode n, pinned–pinned strut",
    "a": "n²π²EI/L²",
+   "ask": "using n, E, I and L",
    "accept": [
     "n^2pi^2ei/l^2"
    ],
@@ -3579,6 +3652,7 @@
    "tier": "K",
    "q": "Pinned strut with a support at mid-height: P_crit",
    "a": "4π²EI/L²",
+   "ask": "using E, I and L",
    "accept": [
     "4pi^2ei/l^2"
    ],
@@ -3602,6 +3676,7 @@
    "tier": "K",
    "q": "Clamped–pinned strut: buckling equation",
    "a": "tan μL = μL",
+   "ask": "Whole equation, in μL",
    "accept": [
     "tanmul=mul"
    ],
@@ -3625,6 +3700,7 @@
    "tier": "K",
    "q": "Strut with a fixed end: what is added to A cos μz + B sin μz?",
    "a": "C z + D",
+   "ask": "Two terms, with constants C and D",
    "accept": [
     "cz+d"
    ],
@@ -3740,6 +3816,7 @@
    "tier": "K",
    "q": "Constant a in the Rankine stress formula",
    "a": "σ_Y/(π²E)",
+   "ask": "using σ_Y and E",
    "accept": [
     "sigmay/(pi^2e)"
    ],
@@ -3809,6 +3886,7 @@
    "tier": "K",
    "q": "Initially curved strut y = y_d + y_o: which part gives the curvature in M = −EI y″?",
    "a": "y_d only",
+   "ask": "Give the symbol",
    "accept": [
     "yd",
     "y_d",
@@ -3834,6 +3912,7 @@
    "tier": "K",
    "q": "Safety factor against buckling",
    "a": "P_crit/P",
+   "ask": "using P and P_crit",
    "accept": [
     "pcrit/p",
     "σ_crit/σ"
@@ -4510,6 +4589,7 @@
    "tier": "K",
    "q": "“Resonance”: what are you told?",
    "a": "ω = ω_u",
+   "ask": "Whole equation, using ω and ω_u",
    "accept": [
     "Ω = 1",
     "ω=ω_n",
@@ -4552,6 +4632,7 @@
    "tier": "K",
    "q": "Symmetric two-DoF system with the same load on both: what can you say?",
    "a": "r₁ = r₂",
+   "ask": "Whole equation, linking r₁ and r₂",
    "accept": [
     "r1=r2"
    ],
@@ -4718,6 +4799,7 @@
    "tier": "K",
    "q": "Size of the product of an m × n matrix and an n × p matrix",
    "a": "m × p",
+   "ask": "Give rows × columns",
    "accept": [
     "mxp",
     "m by p"
@@ -4758,6 +4840,7 @@
    "tier": "K",
    "q": "Moment of inertia J of any body about an axis",
    "a": "∫ r² dm",
+   "ask": "Integral, using r and the mass m",
    "accept": [
     "∫r^2 dm"
    ],
@@ -4861,8 +4944,13 @@
    "tier": "K",
    "q": "V = C₁ sinh λz + C₂ cosh λz + C₃ sin λz + C₄ cos λz, simply supported at z = 0. What follows?",
    "a": "C₂ = C₄ = 0",
+   "ask": "Which constants are zero?",
    "accept": [
-    "C2=C4=0"
+    "C2=C4=0",
+    "C2 and C4",
+    "C2, C4",
+    "C2 = 0, C4 = 0",
+    "C2 = 0 and C4 = 0"
    ],
    "wrong": [
     "C₁ = C₃ = 0",
@@ -4880,8 +4968,10 @@
    "tier": "K",
    "q": "V = C₁ sinh λz + C₂ cosh λz + C₃ sin λz + C₄ cos λz, built in at z = 0. What follows?",
    "a": "C₃ = −C₁ and C₄ = −C₂",
+   "ask": "Two equations linking the constants",
    "accept": [
-    "C3=-C1 and C4=-C2"
+    "C3=-C1 and C4=-C2",
+    "C3 = −C1, C4 = −C2"
    ],
    "wrong": [
     "C₂ = C₄ = 0",

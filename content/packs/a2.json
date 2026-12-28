@@ -2,7 +2,7 @@
  "kind": "revision-pack",
  "format": 1,
  "id": "a2",
- "version": 10,
+ "version": 11,
  "title": "Aerodynamics 2",
  "year": 2,
  "term": 1,
@@ -15,6 +15,7 @@
    "tier": "K",
    "q": "Definition of the pressure coefficient Cp",
    "a": "(p − p∞)/(½ρU∞²)",
+   "ask": "using p, p∞, ρ and U∞",
    "accept": [
     "(p-pinf)/(0.5rhou^2)",
     "(p-pinf)/(1/2rhou^2)",
@@ -100,6 +101,7 @@
    "tier": "K",
    "q": "How do you find stagnation points from F(z)?",
    "a": "solve dF/dz = 0",
+   "ask": "Which equation do you solve?",
    "accept": [
     "dF/dz=0",
     "df/dz=0",
@@ -138,6 +140,7 @@
    "tier": "K",
    "q": "Surface Cp on a non-lifting cylinder",
    "a": "1 − 4sin²θ",
+   "ask": "using θ",
    "accept": [
     "1-4sin^2theta",
     "1-4sin^2(theta)",
@@ -157,6 +160,7 @@
    "tier": "K",
    "q": "Where on a non-lifting cylinder is p = p∞?",
    "a": "θ = ±30°, ±150°",
+   "ask": "Give the angles in degrees",
    "accept": [
     "30",
     "30deg",
@@ -178,6 +182,7 @@
    "tier": "K",
    "q": "Kutta–Joukowski lift per unit span (Γ anticlockwise positive)",
    "a": "L = −ρU∞Γ",
+   "ask": "using ρ, U∞ and Γ",
    "accept": [
     "-rhouinfgamma",
     "-rhougamma",
@@ -197,6 +202,7 @@
    "tier": "K",
    "q": "Sign convention for Γ in this course",
    "a": "anticlockwise positive",
+   "ask": "In words: which way is positive?",
    "accept": [
     "anticlockwise",
     "anticlockwisepositive",
@@ -277,6 +283,7 @@
    "tier": "K",
    "q": "Image of a vortex Γ at (0, h) in the wall y = 0",
    "a": "vortex −Γ at (0, −h)",
+   "ask": "Give its strength and its position",
    "accept": [
     "-gammaat(0,-h)",
     "-gamma",
@@ -297,11 +304,13 @@
    "tier": "K",
    "q": "Image of a source m at (0, h) in the wall y = 0",
    "a": "source m at (0, −h)",
+   "ask": "Give its strength and its position",
    "accept": [
     "sourcem",
     "samesource",
     "+m",
-    "sourceat(0,-h)"
+    "sourceat(0,-h)",
+    "m at (0, −h)"
    ],
    "wrong": [
     "sink −m at (0, −h)",
@@ -358,6 +367,7 @@
    "tier": "K",
    "q": "Complex potential of a doublet (stream + doublet = cylinder)",
    "a": "μ/z",
+   "ask": "using μ and z",
    "accept": [
     "mu/z"
    ],
@@ -375,6 +385,7 @@
    "tier": "K",
    "q": "Stagnation point of a source m in stream U (Rankine half-body)",
    "a": "x = −m/(2πU)",
+   "ask": "using m and U",
    "accept": [
     "-m/(2piu)",
     "-m/2piu",
@@ -394,6 +405,7 @@
    "tier": "K",
    "q": "Reynolds number",
    "a": "ρVL/μ",
+   "ask": "using ρ, V, L and μ",
    "accept": [
     "rhovl/mu",
     "rho*v*l/mu"
@@ -465,6 +477,7 @@
    "tier": "K",
    "q": "Semi-axes of the ellipse from |z| = R (R > a) under z + a²/z",
    "a": "R + a²/R and R − a²/R",
+   "ask": "Two expressions, in R and a",
    "accept": [
     "r+a^2/r,r-a^2/r",
     "r+a^2/randr-a^2/r"
@@ -508,6 +521,7 @@
    "tier": "K",
    "q": "Flat-plate circulation from the Kutta condition",
    "a": "Γ = −πcU sinα",
+   "ask": "using c, U and α",
    "accept": [
     "-picusinalpha",
     "-4piruisnalpha",
@@ -527,6 +541,7 @@
    "tier": "K",
    "q": "Flat-plate lift coefficient (Joukowski)",
    "a": "2π sinα",
+   "ask": "using α",
    "accept": [
     "2pisinalpha",
     "2pialpha"
@@ -545,6 +560,7 @@
    "tier": "K",
    "q": "Front stagnation point on a flat plate: distance behind LE as a fraction of chord",
    "a": "sin²α",
+   "ask": "using α",
    "accept": [
     "sin^2alpha",
     "sinalpha^2",
@@ -657,6 +673,7 @@
    "tier": "K",
    "q": "Prandtl–Glauert correction",
    "a": "Cp = Cp0/√(1 − M∞²)",
+   "ask": "using Cp0 and M∞",
    "accept": [
     "cp0/sqrt(1-m^2)",
     "cp=cp0/sqrt(1-m^2)"
@@ -675,6 +692,7 @@
    "tier": "Q",
    "q": "Mach angle",
    "a": "μ = sin⁻¹(1/M)",
+   "ask": "using M",
    "accept": [
     "asin(1/m)",
     "arcsin(1/m)",
@@ -715,6 +733,7 @@
    "tier": "K",
    "q": "Across a shock, which stagnation quantity is unchanged?",
    "a": "T0",
+   "ask": "Give the symbol",
    "accept": [
     "t0",
     "stagnationtemperature",
@@ -753,6 +772,7 @@
    "tier": "K",
    "q": "Choked mass flow of air (SI)",
    "a": "ṁ = 0.0404 p0A*/√T0",
+   "ask": "a number times p0, A* and T0",
    "accept": [
     "0.0404p0a*/sqrt(t0)",
     "0.0404p0a/sqrt(t0)",
@@ -772,6 +792,7 @@
    "tier": "K",
    "q": "Area–velocity relation",
    "a": "dA/A = (M² − 1) du/u",
+   "ask": "using M and du/u",
    "accept": [
     "da/a=(m^2-1)du/u",
     "(m^2-1)du/u"
@@ -807,6 +828,7 @@
    "tier": "K",
    "q": "Minimum second-throat ratio to start a supersonic tunnel",
    "a": "A_D/A* = p01/p02 at M_test",
+   "ask": "as a ratio of stagnation pressures",
    "accept": [
     "p01/p02",
     "ad/a*=p01/p02"
@@ -846,6 +868,7 @@
    "tier": "K",
    "q": "Gas speed behind a moving shock (speed W into still air)",
    "a": "W(1 − ρ1/ρ2)",
+   "ask": "using W, ρ1 and ρ2",
    "accept": [
     "w(1-rho1/rho2)"
    ],
@@ -863,6 +886,7 @@
    "tier": "K",
    "q": "Strong-shock limit of the density ratio for air as M₁ → ∞",
    "a": "ρ₂/ρ₁ → 6",
+   "ask": "Give the number it tends to",
    "accept": [
     "6"
    ],
@@ -880,6 +904,7 @@
    "tier": "K",
    "q": "Mach number behind a very strong normal shock in air (M₁ → ∞)",
    "a": "M₂ → 0.378",
+   "ask": "Give the number it tends to",
    "accept": [
     "0.378",
     "0.38"
@@ -921,6 +946,7 @@
    "tier": "K",
    "q": "Converging nozzle with p_b < p*: exit pressure and thrust",
    "a": "exit at p*, F = ṁV* + (p* − p_a)A*",
+   "ask": "Say the exit pressure, then F using ṁ, V*, p*, p_a and A*",
    "accept": [
     "p*",
     "pexit=p*"
@@ -939,6 +965,7 @@
    "tier": "K",
    "q": "Oblique shock at angle β: normal Mach number ahead of it",
    "a": "M_n1 = M₁ sinβ",
+   "ask": "using M₁ and β",
    "accept": [
     "m1sinbeta",
     "m1sin(beta)",
@@ -1118,6 +1145,7 @@
    "tier": "K",
    "q": "Maximum Prandtl–Meyer turning from M = 1 (γ = 1.4)",
    "a": "130.45°",
+   "ask": "Give the angle in degrees",
    "accept": [
     "130.45",
     "130.5",
@@ -1155,6 +1183,7 @@
    "tier": "K",
    "q": "Pressure gradient across curved streamlines (radius R)",
    "a": "∂p/∂n = ρU²/R",
+   "ask": "using ρ, U and R",
    "accept": [
     "rhou^2/r",
     "dp/dn=rhou^2/r"
@@ -1173,6 +1202,7 @@
    "tier": "K",
    "q": "Total-pressure gradient across streamlines",
    "a": "∂p0/∂n = −ρUω",
+   "ask": "using ρ, U and ω",
    "accept": [
     "-rhouomega",
     "dp0/dn=-rhouomega"
@@ -1191,6 +1221,7 @@
    "tier": "K",
    "q": "Control-volume momentum with an atmosphere outside the duct: which pressures?",
    "a": "gauge pressures (p − p_a)",
+   "ask": "In words: which kind of pressure?",
    "accept": [
     "gauge",
     "p-pa",
@@ -1290,6 +1321,7 @@
    "tier": "Q",
    "q": "2-D vorticity",
    "a": "∂v/∂x − ∂u/∂y",
+   "ask": "using u, v, x and y",
    "accept": [
     "dv/dx-du/dy"
    ],
@@ -1307,6 +1339,7 @@
    "tier": "Q",
    "q": "Complex potential of a source m at z = 0",
    "a": "(m/2π) ln z",
+   "ask": "using m and z",
    "accept": [
     "m/(2pi)lnz",
     "m/2pilnz",
@@ -1326,6 +1359,7 @@
    "tier": "Q",
    "q": "Complex potential of a vortex Γ at z = 0",
    "a": "−(iΓ/2π) ln z",
+   "ask": "using Γ and z",
    "accept": [
     "-(igamma/2pi)lnz",
     "-igamma/(2pi)lnz",
@@ -1345,6 +1379,7 @@
    "tier": "Q",
    "q": "Joukowski transformation",
    "a": "z̄ = z + a²/z",
+   "ask": "using z and a",
    "accept": [
     "z+a^2/z"
    ],
@@ -1362,6 +1397,7 @@
    "tier": "Q",
    "q": "Speed of sound",
    "a": "a = √(γRT)",
+   "ask": "using γ, R and T",
    "accept": [
     "sqrt(gammart)",
     "a=sqrt(gammart)",
@@ -1381,6 +1417,7 @@
    "tier": "Q",
    "q": "T0/T",
    "a": "1 + ½(γ − 1)M²",
+   "ask": "using γ and M",
    "accept": [
     "1+0.2m^2",
     "1+(gamma-1)/2m^2",
@@ -1419,6 +1456,7 @@
    "tier": "Q",
    "q": "Normal shock p2/p1",
    "a": "1 + 2γ(M1² − 1)/(γ + 1)",
+   "ask": "using γ and M1",
    "accept": [
     "1+7/6(m^2-1)",
     "1+(7/6)(m^2-1)",
@@ -1438,6 +1476,7 @@
    "tier": "Q",
    "q": "Normal shock ρ2/ρ1 = u1/u2",
    "a": "(γ + 1)M1²/(2 + (γ − 1)M1²)",
+   "ask": "using γ and M1",
    "accept": [
     "(gamma+1)m^2/(2+(gamma-1)m^2)",
     "2.4m^2/(2+0.4m^2)"
@@ -1456,6 +1495,7 @@
    "tier": "Q",
    "q": "Rocket thrust equation",
    "a": "F = ṁVe + (pe − pB)Ae",
+   "ask": "using ṁ, Ve, pe, pB and Ae",
    "accept": [
     "mve+(pe-pb)ae",
     "f=mve+(pe-pb)ae"
@@ -1474,6 +1514,7 @@
    "tier": "Q",
    "q": "Ackeret pressure coefficient",
    "a": "Cp = ±2θ/√(M² − 1)",
+   "ask": "using θ and M",
    "accept": [
     "2theta/sqrt(m^2-1)",
     "+-2theta/sqrt(m^2-1)"
@@ -1492,6 +1533,7 @@
    "tier": "Q",
    "q": "Linear supersonic theory C_L",
    "a": "4α/√(M² − 1)",
+   "ask": "using α and M",
    "accept": [
     "4alpha/sqrt(m^2-1)",
     "4alpha/beta"
@@ -1510,6 +1552,7 @@
    "tier": "Q",
    "q": "Prandtl–Meyer deflection",
    "a": "θ = ν(M2) − ν(M1)",
+   "ask": "using ν, M1 and M2",
    "accept": [
     "nu(m2)-nu(m1)",
     "nu2-nu1"
@@ -1898,6 +1941,7 @@
    "tier": "K",
    "q": "Definition of circulation Γ round a closed curve",
    "a": "Γ = ∮ V·ds",
+   "ask": "as an integral of V",
    "accept": [
     "∮V ds",
     "gamma=∮v.ds",
@@ -2104,6 +2148,7 @@
    "tier": "K",
    "q": "Lift coefficient (2-D, chord c)",
    "a": "C_L = L/(½ρU²c)",
+   "ask": "using L, ρ, U and c",
    "accept": [
     "l/(0.5rhou^2c)",
     "l/(0.5rhou²c)",
@@ -2131,6 +2176,7 @@
    "tier": "K",
    "q": "Drag coefficient (2-D, reference length d)",
    "a": "C_D = D/(½ρU²d)",
+   "ask": "using D, ρ, U and d",
    "accept": [
     "d/(0.5rhou^2d)",
     "d/(0.5rhou²d)",
@@ -2158,6 +2204,7 @@
    "tier": "K",
    "q": "Pitching-moment coefficient (2-D, chord c)",
    "a": "C_M = M/(½ρU²c²)",
+   "ask": "using M, ρ, U and c",
    "accept": [
     "m/(0.5rhou^2c^2)",
     "m/(0.5rhou²c²)",
@@ -2184,6 +2231,7 @@
    "tier": "K",
    "q": "Dynamic pressure (incompressible)",
    "a": "q = ½ρV²",
+   "ask": "using ρ and V",
    "accept": [
     "0.5rhov^2",
     "0.5rhov²",
@@ -2210,6 +2258,7 @@
    "tier": "K",
    "q": "Mach number",
    "a": "M = V/a",
+   "ask": "using V and a",
    "accept": [
     "v/a",
     "u/a",
@@ -2290,6 +2339,7 @@
    "tier": "K",
    "q": "Continuity in a duct (incompressible)",
    "a": "A₁V₁ = A₂V₂",
+   "ask": "Whole equation, for sections 1 and 2",
    "accept": [
     "a1v1=a2v2",
     "a2v2"
@@ -2309,6 +2359,7 @@
    "tier": "K",
    "q": "Mass flow rate through an area A",
    "a": "ṁ = ρAV",
+   "ask": "using ρ, A and V",
    "accept": [
     "rhoav",
     "mdot=rhoav",
@@ -2329,6 +2380,7 @@
    "tier": "K",
    "q": "Bernoulli along a streamline",
    "a": "p + ½ρV² = p₀",
+   "ask": "Whole equation, using p, ρ, V and p₀",
    "accept": [
     "p+0.5rhov^2=p0",
     "p0",
@@ -2374,6 +2426,7 @@
    "tier": "K",
    "q": "Ideal gas law",
    "a": "p = ρRT",
+   "ask": "using ρ, R and T",
    "accept": [
     "rhort"
    ],
@@ -2410,6 +2463,7 @@
    "tier": "K",
    "q": "Steady 1-D momentum for a control volume: net force on the fluid",
    "a": "ΣF = ṁ(V₂ − V₁)",
+   "ask": "using ṁ, V₁ and V₂",
    "accept": [
     "mdot(v2-v1)",
     "sumf=mdot(v2-v1)"
@@ -2449,6 +2503,7 @@
    "tier": "K",
    "q": "Equation for φ in incompressible potential flow",
    "a": "∇²φ = 0",
+   "ask": "Whole equation",
    "accept": [
     "del^2phi=0",
     "del²phi=0",
@@ -2886,6 +2941,7 @@
    "tier": "K",
    "q": "In linear (Ackeret) theory, what is β?",
    "a": "√(M² − 1)",
+   "ask": "using M",
    "accept": [
     " √(M² − 1)",
     "sqrt(m^2-1)",
@@ -3210,6 +3266,7 @@
    "tier": "K",
    "q": "Free vortex: static pressure where the speed is V_θ",
    "a": "p∞ − ½ρV_θ²",
+   "ask": "using p∞, ρ and V_θ",
    "accept": [
     "pinfinity-1/2rhovtheta^2",
     "p∞-½ρV_θ²"
@@ -3234,6 +3291,7 @@
    "tier": "K",
    "q": "Circulation round a loop in terms of the vorticity inside it",
    "a": "Γ = ∬ ω dA",
+   "ask": "as an integral of ω",
    "accept": [
     "∬ωdA",
     "Γ=∬ωdA"
@@ -3303,6 +3361,7 @@
    "tier": "K",
    "q": "2-D continuity equation for incompressible flow",
    "a": "∂u/∂x + ∂v/∂y = 0",
+   "ask": "Whole equation, using u and v",
    "accept": [
     "du/dx+dv/dy=0"
    ],
@@ -3326,6 +3385,7 @@
    "tier": "K",
    "q": "Volume flow rate between two streamlines (per unit depth)",
    "a": "ψ₂ − ψ₁",
+   "ask": "using ψ₁ and ψ₂",
    "accept": [
     "psi2-psi1"
    ],
@@ -3372,6 +3432,7 @@
    "tier": "K",
    "q": "ln z in polar form (z = re^(iθ))",
    "a": "ln r + iθ",
+   "ask": "using r and θ",
    "accept": [
     "lnr+itheta"
    ],
@@ -3670,6 +3731,7 @@
    "tier": "K",
    "q": "Critical points of the Joukowski map z + a²/z",
    "a": "z = ±a",
+   "ask": "using a",
    "accept": [
     "±a",
     "+-a"
@@ -3742,6 +3804,7 @@
    "tier": "K",
    "q": "Kutta condition: Γ for a mapped circle of radius R at incidence α",
    "a": "Γ = −4πRU sinα",
+   "ask": "using R, U and α",
    "accept": [
     "-4pirusinalpha"
    ],
@@ -4000,6 +4063,7 @@
    "tier": "K",
    "q": "ρu²/p in terms of Mach number",
    "a": "γM²",
+   "ask": "using γ and M",
    "accept": [
     "gammam^2"
    ],
@@ -4071,6 +4135,7 @@
    "tier": "K",
    "q": "Which product is the same on both sides of a shock in a nozzle?",
    "a": "p₀A*",
+   "ask": "Give the two symbols multiplied together",
    "accept": [
     "p0a*"
    ],
@@ -4094,8 +4159,13 @@
    "tier": "K",
    "q": "Two ways to pass more mass through a choked throat of fixed size",
    "a": "raise p₀ or lower T₀",
+   "ask": "Two changes to the stagnation conditions",
    "accept": [
-    "raise p0 or lower t0"
+    "raise p0 or lower t0",
+    "raise p0 and lower T0",
+    "raise p0, lower T0",
+    "increase p0 or decrease T0",
+    "increase p0, decrease T0"
    ],
    "wrong": [
     "lower the back pressure or raise T₀",
@@ -4165,6 +4235,7 @@
    "tier": "K",
    "q": "Thrust of a perfectly expanded nozzle",
    "a": "F = ṁV_e",
+   "ask": "using ṁ and V_e",
    "accept": [
     "mdotve",
     "ṁV_e"
@@ -4234,6 +4305,7 @@
    "tier": "K",
    "q": "Shock moving at W into still air: which Mach number goes in the tables?",
    "a": "W/a₁",
+   "ask": "using W and a₁",
    "accept": [
     "w/a1"
    ],
@@ -4330,6 +4402,7 @@
    "tier": "K",
    "q": "Angle between a reflected shock and the wall",
    "a": "β₂ − θ",
+   "ask": "using β₂ and θ",
    "accept": [
     "beta2-theta"
    ],
@@ -4377,6 +4450,7 @@
    "tier": "K",
    "q": "What stays constant through a Prandtl–Meyer fan besides T₀?",
    "a": "p₀",
+   "ask": "Give the symbol",
    "accept": [
     "p0",
     "stagnation pressure",
@@ -4715,6 +4789,7 @@
    "tier": "K",
    "q": "Angle from the front at which a turbulent boundary layer leaves a cylinder, roughly",
    "a": "120°",
+   "ask": "Give the angle in degrees",
    "accept": [
     "120",
     "120 degrees"
@@ -4781,6 +4856,7 @@
    "tier": "K",
    "q": "Constant across a left-running wave (θ anticlockwise)",
    "a": "θ + ν",
+   "ask": "using θ and ν",
    "accept": [
     "theta+nu",
     "nu+theta"
@@ -4910,6 +4986,7 @@
    "tier": "K",
    "q": "Wave drag of a symmetric diamond at zero incidence (front p₂, rear p₃, thickness t)",
    "a": "(p₂ − p₃) t",
+   "ask": "using p₂, p₃ and t",
    "accept": [
     "(p2-p3)t",
     "(p2-p3)*t"
@@ -5186,6 +5263,7 @@
    "tier": "K",
    "q": "“Non-lifting” body: what is zero?",
    "a": "Γ",
+   "ask": "Give the symbol",
    "accept": [
     "circulation",
     "gamma"

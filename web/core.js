@@ -24,7 +24,12 @@ const bare=s=>s.replace(/[()\[\]{}]/g,'');
 /* "r = …" may be answered with the right side alone when the left is only a name. Never for "… = 0" or "… = 1", where the right side says nothing,
    nor when a wrong option has the same right side, as the name is then what is being tested.
    The '=' stays on while tidying so that a leading "a" is not dropped as an article */
-const rightSide=(card,v)=>{const m=/^\s*([^\s=+\-−*\/·×√∫∬∭∮Σ∂∇|<>≤≥≈,]+)\s*=([^=]+)$/.exec(card.a);if(!m)return false;const r=bare(norm('='+m[2]));return r.length>2&&!(card.wrong||[]).some(w=>w.includes('=')&&bare(norm(w.slice(w.indexOf('='))))===r)&&bare(norm('='+v))===r};
+const NAMED=/^\s*([^\s=+\-−*·×√∫∬∭∮|<>≤≥≈,]+)\s*=([^=]+)$/;
+const sideOf=q=>{const m=NAMED.exec(q);if(!m)return null;const r=bare(norm('='+m[2]));return r.length>2?{name:m[1],r}:null};
+/* the answer as named parts, e.g. "x = r cos θ, y = r sin θ" has two; null when any part is not of that kind */
+const sidesOf=a=>{const one=sideOf(a);if(one)return [one];const l=a.split(/,\s+/).map(sideOf);return l.length>1&&l.every(Boolean)?l:null};
+const named=card=>{const l=sidesOf(card.a),key=l&&l.map(p=>p.r).join();return l&&!(card.wrong||[]).some(w=>w.includes('=')&&(bare(norm(w.slice(w.indexOf('='))))===key||(sidesOf(w)||[]).map(p=>p.r).join()===key))?l:null};
+const rightSide=(card,v)=>{const l=named(card);if(!l)return false;if(l.length===1)return bare(norm('='+v))===l[0].r;const w=String(v).split(/[,;]|\band\b/i).filter(q=>q.trim());return w.length===l.length&&w.every((q,i)=>{const m=/^\s*([^=]+)=([^=]+)$/.exec(q);return m?norm(m[1])===norm(l[i].name)&&bare(norm('='+m[2]))===l[i].r:bare(norm('='+q))===l[i].r})};
 const accepts=(card,v)=>{const n=norm(v);if(!n)return false;const al=[card.a,...card.accept].map(norm);return al.includes(n)||al.some(a=>a.length>3&&bare(n)===bare(a))||rightSide(card,v)};
 /* only the hidden symbols of a hint, in order. Commas, spaces and "and" between them are fine, and a symbol hidden twice may be typed once */
 const fills=(gaps,v)=>{if(!gaps.length)return false;const n=norm('='+String(v).replace(/[,;]|\band\b/gi,' '));return n===norm('='+gaps.join(' '))||n===norm('='+[...new Set(gaps)].join(' '))};
@@ -37,6 +42,20 @@ const mode=c=>c.mode||(c.tier==='S'||wordy(c.a)||!c.accept.length||Math.min(...c
 const choiceOnly=c=>mode(c)==='choose';
 /* options for a level: four at first, then more and closer ones. Returns indexes: 0 is right, 1-3 are c.wrong, 4+ are c.near */
 function options(c,l){const near=(c.near||[]).map((_,i)=>i+4),wrong=[1,2,3];if(l<=1||!near.length)return shuffle([0,...wrong]);const n=l===2?5:7,pool=l===2?[...near.slice(0,2),...wrong]:[...near,...shuffle(wrong)];return shuffle([0,...pool.slice(0,n-1)])}
+/* what a typed answer should look like, for when nothing else on the screen says so: the names to complete, then card.ask.
+   An ask that starts with a small letter carries on from the names; one with a capital stands alone. Empty when the question ends in "= …" and has no ask */
+function cue(c){
+ const l=named(c),names=l&&l.map(p=>p.name+' = …').join(', '),k=c.ask||'';
+ if(/^[^a-z]/.test(k))return k;
+ if(names)return names+(k?', '+k:'');
+ if(k)return 'Formula '+k;
+ if(/= …$/.test(c.q))return '';
+ if(/^[−-]?[\d.]+$/.test(c.a))return 'Give a number';
+ if(/[=≤≥]/.test(c.a))return /=/.test(c.a)?'Whole equation':'Whole inequality';
+ const w=c.a.replace(/\b(sinh?|cosh?|tanh?|sec|det|ln|crit|eff)/g,'');
+ if(/[A-Za-z]{3}/.test(w)||/^[a-z]+( [a-z]+)*$/.test(w)&&w.length>1&&!/[\d/^]/.test(c.a)&&c.a===w)return /\s/.test(c.a)?'Answer in words':'One word';
+ return 'Give a formula or value';
+}
 const optionText=(c,i)=>i===0?c.a:i<4?c.wrong[i-1]:c.near[i-4];
 
 /* ---------- packs ---------- */
@@ -205,6 +224,6 @@ function overturn(S,s,p,d){
  return answer(S,s,p,true,d);
 }
 const setExam=(S,p,exam,d)=>{mod(S,p.id).exam=exam;for(const c of p.cards){const x=S.cards[c.id];if(x&&x.lv>=4&&x.next>d){const n=nextDate(x.step||0,x.last||d,exam);x.next=n>d?n:addDays(d,1)}}};
-return {LEVELS,TIERS,STAGES,STEPS,day,addDays,daysBetween,norm,accepts,fills,mask,shuffle,mode,choiceOnly,options,optionText,strength,tally,weakCards,suggest,tookTurn,checkPack,freshState,checkState,mod,card,today,examOf,nextDate,counts,markStages,dueCards,learnSession,reviewSession,shortSession,untilSession,reached,LENGTH,REVIEW,pick,level,answer,overturn,setExam,modOf,pace,quota,goalCount};
+return {LEVELS,TIERS,STAGES,STEPS,day,addDays,daysBetween,norm,accepts,fills,cue,mask,shuffle,mode,choiceOnly,options,optionText,strength,tally,weakCards,suggest,tookTurn,checkPack,freshState,checkState,mod,card,today,examOf,nextDate,counts,markStages,dueCards,learnSession,reviewSession,shortSession,untilSession,reached,LENGTH,REVIEW,pick,level,answer,overturn,setExam,modOf,pace,quota,goalCount};
 })();
 if(typeof module!=='undefined')module.exports=Core;

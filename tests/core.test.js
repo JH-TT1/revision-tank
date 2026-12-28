@@ -58,3 +58,8 @@ test('a formula may be typed without its "r ="',()=>{const all=packs.flatMap(p=>
  A.ok(!C.accepts(by('m2-124'),'tan t'));A.ok(!C.accepts(by('m2-133'),'π/4'));A.ok(!C.accepts(by('s2-009'),'ΣN_b L_b/(E_b A_b)'));
  for(const id of ['a2-125','m2-055','m2-126','s2-022'])for(const v of ['0','1'])A.ok(!C.accepts(by(id),v),id);
  for(const c of all)if(!C.choiceOnly(c))for(const w of c.wrong){const i=w.indexOf('=');const v=w.slice(i+1);if(i>0&&!c.accept.some(a=>C.norm(a)===C.norm(v)))A.ok(!C.accepts(c,v),c.id+' accepts part of '+w)}});
+test('from memory, every typed card says what to give without giving it away',()=>{const all=packs.flatMap(p=>p.cards),by=id=>all.find(c=>c.id===id);
+ for(const c of all){if(C.choiceOnly(c))continue;const k=C.cue(c);A.ok(k||/= …$/.test(c.q),c.id+' says nothing');A.ok(!k||!C.accepts(c,k),c.id);if(C.norm(c.a).length>4)A.ok(!C.norm(k).includes(C.norm(c.a)),c.id+' gives the answer away: '+k)}
+ A.equal(C.cue(by('m2-084')),'x = …, y = …, using r and θ');A.equal(C.cue(by('a2-020')),'Formula using ρ, V, L and μ');A.equal(C.cue(by('m2-137')),'One word');
+ const p=by('m2-084');for(const v of ['x = r cos θ, y = r sin θ','r cos θ, r sin θ','rcostheta and rsintheta','x=rcosθ; y=rsinθ'])A.ok(C.accepts(p,v),v);
+ for(const v of ['r sin θ, r cos θ','y = r cos θ, x = r sin θ','r cos θ','x = r cos θ'])A.ok(!C.accepts(p,v),v)});

@@ -2,7 +2,7 @@
  "kind": "revision-pack",
  "format": 1,
  "id": "m2",
- "version": 8,
+ "version": 9,
  "title": "Maths 2 Paper 1",
  "year": 2,
  "term": 1,
@@ -15,6 +15,7 @@
    "tier": "K",
    "q": "Parallelogram law",
    "a": "‖x+y‖² + ‖x−y‖² = 2‖x‖² + 2‖y‖²",
+   "ask": "Whole equation, for vectors x and y",
    "accept": [
     "2|x|^2+2|y|^2"
    ],
@@ -32,6 +33,7 @@
    "tier": "K",
    "q": "Polarisation identity",
    "a": "‖x+y‖² − ‖x−y‖² = 4 x·y",
+   "ask": "Whole equation, for vectors x and y",
    "accept": [
     "4x.y",
     "4xy"
@@ -50,6 +52,7 @@
    "tier": "K",
    "q": "Cauchy–Schwarz inequality",
    "a": "|a·b| ≤ ‖a‖‖b‖",
+   "ask": "Whole inequality, for vectors a and b",
    "accept": [
     "|a.b|<=|a||b|",
     "|ab|<=|a||b|"
@@ -91,6 +94,7 @@
    "tier": "K",
    "q": "Inequality that turns a product of norms into a sum",
    "a": "2pq ≤ p² + q²",
+   "ask": "Whole inequality, for numbers p and q",
    "accept": [
     "2pq<=p^2+q^2",
     "2xy<=x^2+y^2"
@@ -127,6 +131,7 @@
    "tier": "K",
    "q": "Area of triangle ABC",
    "a": "½‖(B − A) × (C − A)‖",
+   "ask": "using the points A, B and C",
    "accept": [
     "1/2|(b-a)x(c-a)|",
     "0.5|(b-a)x(c-a)|"
@@ -167,6 +172,7 @@
    "tier": "K",
    "q": "Velocity of a path c(t)",
    "a": "c′(t)",
+   "ask": "in terms of c",
    "accept": [
     "dc/dt",
     "c'"
@@ -185,6 +191,7 @@
    "tier": "K",
    "q": "Speed along a path c(t)",
    "a": "‖c′(t)‖",
+   "ask": "in terms of c",
    "accept": [
     "|c'|",
     "|dc/dt|"
@@ -227,6 +234,7 @@
    "tier": "K",
    "q": "Gradient of f(x, y, z)",
    "a": "∇f = (f_x, f_y, f_z)",
+   "ask": "using f_x, f_y and f_z",
    "accept": [
     "(fx,fy,fz)",
     "(df/dx,df/dy,df/dz)"
@@ -245,6 +253,7 @@
    "tier": "K",
    "q": "Directional derivative along b",
    "a": "∇f · b/‖b‖",
+   "ask": "using ∇f and b",
    "accept": [
     "delf.b/|b|",
     "gradf.bhat",
@@ -264,6 +273,7 @@
    "tier": "K",
    "q": "∇f relative to the level surface f = c",
    "a": "normal to it",
+   "ask": "In words: which way does it point?",
    "accept": [
     "normal",
     "perpendicular",
@@ -305,6 +315,7 @@
    "tier": "K",
    "q": "Laplacian of f",
    "a": "f_xx + f_yy + f_zz",
+   "ask": "using second derivatives such as f_xx",
    "accept": [
     "fxx+fyy+fzz",
     "div(grad f)",
@@ -324,8 +335,12 @@
    "tier": "K",
    "q": "Jacobian matrix of F: Rⁿ → Rᵐ",
    "a": "row i is ∇F_i (m × n)",
+   "ask": "What is in row i?",
    "accept": [
-    "rowiisgradfi"
+    "rowiisgradfi",
+    "∇F_i",
+    "∇F_i (m × n)",
+    "the gradient of F_i"
    ],
    "wrong": [
     "column i is ∇F_i (n × m)",
@@ -341,6 +356,7 @@
    "tier": "K",
    "q": "Divergence of F",
    "a": "∂F1/∂x + ∂F2/∂y + ∂F3/∂z",
+   "ask": "using F1, F2, F3 and partial derivatives",
    "accept": [
     "df1/dx+df2/dy+df3/dz"
    ],
@@ -358,6 +374,7 @@
    "tier": "K",
    "q": "Curl of F: z-component",
    "a": "∂F2/∂x − ∂F1/∂y",
+   "ask": "using F1, F2 and partial derivatives",
    "accept": [
     "df2/dx-df1/dy"
    ],
@@ -452,6 +469,7 @@
    "tier": "K",
    "q": "curl of (−y, x, 0)",
    "a": "(0, 0, 2)",
+   "ask": "Vector with three components",
    "accept": [
     "(0,0,2)",
     "2k"
@@ -470,6 +488,7 @@
    "tier": "K",
    "q": "Area element in polar coordinates",
    "a": "dA = r dr dθ",
+   "ask": "using r and θ",
    "accept": [
     "rdrdtheta"
    ],
@@ -509,6 +528,7 @@
    "tier": "K",
    "q": "Change of variables in a double integral",
    "a": "dx dy = |det ∂(x,y)/∂(u,v)| du dv",
+   "ask": "Whole equation: dx dy in terms of du dv",
    "accept": [
     "|det(j)|dudv",
     "|j|dudv"
@@ -527,6 +547,7 @@
    "tier": "K",
    "q": "Parallelogram between y = 2x + a, y = 2x + b, y = x + c, y = x + d with x = u − v, y = 2u − v: what are u and v?",
    "a": "u = y − x, v = y − 2x",
+   "ask": "using x and y",
    "accept": [
     "u=y-x,v=y-2x"
    ],
@@ -568,6 +589,7 @@
    "tier": "K",
    "q": "Centre of mass of a lamina",
    "a": "x̄ = (1/M)∬ xρ dA",
+   "ask": "using the mass M and density ρ",
    "accept": [
     "1/m intxrhoda"
    ],
@@ -585,6 +607,7 @@
    "tier": "K",
    "q": "Scalar line integral",
    "a": "∫ f(c(t)) ‖c′(t)‖ dt",
+   "ask": "Integral in t, for a function f along c(t)",
    "accept": [
     "intf(c(t))|c'(t)|dt",
     "intf|c'|dt"
@@ -603,6 +626,7 @@
    "tier": "K",
    "q": "Vector line integral (work)",
    "a": "∫ F(c(t)) · c′(t) dt",
+   "ask": "Integral in t, for a field F along c(t)",
    "accept": [
     "intf(c(t)).c'(t)dt",
     "intf.c'dt"
@@ -621,6 +645,7 @@
    "tier": "K",
    "q": "Arc length of y = f(x), a ≤ x ≤ b",
    "a": "∫ √(1 + f′(x)²) dx",
+   "ask": "Integral in x, using f′(x)",
    "accept": [
     "intsqrt(1+f'^2)dx"
    ],
@@ -638,6 +663,7 @@
    "tier": "K",
    "q": "Positive orientation of a closed plane curve",
    "a": "anticlockwise (region on the left)",
+   "ask": "In words: which way round?",
    "accept": [
     "anticlockwise",
     "counterclockwise",
@@ -657,6 +683,7 @@
    "tier": "K",
    "q": "∫ v ds along a path where v = ‖c′‖",
    "a": "∫ ‖c′(t)‖² dt",
+   "ask": "Integral in t, using c′(t)",
    "accept": [
     "int|c'|^2dt",
     "intv^2dt"
@@ -675,6 +702,7 @@
    "tier": "K",
    "q": "Fundamental theorem for line integrals",
    "a": "∫_c ∇f · ds = f(end) − f(start)",
+   "ask": "Whole equation, for ∇f along a path c",
    "accept": [
     "f(b)-f(a)",
     "f(end)-f(start)"
@@ -693,6 +721,7 @@
    "tier": "K",
    "q": "Test for a conservative field (domain without holes)",
    "a": "∇ × F = 0",
+   "ask": "Write the condition on F as an equation",
    "accept": [
     "curlf=0",
     "curl=0",
@@ -712,6 +741,7 @@
    "tier": "K",
    "q": "The zero-curl field that is NOT conservative",
    "a": "(−y, x)/(x² + y²)",
+   "ask": "Vector with two components, in x and y",
    "accept": [
     "(-y,x)/(x^2+y^2)"
    ],
@@ -773,6 +803,7 @@
    "tier": "K",
    "q": "Normal vector of a parametrised surface r(u, v)",
    "a": "N = T_u × T_v",
+   "ask": "using T_u and T_v",
    "accept": [
     "tuxtv",
     "n=tuxtv",
@@ -792,6 +823,7 @@
    "tier": "K",
    "q": "Surface area element",
    "a": "dA = ‖T_u × T_v‖ du dv",
+   "ask": "using T_u and T_v",
    "accept": [
     "|tuxtv|dudv"
    ],
@@ -831,6 +863,7 @@
    "tier": "K",
    "q": "Flux of F through r(u, v)",
    "a": "∬ F(r(u,v)) · (T_u × T_v) du dv",
+   "ask": "Integral over u and v, using T_u and T_v",
    "accept": [
     "intf.(tuxtv)dudv"
    ],
@@ -870,6 +903,7 @@
    "tier": "K",
    "q": "(u cosv, u sinv, ku): what surface?",
    "a": "cone x² + y² = (z/k)²",
+   "ask": "Name the surface",
    "accept": [
     "cone"
    ],
@@ -887,6 +921,7 @@
    "tier": "K",
    "q": "Outward unit normal on the sphere of radius a",
    "a": "(x, y, z)/a",
+   "ask": "Vector in x, y, z and a",
    "accept": [
     "(x,y,z)/a",
     "r/a"
@@ -905,6 +940,7 @@
    "tier": "K",
    "q": "Green’s theorem",
    "a": "∮ P dx + Q dy = ∬ (Q_x − P_y) dA",
+   "ask": "Whole equation, for ∮ P dx + Q dy",
    "accept": [
     "qx-py",
     "intint(qx-py)da"
@@ -923,6 +959,7 @@
    "tier": "K",
    "q": "Area inside a closed curve (Green)",
    "a": "½ ∮ (x dy − y dx) = ½ ∮ r² dθ",
+   "ask": "Line integral, using x and y",
    "accept": [
     "1/2int(xdy-ydx)",
     "1/2intr^2dtheta"
@@ -941,6 +978,7 @@
    "tier": "K",
    "q": "Stokes’ theorem",
    "a": "∮_∂S F · ds = ∬_S (∇ × F) · dS",
+   "ask": "Whole equation, for a field F and a surface S",
    "accept": [
     "intcurlf.ds"
    ],
@@ -976,6 +1014,7 @@
    "tier": "K",
    "q": "Gauss’s divergence theorem",
    "a": "∬_∂Ω F · n dA = ∭_Ω ∇ · F dV",
+   "ask": "Whole equation, for a field F and a solid Ω",
    "accept": [
     "intdivfdv",
     "tripleintdivf"
@@ -1056,6 +1095,7 @@
    "tier": "K",
    "q": "Continuity equation (derived with the divergence theorem)",
    "a": "∂ρ/∂t + ∇·(ρu) = 0",
+   "ask": "Whole equation, using ρ and u",
    "accept": [
     "drho/dt+div(rhou)=0",
     "drho/dt+del.(rhou)=0"
@@ -1074,6 +1114,7 @@
    "tier": "K",
    "q": "Tangent plane to a parametrised surface at r0",
    "a": "N·(x − r0) = 0 with N = T_u × T_v at r0",
+   "ask": "Equation of the plane, using N, x and r0",
    "accept": [
     "n.(x-r0)=0"
    ],
@@ -1091,8 +1132,12 @@
    "tier": "Q",
    "q": "Dot product",
    "a": "a·b = a1b1 + a2b2 + a3b3 = ‖a‖‖b‖cosθ",
+   "ask": "for vectors a and b",
    "accept": [
-    "a1b1+a2b2+a3b3"
+    "a1b1+a2b2+a3b3",
+    "‖a‖‖b‖cosθ",
+    "a·b = ‖a‖‖b‖cosθ",
+    "a·b = a1b1 + a2b2 + a3b3"
    ],
    "wrong": [
     "a·b = ‖a‖‖b‖sinθ",
@@ -1130,6 +1175,7 @@
    "tier": "Q",
    "q": "Vector triple product a × (b × c)",
    "a": "(a·c)b − (a·b)c",
+   "ask": "using dot products",
    "accept": [
     "(a.c)b-(a.b)c"
    ],
@@ -1391,6 +1437,7 @@
    "tier": "K",
    "q": "T_u for a surface r(u, v) means …",
    "a": "∂r/∂u",
+   "ask": "Write it as a derivative",
    "accept": [
     "dr/du"
    ],
@@ -1429,6 +1476,7 @@
    "tier": "K",
    "q": "f_x means …",
    "a": "∂f/∂x",
+   "ask": "Write it as a derivative",
    "accept": [
     "df/dx"
    ],
@@ -1506,6 +1554,7 @@
    "tier": "K",
    "q": "a and b are perpendicular when …",
    "a": "a·b = 0",
+   "ask": "Write the condition as an equation",
    "accept": [
     "a.b=0"
    ],
@@ -1524,6 +1573,7 @@
    "tier": "K",
    "q": "Plane through x₀ with normal n",
    "a": "n·(x − x₀) = 0",
+   "ask": "Equation of the plane, using n, x and x₀",
    "accept": [
     "n.(x-x0)=0"
    ],
@@ -1542,6 +1592,7 @@
    "tier": "K",
    "q": "Straight path from A to B, 0 ≤ t ≤ 1",
    "a": "A + t(B − A)",
+   "ask": "using A, B and t",
    "accept": [
     "a+t(b-a)"
    ],
@@ -1560,6 +1611,7 @@
    "tier": "K",
    "q": "Circle of radius a, anticlockwise from (a, 0)",
    "a": "(a cos t, a sin t)",
+   "ask": "Vector with two components, in t",
    "accept": [
     "acost,asint"
    ],
@@ -1578,6 +1630,7 @@
    "tier": "K",
    "q": "Polar coordinates",
    "a": "x = r cos θ, y = r sin θ",
+   "ask": "using r and θ",
    "accept": [
     "rcostheta,rsintheta"
    ],
@@ -1596,6 +1649,7 @@
    "tier": "K",
    "q": "Volume element in cylindrical coordinates",
    "a": "dV = r dr dθ dz",
+   "ask": "using r, θ and z",
    "accept": [
     "rdrdthetadz"
    ],
@@ -1634,6 +1688,7 @@
    "tier": "K",
    "q": "Largest directional derivative of f at a point",
    "a": "‖∇f‖",
+   "ask": "using ∇f",
    "accept": [
     "|∇f|",
     "|grad f|",
@@ -2398,6 +2453,7 @@
    "tier": "K",
    "q": "Substitution for ∫ dx/(x² + a²)²",
    "a": "x = a tan t",
+   "ask": "using a new variable t",
    "accept": [
     "x=atant"
    ],
@@ -2421,6 +2477,7 @@
    "tier": "K",
    "q": "The unit ball",
    "a": "x² + y² + z² ≤ 1",
+   "ask": "Inequality in x, y and z",
    "accept": [
     "x^2+y^2+z^2<=1"
    ],
@@ -2444,6 +2501,7 @@
    "tier": "K",
    "q": "The unit sphere",
    "a": "x² + y² + z² = 1",
+   "ask": "Equation in x, y and z",
    "accept": [
     "x^2+y^2+z^2=1"
    ],
@@ -2467,6 +2525,7 @@
    "tier": "K",
    "q": "The unit disc",
    "a": "x² + y² ≤ 1",
+   "ask": "Inequality in x and y",
    "accept": [
     "x^2+y^2<=1"
    ],
@@ -2511,6 +2570,7 @@
    "tier": "K",
    "q": "Spherical limit that gives the upper half of a ball (z ≥ 0)",
    "a": "0 ≤ φ ≤ π/2",
+   "ask": "Range of φ, as an inequality",
    "accept": [
     "0<=phi<=pi/2"
    ],
@@ -2599,6 +2659,7 @@
    "tier": "K",
    "q": "The half-line y = x (x > 0) in polar coordinates",
    "a": "θ = π/4",
+   "ask": "Equation in r or θ",
    "accept": [
     "theta=pi/4"
    ],
@@ -2622,6 +2683,7 @@
    "tier": "K",
    "q": "The circle x² + y² = 2ax in polar coordinates",
    "a": "r = 2a cosθ",
+   "ask": "using a and θ",
    "accept": [
     "r=2acostheta"
    ],
@@ -2943,6 +3005,7 @@
    "tier": "K",
    "q": "Normal vector to the plane ax + by + cz = d",
    "a": "(a, b, c)",
+   "ask": "Vector with three components",
    "accept": [
     "(a,b,c)"
    ],
@@ -3082,6 +3145,7 @@
    "tier": "K",
    "q": "∂r/∂x, where r = √(x² + y² + z²)",
    "a": "x/r",
+   "ask": "using x and r",
    "accept": [
     "x/r"
    ],
@@ -3105,6 +3169,7 @@
    "tier": "K",
    "q": "∇f(r), where r = √(x² + y² + z²)",
    "a": "f′(r) (x, y, z)/r",
+   "ask": "using f′(r), r and (x, y, z)",
    "accept": [
     "f'(r)(x,y,z)/r"
    ],
@@ -3128,6 +3193,7 @@
    "tier": "K",
    "q": "∇(rⁿ), where r = √(x² + y² + z²)",
    "a": "n r^(n−2) (x, y, z)",
+   "ask": "using n, r and (x, y, z)",
    "accept": [
     "nr^(n-2)(x,y,z)"
    ],
@@ -3151,6 +3217,7 @@
    "tier": "K",
    "q": "∇(1/r), where r = √(x² + y² + z²)",
    "a": "−(x, y, z)/r³",
+   "ask": "using r and (x, y, z)",
    "accept": [
     "-(x,y,z)/r^3"
    ],
@@ -3174,6 +3241,7 @@
    "tier": "K",
    "q": "Normal to the graph z = f(x, y)",
    "a": "(f_x, f_y, −1)",
+   "ask": "Vector, using f_x and f_y",
    "accept": [
     "(fx,fy,-1)"
    ],
@@ -3244,6 +3312,7 @@
    "tier": "K",
    "q": "Mass of a lamina with density ρ",
    "a": "M = ∬ ρ dA",
+   "ask": "as an integral of ρ",
    "accept": [
     "M=∬ρdA",
     "∬ρdA"
@@ -3550,6 +3619,7 @@
    "tier": "K",
    "q": "Upward normal on the graph z = g(x, y)",
    "a": "(−g_x, −g_y, 1)",
+   "ask": "Vector, using g_x and g_y",
    "accept": [
     "(-gx,-gy,1)"
    ],
@@ -3573,6 +3643,7 @@
    "tier": "K",
    "q": "Length of a × b",
    "a": "‖a‖‖b‖ sinθ",
+   "ask": "using ‖a‖, ‖b‖ and the angle θ",
    "accept": [
     "|a||b|sintheta",
     "‖a‖‖b‖sinθ"
@@ -3621,6 +3692,7 @@
    "tier": "K",
    "q": "Triangle inequality",
    "a": "‖a + b‖ ≤ ‖a‖ + ‖b‖",
+   "ask": "Whole inequality, for vectors a and b",
    "accept": [
     "|a+b|<=|a|+|b|"
    ],
@@ -3644,6 +3716,7 @@
    "tier": "K",
    "q": "‖a + b‖² expanded",
    "a": "‖a‖² + 2a·b + ‖b‖²",
+   "ask": "using ‖a‖, ‖b‖ and a·b",
    "accept": [
     "|a|^2+2a.b+|b|^2"
    ],
@@ -3736,6 +3809,7 @@
    "tier": "K",
    "q": "Laplace’s equation",
    "a": "∇²f = 0",
+   "ask": "Whole equation, for f",
    "accept": [
     "del^2f=0",
     "fxx+fyy+fzz=0"
@@ -3760,6 +3834,7 @@
    "tier": "K",
    "q": "Curl of F: x-component",
    "a": "∂F3/∂y − ∂F2/∂z",
+   "ask": "using F2, F3 and partial derivatives",
    "accept": [
     "df3/dy-df2/dz"
    ],
@@ -3783,6 +3858,7 @@
    "tier": "K",
    "q": "Curl of F: y-component",
    "a": "∂F1/∂z − ∂F3/∂x",
+   "ask": "using F1, F3 and partial derivatives",
    "accept": [
     "df1/dz-df3/dx"
    ],
@@ -3988,6 +4064,7 @@
    "tier": "K",
    "q": "Outward unit normal on the cylinder x² + y² = a²",
    "a": "(x, y, 0)/a",
+   "ask": "Vector in x, y and a",
    "accept": [
     "(x/a,y/a,0)"
    ],
@@ -4130,6 +4207,7 @@
    "tier": "K",
    "q": "What does D = [a, b] × [c, d] mean?",
    "a": "a ≤ x ≤ b, c ≤ y ≤ d",
+   "ask": "Two inequalities, one for x and one for y",
    "accept": [
     "a<=x<=b,c<=y<=d"
    ],
@@ -4153,9 +4231,12 @@
    "tier": "K",
    "q": "Region “between” y = f(x) and y = g(x), with g on top: y runs from …",
    "a": "f(x) to g(x)",
+   "ask": "Give the lower limit, then the upper one",
    "accept": [
     "f to g",
-    "f(x) to g(x)"
+    "f(x) to g(x)",
+    "f(x), g(x)",
+    "f(x) and g(x)"
    ],
    "wrong": [
     "0 to g(x)",
@@ -4570,6 +4651,7 @@
    "tier": "K",
    "q": "Acceleration of a particle at c(t)",
    "a": "c″(t)",
+   "ask": "in terms of c",
    "accept": [
     "c''(t)"
    ],
@@ -4714,6 +4796,7 @@
    "tier": "K",
    "q": "Direction in which f increases fastest",
    "a": "∇f",
+   "ask": "Give the symbol",
    "accept": [
     "grad f",
     "gradf"
