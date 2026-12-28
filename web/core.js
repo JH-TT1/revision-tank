@@ -100,6 +100,17 @@ const dueCards=(S,packs,d)=>packs.filter(p=>!mod(S,p.id).archived).flatMap(p=>p.
 /* new cards a day that would finish a module the day before its exam, leaving that last day for reviews. 0 when there is no exam ahead or nothing left */
 function pace(S,p,d){const e=examOf(S,p),n=counts(S,p.cards),left=n.total-n.now,days=e?daysBetween(d,e):0;return left&&days>0?Math.ceil(left/Math.max(1,days-1)):0}
 
+/* How many cards of a module were mastered when day `d` began, so that the day's target stays put as cards are mastered.
+   Kept from the first answer of the day. A day begun before this was kept is worked out from the cards first mastered on it */
+function atStart(S,p,d){const f=S.days[d]&&S.days[d].from;if(f&&Number.isInteger(f[p.id]))return f[p.id];const e=examOf(S,p);return counts(S,p.cards).now-p.cards.filter(c=>{const x=card(S,c.id);return x.lv>=4&&x.last===d&&!x.step&&x.next===nextDate(0,d,e)}).length}
+/* today's share of a module that has an exam: {need,done,slipped}, or null when nothing is asked. A mastered card that is missed and not yet
+   won back takes one off what is done; past nothing, it is added to what is needed */
+function quota(S,p,d){
+ const e=examOf(S,p),days=e?daysBetween(d,e):0;if(days<1)return null;
+ const from=atStart(S,p,d),net=counts(S,p.cards).now-from,slipped=Math.max(0,-net),need=Math.ceil(Math.max(0,p.cards.length-from)/Math.max(1,days-1))+slipped;
+ return need?{need,done:Math.max(0,net),slipped}:null;
+}
+
 /* ---------- sessions ----------
  learn : new cards are fed in a few at a time until the deck is mastered
  review: each queued card is asked once from memory; misses are drilled back up */
@@ -156,7 +167,7 @@ const level=(S,s)=>s.isReview?3:Math.min(3,card(S,s.cur).lv);
 
 function answer(S,s,p,ok,d){
  const id=s.cur,m=mod(S,p.id),x={...card(S,id)},log=today(S,d),exam=examOf(S,p),was=x.lv,again=s.isReview&&x.last===d;
- log.done=goalCount(log);
+ log.done=goalCount(log);log.from={...log.from,[p.id]:atStart(S,p,d)};
  s.undo={id,x:S.cards[id]?{...S.cards[id]}:null,t:m.t,log:{...log},stages:{...m.stages},s:{t:s.t,asked:s.asked,right:s.right,first:s.first,at:s.at,relearn:s.relearn&&s.relearn.slice(),due:s.due&&{...s.due}},isReview:s.isReview};
  m.t++;x.seen=true;x.last=d;if(s.kind==='short')s.at++;
  if(s.isReview){
@@ -185,6 +196,6 @@ function overturn(S,s,p,d){
  return answer(S,s,p,true,d);
 }
 const setExam=(S,p,exam,d)=>{mod(S,p.id).exam=exam;for(const c of p.cards){const x=S.cards[c.id];if(x&&x.lv>=4&&x.next>d){const n=nextDate(x.step||0,x.last||d,exam);x.next=n>d?n:addDays(d,1)}}};
-return {LEVELS,TIERS,STAGES,STEPS,day,addDays,daysBetween,norm,accepts,fills,mask,shuffle,mode,choiceOnly,options,optionText,strength,tally,weakCards,suggest,tookTurn,checkPack,freshState,checkState,mod,card,today,examOf,nextDate,counts,markStages,dueCards,learnSession,reviewSession,shortSession,LENGTH,REVIEW,pick,level,answer,overturn,setExam,modOf,pace,goalCount};
+return {LEVELS,TIERS,STAGES,STEPS,day,addDays,daysBetween,norm,accepts,fills,mask,shuffle,mode,choiceOnly,options,optionText,strength,tally,weakCards,suggest,tookTurn,checkPack,freshState,checkState,mod,card,today,examOf,nextDate,counts,markStages,dueCards,learnSession,reviewSession,shortSession,LENGTH,REVIEW,pick,level,answer,overturn,setExam,modOf,pace,quota,goalCount};
 })();
 if(typeof module!=='undefined')module.exports=Core;

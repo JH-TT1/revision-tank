@@ -36,6 +36,7 @@ button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid
 .nogl{padding:70px 30px;text-align:center;color:var(--roommut)}
 .meter{display:block;height:8px;border-radius:4px;background:var(--none);overflow:hidden}.meter i{display:block;height:100%;border-radius:4px;background:var(--accent);transition:width .3s}
 .goal{display:grid;gap:8px;width:100%;padding:16px 0 18px;background:none;border:0;text-align:left}.streak{color:var(--strong);font-weight:600}
+.meter.full i{background:var(--strong)}.met{color:var(--strong);font-weight:600}.plans{padding-top:0}.plan{display:grid;gap:5px;margin:2px 0 4px}.plan .meter{height:6px}.aim{display:grid;gap:8px;width:100%}.aim .plan .meter{height:8px}
 .today{display:grid;gap:12px;margin:4px 0 0}
 .today .line{font-family:var(--serif);font-size:20px;line-height:1.4;text-wrap:balance}
 .today .line b{font-size:1.25em}

@@ -34,6 +34,16 @@ const turns=(S,n,d)=>Array.from({length:n},()=>{const p=C.suggest(S,YEAR,d);C.to
 test('the Learn button rotates between modules, nearest exam most often',()=>{const S=C.freshState(),got=turns(S,30,'2026-12-23'),n=id=>got.filter(x=>x===id).length;A.equal(got[0],'s2');for(const p of YEAR)A.ok(n(p.id)>=8,got.join(' '));A.ok(n('s2')>=n('m2')&&n('s2')>=n('a2'));for(let i=0;i<26;i++)A.equal(new Set(got.slice(i,i+5)).size,3)});
 test('the rotation starts with the modules left behind',()=>{const S=C.freshState();C.mod(S,'s2').t=150;C.mod(S,'m2').t=8;const got=turns(S,4,'2026-12-23');A.notEqual(got[0],'s2');A.notEqual(got[1],'s2');A.ok(got.includes('s2'))});
 test('a module leaves the rotation when mastered, archived or past its exam',()=>{let S=C.freshState();A.ok(!turns(S,12,'2027-01-05').includes('s2'));A.ok(turns(S,4,'2027-01-08').every(x=>x==='a2'));A.equal(C.suggest(S,YEAR,'2027-01-09'),null);S=C.freshState();learn(S,YEAR[0]);A.ok(!turns(S,8,'2026-12-23').includes('s2'));S=C.freshState();C.mod(S,'m2').archived=true;A.ok(!turns(S,8,'2026-12-23').includes('m2'))});
+test("today's share stays put as cards are mastered, and says when it is enough",()=>{
+ const p={...packs[0],exam:'2027-01-04'},d='2026-12-24',S=C.freshState(),n=p.cards.length,need=Math.ceil(n/10);A.deepEqual(C.quota(S,p,d),{need,done:0,slipped:0});
+ const master=(c,day)=>{const s=C.learnSession({...p,cards:[c]},'all');while(C.card(S,c.id).lv<4){C.pick(S,s);C.answer(S,s,p,true,day)}};
+ for(let i=0;i<need;i++){A.equal(C.quota(S,p,d).done,i);master(p.cards[i],d);A.equal(C.quota(S,p,d).need,need)}A.equal(C.quota(S,p,d).done,need);
+ delete S.days[d].from;A.deepEqual(C.quota(S,p,d),{need,done:need,slipped:0});
+ const e='2026-12-25',miss=c=>{const s=C.reviewSession([c]);C.pick(S,s);C.answer(S,s,p,false,e);return s},then=Math.ceil((n-need)/9);A.deepEqual(C.quota(S,p,e),{need:then,done:0,slipped:0});
+ const s=miss(p.cards[0]);A.deepEqual(C.quota(S,p,e),{need:then+1,done:0,slipped:1});C.overturn(S,s,p,e);A.deepEqual(C.quota(S,p,e),{need:then,done:0,slipped:0});
+ miss(p.cards[1]);master(p.cards[1],e);A.deepEqual(C.quota(S,p,e),{need:then,done:0,slipped:0});A.ok(C.checkState(JSON.parse(JSON.stringify(S))));
+ A.equal(C.quota(S,p,'2027-01-04'),null);A.equal(C.quota(S,{...p,exam:''},d),null)});
+test('meeting the share every day masters a module by the day before its exam',()=>{const p={...packs[0],exam:'2027-01-04'},S=C.freshState();let d='2026-12-24',i=0;while(d<'2027-01-03'){const q=C.quota(S,p,d);for(let k=q?q.need:0;k>0&&i<p.cards.length;k--){const s=C.learnSession({...p,cards:[p.cards[i]]},'all');while(C.card(S,p.cards[i].id).lv<4){C.pick(S,s);C.answer(S,s,p,true,d)}i++}d=C.addDays(d,1)}A.equal(C.counts(S,p.cards).now,p.cards.length)});
 test('the daily pace finishes a module the day before its exam',()=>{const p={...packs[0],exam:'2027-01-04'},S=C.freshState(),n=p.cards.length;A.equal(C.pace(S,p,'2026-12-24'),Math.ceil(n/10));A.equal(C.pace(S,p,'2027-01-03'),n);A.equal(C.pace(S,p,'2027-01-04'),0);A.equal(C.pace(S,{...p,exam:''},'2026-12-24'),0);learn(S,p);A.equal(C.pace(S,p,'2026-12-24'),0)});
 
 test('a formula may be typed without its "r ="',()=>{const all=packs.flatMap(p=>p.cards),by=id=>all.find(c=>c.id===id);
