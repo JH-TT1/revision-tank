@@ -6,6 +6,8 @@ const root=path.join(__dirname,'..'),R=(f,e='utf8')=>fs.readFileSync(path.join(r
 const sha=t=>crypto.createHash('sha256').update(t).digest('hex');
 const Core=require('../web/core.js'),check=process.argv.includes('--check');
 const MIN_SHELL=1; /* raise this when the screens need a feature that only a newer APK has */
+/* a page that does not parse would leave the app blank, so it is never written or passed */
+for(const f of ['core','econ','tex','app',...['models','scene','sim','view','bios'].map(f=>'tank/'+f)])new (require('vm').Script)(R('web/'+f+'.js'),{filename:'web/'+f+'.js'});
 const files=fs.readdirSync(path.join(root,'content/packs')).filter(f=>f.endsWith('.json')).sort();
 const packs=files.map(f=>{const t=R('content/packs/'+f),p=JSON.parse(t),e=Core.checkPack(p);if(e||f!==p.id+'.json')throw Error(f+': '+(e||'file name must match the pack id'));return {f,t,p}});
 const font=(n,f,w,r)=>`@font-face{font-family:${n};font-weight:${w};src:url(data:font/woff2;base64,${R('web/'+f,'base64')}) format("woff2")${r?';unicode-range:'+r:''}}`;

@@ -44,6 +44,13 @@ test("today's share stays put as cards are mastered, and says when it is enough"
  miss(p.cards[1]);master(p.cards[1],e);A.deepEqual(C.quota(S,p,e),{need:then,done:0,slipped:0});A.ok(C.checkState(JSON.parse(JSON.stringify(S))));
  A.equal(C.quota(S,p,'2027-01-04'),null);A.equal(C.quota(S,{...p,exam:''},d),null)});
 test('meeting the share every day masters a module by the day before its exam',()=>{const p={...packs[0],exam:'2027-01-04'},S=C.freshState();let d='2026-12-24',i=0;while(d<'2027-01-03'){const q=C.quota(S,p,d);for(let k=q?q.need:0;k>0&&i<p.cards.length;k--){const s=C.learnSession({...p,cards:[p.cards[i]]},'all');while(C.card(S,p.cards[i].id).lv<4){C.pick(S,s);C.answer(S,s,p,true,d)}i++}d=C.addDays(d,1)}A.equal(C.counts(S,p.cards).now,p.cards.length)});
+test('keep going stops exactly when the share for the day is mastered, even with mistakes',()=>{
+ for(const p0 of packs)for(const every of [0,4,2]){const p={...p0,exam:'2027-01-04'},S=C.freshState(),d='2026-12-28';
+  for(const c of p.cards.slice(0,20))S.cards[c.id]={lv:4,best:4,seen:true,due:0,step:0,next:d,last:'2026-12-27'};
+  const s=C.untilSession(S,p,d),need=C.quota(S,p,d).need,met=new Set();let id,n=0,prev=null,twice=0;
+  while((id=C.pick(S,s))){A.ok(!C.reached(S,s));if(id===prev)twice++;prev=id;met.add(id);C.answer(S,s,p,!every||++n%every!==0,d);A.ok(++n<20000)}
+  const q=C.quota(S,p,d);A.ok(q.done>=q.need);A.ok(q.need>=need);A.equal(s.all.size,met.size);A.ok(twice<=2,p.id+' repeats '+twice);A.equal(C.pick(S,s),null)}});
+test('keep going past midnight keeps the target it began with',()=>{const p={...packs[0],exam:'2027-01-04'},S=C.freshState(),d='2026-12-28',s=C.untilSession(S,p,d);let n=0;while(C.pick(S,s)){C.answer(S,s,p,true,n++<20?d:'2026-12-29');A.ok(n<5000)}A.equal(C.counts(S,p.cards).now,C.quota(S,p,d).need)});
 test('the daily pace finishes a module the day before its exam',()=>{const p={...packs[0],exam:'2027-01-04'},S=C.freshState(),n=p.cards.length;A.equal(C.pace(S,p,'2026-12-24'),Math.ceil(n/10));A.equal(C.pace(S,p,'2027-01-03'),n);A.equal(C.pace(S,p,'2027-01-04'),0);A.equal(C.pace(S,{...p,exam:''},'2026-12-24'),0);learn(S,p);A.equal(C.pace(S,p,'2026-12-24'),0)});
 
 test('a formula may be typed without its "r ="',()=>{const all=packs.flatMap(p=>p.cards),by=id=>all.find(c=>c.id===id);

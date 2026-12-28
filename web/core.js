@@ -131,6 +131,15 @@ function shortSession(S,p,d,tier='all',only,length=LENGTH){
  s.plan=[];for(let i=0;i<Math.max(old.length,nu.length);i++){if(old[i])s.plan.push(old[i].id);if(nu[i])s.plan.push(nu[i].id)}
  return s;
 }
+/* until : one short session after another without a stop, until the module's share for the day is mastered. It keeps the day it began on,
+   so going past midnight does not start a new target. Each round is planned afresh, so half-learned cards still come first */
+function untilSession(S,p,d){return {...shortSession(S,p,d),until:p,all:new Set()}}
+const reached=(S,s)=>{const q=quota(S,s.until,s.day);return !q||q.done>=q.need};
+function pickUntil(S,s){
+ if(reached(S,s))return null;
+ const id=pickShort(S,s);if(id)return id;
+ const n=shortSession(S,s.until,s.day);Object.assign(s,{plan:n.plan,at:0,mine:[],turned:false});return pickShort(S,s);
+}
 function pickShort(S,s){
  if(s.at>=s.length||!s.cards.length)return null;
  const prev=s.cur,x=i=>card(S,i),t=mod(S,modOf(s.cards[0].id)).t,late=s.at>s.length-LATE,fine=i=>i!==prev&&(x(i).seen||!late),by=(a,b)=>x(a).due-x(b).due||x(a).lv-x(b).lv;
@@ -141,7 +150,7 @@ function pickShort(S,s){
 }
 
 function pick(S,s){
- if(s.kind==='short'){const id=pickShort(S,s);if(id&&!s.mine.includes(id)){s.mine.push(id);if(!card(S,id).seen)s.fresh++}s.cur=id;s.isReview=!!id&&card(S,id).lv>=4;return id}
+ if(s.kind==='short'){const id=s.until?pickUntil(S,s):pickShort(S,s);if(id&&s.all)s.all.add(id);if(id&&!s.mine.includes(id)){s.mine.push(id);if(!card(S,id).seen)s.fresh++}s.cur=id;s.isReview=!!id&&card(S,id).lv>=4;return id}
  const prev=s.cur;let id=null,review=false;
  if(s.kind==='review'){
   const by=(a,b)=>s.due[a]-s.due[b];
@@ -196,6 +205,6 @@ function overturn(S,s,p,d){
  return answer(S,s,p,true,d);
 }
 const setExam=(S,p,exam,d)=>{mod(S,p.id).exam=exam;for(const c of p.cards){const x=S.cards[c.id];if(x&&x.lv>=4&&x.next>d){const n=nextDate(x.step||0,x.last||d,exam);x.next=n>d?n:addDays(d,1)}}};
-return {LEVELS,TIERS,STAGES,STEPS,day,addDays,daysBetween,norm,accepts,fills,mask,shuffle,mode,choiceOnly,options,optionText,strength,tally,weakCards,suggest,tookTurn,checkPack,freshState,checkState,mod,card,today,examOf,nextDate,counts,markStages,dueCards,learnSession,reviewSession,shortSession,LENGTH,REVIEW,pick,level,answer,overturn,setExam,modOf,pace,quota,goalCount};
+return {LEVELS,TIERS,STAGES,STEPS,day,addDays,daysBetween,norm,accepts,fills,mask,shuffle,mode,choiceOnly,options,optionText,strength,tally,weakCards,suggest,tookTurn,checkPack,freshState,checkState,mod,card,today,examOf,nextDate,counts,markStages,dueCards,learnSession,reviewSession,shortSession,untilSession,reached,LENGTH,REVIEW,pick,level,answer,overturn,setExam,modOf,pace,quota,goalCount};
 })();
 if(typeof module!=='undefined')module.exports=Core;
