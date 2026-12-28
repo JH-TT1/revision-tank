@@ -2,7 +2,7 @@
  "kind": "revision-pack",
  "format": 1,
  "id": "s2",
- "version": 10,
+ "version": 11,
  "title": "Structures 2",
  "year": 2,
  "term": 1,
@@ -4731,6 +4731,213 @@
    "near": [],
    "about": "So φᵀMφ is (1 × 2)(2 × 2)(2 × 1), a single number, and ΦᵀMΦ is 2 × 2.",
    "order": -77.9943
+  },
+  {
+   "id": "s2-231",
+   "topic": "Symbols",
+   "tier": "K",
+   "q": "What is J in T = ½Jθ̇²?",
+   "a": "moment of inertia",
+   "accept": [
+    "mass moment of inertia",
+    "inertia"
+   ],
+   "wrong": [
+    "second moment of area",
+    "torsional stiffness",
+    "angular momentum"
+   ],
+   "note": "In kg m². It does for spinning what mass does for moving in a line.",
+   "near": [],
+   "about": "How hard a body is to spin. It depends on the mass and on how far that mass is from the axis.",
+   "order": -32.9993
+  },
+  {
+   "id": "s2-232",
+   "topic": "Standard results",
+   "tier": "K",
+   "q": "Moment of inertia J of any body about an axis",
+   "a": "∫ r² dm",
+   "accept": [
+    "∫r^2 dm"
+   ],
+   "wrong": [
+    "∫ r dm",
+    "∫ y² dA",
+    "∫ r² dA"
+   ],
+   "note": "r is the distance of each bit of mass from the axis. For point masses it is Σ mr².",
+   "near": [],
+   "about": "Mass further out counts much more, because the distance is squared.",
+   "order": 64.0007
+  },
+  {
+   "id": "s2-233",
+   "topic": "Reading the question",
+   "tier": "K",
+   "q": "J in ½Jθ̇² and I in EI: what is the difference?",
+   "a": "J is about mass, in kg m²; I is about area, in m⁴",
+   "accept": [],
+   "wrong": [
+    "they are the same thing",
+    "J is for beams, I is for rods",
+    "J is a force, I is a length"
+   ],
+   "note": "Some books use I for both, so check the units.",
+   "near": [
+    "J is about area, in m⁴; I is about mass, in kg m²",
+    "J is about mass, in kg m²; I is about mass, in m⁴",
+    "J is about mass, in kg/m²; I is about area, in m²"
+   ],
+   "about": "J says how hard something is to spin. I says how stiff a cross-section is in bending.",
+   "order": 64.0014
+  },
+  {
+   "id": "s2-234",
+   "topic": "Beams & Lagrange",
+   "tier": "K",
+   "q": "Rod hinged at one end and swinging: which kinetic energy?",
+   "a": "½Jθ̇² with J about the hinge, and nothing else",
+   "accept": [],
+   "wrong": [
+    "½Mv² with v at the tip",
+    "zero",
+    "½Mθ̇²"
+   ],
+   "note": "The other way is J about the centre plus ½Mv² of the centre. Both give the same answer.",
+   "near": [
+    "½Jθ̇² with J about the centre, and nothing else",
+    "½Jθ̇² with J about the hinge, plus ½Mv² of the centre",
+    "½Jθ̇² with J about the free end, and nothing else"
+   ],
+   "about": "J about the fixed point already counts all the motion. Adding ½Mv² as well would count it twice.",
+   "order": 48.0607
+  },
+  {
+   "id": "s2-235",
+   "topic": "Reading the question",
+   "tier": "K",
+   "q": "“Simply supported” beam: what are the two supports?",
+   "a": "a pin and a roller",
+   "accept": [],
+   "wrong": [
+    "two walls",
+    "a wall and a roller",
+    "a wall and a free end"
+   ],
+   "note": "For bending, pin–pin gives the same conditions. It differs only for forces along the beam.",
+   "near": [
+    "two pins",
+    "a pin and a built-in end",
+    "a roller and a free end"
+   ],
+   "about": "Neither end can move up or down, and both can rotate. The roller lets the length change.",
+   "order": 48.0057
+  },
+  {
+   "id": "s2-236",
+   "topic": "Reading the question",
+   "tier": "K",
+   "q": "Any end of a beam: two questions that give its conditions",
+   "a": "held up? V = 0, if not V‴ = 0. Stopped from rotating? V′ = 0, if not V″ = 0",
+   "accept": [],
+   "wrong": [
+    "is it long? is it thin?",
+    "count the loads on each side",
+    "always V = V′ = V″ = V‴ = 0"
+   ],
+   "note": "V″ is the bending moment and V‴ is the shear force. A mass or spring on the end changes these.",
+   "near": [
+    "held up? V = 0, if not V″ = 0. Stopped from rotating? V′ = 0, if not V‴ = 0",
+    "held up? V′ = 0, if not V‴ = 0. Stopped from rotating? V = 0, if not V″ = 0",
+    "held up? V‴ = 0, if not V = 0. Stopped from rotating? V″ = 0, if not V′ = 0"
+   ],
+   "about": "A roller moves along the beam, not up and down, so V = 0 there.",
+   "order": 43.0007
+  },
+  {
+   "id": "s2-237",
+   "topic": "Beams & Lagrange",
+   "tier": "K",
+   "q": "V = C₁ sinh λz + C₂ cosh λz + C₃ sin λz + C₄ cos λz, simply supported at z = 0. What follows?",
+   "a": "C₂ = C₄ = 0",
+   "accept": [
+    "C2=C4=0"
+   ],
+   "wrong": [
+    "C₁ = C₃ = 0",
+    "C₁ = C₂ = 0",
+    "C₃ = C₄ = 0"
+   ],
+   "note": "From C₂ + C₄ = 0 and C₂ − C₄ = 0. The far end then gives C₁ = 0 and sin λL = 0.",
+   "near": [],
+   "about": "At z = 0, sinh and sin are 0 while cosh and cos are 1.",
+   "order": 48.0064
+  },
+  {
+   "id": "s2-238",
+   "topic": "Beams & Lagrange",
+   "tier": "K",
+   "q": "V = C₁ sinh λz + C₂ cosh λz + C₃ sin λz + C₄ cos λz, built in at z = 0. What follows?",
+   "a": "C₃ = −C₁ and C₄ = −C₂",
+   "accept": [
+    "C3=-C1 and C4=-C2"
+   ],
+   "wrong": [
+    "C₂ = C₄ = 0",
+    "C₁ = C₃ = 0",
+    "all four are zero"
+   ],
+   "note": "Then two equations in C₁ and C₂ are left, and their determinant must be zero.",
+   "near": [
+    "C₃ = C₁ and C₄ = C₂",
+    "C₄ = −C₁ and C₃ = −C₂",
+    "C₃ = −C₂ and C₁ = −C₄"
+   ],
+   "about": "V = 0 gives C₂ + C₄ = 0, and V′ = 0 gives C₁ + C₃ = 0.",
+   "order": 48.0307
+  },
+  {
+   "id": "s2-239",
+   "topic": "Beams & Lagrange",
+   "tier": "K",
+   "q": "Simply supported beam: from sin λL = 0 to ω₁",
+   "a": "λ₁ = π/L, then ω₁ = λ₁²√(EI/ρA)",
+   "accept": [],
+   "wrong": [
+    "ω₁ = π/L",
+    "ω₁ = √(k/m)",
+    "ω₁ = sin λL"
+   ],
+   "note": "λ₁ is just a number here: there is no ω in it.",
+   "near": [
+    "λ₁ = π/L, then ω₁ = λ₁√(EI/ρA)",
+    "λ₁ = πL, then ω₁ = λ₁²√(EI/ρA)",
+    "λ₁ = π/L, then ω₁ = λ₁²√(ρA/EI)"
+   ],
+   "about": "The supports give λ. The definition of λ then turns it into a frequency.",
+   "order": 48.0207
+  },
+  {
+   "id": "s2-240",
+   "topic": "Symbols",
+   "tier": "K",
+   "q": "w and ω in a beam question",
+   "a": "w is the load per length; ω is the angular frequency",
+   "accept": [],
+   "wrong": [
+    "they are the same",
+    "w is width; ω is weight",
+    "w is work; ω is power"
+   ],
+   "note": "w is in N/m and is zero in free vibration. ω is in rad/s.",
+   "near": [
+    "w is the angular frequency; ω is the load per length",
+    "w is the total load; ω is the angular frequency",
+    "w is the load per length; ω is the frequency in Hz"
+   ],
+   "about": "In handwriting they look alike. Inside a cos or squared, it is the frequency.",
+   "order": -34.9993
   }
  ]
 }
