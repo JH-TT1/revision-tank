@@ -30,7 +30,7 @@ test('damaged tank data is mended without losing animals',()=>{const S=fresh();S
 
 test('every 15 cards mastered earn a token, once, and slipping back takes nothing away',()=>{const S=fresh();E.mend(S,D);const at=E.tokens(S);for(let i=0;i<14;i++)S.cards['zz-'+i]={lv:4,best:4,seen:true};A.equal(E.tokens(S),at);S.cards['zz-14']={lv:4,best:4,seen:true};A.equal(E.tokens(S),at+1);S.cards['zz-3'].lv=1;A.equal(E.tokens(S),at+1);for(let i=15;i<45;i++)S.cards['zz-'+i]={lv:4,best:4,seen:true};A.equal(E.tokens(S),at+3)});
 
-test('prices suit the time revision takes: a first shoal soon, the river tank after months',()=>{const day=700,cost=E.TANKS.map(t=>t.price);A.ok(E.price('neon',0)*5<=day);A.ok(cost[1]>=2*day&&cost[1]<=4*day);A.ok(cost.slice(1).reduce((a,b)=>a+b)>=60*day);for(let i=2;i<cost.length;i++)A.ok(cost[i]>cost[i-1]*2);
+test('prices suit the time revision takes: a first shoal soon, the river tank after months',()=>{const day=700,cost=E.TANKS.map(t=>t.price);A.ok(E.price('neon',0)*5<=day);A.ok(cost[1]>=2*day&&cost[1]<=4*day);A.ok(cost[2]>=20*day);A.ok(cost.slice(1).reduce((a,b)=>a+b)>=60*day);for(let i=2;i<cost.length;i++)A.ok(cost[i]>cost[i-1]*2);
  for(const k in E.SHOP)A.ok(E.price(k,0)<=4*day,k);A.ok(E.SHOP.arowana[0]>E.SHOP.discus[0]&&E.SHOP.discus[0]>E.SHOP.cory[0])});
 test('repeating mastered cards before they are due pays little',()=>{const k=JSON.parse(require('fs').readFileSync(require('path').join(__dirname,'../content/packs/s2.json'))).cards[0];A.ok(E.worth(k,3,true,false,true)<E.worth(k,3,true,false,false)/2)});
 

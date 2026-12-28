@@ -10,7 +10,7 @@ const SHOP={neon:[40,1],cardinal:[60,1],shrimp:[40,.5],snail:[40,.5],hatchet:[90
  amano:[70,.5],bamboo:[150,1],mystery:[90,.5],crab:[120,.5]};
 /* the tanks, small to river. Each is bought once with XP and kept for good, so small fish can have a small home.
    room: how much fits. NEED: the smallest tank a species can live in; anything not listed is happy in all of them */
-const TANKS=[{price:0,room:20},{price:1500,room:42},{price:6000,room:75},{price:16000,room:135},{price:40000,room:240}];
+const TANKS=[{price:0,room:20},{price:2500,room:42},{price:15000,room:75},{price:40000,room:135},{price:90000,room:240}];
 const NEED={halfbeak:1,angelfish:1,puffer:1,amazonpuffer:1,archer:1,pleco:1,stick:1,loach:1,axolotl:1,discus:2,oscar:2,piranha:2,knife:2,ray:3,arowana:3,firemouth:1,severum:1,eartheater:2,uaru:2,dollar:2,fahaka:2,bichir:2,peacock:3,pacu:3,mbu:3,eel:3,gar:3,redtail:4,arapaima:4};
 /* goals are named by the minutes they take but met by right answers, so an open screen or a run of wrong answers never
    meets one. RIGHTS comes from simulated short sessions: 8 to 10 right answers in 5 minutes at 65 to 80 percent right */
