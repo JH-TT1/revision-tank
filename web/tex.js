@@ -2,7 +2,7 @@
    and wraps it in $...$; Tex.maths(text) converts a pure formula. Wording is never changed. */
 const Tex=(()=>{
 const GREEK={α:'\\alpha',β:'\\beta',γ:'\\gamma',δ:'\\delta',ε:'\\varepsilon',θ:'\\theta',λ:'\\lambda',μ:'\\mu',ν:'\\nu',ξ:'\\xi',π:'\\pi',ρ:'\\rho',σ:'\\sigma',τ:'\\tau',φ:'\\varphi',ψ:'\\psi',ω:'\\omega',Γ:'\\Gamma',Δ:'\\Delta',Σ:'\\sum ',Φ:'\\Phi',Ω:'\\Omega',ℓ:'\\ell',μ:'\\mu',ϕ:'\\varphi'};
-const OPS={'−':'-','–':'-','×':'\\times ','·':'\\cdot ','≤':'\\le ','≥':'\\ge ','≈':'\\approx ','≠':'\\ne ','±':'\\pm ','→':'\\to ','↔':'\\leftrightarrow ','↦':'\\mapsto ','⇒':'\\Rightarrow ','∝':'\\propto ','…':'\\dots ','∞':'\\infty ','∇':'\\nabla ','∂':'\\partial ','%':'\\%'};
+const OPS={'−':'-','–':'-','×':'\\times ','·':'\\cdot ','•':'\\cdot ','∙':'\\cdot ','⋅':'\\cdot ','‧':'\\cdot ','—':'-','‒':'-','÷':'/','≤':'\\le ','≥':'\\ge ','≈':'\\approx ','≠':'\\ne ','±':'\\pm ','→':'\\to ','↔':'\\leftrightarrow ','↦':'\\mapsto ','⇒':'\\Rightarrow ','∝':'\\propto ','…':'\\dots ','∞':'\\infty ','∇':'\\nabla ','∂':'\\partial ','%':'\\%'};
 const SUP='⁰¹²³⁴⁵⁶⁷⁸⁹',SUPX={'⁻':'-','⁺':'+','ⁿ':'n','ᵐ':'m','ᵗ':'t','ˣ':'x','ᵀ':'\\mathsf T'},SUB='₀₁₂₃₄₅₆₇₈₉';
 const FN=['arcsinh','arcsin','arccos','arctan','sinh','cosh','tanh','sin','cos','tan','cot','ln','log','det','exp'],WORDFN={curl:1,grad:1,div:1,const:1};
 const INT={'∫':'\\int ','∬':'\\iint ','∭':'\\iiint ','∮':'\\oint '};
