@@ -122,6 +122,11 @@ function planAll(){
  const q={need:l.reduce((a,x)=>a+x.need,0),done:l.reduce((a,x)=>a+Math.min(x.need,x.done),0)},met=q.done>=q.need;
  return `<div class="goal plans"><span>${met?`<span class="met">✓ Enough mastered today</span> for ${l.length===1?'your exam':'every exam'}`:`${q.done} of ${q.need} cards mastered today for your exam${l.length===1?'':'s'}`}</span>${fill(q,`${q.done} of ${q.need} cards mastered today`)}</div>`;
 }
+/* after a session: only the modules it was about, to help decide whether to do another */
+function planAfter(cards){
+ return [...new Set(cards.map(c=>packOf(c.id)))].map(p=>{const q=dayPlan(p);if(!q)return '';const met=q.done>=q.need,n=`${q.done} of ${q.need} mastered today`;
+  return `<div class="goal plans"><span class="row"><b>${esc(p.title)}</b><span class="${met?'met':'mut'}">${met?'✓ Enough for today':`${q.need-q.done} to go`}</span></span>${fill(q,esc(p.title)+': '+n)}<span class="mut small">${n}</span></div>`}).join('');
+}
 function examText(p){const e=Core.examOf(S,p);if(!e)return plural(p.cards.length,'card');const n=Core.daysBetween(Core.day(),e);return n>1?`Exam in ${n} days${dayPlan(p)?`, ${plural(dayPlan(p).need-dayPlan(p).slipped,'card')} a day to master`:''}`:n===1?'Exam tomorrow':n===0?'Exam today':'Exam done'}
 /* green strong, amber learning, red weak, grey new */
 const KINDS=[['strong','strong'],['learning','learning'],['weak','weak'],['new','new']];
@@ -395,7 +400,7 @@ function summary(s,back,all){
  const text=rev?(all?`You got ${s.first} of ${s.total} right first time.${s.first<s.total?' The ones you missed are back up to mastered.':''}`:`You got ${s.right} of ${s.asked} right.`)
   :quick?`${s.asked?`${s.right} of ${s.asked} right. `:''}You ${[s.fresh?`met ${plural(s.fresh,'new idea')}`:'',old?`went over ${plural(old,'older card')}`:'',up>0?`mastered ${up}`:''].filter(Boolean).join(', ').replace(/, ([^,]*)$/,' and $1')}.`
   :all?`${plural(s.cards.length,'card')} mastered. They come back for review from tomorrow.`:`${s.asked?`${s.right} of ${s.asked} right`:'A good start'}.`;
- show(`<div class="stack wide sum"><div><h1>${rev?(all?'Review finished':'Good session'):mastered?'All mastered':all?'Session done':'Good session'}</h1><p>${text}</p>${rest&&rev?`<p class="mut">${plural(s.more(),'card')} still to review today.</p>`:''}</div><p class="won">+${num(s.xp)} XP</p>${ring(t,150,18,`<b>${t.strong}</b>of ${t.total}`)}<p class="legend">${keyText(t)}</p>${goalBar()}${planAll()}</div><div class="foot">${rest?'<button class="btn" data-a="again">Another session</button><button class="btn quiet" data-a="done">Done</button>':'<button class="btn" data-a="done">Done</button><button class="btn quiet" data-a="shop">Visit the shop</button>'}</div>`,back,{drill:true,cls:'done'});
+ show(`<div class="stack wide sum"><div><h1>${rev?(all?'Review finished':'Good session'):mastered?'All mastered':all?'Session done':'Good session'}</h1><p>${text}</p>${rest&&rev?`<p class="mut">${plural(s.more(),'card')} still to review today.</p>`:''}</div><p class="won">+${num(s.xp)} XP</p>${ring(t,150,18,`<b>${t.strong}</b>of ${t.total}`)}<p class="legend">${keyText(t)}</p>${planAfter(s.cards)}${goalBar()}</div><div class="foot">${rest?'<button class="btn" data-a="again">Another session</button><button class="btn quiet" data-a="done">Done</button>':'<button class="btn" data-a="done">Done</button><button class="btn quiet" data-a="shop">Visit the shop</button>'}</div>`,back,{drill:true,cls:'done'});
  view=back;on({done:back,again:()=>s.again()});enter=back;
 }
 
