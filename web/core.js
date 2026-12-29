@@ -148,6 +148,10 @@ function checkPack(p){
 const freshState=()=>({kind:'revision-backup',v:1,modules:{},cards:{},days:{},settings:{}});
 const checkState=s=>!!(s&&s.kind==='revision-backup'&&s.v===1&&['modules','cards','days','settings'].every(k=>s[k]&&typeof s[k]==='object'&&!Array.isArray(s[k])));
 const mod=(S,id)=>S.modules[id]||(S.modules[id]={t:0,stages:{},archived:false});
+/* the cards an exam cannot be done without. A pack that marks none counts every card */
+const essentials=p=>{const l=p.cards.filter(c=>c.essential);return l.length?l:p.cards};
+const others=p=>{const e=new Set(essentials(p));return p.cards.filter(c=>!e.has(c))};
+const inTier=(c,t)=>t==='all'||(t==='E'?!!c.essential:c.tier===t);
 const card=(S,id)=>S.cards[id]||{lv:0,best:0,due:0,seen:false};
 const today=(S,d)=>S.days[d]||(S.days[d]={ms:0,right:0,wrong:0,mastered:0,reviews:0});
 const examOf=(S,p)=>{const m=S.modules[p.id];return m&&m.exam!==undefined?m.exam:(p.exam||'')};
@@ -191,21 +195,32 @@ const dueCards=(S,packs,d)=>packs.filter(p=>!mod(S,p.id).archived).flatMap(p=>p.
 /* new cards a day that would finish a module the day before its exam, leaving that last day for reviews. 0 when there is no exam ahead or nothing left */
 function pace(S,p,d){const e=examOf(S,p),n=counts(S,p.cards),left=n.total-n.now,days=e?daysBetween(d,e):0;return left&&days>0?Math.ceil(left/Math.max(1,days-1)):0}
 
-/* How many cards of a module were mastered when day `d` began, so that the day's target stays put as cards are mastered.
-   Kept from the first answer of the day. A day begun before this was kept is worked out from the cards first mastered on it */
-function atStart(S,p,d){const f=S.days[d]&&S.days[d].from;if(f&&Number.isInteger(f[p.id]))return f[p.id];const e=examOf(S,p);return counts(S,p.cards).now-p.cards.filter(c=>{const x=card(S,c.id);return x.lv>=4&&x.last===d&&!x.step&&x.next===nextDate(0,d,e)}).length}
-/* today's share of a module that has an exam: {need,done,slipped}, or null when nothing is asked. A mastered card that is missed and not yet
+/* How many essential cards of a module were mastered when day `d` began, so that the day's target stays put as cards are mastered.
+   Kept from the first answer of the day, by pack version, because an update can change which cards are essential. A day begun before this was kept is worked out from the cards first mastered on it */
+const startKey=p=>p.id+'@'+p.version,seenKey=p=>startKey(p)+':seen';
+function atStart(S,p,d){const f=S.days[d]&&S.days[d].from;if(f&&Number.isInteger(f[startKey(p)]))return f[startKey(p)];const e=examOf(S,p),l=essentials(p);return counts(S,l).now-l.filter(c=>{const x=card(S,c.id);return x.lv>=4&&x.last===d&&!x.step&&x.next===nextDate(0,d,e)}).length}
+/* today's share of the essential cards of a module that has an exam: {need,done,slipped}, or null when nothing is asked. A mastered card that is missed and not yet
    won back takes one off what is done; past nothing, it is added to what is needed */
 function quota(S,p,d){
  const e=examOf(S,p),days=e?daysBetween(d,e):0;if(days<1)return null;
- const from=atStart(S,p,d),net=counts(S,p.cards).now-from,slipped=Math.max(0,-net),need=Math.ceil(Math.max(0,p.cards.length-from)/Math.max(1,days-1))+slipped;
+ const from=atStart(S,p,d),l=essentials(p),net=counts(S,l).now-from,slipped=Math.max(0,-net),need=Math.ceil(Math.max(0,l.length-from)/Math.max(1,days-1))+slipped;
  return need?{need,done:Math.max(0,net),slipped}:null;
 }
+
+/* the rest of the cards only have to be seen once before the exam. {need,done}, or null when there are none left to see */
+const seenAtStart=(S,p,d)=>{const f=S.days[d]&&S.days[d].from,k=seenKey(p);return f&&Number.isInteger(f[k])?f[k]:counts(S,others(p)).seen};
+function seeQuota(S,p,d){
+ const e=examOf(S,p),days=e?daysBetween(d,e):0;if(days<1)return null;
+ const l=others(p),from=seenAtStart(S,p,d),need=Math.ceil(Math.max(0,l.length-from)/Math.max(1,days-1));
+ return need?{need,done:counts(S,l).seen-from}:null;
+}
+/* look : new cards shown once each, with no questions, until today's share has been seen */
+function lookSession(S,p,d){const q=seeQuota(S,p,d),n=q?Math.max(0,q.need-q.done):0,rest=new Set(others(p));const cards=learnSession(p,'all',c=>rest.has(c)&&!card(S,c.id).seen).cards.slice(0,n);return {kind:'look',cards,cur:null,asked:0,right:0,total:cards.length}}
 
 /* ---------- sessions ----------
  learn : new cards are fed in a few at a time until the deck is mastered
  review: each queued card is asked once from memory; misses are drilled back up */
-const learnSession=(p,tier,only)=>({kind:'learn',cards:p.cards.map((c,i)=>[c,i]).filter(([c])=>(tier==='all'||c.tier===tier)&&(!only||only(c))).sort((a,b)=>ORDER[a[0].tier]-ORDER[b[0].tier]||(a[0].order??a[1])-(b[0].order??b[1])).map(x=>x[0]),cur:null,asked:0,right:0});
+const learnSession=(p,tier,only)=>({kind:'learn',cards:p.cards.map((c,i)=>[c,i]).filter(([c])=>inTier(c,tier)&&(!only||only(c))).sort((a,b)=>!!b[0].essential-!!a[0].essential||ORDER[a[0].tier]-ORDER[b[0].tier]||(a[0].order??a[1])-(b[0].order??b[1])).map(x=>x[0]),cur:null,asked:0,right:0});
 const reviewSession=cards=>({kind:'review',cards,queue:shuffle(cards.map(c=>c.id)),relearn:[],t:0,due:{},cur:null,asked:0,right:0,first:0,total:cards.length});
 
 /* short : LENGTH steps, a few minutes, then stop, whatever is left. Every step moves the bar on, right or wrong.
@@ -214,7 +229,7 @@ const reviewSession=cards=>({kind:'review',cards,queue:shuffle(cards.map(c=>c.id
 const LENGTH=15,REVIEW=12,LATE=3;
 function shortSession(S,p,d,tier='all',only,length=LENGTH){
  const s={...learnSession(p,tier,only),kind:'short',length,at:0,day:d,first:0,t:0,due:{},relearn:[],mine:[],fresh:0},inside=new Set(s.cards.map(c=>c.id)),x=c=>card(S,c.id);
- const half=s.cards.filter(c=>x(c).seen&&x(c).lv<4).sort((a,b)=>(strength(x(b))==='weak')-(strength(x(a))==='weak')||x(a).due-x(b).due).slice(0,5);
+ const half=s.cards.filter(c=>x(c).seen&&x(c).lv<4).sort((a,b)=>!!b.essential-!!a.essential||(strength(x(b))==='weak')-(strength(x(a))==='weak')||x(a).due-x(b).due).slice(0,5);
  /* reviews come from this topic first, then from the rest of the module */
  const due=p.cards.filter(c=>x(c).lv>=4&&x(c).next<=d).sort((a,b)=>inside.has(b.id)-inside.has(a.id)||(x(a).next<x(b).next?-1:1)).slice(0,only&&half.length===s.cards.length?0:half.length>2?3:5);
  const room=Math.floor((length-half.length*1.6-due.length)/3.4),nu=s.cards.filter(c=>!x(c).seen).slice(0,Math.max(half.length<5?1:0,Math.min(4,room)));
@@ -222,14 +237,14 @@ function shortSession(S,p,d,tier='all',only,length=LENGTH){
  s.plan=[];for(let i=0;i<Math.max(old.length,nu.length);i++){if(old[i])s.plan.push(old[i].id);if(nu[i])s.plan.push(nu[i].id)}
  return s;
 }
-/* until : one short session after another without a stop, until the module's share for the day is mastered. It keeps the day it began on,
+/* until : one short session after another without a stop, until the module's share for the day is mastered. Only essential cards are asked. It keeps the day it began on,
    so going past midnight does not start a new target. Each round is planned afresh, so half-learned cards still come first */
-function untilSession(S,p,d){return {...shortSession(S,p,d),until:p,all:new Set()}}
+function untilSession(S,p,d){return {...shortSession(S,{...p,cards:essentials(p)},d),until:p,all:new Set()}}
 const reached=(S,s)=>{const q=quota(S,s.until,s.day);return !q||q.done>=q.need};
 function pickUntil(S,s){
  if(reached(S,s))return null;
  const id=pickShort(S,s);if(id)return id;
- const n=shortSession(S,s.until,s.day);Object.assign(s,{plan:n.plan,at:0,mine:[],turned:false});return pickShort(S,s);
+ const n=shortSession(S,{...s.until,cards:s.cards},s.day);Object.assign(s,{plan:n.plan,at:0,mine:[],turned:false});return pickShort(S,s);
 }
 function pickShort(S,s){
  if(s.at>=s.length||!s.cards.length)return null;
@@ -242,6 +257,7 @@ function pickShort(S,s){
 
 function pick(S,s){
  if(s.kind==='short'){const id=s.until?pickUntil(S,s):pickShort(S,s);if(id&&s.all)s.all.add(id);if(id&&!s.mine.includes(id)){s.mine.push(id);if(!card(S,id).seen)s.fresh++}s.cur=id;s.isReview=!!id&&card(S,id).lv>=4;return id}
+ if(s.kind==='look'){const c=s.cards.find(c=>!card(S,c.id).seen);s.isReview=false;return s.cur=c?c.id:null}
  const prev=s.cur;let id=null,review=false;
  if(s.kind==='review'){
   const by=(a,b)=>s.due[a]-s.due[b];
@@ -267,7 +283,7 @@ const level=(S,s)=>s.isReview?3:Math.min(3,card(S,s.cur).lv);
 
 function answer(S,s,p,ok,d){
  const id=s.cur,m=mod(S,p.id),x={...card(S,id)},log=today(S,d),exam=examOf(S,p),was=x.lv,again=s.isReview&&x.last===d;
- log.done=goalCount(log);log.from={...log.from,[p.id]:atStart(S,p,d)};
+ log.done=goalCount(log);log.from={...log.from,[startKey(p)]:atStart(S,p,d),[seenKey(p)]:seenAtStart(S,p,d)};
  s.undo={id,x:S.cards[id]?{...S.cards[id]}:null,t:m.t,log:{...log},stages:{...m.stages},s:{t:s.t,asked:s.asked,right:s.right,first:s.first,at:s.at,relearn:s.relearn&&s.relearn.slice(),due:s.due&&{...s.due}},isReview:s.isReview};
  m.t++;x.seen=true;x.last=d;if(s.kind==='short')s.at++;
  if(s.isReview){
@@ -298,6 +314,6 @@ function overturn(S,s,p,d){
  return answer(S,s,p,true,d);
 }
 const setExam=(S,p,exam,d)=>{mod(S,p.id).exam=exam;for(const c of p.cards){const x=S.cards[c.id];if(x&&x.lv>=4&&x.next>d){const n=nextDate(x.step||0,x.last||d,exam);x.next=n>d?n:addDays(d,1)}}};
-return {LEVELS,TIERS,STAGES,STEPS,day,addDays,daysBetween,norm,canon,accepts,fills,cue,mask,shuffle,mode,choiceOnly,pool,built,options,optionText,strength,tally,weakCards,suggest,tookTurn,checkPack,freshState,checkState,mod,card,today,examOf,nextDate,counts,markStages,dueCards,learnSession,reviewSession,shortSession,untilSession,reached,LENGTH,REVIEW,pick,level,answer,overturn,setExam,modOf,pace,quota,goalCount};
+return {LEVELS,TIERS,STAGES,STEPS,day,addDays,daysBetween,norm,canon,accepts,fills,cue,mask,shuffle,mode,choiceOnly,pool,built,options,optionText,strength,tally,weakCards,suggest,tookTurn,checkPack,freshState,checkState,mod,card,today,examOf,nextDate,counts,markStages,dueCards,learnSession,reviewSession,shortSession,untilSession,reached,LENGTH,REVIEW,pick,level,answer,overturn,setExam,modOf,pace,quota,seeQuota,lookSession,essentials,inTier,goalCount};
 })();
 if(typeof module!=='undefined')module.exports=Core;

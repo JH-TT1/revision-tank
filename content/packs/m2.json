@@ -2,7 +2,7 @@
  "kind": "revision-pack",
  "format": 1,
  "id": "m2",
- "version": 11,
+ "version": 12,
  "title": "Maths 2 Paper 1",
  "year": 2,
  "term": 1,
@@ -85,6 +85,7 @@
   },
   {
    "id": "m2-003",
+   "essential": true,
    "topic": "Vectors",
    "tier": "K",
    "q": "Cauchy–Schwarz inequality",
@@ -122,6 +123,7 @@
   },
   {
    "id": "m2-004",
+   "essential": true,
    "topic": "Vectors",
    "tier": "K",
    "q": "How is the triangle inequality proved?",
@@ -164,6 +166,7 @@
   },
   {
    "id": "m2-006",
+   "essential": true,
    "topic": "Vectors",
    "tier": "K",
    "q": "Lagrange’s identity: ‖a × b‖² = …",
@@ -202,6 +205,7 @@
   },
   {
    "id": "m2-007",
+   "essential": true,
    "topic": "Vectors",
    "tier": "K",
    "q": "Area of triangle ABC",
@@ -278,6 +282,7 @@
   },
   {
    "id": "m2-065",
+   "essential": true,
    "topic": "Curves",
    "tier": "K",
    "q": "Speed along a path c(t)",
@@ -321,6 +326,7 @@
   },
   {
    "id": "m2-011",
+   "essential": true,
    "topic": "Gradient",
    "tier": "K",
    "q": "Gradient of f(x, y, z)",
@@ -340,6 +346,7 @@
   },
   {
    "id": "m2-012",
+   "essential": true,
    "topic": "Gradient",
    "tier": "K",
    "q": "Directional derivative along b",
@@ -360,6 +367,7 @@
   },
   {
    "id": "m2-013",
+   "essential": true,
    "topic": "Gradient",
    "tier": "K",
    "q": "∇f relative to the level surface f = c",
@@ -403,6 +411,7 @@
   },
   {
    "id": "m2-014",
+   "essential": true,
    "topic": "Gradient",
    "tier": "K",
    "q": "Tangent plane to z = f(x, y) at (x0, y0, z0)",
@@ -471,6 +480,7 @@
   },
   {
    "id": "m2-017",
+   "essential": true,
    "topic": "Div & curl",
    "tier": "K",
    "q": "Divergence of F",
@@ -510,6 +520,7 @@
   },
   {
    "id": "m2-018",
+   "essential": true,
    "topic": "Div & curl",
    "tier": "K",
    "q": "Curl of F: z-component",
@@ -547,6 +558,7 @@
   },
   {
    "id": "m2-019",
+   "essential": true,
    "topic": "Div & curl",
    "tier": "K",
    "q": "curl(grad f) = …",
@@ -566,6 +578,7 @@
   },
   {
    "id": "m2-020",
+   "essential": true,
    "topic": "Div & curl",
    "tier": "K",
    "q": "div(curl F) = …",
@@ -643,6 +656,7 @@
   },
   {
    "id": "m2-024",
+   "essential": true,
    "topic": "Integrals",
    "tier": "K",
    "q": "Area element in polar coordinates",
@@ -661,6 +675,7 @@
   },
   {
    "id": "m2-025",
+   "essential": true,
    "topic": "Integrals",
    "tier": "K",
    "q": "Volume element in spherical coordinates",
@@ -683,6 +698,7 @@
   },
   {
    "id": "m2-026",
+   "essential": true,
    "topic": "Integrals",
    "tier": "K",
    "q": "Change of variables in a double integral",
@@ -720,6 +736,7 @@
   },
   {
    "id": "m2-234",
+   "essential": true,
    "topic": "Integrals",
    "tier": "K",
    "q": "|det ∂(x,y)/∂(u,v)| when you only have u and v in terms of x and y",
@@ -759,6 +776,7 @@
   },
   {
    "id": "m2-028",
+   "essential": true,
    "topic": "Integrals",
    "tier": "K",
    "q": "Inner integral has no antiderivative (e.g. e^(y²) dy). What do you do?",
@@ -802,6 +820,7 @@
   },
   {
    "id": "m2-030",
+   "essential": true,
    "topic": "Line integrals",
    "tier": "K",
    "q": "Scalar line integral",
@@ -840,6 +859,7 @@
   },
   {
    "id": "m2-031",
+   "essential": true,
    "topic": "Line integrals",
    "tier": "K",
    "q": "Vector line integral (work)",
@@ -879,6 +899,7 @@
   },
   {
    "id": "m2-032",
+   "essential": true,
    "topic": "Line integrals",
    "tier": "K",
    "q": "Arc length of y = f(x), a ≤ x ≤ b",
@@ -914,6 +935,7 @@
   },
   {
    "id": "m2-033",
+   "essential": true,
    "topic": "Line integrals",
    "tier": "K",
    "q": "Positive orientation of a closed plane curve",
@@ -959,6 +981,7 @@
   },
   {
    "id": "m2-035",
+   "essential": true,
    "topic": "Conservative",
    "tier": "K",
    "q": "Fundamental theorem for line integrals",
@@ -978,6 +1001,7 @@
   },
   {
    "id": "m2-036",
+   "essential": true,
    "topic": "Conservative",
    "tier": "K",
    "q": "Test for a conservative field (domain without holes)",
@@ -998,6 +1022,7 @@
   },
   {
    "id": "m2-233",
+   "essential": true,
    "topic": "Conservative",
    "tier": "K",
    "q": "2-D test for a conservative field F = (F1, F2)",
@@ -1040,6 +1065,7 @@
   },
   {
    "id": "m2-038",
+   "essential": true,
    "topic": "Conservative",
    "tier": "K",
    "q": "Finding a potential f for F",
@@ -1084,6 +1110,7 @@
   },
   {
    "id": "m2-040",
+   "essential": true,
    "topic": "Surfaces",
    "tier": "K",
    "q": "Normal vector of a parametrised surface r(u, v)",
@@ -1104,6 +1131,7 @@
   },
   {
    "id": "m2-041",
+   "essential": true,
    "topic": "Surfaces",
    "tier": "K",
    "q": "Surface area element",
@@ -1139,6 +1167,7 @@
   },
   {
    "id": "m2-042",
+   "essential": true,
    "topic": "Surfaces",
    "tier": "K",
    "q": "Area element of a graph z = g(x, y)",
@@ -1161,6 +1190,7 @@
   },
   {
    "id": "m2-043",
+   "essential": true,
    "topic": "Surfaces",
    "tier": "K",
    "q": "Flux of F through r(u, v)",
@@ -1198,6 +1228,7 @@
   },
   {
    "id": "m2-044",
+   "essential": true,
    "topic": "Surfaces",
    "tier": "K",
    "q": "Flux through z = h(x, y), upward normal",
@@ -1221,6 +1252,7 @@
   },
   {
    "id": "m2-045",
+   "essential": true,
    "topic": "Surfaces",
    "tier": "K",
    "q": "(u cosv, u sinv, ku): what surface?",
@@ -1244,6 +1276,7 @@
   },
   {
    "id": "m2-046",
+   "essential": true,
    "topic": "Surfaces",
    "tier": "K",
    "q": "Outward unit normal on the sphere of radius a",
@@ -1263,6 +1296,7 @@
   },
   {
    "id": "m2-047",
+   "essential": true,
    "topic": "Theorems",
    "tier": "K",
    "q": "Green’s theorem",
@@ -1301,6 +1335,7 @@
   },
   {
    "id": "m2-048",
+   "essential": true,
    "topic": "Theorems",
    "tier": "K",
    "q": "Area inside a closed curve (Green)",
@@ -1338,6 +1373,7 @@
   },
   {
    "id": "m2-049",
+   "essential": true,
    "topic": "Theorems",
    "tier": "K",
    "q": "Stokes’ theorem",
@@ -1395,6 +1431,7 @@
   },
   {
    "id": "m2-051",
+   "essential": true,
    "topic": "Theorems",
    "tier": "K",
    "q": "Gauss’s divergence theorem",
@@ -1450,6 +1487,7 @@
   },
   {
    "id": "m2-053",
+   "essential": true,
    "topic": "Theorems",
    "tier": "K",
    "q": "Right-hand rule linking normal and boundary in Stokes",
@@ -1495,6 +1533,7 @@
   },
   {
    "id": "m2-055",
+   "essential": true,
    "topic": "Theorems",
    "tier": "K",
    "q": "Continuity equation (derived with the divergence theorem)",
@@ -1718,6 +1757,7 @@
   },
   {
    "id": "m2-064",
+   "essential": true,
    "topic": "Theorems",
    "tier": "K",
    "q": "Volume of a ball of radius R (not in the booklet)",
@@ -1737,6 +1777,7 @@
   },
   {
    "id": "m2-066",
+   "essential": true,
    "topic": "Theorems",
    "tier": "K",
    "q": "Surface area of a sphere of radius R (not in the booklet)",
@@ -2109,6 +2150,7 @@
   },
   {
    "id": "m2-082",
+   "essential": true,
    "topic": "Year 1 basics",
    "tier": "K",
    "q": "Straight path from A to B, 0 ≤ t ≤ 1",
@@ -2128,6 +2170,7 @@
   },
   {
    "id": "m2-083",
+   "essential": true,
    "topic": "Year 1 basics",
    "tier": "K",
    "q": "Circle of radius a, anticlockwise from (a, 0)",
@@ -2166,6 +2209,7 @@
   },
   {
    "id": "m2-085",
+   "essential": true,
    "topic": "Year 1 basics",
    "tier": "K",
    "q": "Volume element in cylindrical coordinates",
@@ -2245,6 +2289,7 @@
   },
   {
    "id": "m2-089",
+   "essential": true,
    "topic": "Year 1 basics",
    "tier": "K",
    "q": "cos²t = …",
@@ -2264,6 +2309,7 @@
   },
   {
    "id": "m2-090",
+   "essential": true,
    "topic": "Year 1 basics",
    "tier": "K",
    "q": "sin²t = …",
@@ -2370,6 +2416,7 @@
   },
   {
    "id": "m2-095",
+   "essential": true,
    "topic": "Exam methods",
    "tier": "K",
    "q": "Flux through a parametrised surface: method",
@@ -2390,6 +2437,7 @@
   },
   {
    "id": "m2-096",
+   "essential": true,
    "topic": "Exam methods",
    "tier": "K",
    "q": "Outward flux through a closed surface: quickest route",
@@ -2410,6 +2458,7 @@
   },
   {
    "id": "m2-097",
+   "essential": true,
    "topic": "Exam methods",
    "tier": "K",
    "q": "∮ F·ds round a closed space curve via Stokes: method",
@@ -2450,6 +2499,7 @@
   },
   {
    "id": "m2-099",
+   "essential": true,
    "topic": "Exam methods",
    "tier": "K",
    "q": "Double integral over a slanted region: method",
@@ -2916,6 +2966,7 @@
   },
   {
    "id": "m2-117",
+   "essential": true,
    "topic": "Year 1 basics",
    "tier": "K",
    "q": "sin 2t = …",
@@ -3203,6 +3254,7 @@
   },
   {
    "id": "m2-128",
+   "essential": true,
    "topic": "Regions & shapes",
    "tier": "K",
    "q": "Spherical limits for a ball of radius a",
@@ -3422,6 +3474,7 @@
   },
   {
    "id": "m2-137",
+   "essential": true,
    "topic": "Regions & shapes",
    "tier": "K",
    "q": "Path (a cos t, a sin t, b t): what curve?",
@@ -3586,6 +3639,7 @@
   },
   {
    "id": "m2-144",
+   "essential": true,
    "topic": "Regions & shapes",
    "tier": "K",
    "q": "Parametrisation of the sphere of radius a",
@@ -3607,6 +3661,7 @@
   },
   {
    "id": "m2-145",
+   "essential": true,
    "topic": "Regions & shapes",
    "tier": "K",
    "q": "Surface area element on a sphere of radius a",
@@ -4350,6 +4405,7 @@
   },
   {
    "id": "m2-174",
+   "essential": true,
    "topic": "Surfaces",
    "tier": "K",
    "q": "Upward normal on the graph z = g(x, y)",
@@ -4374,6 +4430,7 @@
   },
   {
    "id": "m2-175",
+   "essential": true,
    "topic": "Vectors",
    "tier": "K",
    "q": "Length of a × b",
@@ -4613,6 +4670,7 @@
   },
   {
    "id": "m2-183",
+   "essential": true,
    "topic": "Div & curl",
    "tier": "K",
    "q": "Curl of F: x-component",
@@ -4651,6 +4709,7 @@
   },
   {
    "id": "m2-184",
+   "essential": true,
    "topic": "Div & curl",
    "tier": "K",
    "q": "Curl of F: y-component",
@@ -5173,6 +5232,7 @@
   },
   {
    "id": "m2-204",
+   "essential": true,
    "topic": "Regions & shapes",
    "tier": "K",
    "q": "Polar curve r = cos 2θ",
@@ -5266,6 +5326,7 @@
   },
   {
    "id": "m2-208",
+   "essential": true,
    "topic": "Exam methods",
    "tier": "K",
    "q": "Work ∫ F·ds when ∇ × F = 0 (no holes): quickest route",
@@ -5287,6 +5348,7 @@
   },
   {
    "id": "m2-209",
+   "essential": true,
    "topic": "Exam methods",
    "tier": "K",
    "q": "Area of a parametrised surface: method",

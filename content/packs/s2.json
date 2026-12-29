@@ -2,7 +2,7 @@
  "kind": "revision-pack",
  "format": 1,
  "id": "s2",
- "version": 16,
+ "version": 17,
  "title": "Structures 2",
  "year": 2,
  "term": 1,
@@ -72,6 +72,7 @@
   },
   {
    "id": "s2-002",
+   "essential": true,
    "topic": "Stiffness method",
    "tier": "K",
    "q": "How do you find column j of the stiffness matrix?",
@@ -96,6 +97,7 @@
   },
   {
    "id": "s2-003",
+   "essential": true,
    "topic": "Stiffness method",
    "tier": "K",
    "q": "Axial stiffness of a bar",
@@ -139,6 +141,7 @@
   },
   {
    "id": "s2-005",
+   "essential": true,
    "topic": "Stiffness method",
    "tier": "K",
    "q": "Bar element stiffness (global axes) k = (EA/ℓ) × …",
@@ -159,6 +162,7 @@
   },
   {
    "id": "s2-006",
+   "essential": true,
    "topic": "Stiffness method",
    "tier": "K",
    "q": "Applying boundary conditions to an assembled K",
@@ -203,6 +207,7 @@
   },
   {
    "id": "s2-008",
+   "essential": true,
    "topic": "Flexibility",
    "tier": "K",
    "q": "Unit load method for beams: F_ij = …",
@@ -246,6 +251,7 @@
   },
   {
    "id": "s2-009",
+   "essential": true,
    "topic": "Flexibility",
    "tier": "K",
    "q": "Unit load method for pin-jointed frames",
@@ -345,6 +351,7 @@
   },
   {
    "id": "s2-012",
+   "essential": true,
    "topic": "Flexibility",
    "tier": "K",
    "q": "Maxwell’s reciprocal theorem: F_ij vs F_ji",
@@ -396,6 +403,7 @@
   },
   {
    "id": "s2-014",
+   "essential": true,
    "topic": "Redundant structures",
    "tier": "K",
    "q": "Degree of indeterminacy of a pin-jointed plane frame",
@@ -462,6 +470,7 @@
   },
   {
    "id": "s2-015",
+   "essential": true,
    "topic": "Redundant structures",
    "tier": "K",
    "q": "Condensed flexibility after releasing redundancies: G = …",
@@ -540,6 +549,7 @@
   },
   {
    "id": "s2-017",
+   "essential": true,
    "topic": "Redundant structures",
    "tier": "K",
    "q": "Strategy for a redundant frame",
@@ -563,6 +573,7 @@
   },
   {
    "id": "s2-018",
+   "essential": true,
    "topic": "Free vibration",
    "tier": "K",
    "q": "Natural frequency of a mass–spring system",
@@ -583,6 +594,7 @@
   },
   {
    "id": "s2-019",
+   "essential": true,
    "topic": "Free vibration",
    "tier": "K",
    "q": "Damped SDOF in standard form",
@@ -605,6 +617,7 @@
   },
   {
    "id": "s2-020",
+   "essential": true,
    "topic": "Free vibration",
    "tier": "K",
    "q": "Damping ratio ξ",
@@ -627,6 +640,7 @@
   },
   {
    "id": "s2-021",
+   "essential": true,
    "topic": "Free vibration",
    "tier": "K",
    "q": "Damped natural frequency",
@@ -646,6 +660,7 @@
   },
   {
    "id": "s2-022",
+   "essential": true,
    "topic": "Free vibration",
    "tier": "K",
    "q": "MDOF natural frequencies come from …",
@@ -666,6 +681,7 @@
   },
   {
    "id": "s2-023",
+   "essential": true,
    "topic": "Free vibration",
    "tier": "K",
    "q": "Orthogonality of mode shapes with the mass matrix (i ≠ j)",
@@ -685,6 +701,7 @@
   },
   {
    "id": "s2-064",
+   "essential": true,
    "topic": "Free vibration",
    "tier": "K",
    "q": "Orthogonality of mode shapes with the stiffness matrix (i ≠ j)",
@@ -704,6 +721,7 @@
   },
   {
    "id": "s2-065",
+   "essential": true,
    "topic": "Free vibration",
    "tier": "K",
    "q": "Modal mass of mode i",
@@ -723,6 +741,7 @@
   },
   {
    "id": "s2-249",
+   "essential": true,
    "topic": "Free vibration",
    "tier": "K",
    "q": "Modal stiffness of mode i",
@@ -742,6 +761,7 @@
   },
   {
    "id": "s2-024",
+   "essential": true,
    "topic": "Free vibration",
    "tier": "K",
    "q": "Modal (principal) coordinates",
@@ -904,6 +924,7 @@
   },
   {
    "id": "s2-029",
+   "essential": true,
    "topic": "Forced response",
    "tier": "K",
    "q": "MDOF receptance matrix in modal form",
@@ -984,6 +1005,7 @@
   },
   {
    "id": "s2-032",
+   "essential": true,
    "topic": "Forced response",
    "tier": "K",
    "q": "Duhamel integral (undamped)",
@@ -1007,6 +1029,7 @@
   },
   {
    "id": "s2-033",
+   "essential": true,
    "topic": "Forced response",
    "tier": "K",
    "q": "Suddenly applied constant load R0 on an undamped SDOF: maximum response",
@@ -1025,6 +1048,7 @@
   },
   {
    "id": "s2-034",
+   "essential": true,
    "topic": "Beams & Lagrange",
    "tier": "K",
    "q": "Beam statics: shear force S and distributed load w",
@@ -1045,6 +1069,7 @@
   },
   {
    "id": "s2-066",
+   "essential": true,
    "topic": "Beams & Lagrange",
    "tier": "K",
    "q": "Beam statics: bending moment M and shear force S",
@@ -1065,6 +1090,7 @@
   },
   {
    "id": "s2-067",
+   "essential": true,
    "topic": "Beams & Lagrange",
    "tier": "K",
    "q": "Beam bending: moment M in terms of deflection v",
@@ -1083,6 +1109,7 @@
   },
   {
    "id": "s2-035",
+   "essential": true,
    "topic": "Beams & Lagrange",
    "tier": "K",
    "q": "Beam vibration equation",
@@ -1102,6 +1129,7 @@
   },
   {
    "id": "s2-036",
+   "essential": true,
    "topic": "Beams & Lagrange",
    "tier": "K",
    "q": "General solution of V⁗ = λ⁴V",
@@ -1143,6 +1171,7 @@
   },
   {
    "id": "s2-037",
+   "essential": true,
    "topic": "Beams & Lagrange",
    "tier": "K",
    "q": "Simply supported beam natural frequencies",
@@ -1166,6 +1195,7 @@
   },
   {
    "id": "s2-038",
+   "essential": true,
    "topic": "Beams & Lagrange",
    "tier": "K",
    "q": "Boundary conditions: clamped end",
@@ -1186,6 +1216,7 @@
   },
   {
    "id": "s2-039",
+   "essential": true,
    "topic": "Beams & Lagrange",
    "tier": "K",
    "q": "Boundary conditions: free end",
@@ -1207,6 +1238,7 @@
   },
   {
    "id": "s2-040",
+   "essential": true,
    "topic": "Beams & Lagrange",
    "tier": "K",
    "q": "Lagrange’s equation (with dissipation D)",
@@ -1250,6 +1282,7 @@
   },
   {
    "id": "s2-042",
+   "essential": true,
    "topic": "Beams & Lagrange",
    "tier": "K",
    "q": "Gravity potential of a pendulum of length ℓ for small θ",
@@ -1294,6 +1327,7 @@
   },
   {
    "id": "s2-044",
+   "essential": true,
    "topic": "Buckling",
    "tier": "K",
    "q": "Euler buckling load (pinned–pinned)",
@@ -1313,6 +1347,7 @@
   },
   {
    "id": "s2-045",
+   "essential": true,
    "topic": "Buckling",
    "tier": "K",
    "q": "Buckling ODE for a pinned strut",
@@ -1351,6 +1386,7 @@
   },
   {
    "id": "s2-046",
+   "essential": true,
    "topic": "Buckling",
    "tier": "K",
    "q": "Effective length: clamped–free (flagpole)",
@@ -1410,6 +1446,7 @@
   },
   {
    "id": "s2-047",
+   "essential": true,
    "topic": "Buckling",
    "tier": "K",
    "q": "Effective length: clamped–clamped",
@@ -1449,6 +1486,7 @@
   },
   {
    "id": "s2-048",
+   "essential": true,
    "topic": "Buckling",
    "tier": "K",
    "q": "Critical stress and slenderness",
@@ -1506,6 +1544,7 @@
   },
   {
    "id": "s2-050",
+   "essential": true,
    "topic": "Buckling",
    "tier": "K",
    "q": "Rankine (interaction) formula",
@@ -1549,6 +1588,7 @@
   },
   {
    "id": "s2-052",
+   "essential": true,
    "topic": "Buckling",
    "tier": "K",
    "q": "Rigid bars with springs: how do you find P_crit?",
@@ -1573,6 +1613,7 @@
   },
   {
    "id": "s2-053",
+   "essential": true,
    "topic": "Standard results",
    "tier": "Q",
    "q": "Second moment of area, rectangle b × h (bending about the axis parallel to b)",
@@ -1609,6 +1650,7 @@
   },
   {
    "id": "s2-054",
+   "essential": true,
    "topic": "Standard results",
    "tier": "Q",
    "q": "Second moment of area, solid circle diameter d",
@@ -1645,6 +1687,7 @@
   },
   {
    "id": "s2-055",
+   "essential": true,
    "topic": "Standard results",
    "tier": "Q",
    "q": "Cantilever tip deflection under end load P",
@@ -1702,6 +1745,7 @@
   },
   {
    "id": "s2-058",
+   "essential": true,
    "topic": "Standard results",
    "tier": "Q",
    "q": "Moment of inertia of a uniform rod (mass M) about its end",
@@ -1721,6 +1765,7 @@
   },
   {
    "id": "s2-059",
+   "essential": true,
    "topic": "Standard results",
    "tier": "Q",
    "q": "Rotational kinetic energy",
@@ -1742,6 +1787,7 @@
   },
   {
    "id": "s2-060",
+   "essential": true,
    "topic": "Standard results",
    "tier": "Q",
    "q": "Small-angle approximations",
@@ -2191,6 +2237,7 @@
   },
   {
    "id": "s2-086",
+   "essential": true,
    "topic": "Year 1 basics",
    "tier": "K",
    "q": "Strain energy in a spring stretched by x",
@@ -2283,6 +2330,7 @@
   },
   {
    "id": "s2-090",
+   "essential": true,
    "topic": "Year 1 basics",
    "tier": "K",
    "q": "Effective length: clamped–pinned",
@@ -2402,6 +2450,7 @@
   },
   {
    "id": "s2-096",
+   "essential": true,
    "topic": "Standard results",
    "tier": "Q",
    "q": "Moment of inertia of a uniform rod (mass M) about its centre",
@@ -2481,6 +2530,7 @@
   },
   {
    "id": "s2-100",
+   "essential": true,
    "topic": "Exam methods",
    "tier": "K",
    "q": "MDOF free vibration: frequencies and modes",
@@ -2521,6 +2571,7 @@
   },
   {
    "id": "s2-102",
+   "essential": true,
    "topic": "Exam methods",
    "tier": "K",
    "q": "Beam natural frequencies: method",
@@ -2541,6 +2592,7 @@
   },
   {
    "id": "s2-103",
+   "essential": true,
    "topic": "Exam methods",
    "tier": "K",
    "q": "Lagrange’s equations: method",
@@ -2561,6 +2613,7 @@
   },
   {
    "id": "s2-104",
+   "essential": true,
    "topic": "Exam methods",
    "tier": "K",
    "q": "Buckling of a strut with unusual ends: method",
@@ -3192,6 +3245,7 @@
   },
   {
    "id": "s2-251",
+   "essential": true,
    "topic": "Symbols",
    "tier": "K",
    "q": "Squash load P_Y of a strut",
@@ -3234,6 +3288,7 @@
   },
   {
    "id": "s2-130",
+   "essential": true,
    "topic": "Stiffness method",
    "tier": "K",
    "q": "What one bar adds to the 2 × 2 block of a free node: (EA/ℓ) × …",
@@ -3255,6 +3310,7 @@
   },
   {
    "id": "s2-131",
+   "essential": true,
    "topic": "Stiffness method",
    "tier": "K",
    "q": "Spring–mass chain: diagonal term K_ii",
@@ -3279,6 +3335,7 @@
   },
   {
    "id": "s2-132",
+   "essential": true,
    "topic": "Stiffness method",
    "tier": "K",
    "q": "Spring–mass chain: off-diagonal term K_ij",
@@ -3423,6 +3480,7 @@
   },
   {
    "id": "s2-137",
+   "essential": true,
    "topic": "Redundant structures",
    "tier": "K",
    "q": "One redundant bar: X from δ_A (loads) and δ_B (unit pair)",
@@ -3447,6 +3505,7 @@
   },
   {
    "id": "s2-138",
+   "essential": true,
    "topic": "Redundant structures",
    "tier": "K",
    "q": "Unit pair across a cut bar: δ_B = …",
@@ -3471,6 +3530,7 @@
   },
   {
    "id": "s2-255",
+   "essential": true,
    "topic": "Redundant structures",
    "tier": "K",
    "q": "Framework with one redundant bar: δ_A = …",
@@ -3767,6 +3827,7 @@
   },
   {
    "id": "s2-150",
+   "essential": true,
    "topic": "Forced response",
    "tier": "K",
    "q": "Damped steady-state amplitude |r₀| in terms of Ω and ξ",
@@ -3891,6 +3952,7 @@
   },
   {
    "id": "s2-155",
+   "essential": true,
    "topic": "Forced response",
    "tier": "K",
    "q": "Direct form of the damped receptance matrix H(ω)",
@@ -3996,6 +4058,7 @@
   },
   {
    "id": "s2-159",
+   "essential": true,
    "topic": "Beams & Lagrange",
    "tier": "K",
    "q": "Boundary conditions: simply supported end",
@@ -4021,6 +4084,7 @@
   },
   {
    "id": "s2-160",
+   "essential": true,
    "topic": "Beams & Lagrange",
    "tier": "K",
    "q": "Mass m on the free end z = L of a vibrating beam: two conditions",
@@ -4043,6 +4107,7 @@
   },
   {
    "id": "s2-161",
+   "essential": true,
    "topic": "Beams & Lagrange",
    "tier": "K",
    "q": "Translational spring k on the free end z = L of a beam: two conditions",
@@ -4381,6 +4446,7 @@
   },
   {
    "id": "s2-174",
+   "essential": true,
    "topic": "Beams & Lagrange",
    "tier": "K",
    "q": "Dissipation function of a damper c between DoFs r₁ and r₂",
@@ -4418,6 +4484,7 @@
   },
   {
    "id": "s2-175",
+   "essential": true,
    "topic": "Beams & Lagrange",
    "tier": "K",
    "q": "Energy in a torsional spring k_θ twisted by Δθ",
@@ -4516,6 +4583,7 @@
   },
   {
    "id": "s2-179",
+   "essential": true,
    "topic": "Buckling",
    "tier": "K",
    "q": "Strut with a fixed end: what is added to A cos μz + B sin μz?",
@@ -4565,6 +4633,7 @@
   },
   {
    "id": "s2-181",
+   "essential": true,
    "topic": "Buckling",
    "tier": "K",
    "q": "Which axis does a strut buckle about?",
@@ -4684,6 +4753,7 @@
   },
   {
    "id": "s2-186",
+   "essential": true,
    "topic": "Buckling",
    "tier": "K",
    "q": "Second moment of area of a circular tube, diameters D_o and D_i",
@@ -4721,6 +4791,7 @@
   },
   {
    "id": "s2-187",
+   "essential": true,
    "topic": "Buckling",
    "tier": "K",
    "q": "Initially curved strut y = y_d + y_o: which part gives the curvature in M = −EI y″?",
@@ -5066,6 +5137,7 @@
   },
   {
    "id": "s2-202",
+   "essential": true,
    "topic": "Exam methods",
    "tier": "K",
    "q": "One redundant bar: method",
@@ -5129,6 +5201,7 @@
   },
   {
    "id": "s2-205",
+   "essential": true,
    "topic": "Exam methods",
    "tier": "K",
    "q": "Will a strut buckle or yield? Method",

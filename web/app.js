@@ -114,20 +114,23 @@ const stagesHtml=p=>{const m=Core.mod(S,p.id);return Core.STAGES.map(([k,n])=>`<
 /* today's cards for a module, once its exam is near enough for the number to mean something */
 const NEAR=30;
 function dayPlan(p){const d=Core.day(),e=Core.examOf(S,p),n=e?Core.daysBetween(d,e):0;return n>1&&n<=NEAR?Core.quota(S,p,d):null}
+/* the other cards, which only have to be seen before the exam */
+function seePlan(p){const d=Core.day(),e=Core.examOf(S,p),n=e?Core.daysBetween(d,e):0;return n>0&&n<=NEAR?Core.seeQuota(S,p,d):null}
+const word=p=>p.cards.some(c=>c.essential)?'essential':'card';
 const fill=(q,label)=>`<span class="meter ${q.done>=q.need?'full':''}" role="img" aria-label="${label}"><i style="width:${Math.min(100,q.done/q.need*100)}%"></i></span>`;
-function planBar(p){const q=dayPlan(p);if(!q)return '';const t=q.done>=q.need?`<span class="met">✓ Enough for today</span>, ${q.done} mastered`:`${q.done} of ${q.need} mastered today`;return `<span class="plan"><span class="small">${t}</span>${fill(q,`${q.done} of ${q.need} mastered today`)}</span>`}
+function planBar(p){const q=dayPlan(p);if(!q)return '';const t=q.done>=q.need?`<span class="met">✓ Enough for today</span>, ${plural(q.done,word(p))} mastered`:`${q.done} of ${plural(q.need,word(p))} mastered today`;return `<span class="plan"><span class="small">${t}</span>${fill(q,`${q.done} of ${q.need} mastered today`)}</span>`}
 /* every module with an exam coming, together. Extra cards in one do not make up for another */
 function planAll(){
  const l=packs.filter(p=>!Core.mod(S,p.id).archived).map(dayPlan).filter(Boolean);if(!l.length)return '';
  const q={need:l.reduce((a,x)=>a+x.need,0),done:l.reduce((a,x)=>a+Math.min(x.need,x.done),0)},met=q.done>=q.need;
- return `<div class="goal plans"><span>${met?`<span class="met">✓ Enough mastered today</span> for ${l.length===1?'your exam':'every exam'}`:`${q.done} of ${q.need} cards mastered today for your exam${l.length===1?'':'s'}`}</span>${fill(q,`${q.done} of ${q.need} cards mastered today`)}</div>`;
+ return `<div class="goal plans"><span>${met?`<span class="met">✓ Enough mastered today</span> for ${l.length===1?'your exam':'every exam'}`:`${q.done} of ${q.need} essential cards mastered today`}</span>${fill(q,`${q.done} of ${q.need} essential cards mastered today`)}</div>`;
 }
 /* after a session: only the modules it was about, to help decide whether to do another */
 function planAfter(cards){
- return [...new Set(cards.map(c=>packOf(c.id)))].map(p=>{const q=dayPlan(p);if(!q)return '';const met=q.done>=q.need,n=`${q.done} of ${q.need} mastered today`;
+ return [...new Set(cards.map(c=>packOf(c.id)))].map(p=>{const q=dayPlan(p);if(!q)return '';const met=q.done>=q.need,n=`${q.done} of ${plural(q.need,word(p))} mastered today`;
   return `<div class="goal plans"><span class="row"><b>${esc(p.title)}</b><span class="${met?'met':'mut'}">${met?'✓ Enough for today':`${q.need-q.done} to go`}</span></span>${fill(q,esc(p.title)+': '+n)}<span class="mut small">${n}</span></div>`}).join('');
 }
-function examText(p){const e=Core.examOf(S,p);if(!e)return plural(p.cards.length,'card');const n=Core.daysBetween(Core.day(),e);return n>1?`Exam in ${n} days${dayPlan(p)?`, ${plural(dayPlan(p).need-dayPlan(p).slipped,'card')} a day to master`:''}`:n===1?'Exam tomorrow':n===0?'Exam today':'Exam done'}
+function examText(p){const e=Core.examOf(S,p);if(!e)return plural(p.cards.length,'card');const n=Core.daysBetween(Core.day(),e);return n>1?`Exam in ${n} days${dayPlan(p)?`, ${plural(dayPlan(p).need-dayPlan(p).slipped,word(p))} a day to master`:''}`:n===1?'Exam tomorrow':n===0?'Exam today':'Exam done'}
 /* green strong, amber learning, red weak, grey new */
 const KINDS=[['strong','strong'],['learning','learning'],['weak','weak'],['new','new']];
 const seg=t=>`<span class="seg" role="img" aria-label="${KINDS.map(([k,n])=>t[k]+' '+n).join(', ')}">${KINDS.map(([k])=>t[k]?`<i class="${k}" style="flex-grow:${t[k]}"></i>`:'').join('')}</span>`;
@@ -311,20 +314,24 @@ function home(){
 
 /* ---------- one module ---------- */
 /* today's cards, with what the number means */
-function todayPlan(p){const q=dayPlan(p);if(!q)return '';const e=nice(Core.addDays(Core.examOf(S,p),-1));return `<div class="aim">${planBar(p)}<p class="mut small">${q.done>=q.need?`Keep this up each day and every card is mastered by ${e}.`:`Master ${q.need-q.done} more today to stay on course for every card by ${e}.`}${q.slipped?` That includes ${plural(q.slipped,'card')} you missed in review today.`:''}</p></div>`}
+function todayPlan(p){const q=dayPlan(p),v=seePlan(p),x=nice(Core.addDays(Core.examOf(S,p)||Core.day(),-1)),ess=Core.essentials(p),all=ess.length<p.cards.length&&Core.counts(S,ess).now===ess.length;
+ const see=v?`<div class="aim"><span class="plan"><span class="small">${v.done>=v.need?`<span class="met">✓ Enough for today</span>, ${plural(v.done,'other card')} seen`:`${v.done} of ${plural(v.need,'other card')} seen today`}</span>${fill(v,`${v.done} of ${v.need} other cards seen today`)}</span><p class="mut small">The rest only need seeing once before the exam. Mastering them is a bonus.</p></div>`:'';
+ return (q?aim(p,q,x):all?'<p class="met">✓ Every exam essential is mastered</p>':'')+see}
+function aim(p,q,e){return `<div class="aim">${planBar(p)}<p class="mut small">${q.done>=q.need?`Keep this up each day and every ${word(p)} is mastered by ${e}.`:`Master ${q.need-q.done} more today to stay on course for every ${word(p)} by ${e}.`}${q.slipped?` That includes ${plural(q.slipped,'card')} you missed in review today.`:''}</p></div>`}
 let tier='all';
 function module(id,keep){
  sess=null;const p=packs.find(p=>p.id===id);if(!p)return home();if(!keep)tier='all';
- const d=Core.day(),n=Core.counts(S,p.cards),m=Core.mod(S,id),tiers=['all',...Object.keys(Core.TIERS).filter(k=>p.cards.some(c=>c.tier===k))];
- const set=p.cards.filter(c=>tier==='all'||c.tier===tier),sn=Core.counts(S,set),mastered=set.filter(c=>Core.card(S,c.id).lv>=4),due=Core.dueCards(S,[p],d),weak=Core.weakCards(S,set);
+ const d=Core.day(),n=Core.counts(S,p.cards),m=Core.mod(S,id),tiers=['all',...(p.cards.some(c=>c.essential)?['E']:[]),...Object.keys(Core.TIERS).filter(k=>p.cards.some(c=>c.tier===k))];
+ const set=p.cards.filter(c=>Core.inTier(c,tier)),sn=Core.counts(S,set),mastered=set.filter(c=>Core.card(S,c.id).lv>=4),due=Core.dueCards(S,[p],d),weak=Core.weakCards(S,set);
  const topics=[...new Set(set.map(c=>c.topic))],of=t=>set.filter(c=>c.topic===t);
  const st=c=>{const x=Core.card(S,c.id),k=Core.strength(S.cards[c.id]);return `<span class="k ${k}">${x.lv>=4?(x.next<=d?'due now':'next '+new Date(x.next+'T12:00').toLocaleDateString('en-GB',{day:'numeric',month:'short'})):k}</span>`};
  const all=Core.tally(S,set);
  show(`<div class="bar"><button class="ib back" data-a="home" aria-label="Back">${icon('back')}</button><span class="mut">${examText(p)}</span></div>
  <div class="stack wide"><div class="top"><h1>${esc(p.title)}</h1>${ring(all,216,26,`<b>${all.strong}</b>of ${all.total}<br>mastered`)}<p class="legend">${keyText(all)}</p>${todayPlan(p)}</div>
- <div class="stack">${tiers.length>2?`<div class="chips" role="group" aria-label="Which cards">${tiers.map(k=>`<button data-a="tier" data-v="${k}" aria-pressed="${k===tier}">${k==='all'?'All cards':tierName(p,k)}</button>`).join('')}</div>`:''}
+ <div class="stack">${tiers.length>2?`<div class="chips" role="group" aria-label="Which cards">${tiers.map(k=>`<button data-a="tier" data-v="${k}" aria-pressed="${k===tier}">${k==='all'?'All cards':k==='E'?'Exam essentials':tierName(p,k)}</button>`).join('')}</div>`:''}
  ${due.length?`<button class="btn" data-a="due">Review ${plural(due.length,'card')} due</button>`:''}
  ${sn.now<sn.total?`<button class="btn ${due.length?'quiet':''}" data-a="learn">${sn.seen?'Keep learning':'Start learning'}</button>${untilBtn(p)}`:'<p>Every card here is mastered.</p>'}
+ ${lookBtn(p)}
  ${weak.length?`<button class="btn quiet weakb" data-a="weak">Practise ${plural(weak.length,'weak card')}</button>`:''}
  <button class="btn quiet" data-a="readall">Read all cards</button></div>
  <div><h2>Topics</h2><div class="rows">${topics.map((t,i)=>{const y=Core.tally(S,of(t));return `<button class="rowb topic" data-a="topic" data-v="${i}"><span class="grow"><b>${esc(t)}</b>${seg(y)}<span class="mut small">${y.strong} of ${y.total} mastered${y.weak?`, <span class="weakt">${y.weak} weak</span>`:''}</span></span>${go_}</button>`}).join('')}</div></div>
@@ -335,7 +342,7 @@ function module(id,keep){
  /* card text is only typeset when it is opened */
  app.querySelectorAll('.tlist').forEach(e=>e.ontoggle=ev=>{if(ev.target!==e||e.done)return;e.done=1;e.querySelectorAll('.card').forEach(x=>{const c=p.cards.find(c=>c.id===x.dataset.c);x.querySelector('summary span').innerHTML=M(c.q);x.ontoggle=()=>{if(!x.done){x.done=1;x.insertAdjacentHTML('beforeend',body(c));fit()}}})});
  const back=()=>module(id,true);
- on({readall:()=>readAll(id),tier:k=>{tier=k;const y=scrollY;module(id,true);window.scrollTo(0,y)},due:()=>review([p],back),learn:()=>short(p,tier,null,back),until:()=>until(p,back),weak:()=>{const w=new Set(weak.map(c=>c.id));short(p,'all',c=>w.has(c.id),back)},all:()=>start(Core.reviewSession(mastered),back),
+ on({readall:()=>readAll(id),tier:k=>{tier=k;const y=scrollY;module(id,true);window.scrollTo(0,y)},due:()=>review([p],back),learn:()=>short(p,tier,null,back),until:()=>until(p,back),look:()=>look(p,back),weak:()=>{const w=new Set(weak.map(c=>c.id));short(p,'all',c=>w.has(c.id),back)},all:()=>start(Core.reviewSession(mastered),back),
   topic:i=>{const l=of(topics[i]),left=l.some(c=>Core.card(S,c.id).lv<4);left?short(p,tier,c=>c.topic===topics[i],back):start(Core.reviewSession(l),back)},
   arch:()=>{m.archived=!m.archived;save();toast(m.archived?p.title+' archived.':p.title+' is back.');home()}});
  $('#exam').onchange=e=>{Core.setExam(S,p,e.target.value,d);save();toast(e.target.value?'Exam set for '+nice(e.target.value)+'.':'Exam date removed.')};
@@ -376,24 +383,27 @@ const LV={type:['See it','Spot it','Hint','From memory'],build:['See it','Spot i
 /* a short mixed session, and the way to ask for another like it */
 function short(p,k,only,back){const s=Core.shortSession(S,p,Core.day(),k,only);s.more=()=>s.cards.some(c=>Core.card(S,c.id).lv<4)||Core.dueCards(S,[p],Core.day()).length;s.again=()=>short(p,k,only,back);start(s,back)}
 /* the same, but it only stops once today's cards for the module are mastered */
-function until(p,back){const s=Core.untilSession(S,p,Core.day());s.more=()=>s.cards.some(c=>Core.card(S,c.id).lv<4)||Core.dueCards(S,[p],Core.day()).length;s.again=()=>short(p,'all',null,back);start(s,back)}
-const untilBtn=p=>{const q=dayPlan(p);return q&&q.done<q.need?`<button class="btn quiet" data-a="until">Keep going until today's ${q.need} are mastered</button>`:''};
+function until(p,back){const s=Core.untilSession(S,p,Core.day());s.more=()=>p.cards.some(c=>Core.card(S,c.id).lv<4)||Core.dueCards(S,[p],Core.day()).length;s.again=()=>short(p,'all',null,back);start(s,back)}
+/* today's share of the other cards, one after another with no questions */
+function look(p,back){start(Core.lookSession(S,p,Core.day()),back)}
+const lookBtn=p=>{const v=seePlan(p),n=v?v.need-v.done:0;return n>0?`<button class="btn quiet" data-a="look">Look through ${plural(n,'other new card')}</button>`:''};
+const untilBtn=p=>{const q=dayPlan(p);return q&&q.done<q.need?`<button class="btn quiet" data-a="until">Keep going until today's ${plural(q.need,word(p))} ${q.need===1?'is':'are'} mastered</button>`:''};
 /* how far along today's cards are, above each question */
-function untilBar(){const q=Core.quota(S,sess.until,sess.day);return q?`${fill(q,`${q.done} of ${q.need} mastered today`)}<span>${q.done} of ${q.need} mastered</span>`:''}
-/* reviews come in helpings too, the most overdue first */
-function review(ps,back){const now=()=>Core.dueCards(S,ps||packs,Core.day()),s=Core.reviewSession(now().sort((a,b)=>Core.card(S,a.id).next<Core.card(S,b.id).next?-1:1).slice(0,Core.REVIEW));s.more=()=>now().length;s.again=()=>review(ps,back);start(s,back)}
+function untilBar(){const q=Core.quota(S,sess.until,sess.day);return q?`${fill(q,`${q.done} of ${q.need} mastered today`)}<span>${q.done} of ${plural(q.need,word(sess.until))} mastered</span>`:''}
+/* reviews come in helpings too, essentials first and then the most overdue */
+function review(ps,back){const now=()=>Core.dueCards(S,ps||packs,Core.day()),s=Core.reviewSession(now().sort((a,b)=>!!b.essential-!!a.essential||Core.card(S,a.id).next<Core.card(S,b.id).next?-1:1).slice(0,Core.REVIEW));s.more=()=>now().length;s.again=()=>review(ps,back);start(s,back)}
 function start(s,back){sess=s;sess.xp=0;sess.log=[];sess.from=Core.tally(S,s.cards);sessBack=back;touch=Date.now();step()}
 const leave=()=>{clearTimeout(enterT);enter=choose=null;const s=sess,b=sessBack;sess=null;save();if(s&&s.asked>=5)summary(s,b);else b()};
 let enter=null,choose=null,enterT;
 function step(){
  clearTimeout(enterT);const id=Core.pick(S,sess);enter=choose=null;save();if(!id)return finished();
- const p=packOf(id),c=p.cards.find(c=>c.id===id),l=Core.level(S,sess),mode=Core.mode(c),rev=sess.kind==='review',quick=sess.kind==='short',t=Core.tally(S,sess.cards);
+ const p=packOf(id),c=p.cards.find(c=>c.id===id),l=Core.level(S,sess),mode=Core.mode(c),rev=sess.kind==='review',quick=sess.kind==='short',looks=sess.kind==='look',t=Core.tally(S,sess.cards);
  const done=rev?sess.total-sess.queue.length-(sess.isReview?1:0)-sess.relearn.length:0;
- const head=`<header class="qh"><button class="ib" data-a="leave" aria-label="Stop">${icon('close')}</button><b>${esc(c.topic)}</b><span id="purse">${sess.xp?'+'+num(sess.xp)+' XP':''}</span></header>${sess.until?`<div class="steps" id="until">${untilBar()}</div>`:quick?`<div class="steps"><span class="bars" id="dots" role="progressbar" aria-label="This session" aria-valuemin="0" aria-valuemax="${sess.length}" aria-valuenow="${sess.at}">${Array.from({length:sess.length},(_,i)=>`<i class="${i<sess.at?['n','y','seen'][+sess.log[i]]:i===sess.at?'now':''}"></i>`).join('')}</span><span>${sess.at+1} of ${sess.length}</span></div>`:`${rev?`<span class="meter line"><i style="width:${done/sess.total*100}%"></i></span>`:seg(t)}
+ const head=`<header class="qh"><button class="ib" data-a="leave" aria-label="Stop">${icon('close')}</button><b>${esc(c.topic)}</b><span id="purse">${sess.xp?'+'+num(sess.xp)+' XP':''}</span></header>${looks?`<div class="steps">${fill({done:sess.log.length,need:sess.total},`${sess.log.length} of ${sess.total} seen`)}<span>${sess.log.length+1} of ${sess.total}</span></div>`:sess.until?`<div class="steps" id="until">${untilBar()}</div>`:quick?`<div class="steps"><span class="bars" id="dots" role="progressbar" aria-label="This session" aria-valuemin="0" aria-valuemax="${sess.length}" aria-valuenow="${sess.at}">${Array.from({length:sess.length},(_,i)=>`<i class="${i<sess.at?['n','y','seen'][+sess.log[i]]:i===sess.at?'now':''}"></i>`).join('')}</span><span>${sess.at+1} of ${sess.length}</span></div>`:`${rev?`<span class="meter line"><i style="width:${done/sess.total*100}%"></i></span>`:seg(t)}
  <div class="where"><span class="dots" id="dots" role="img" aria-label="${sess.log.filter(x=>x).length} of ${sess.log.length} right so far">${sess.log.slice(-9).map(x=>`<i class="${x?'y':'n'}"></i>`).join('')}<i class="now"></i></span><span>${rev?`${done} of ${sess.total}`:`${t.strong} of ${t.total}`}</span></div>`}`;
  const ask=`<div class="ask"><p class="lv">${sess.isReview?'Review':LV[mode][l]}</p><h2 class="q fit">${M(c.q)}</h2>${c.key?`<p class="key">${M(c.key)}</p>`:''}</div>`;
  const o={drill:true};
- if(l===0){show(head+`<div class="ask see"><p class="lv">New idea</p><h2 class="q fit">${M(c.q)}</h2>${c.about?`<p class="about">${M(c.about)}</p>`:''}<div class="ans fit">${M(c.a,true)}</div>${c.note?`<p class="why">${M(c.note)}</p>`:''}</div><div class="foot"><button class="btn" id="go">Got it</button></div>`,null,o);const go=()=>{result(true,c,l);if(quick)sess.log.push(2);step()};$('#go').onclick=go;enter=go}
+ if(l===0){show(head+`<div class="ask see"><p class="lv">New idea</p><h2 class="q fit">${M(c.q)}</h2>${c.about?`<p class="about">${M(c.about)}</p>`:''}<div class="ans fit">${M(c.a,true)}</div>${c.note?`<p class="why">${M(c.note)}</p>`:''}</div><div class="foot"><button class="btn" id="go">${looks?(sess.log.length+1>=sess.total?'Finish':'Next'):'Got it'}</button></div>`,null,o);const go=()=>{result(true,c,l);if(quick||looks)sess.log.push(2);step()};$('#go').onclick=go;enter=go}
  else if(l===1||mode==='choose'){
   const ids=Core.options(c,l),two=ids.every(i=>Core.optionText(c,i).length<=15);
   show(head+ask+`<div class="tiles ${two?'two':''}" id="ops">${ids.map(i=>`<button class="opt" data-i="${i}"><span class="fit">${M(Core.optionText(c,i),true)}</span></button>`).join('')}</div><div id="out" aria-live="polite"></div><div class="foot" id="foot"></div>`,null,o);
@@ -446,12 +456,13 @@ function verdict(ok,c,typed,l,give){
 }
 function finished(){const s=sess,b=sessBack;sess=null;save();summary(s,b,true)}
 function summary(s,back,all){
+ if(s.kind==='look'){toast(`You looked through ${plural(s.log.length,'new card')}.`);return back()}
  const rev=s.kind==='review',t=Core.tally(S,s.cards),up=t.strong-s.from.strong;
  const quick=s.kind==='short',mastered=t.strong===t.total,rest=s.more&&s.more(),old=quick?(s.all?s.all.size:s.mine.length)-s.fresh:0,on_=quick?packOf(s.cards[0].id):null;
  const text=rev?(all?`You got ${s.first} of ${s.total} right first time.${s.first<s.total?' The ones you missed are back up to mastered.':''}`:`You got ${s.right} of ${s.asked} right.`)
   :quick?`${s.asked?`${s.right} of ${s.asked} right. `:''}You ${[s.fresh?`met ${plural(s.fresh,'new idea')}`:'',old?`went over ${plural(old,'older card')}`:'',up>0?`mastered ${up}`:''].filter(Boolean).join(', ').replace(/, ([^,]*)$/,' and $1')}.`
   :all?`${plural(s.cards.length,'card')} mastered. They come back for review from tomorrow.`:`${s.asked?`${s.right} of ${s.asked} right`:'A good start'}.`;
- show(`<div class="stack wide sum"><div><h1>${rev?(all?'Review finished':'Good session'):mastered?'All mastered':all?(s.until?'Done for today':'Session done'):'Good session'}</h1><p>${text}</p>${rest&&rev?`<p class="mut">${plural(s.more(),'card')} still to review today.</p>`:''}</div><p class="won">+${num(s.xp)} XP</p>${ring(t,150,18,`<b>${t.strong}</b>of ${t.total}`)}<p class="legend">${keyText(t)}</p>${planAfter(s.cards)}${goalBar()}</div><div class="foot">${rest?'<button class="btn" data-a="again">Another session</button>'+(on_?untilBtn(on_):'')+'<button class="btn quiet" data-a="done">Done</button>':'<button class="btn" data-a="done">Done</button><button class="btn quiet" data-a="shop">Visit the shop</button>'}</div>`,back,{drill:true,cls:'done'});
+ show(`<div class="stack wide sum"><div><h1>${rev?(all?'Review finished':'Good session'):mastered?(s.until&&word(s.until)==='essential'?'Every essential mastered':'All mastered'):all?(s.until?'Done for today':'Session done'):'Good session'}</h1><p>${text}</p>${rest&&rev?`<p class="mut">${plural(s.more(),'card')} still to review today.</p>`:''}</div><p class="won">+${num(s.xp)} XP</p>${ring(t,150,18,`<b>${t.strong}</b>of ${t.total}`)}<p class="legend">${keyText(t)}</p>${planAfter(s.cards)}${goalBar()}</div><div class="foot">${rest?'<button class="btn" data-a="again">Another session</button>'+(on_?untilBtn(on_):'')+'<button class="btn quiet" data-a="done">Done</button>':'<button class="btn" data-a="done">Done</button><button class="btn quiet" data-a="shop">Visit the shop</button>'}</div>`,back,{drill:true,cls:'done'});
  view=back;on({done:back,again:()=>s.again(),until:()=>until(on_,back)});enter=back;
 }
 
