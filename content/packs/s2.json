@@ -2,7 +2,7 @@
  "kind": "revision-pack",
  "format": 1,
  "id": "s2",
- "version": 14,
+ "version": 15,
  "title": "Structures 2",
  "year": 2,
  "term": 1,
@@ -306,7 +306,7 @@
    "tier": "K",
    "q": "Inverse of [a b; b d]",
    "a": "1/(ad − b²) [d −b; −b a]",
-   "ask": "A factor times a matrix, written [p q; r s]",
+   "mode": "choose",
    "accept": [
     "1/(ad-b^2)[d-b;-ba]"
    ],
@@ -314,6 +314,11 @@
     "1/(ad − b²) [a −b; −b d]",
     "1/(ad + b²) [d b; b a]",
     "[1/a 1/b; 1/b 1/d]"
+   ],
+   "near": [
+    "1/(ad + b²) [d −b; −b a]",
+    "1/(ad − b²) [d b; b a]",
+    "1/(b² − ad) [d −b; −b a]"
    ],
    "note": "Swap the diagonal, negate the off-diagonal, divide by the determinant.",
    "about": "Turns a 2 × 2 flexibility matrix into a stiffness matrix, or solves two equations at once. ad − b² is the determinant."
