@@ -2,7 +2,7 @@
  "kind": "revision-pack",
  "format": 1,
  "id": "s2",
- "version": 13,
+ "version": 14,
  "title": "Structures 2",
  "year": 2,
  "term": 1,
@@ -282,7 +282,15 @@
    "ask": "Whole equation",
    "accept": [
     "fij=fji",
-    "symmetric"
+    "symmetric",
+    "symmetrical",
+    "equal",
+    "the same",
+    "matrix is symmetric",
+    "flexibility matrix is symmetric",
+    "fij=fji, symmetric",
+    "fij=fji, f is symmetric",
+    "fij=fji so f is symmetric"
    ],
    "wrong": [
     "F_ij = −F_ji",

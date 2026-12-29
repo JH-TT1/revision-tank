@@ -92,7 +92,12 @@ function canon(s,rd){
  return sides.map(x=>x.op+x.t).join('')}
 const reordered=(card,v)=>{const how=orderOf(card.a);if(how<0)return false;const rd=reader(how,[card.a,...card.accept]),c=s=>canon(tidy(s),rd),n=c(v),l=named(card);
  return [card.a,...card.accept].some(a=>c(a)===n)||!!l&&l.length===1&&!String(v).includes('=')&&c(card.a.slice(card.a.indexOf('=')+1))===n};
-const accepts=(card,v)=>{const n=norm(v);if(!n)return false;const al=[card.a,...card.accept].map(norm);return al.includes(n)||al.some(a=>a.length>3&&bare(n)===bare(a))||rightSide(card,v)||reordered(card,v)};
+/* a one-word answer may be put in a sentence: "F is symmetric" for "symmetric". What comes before "is" must be "it", "they" or words from the card itself,
+   so "F is not symmetric" and "the inverse is symmetric" stay wrong */
+const sentence=(card,v)=>{const m=/^\s*([^=]+?)\s+(?:is|are)\s+([a-z][a-z\s-]{3,})$/i.exec(v);if(!m)return false;
+ const words=t=>t.split(/[\s:;,()=]+/).map(norm),own=new Set([...words('it they this the a'),'',...words(card.q),...words(card.a)]);
+ return m[1].split(/\s+/).every(w=>own.has(norm(w)))&&[card.a,...card.accept].some(a=>/^[a-z][a-z\s-]{3,}$/i.test(a)&&norm(a)===norm(m[2]))};
+const accepts=(card,v)=>{const n=norm(v);if(!n)return false;const al=[card.a,...card.accept].map(norm);return al.includes(n)||al.some(a=>a.length>3&&bare(n)===bare(a))||rightSide(card,v)||reordered(card,v)||sentence(card,v)};
 /* only the hidden symbols of a hint, in order. Commas, spaces and "and" between them are fine, and a symbol hidden twice may be typed once */
 const fills=(gaps,v)=>{if(!gaps.length)return false;const n=norm('='+String(v).replace(/[,;]|\band\b/gi,' '));return n===norm('='+gaps.join(' '))||n===norm('='+[...new Set(gaps)].join(' '))};
 const mask=a=>{let k=0;return [...a].map((c,j)=>/[A-Za-z0-9α-ωΑ-Ω]/.test(c)?((k++%2===0||j===0)?c:'_'):c).join('')};

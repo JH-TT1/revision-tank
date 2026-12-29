@@ -1,9 +1,9 @@
 {
  "web": {
-  "version": 104,
+  "version": 105,
   "minShell": 1,
   "path": "web/index.html",
-  "sha256": "8871e22b8b7da869708607df18c1dbe454aae95c7063d564f8558a1cd68faec0"
+  "sha256": "c94e0a227be459570e2a4d54e3b7a62625e889b89149a551907796ee654d973b"
  },
  "packs": [
   {
@@ -20,9 +20,9 @@
   },
   {
    "id": "s2",
-   "version": 13,
+   "version": 14,
    "path": "packs/s2.json",
-   "sha256": "517fcf4cccaed9f9498e58fd873d59ebca5a4d3662bc3ef1e297435a98d4c4c4"
+   "sha256": "d9bc6c156d4b31334c8c9e9741489425c7be28e87a6531e760cb1970c774fcd6"
   }
  ]
 }

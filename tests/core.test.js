@@ -81,3 +81,8 @@ test('subscripts, integrals, derivatives and halves may be typed in any correct 
  for(const id in yes)for(const v of yes[id])A.ok(C.accepts(by(id),v),id+' rejects '+v);
  for(const id in no)for(const v of no[id])A.ok(!C.accepts(by(id),v),id+' accepts '+v);
  A.ok(!C.accepts(by('m2-059'),'(a·b)c − (a·c)b'));A.ok(!C.accepts(by('m2-162'),'∫ f dx / ∫ g dy'))});
+
+test('a one-word answer may be typed as a sentence, but not with the wrong subject or a "not"',()=>{const all=packs.flatMap(p=>p.cards),c=all.find(c=>c.id==='s2-012');
+ for(const v of ['F is symmetric','it is symmetric','The matrix is symmetric','They are equal','Fij = Fji','F_ij = F_ji, F is symmetric'])A.ok(C.accepts(c,v),'rejects '+v);
+ for(const v of ['F is not symmetric','F is antisymmetric','the inverse is symmetric','not equal','Fij = -Fji'])A.ok(!C.accepts(c,v),'accepts '+v);
+ for(const k of all)if(!C.choiceOnly(k))for(const w of k.wrong)A.ok(!C.accepts(k,'it is '+w),k.id+' accepts it is '+w)});
