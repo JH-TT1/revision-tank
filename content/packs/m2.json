@@ -2,7 +2,7 @@
  "kind": "revision-pack",
  "format": 1,
  "id": "m2",
- "version": 9,
+ "version": 10,
  "title": "Maths 2 Paper 1",
  "year": 2,
  "term": 1,
@@ -589,7 +589,7 @@
    "tier": "K",
    "q": "Centre of mass of a lamina",
    "a": "x̄ = (1/M)∬ xρ dA",
-   "ask": "using the mass M and density ρ",
+   "ask": "as an integral over dA, using x, M and ρ",
    "accept": [
     "1/m intxrhoda"
    ],
@@ -3312,7 +3312,7 @@
    "tier": "K",
    "q": "Mass of a lamina with density ρ",
    "a": "M = ∬ ρ dA",
-   "ask": "as an integral of ρ",
+   "ask": "as an integral of ρ over dA",
    "accept": [
     "M=∬ρdA",
     "∬ρdA"
@@ -3353,7 +3353,8 @@
     "∫ f dx / ∫ g dy"
    ],
    "about": "A product integrand on a rectangle splits into two single integrals.",
-   "order": 63.015
+   "order": 63.015,
+   "ask": "Two integrals, one in x and one in y"
   },
   {
    "id": "m2-163",
@@ -3400,7 +3401,8 @@
     "4π ∫₀^a f(r) r³ dr"
    ],
    "about": "When the integrand depends only on r, the angles separate.",
-   "order": 63.025
+   "order": 63.025,
+   "ask": "Integral in r, from 0 to a"
   },
   {
    "id": "m2-165",

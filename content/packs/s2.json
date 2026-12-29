@@ -2,7 +2,7 @@
  "kind": "revision-pack",
  "format": 1,
  "id": "s2",
- "version": 12,
+ "version": 13,
  "title": "Structures 2",
  "year": 2,
  "term": 1,
@@ -183,7 +183,7 @@
    "tier": "K",
    "q": "Bar with varying section EA(s): N = …",
    "a": "δ / ∫ ds/EA(s)",
-   "ask": "using the extension δ and an integral of EA(s)",
+   "ask": "Formula using the extension δ and an integral of EA(s) over ds",
    "accept": [
     "delta/intds/ea",
     "delta/(intds/ea)"
@@ -206,7 +206,8 @@
    "accept": [
     "intmimj/eidz",
     "int(mi*mj/ei)dz",
-    "intmimbarj/ei"
+    "intmimbarj/ei",
+    "∫ M_i M̄_j / EI dx"
    ],
    "wrong": [
     "∫ M_i M_j EI dz",
@@ -750,9 +751,10 @@
    "tier": "K",
    "q": "Beam statics: shear force S and distributed load w",
    "a": "dS/dz = −w",
-   "ask": "Whole equation, for dS/dz",
+   "ask": "Whole equation, for dS/dz (z along the beam)",
    "accept": [
-    "-w"
+    "-w",
+    "dS/dx = −w"
    ],
    "wrong": [
     "dS/dz = w",
@@ -768,9 +770,10 @@
    "tier": "K",
    "q": "Beam statics: bending moment M and shear force S",
    "a": "dM/dz = S",
-   "ask": "Whole equation, for dM/dz",
+   "ask": "Whole equation, for dM/dz (z along the beam)",
    "accept": [
-    "s"
+    "s",
+    "dM/dx = S"
    ],
    "wrong": [
     "dM/dz = −S",
@@ -824,7 +827,8 @@
    "a": "C1 sinh λz + C2 cosh λz + C3 sin λz + C4 cos λz",
    "ask": "Four terms in λz, with constants C1 to C4",
    "accept": [
-    "sinh,cosh,sin,cos"
+    "sinh,cosh,sin,cos",
+    "C1 sinh λx + C2 cosh λx + C3 sin λx + C4 cos λx"
    ],
    "wrong": [
     "A sin λz + B cos λz",
@@ -1728,7 +1732,9 @@
     "∫m^2/(2ei)dz",
     "∫m²/(2ei)dz",
     "intm^2/(2ei)dz",
-    "intm²/(2ei)dz"
+    "intm²/(2ei)dz",
+    "∫ M²/(2EI) dx",
+    "U = ∫ M²/(2EI) dx"
    ],
    "wrong": [
     "U = ∫ M/(2EI) dz",
@@ -3331,7 +3337,8 @@
    "a": "sin(nπz/L)",
    "ask": "using n, z and L",
    "accept": [
-    "sin(npiz/l)"
+    "sin(npiz/l)",
+    "sin(nπx/L)"
    ],
    "wrong": [
     "cos(nπz/L)",
@@ -3516,7 +3523,7 @@
    "tier": "K",
    "q": "Hamilton’s principle (conservative system)",
    "a": "δ∫(T − U) dt = 0",
-   "ask": "Whole equation, using T and U",
+   "ask": "Whole equation, as an integral in t, using T and U",
    "accept": [
     "δ∫(T-U)dt=0"
    ],
@@ -3702,7 +3709,8 @@
    "a": "C z + D",
    "ask": "Two terms, with constants C and D",
    "accept": [
-    "cz+d"
+    "cz+d",
+    "C x + D"
    ],
    "wrong": [
     "C sinh μz",
@@ -4840,7 +4848,7 @@
    "tier": "K",
    "q": "Moment of inertia J of any body about an axis",
    "a": "∫ r² dm",
-   "ask": "Integral, using r and the mass m",
+   "ask": "Integral over dm, using r",
    "accept": [
     "∫r^2 dm"
    ],

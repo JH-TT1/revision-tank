@@ -2,7 +2,7 @@
  "kind": "revision-pack",
  "format": 1,
  "id": "a2",
- "version": 11,
+ "version": 12,
  "title": "Aerodynamics 2",
  "year": 2,
  "term": 1,
@@ -1941,11 +1941,13 @@
    "tier": "K",
    "q": "Definition of circulation Γ round a closed curve",
    "a": "Γ = ∮ V·ds",
-   "ask": "as an integral of V",
+   "ask": "as an integral of V along ds",
    "accept": [
     "∮V ds",
     "gamma=∮v.ds",
-    "oint v.ds"
+    "oint v.ds",
+    "∮ V·dl",
+    "Γ = ∮ V·dl"
    ],
    "wrong": [
     "Γ = ∮ V × ds",
@@ -3291,7 +3293,7 @@
    "tier": "K",
    "q": "Circulation round a loop in terms of the vorticity inside it",
    "a": "Γ = ∬ ω dA",
-   "ask": "as an integral of ω",
+   "ask": "as an integral of ω over dA",
    "accept": [
     "∬ωdA",
     "Γ=∬ωdA"

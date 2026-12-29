@@ -31,39 +31,66 @@ const sidesOf=a=>{const one=sideOf(a);if(one)return [one];const l=a.split(/,\s+/
 const named=card=>{const l=sidesOf(card.a),key=l&&l.map(p=>p.r).join();return l&&!(card.wrong||[]).some(w=>w.includes('=')&&(bare(norm(w.slice(w.indexOf('='))))===key||(sidesOf(w)||[]).map(p=>p.r).join()===key))?l:null};
 const rightSide=(card,v)=>{const l=named(card);if(!l)return false;if(l.length===1)return bare(norm('='+v))===l[0].r;const w=String(v).split(/[,;]|\band\b/i).filter(q=>q.trim());return w.length===l.length&&w.every((q,i)=>{const m=/^\s*([^=]+)=([^=]+)$/.exec(q);return m?norm(m[1])===norm(l[i].name)&&bare(norm('='+m[2]))===l[i].r:bare(norm('='+q))===l[i].r})};
 /* ---------- the same sum or product in another order ----------
-   canon() rewrites a tidied answer with its terms, and the factors of each term, in a fixed order, so that
-   "cos a sin b + cos b sin a" is "sin a cos b + cos a sin b". Signs stay with their terms and nothing crosses a division.
-   how: -1 leave alone (integrals, sums, answers in words), 0 terms only, 1 also whole factors such as sin a or (x + y), 2 also single symbols. orderOf() picks it from the card's own
-   answer, because matrices, cross products, derivatives and lettered subscripts do not survive being swapped round */
-const FUNC='sinh|cosh|tanh|sin|cos|tan|sec|cot|sqrt|ln|exp',GREEK='gamma|theta|omega|rho|mu|phi|psi|nu|beta|xi|sigma|lambda|alpha|delta|eps|tau|pi|inf';
-const orderOf=a=>/[∫∬∭∮Σ]|\b(int|sum|lim)|(^|\s)(to|and|or|of|in|on|at|by|is|the|with|from|for)\s/.test(a)?-1:/[×∇∂ᵀ\[]|⁻¹|\^\(?[-−]1|\b(det|div|curl|grad)\b|d\/d/.test(a)?0:/[_′″⁗'"ᵢ\u0304\u0307\u0308]|\bd[A-Za-z]/.test(a.normalize('NFD'))||/[A-Za-z]{4}|[A-Za-z]{3}/.test(a.replace(/sinh?|cosh?|tanh?|sec|cot|sqrt|ln|exp/g,' '))?1:2;
+   canon() rewrites a tidied answer with its terms, and the factors above and below the line of each term, in a fixed order, so that
+   "cos a sin b + cos b sin a" is "sin a cos b + cos a sin b" and "L²w/8EI" is "wL²/(8EI)". Signs stay with their terms, nothing crosses a division,
+   and what follows an integral or sum sign stays behind it. A half may be written in front or as a 2 below the line.
+   how: -1 leave alone (answers in words, integrals with limits), 0 terms only (matrices, cross products, ∇), 1 also whole factors (a word among symbols), 2 also single symbols.
+   vocab: the card's own symbols of more than one letter (L_b, ṁ, dz, sin α), so that "N_b L_b" is two factors and not four */
+const FUNC='sinh|cosh|tanh|sin|cos|tan|sec|cot|sqrt|ln|exp',GREEK=['gamma','theta','omega','rho','mu','phi','psi','nu','beta','xi','sigma','lambda','alpha','delta','eps','tau','pi','inf'];
+const symbols=a=>a.normalize('NFD').replace(/_\(?[A-Za-zα-ωΑ-Ω0-9∞]+\)?/g,'');
+const orderOf=a=>/\blim|(^|\s)(to|and|or|of|in|on|at|by|is|the|with|from|for)\s/.test(a)||/[∫∬∭∮Σ]/.test(a)&&/[×∇]|[∫∬∭∮Σ][₀-₉_]/.test(a)?-1:/[×∇ᵀ\[]|⁻¹|\^\(?[-−]1|\b(det|div|curl|grad)\b/.test(a)?0:/[A-Za-z]{3}/.test(symbols(a).replace(/sinh?|cosh?|tanh?|sec|cot|sqrt|ln|exp/g,' '))?1:2;
+/* norm() runs bars together, so ‖a‖‖b‖ comes out as |a|b| and is parted again here. ″ and " are two dashes */
+const bars=s=>s.replace(/\|([^|()=<>+]+)\|([^|()=<>+]+)\|(?![^|()=<>+]*\|)/g,'|$1||$2|');
+const tidy=a=>bars(norm('='+a).slice(1)).replace(/⁗/g,"''''").replace(/‴/g,"'''").replace(/[″"]/g,"''");
+const PART=/(?<![A-Za-z])[d∂](?=[A-Za-zα-ωΑ-Ω](?![a-z]))[A-Za-zα-ωΑ-Ω]|[A-Za-zα-ωΑ-Ω][\u0304\u0307\u0308]*(?:[₀-₉]+|\d+|ᵢ)?(?:_(?:[a-zα-ω]+|\d+|[A-ZΑ-Ω∞]))?[\u0304\u0307\u0308]*[′″‴⁗'"]*/g;
+const escape=t=>t.replace(/[.*+?^$()|[\]{}\\]/g,'\\$&');
+const reader=(how,list)=>{
+ /* only the functions this card uses, or L N_B would start with ln */
+ const v=new Set(),used=FUNC.split('|').filter(f=>list.some(a=>norm('='+a).includes(f))&&!(f==='ln'&&!list.some(a=>/\bln\b/.test(a)))),FN=used.length?new RegExp('^('+used.join('|')+')'):/(?!)/;
+ if(how===2)for(const a of list){const d=a.normalize('NFD'),n=tidy(a);for(const p of d.match(PART)||[]){const t=tidy(p);if(t.length>1&&!FN.test(t))v.add(t)}
+  /* sin α as one symbol, so that whatever is typed after it is not taken into the angle */
+  for(const m of n.matchAll(new RegExp('('+FUNC+')(\\^\\d+)?('+GREEK.join('|')+'|\\d?[a-z])(?![a-z\\d])','g')))v.add(m[0])}
+ return {how,FN,dot:list.some(a=>/[·•∙⋅‧]/.test(a)),op:list.some(a=>/[∫∬∭∮Σ]/.test(a)),fns:[...v].filter(t=>FN.test(t)).sort((a,b)=>b.length-a.length),sym:new RegExp('^('+[...v].filter(t=>!FN.test(t)).concat(GREEK).sort((a,b)=>b.length-a.length).map(escape).join('|')+'|½|\\d+|[a-z]\\d*\'*)')}};
 /* index just past the bracket or bar that opens at i, or -1 */
 const shut=(s,i)=>{if(s[i]==='|'){const j=s.indexOf('|',i+1);return j<0?-1:j+1}let d=0;for(let j=i;j<s.length;j++){if('([{'.includes(s[j]))d++;else if(')]}'.includes(s[j])&&!--d)return j+1}return -1};
 /* cut at the top level, before each character that at() picks */
 const cut=(s,at)=>{const out=[];let from=0;for(let i=0;i<s.length;){if('([{|'.includes(s[i])){const j=shut(s,i);if(j<0)return null;i=j;continue}if(at(s,i)){out.push(s.slice(from,i));from=i}i++}out.push(s.slice(from));return out};
-const inside=(s,how)=>{const c=canon(s.slice(1,-1),how);return s[0]==='|'?'|'+c+'|':/^\+[^+\-/=<>,]*$/.test(c)?c.slice(1):'('+c+')'};
-const factors=(s,how)=>{
- const out=[],fn=new RegExp('^('+FUNC+')'),sym=new RegExp('^('+GREEK+'|½|\\d+|[a-z]\\d*)');let i=0;
- const power=()=>{if(s[i]!=='^')return '';let j=i+1;if(s[j]==='-')j++;if(s[j]==='('){const k=shut(s,j),t='^'+s.slice(i+1,j)+inside(s.slice(j,k),how);i=k;return t}const m=/^(\d+|[a-z]+)/.exec(s.slice(j)),k=j+(m?m[0].length:0),t=s.slice(i,k);i=k||i+1;return t};
+const inside=(s,rd)=>{const c=canon(s.slice(1,-1),rd);return s[0]==='|'?'|'+c+'|':/^\+[^+\-/=<>,]*$/.test(c)?c.slice(1):'('+c+')'};
+const factors=(s,rd)=>{
+ const out=[],full=rd.how===2,FN=rd.FN;let i=0;
+ const power=()=>{if(s[i]!=='^')return '';let j=i+1;if(s[j]==='-')j++;if(s[j]==='('){const k=shut(s,j),t='^'+s.slice(i+1,j)+inside(s.slice(j,k),rd);i=k;return t}const m=/^(\d+|[a-z]+)/.exec(s.slice(j)),k=j+(m?m[0].length:0),t=s.slice(i,k);i=k||i+1;return t};
+ const func=m=>{i+=m.length;let t=m+power();if('([{|'.includes(s[i]||' ')){const k=shut(s,i);t+='('+inside(s.slice(i,k),rd).replace(/^\((.*)\)$/,'$1')+')';i=k}else{const from=i;while(i<s.length&&!'([{|'.includes(s[i])&&!FN.test(s.slice(i)))i++;t+='('+inside('('+s.slice(from,i)+')',rd).replace(/^\((.*)\)$/,'$1')+')'}return t+power()};
  while(i<s.length){
   const at=i,rest=s.slice(i);let m;
-  if('([{|'.includes(s[i])){const k=shut(s,i);let t=inside(s.slice(i,k),how);i=k;t+=power();out.push(t)}
-  else if(m=fn.exec(rest)){i+=m[0].length;let t=m[0]+power();if('([{|'.includes(s[i]||' ')){const k=shut(s,i);t+=inside(s.slice(i,k),how);i=k}else{const from=i;while(i<s.length&&!'([{|'.includes(s[i])&&!fn.test(s.slice(i)))i++;t+=s.slice(from,i)}out.push(t+power())}
-  else if(how===2&&(m=sym.exec(rest))){i+=m[0].length;out.push(m[0]+power())}
-  else{let t='';while(i<s.length&&!'([{|'.includes(s[i])&&!fn.test(s.slice(i))){if(s[i]==='^')t+=power();else t+=s[i++]}out.push(t)}
+  if('([{|'.includes(s[i])){
+   const k=shut(s,i),b=s.slice(i,k);i=k;const p=power();
+   /* brackets round a plain product or fraction say nothing on their own, except round a dot product: (a·c)b is not (a·b)c */
+   const one=!p&&full&&!rd.dot&&b[0]==='('&&!/[=<>,]/.test(b)&&cut(b.slice(1,-1),(s,i)=>/[+-]/.test(s[i])&&(i===0||!/[\^/]/.test(s[i-1])));
+   if(one&&one.length===1&&!/\/|int|sum/.test(one[0]))out.push(...factors(one[0],rd));else out.push(inside(b,rd)+p)}
+  else if(full&&(m=rd.fns.find(f=>rest.startsWith(f)))){const keep=s,j=i;s=m;i=0;const t=func(FN.exec(m)[0]);s=keep;i=j+m.length;out.push(t+power())}
+  else if(m=FN.exec(rest))out.push(func(m[0]));
+  else if(full){m=rd.sym.exec(rest);i+=m?m[0].length:1;out.push((m?m[0]:rest[0])+power())}
+  else{let t='';while(i<s.length&&!'([{|'.includes(s[i])&&!FN.test(s.slice(i))){if(s[i]==='^')t+=power();else t+=s[i++]}out.push(t)}
   if(i<=at)return [s];
  }
  return out};
-function canon(s,how){
+const product=(t,rd)=>{
+ const k=rd.op&&rd.how===2?t.search(/int|sum/):-1;
+ if(k>=0&&(t.slice(0,k).match(/[([{]/g)||[]).length===(t.slice(0,k).match(/[)\]}]/g)||[]).length){const front=t.slice(0,k),half=front==='½';return (half||!front?'':product(front,rd))+(front.endsWith('/')?'/':'')+t.slice(k,k+3)+'{'+canon((half?'½':'')+t.slice(k+3),rd)+'}'}
+ const parts=cut(t,(s,i)=>s[i]==='/');if(!parts)return t;
+ if(rd.how<2)return parts.map((q,i)=>{const f=rd.how>0?factors(i?q.slice(1):q,rd):[i?q.slice(1):q];return (i?'/':'')+(i?f:f.sort()).join('*')}).join('');
+ const top=factors(parts[0],rd).filter(f=>f!=='1'),low=parts.slice(1).flatMap(q=>factors(q.slice(1),rd)),h=top.indexOf('½');
+ if(h>=0){top.splice(h,1);const n=low.findIndex(f=>/^\d+$/.test(f));if(n<0)low.push('2');else low[n]=String(2*low[n])}
+ return (top.sort().join('*')||'1')+(low.length?'/'+low.sort().join('*'):'')};
+function canon(s,rd){
  const rel=cut(s,(s,i)=>/[=<>,]/.test(s[i])&&!(s[i]==='='&&/[<>]/.test(s[i-1]||'')));if(!rel)return s;
  const sides=rel.map(r=>{const op=(/^(<=|>=|[=<>,])/.exec(r)||[''])[0],terms=cut(r.slice(op.length),(s,i)=>/[+-]/.test(s[i])&&i>0&&!/[\^/]/.test(s[i-1]));
   if(!terms)return {op,t:r.slice(op.length)};
-  return {op,t:terms.filter(Boolean).map(t=>{const sign=t[0]==='-'?'-':'+',parts=cut(t.replace(/^[+-]/,''),(s,i)=>s[i]==='/');
-   return sign+(parts?parts.map((q,i)=>{const f=how>0?factors(i?q.slice(1):q,how):[i?q.slice(1):q];return (i?'/':'')+(i?f:f.sort()).join('*')}).join(''):t)}).sort().join('')}});
+  return {op,t:terms.filter(Boolean).map(t=>(t[0]==='-'?'-':'+')+product(t.replace(/^[+-]/,''),rd)).sort().join('')}});
  /* an equation may be written either way round */
  if(sides.length===2&&sides[1].op==='=')return sides.map(x=>x.t).sort().join('=');
  return sides.map(x=>x.op+x.t).join('')}
-const reordered=(card,v)=>{const how=orderOf(card.a);if(how<0)return false;const c=s=>canon(norm('='+s).slice(1),how),n=c(v),l=named(card);
+const reordered=(card,v)=>{const how=orderOf(card.a);if(how<0)return false;const rd=reader(how,[card.a,...card.accept]),c=s=>canon(tidy(s),rd),n=c(v),l=named(card);
  return [card.a,...card.accept].some(a=>c(a)===n)||!!l&&l.length===1&&!String(v).includes('=')&&c(card.a.slice(card.a.indexOf('=')+1))===n};
 const accepts=(card,v)=>{const n=norm(v);if(!n)return false;const al=[card.a,...card.accept].map(norm);return al.includes(n)||al.some(a=>a.length>3&&bare(n)===bare(a))||rightSide(card,v)||reordered(card,v)};
 /* only the hidden symbols of a hint, in order. Commas, spaces and "and" between them are fine, and a symbol hidden twice may be typed once */
