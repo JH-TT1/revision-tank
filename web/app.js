@@ -372,7 +372,7 @@ const body=c=>`<div class="ans fit">${M(c.a,true)}</div>${c.about?`<p>${M(c.abou
 
 /* ---------- questions ---------- */
 const packOf=id=>packs.find(p=>p.id===Core.modOf(id));
-const LV={type:['See it','Spot it','Hint','From memory'],choose:['See it','Spot it','Closer options','Closest options']};
+const LV={type:['See it','Spot it','Hint','From memory'],build:['See it','Spot it','Right blocks only','From memory'],choose:['See it','Spot it','Closer options','Closest options']};
 /* a short mixed session, and the way to ask for another like it */
 function short(p,k,only,back){const s=Core.shortSession(S,p,Core.day(),k,only);s.more=()=>s.cards.some(c=>Core.card(S,c.id).lv<4)||Core.dueCards(S,[p],Core.day()).length;s.again=()=>short(p,k,only,back);start(s,back)}
 /* the same, but it only stops once today's cards for the module are mastered */
@@ -391,7 +391,7 @@ function step(){
  const done=rev?sess.total-sess.queue.length-(sess.isReview?1:0)-sess.relearn.length:0;
  const head=`<header class="qh"><button class="ib" data-a="leave" aria-label="Stop">${icon('close')}</button><b>${esc(c.topic)}</b><span id="purse">${sess.xp?'+'+num(sess.xp)+' XP':''}</span></header>${sess.until?`<div class="steps" id="until">${untilBar()}</div>`:quick?`<div class="steps"><span class="bars" id="dots" role="progressbar" aria-label="This session" aria-valuemin="0" aria-valuemax="${sess.length}" aria-valuenow="${sess.at}">${Array.from({length:sess.length},(_,i)=>`<i class="${i<sess.at?['n','y','seen'][+sess.log[i]]:i===sess.at?'now':''}"></i>`).join('')}</span><span>${sess.at+1} of ${sess.length}</span></div>`:`${rev?`<span class="meter line"><i style="width:${done/sess.total*100}%"></i></span>`:seg(t)}
  <div class="where"><span class="dots" id="dots" role="img" aria-label="${sess.log.filter(x=>x).length} of ${sess.log.length} right so far">${sess.log.slice(-9).map(x=>`<i class="${x?'y':'n'}"></i>`).join('')}<i class="now"></i></span><span>${rev?`${done} of ${sess.total}`:`${t.strong} of ${t.total}`}</span></div>`}`;
- const ask=`<div class="ask"><p class="lv">${sess.isReview?'Review':LV[mode][l]}</p><h2 class="q fit">${M(c.q)}</h2></div>`;
+ const ask=`<div class="ask"><p class="lv">${sess.isReview?'Review':LV[mode][l]}</p><h2 class="q fit">${M(c.q)}</h2>${c.key?`<p class="key">${M(c.key)}</p>`:''}</div>`;
  const o={drill:true};
  if(l===0){show(head+`<div class="ask see"><p class="lv">New idea</p><h2 class="q fit">${M(c.q)}</h2>${c.about?`<p class="about">${M(c.about)}</p>`:''}<div class="ans fit">${M(c.a,true)}</div>${c.note?`<p class="why">${M(c.note)}</p>`:''}</div><div class="foot"><button class="btn" id="go">Got it</button></div>`,null,o);const go=()=>{result(true,c,l);if(quick)sess.log.push(2);step()};$('#go').onclick=go;enter=go}
  else if(l===1||mode==='choose'){
@@ -400,6 +400,15 @@ function step(){
   const bs=[...app.querySelectorAll('.opt')];
   choose=b=>{if(!b||bs[0].disabled)return;const ok=b.dataset.i==='0';bs.forEach(x=>{x.disabled=true;const k=x.dataset.i==='0'?'right':x===b?'wrong':'dim';x.classList.add(k);if(k!=='dim')x.insertAdjacentHTML('beforeend',`<svg class="badge" viewBox="0 0 22 22" aria-label="${k}"><path d="${k==='right'?'M6 11.500l3.500 3.500L16 8':'M7 7l8 8M15 7l-8 8'}"/></svg>`)});verdict(ok,c,false,l)};
   bs.forEach(b=>b.onclick=()=>choose(b));choose.list=bs;
+ }else if(mode==='build'){
+  const all=Core.pool(c,l),put=[];
+  show(head+ask+`<div class="build" id="build" aria-label="Your formula" aria-live="polite"></div><div class="blocks" id="pool">${all.map((b,i)=>`<button class="blk" data-b="${i}"><span>${M(b)}</span></button>`).join('')}</div><div id="out" aria-live="polite"></div><div class="foot" id="foot"><div class="two"><button class="btn quiet" id="idk">Show me</button><button class="btn" id="ck">Check</button></div></div>`,null,o);
+  const line=$('#build'),bs=[...app.querySelectorAll('#pool .blk')];let over=false;
+  const draw=()=>{line.innerHTML=(c.lead?`<span class="lead">${M(c.lead)}</span>`:'')+(put.length?put.map((i,n)=>`<button class="blk" data-n="${n}" aria-label="Take out block ${n+1}"><span>${M(all[i])}</span></button>`).join(''):'<span class="mut small">Tap the blocks in order. Tap one here to take it out.</span>');bs.forEach((b,i)=>b.disabled=over||put.includes(i));$('#ck')&&($('#ck').disabled=!put.length);
+   line.querySelectorAll('.blk').forEach(b=>{b.disabled=over;b.onclick=()=>{put.splice(+b.dataset.n,1);draw()}})};
+  bs.forEach((b,i)=>b.onclick=()=>{put.push(i);draw()});draw();
+  const check=give=>{if(over||!give&&!put.length)return;over=true;const ok=!give&&Core.built(c,put.map(i=>all[i]));draw();$('#pool').remove();if(give)line.remove();verdict(ok,c,true,l,give)};
+  $('#ck').onclick=()=>check(false);$('#idk').onclick=()=>check(true);enter=()=>check(false);
  }else{
   const gaps=l===2?Tex.gaps(c.a,Core.mask).gaps:[];
   const cue=l>2?Core.cue(c):'';

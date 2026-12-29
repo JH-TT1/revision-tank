@@ -2,7 +2,7 @@
  "kind": "revision-pack",
  "format": 1,
  "id": "s2",
- "version": 15,
+ "version": 16,
  "title": "Structures 2",
  "year": 2,
  "term": 1,
@@ -19,6 +19,7 @@
    "q": "Stiffness form: loads R in terms of displacements r",
    "a": "R = K r",
    "ask": "using K and r",
+   "key": "K: stiffness matrix",
    "accept": [
     "kr"
    ],
@@ -37,6 +38,7 @@
    "q": "Flexibility form: displacements r in terms of loads R",
    "a": "r = F R",
    "ask": "using F and R",
+   "key": "F: flexibility matrix",
    "accept": [
     "fr"
    ],
@@ -84,12 +86,12 @@
     "invert the flexibility matrix only",
     "sum the bar stiffnesses in row j"
    ],
-   "note": "For flexibility: apply unit force R_j, the displacements are column j of F.",
    "near": [
     "apply r_j = 1, leave the other DoFs free; the required forces are column j",
     "apply R_j = 1, all other loads 0; the displacements are column j",
     "apply r_j = 1, all other DoFs 0; the bar strains are column j"
    ],
+   "note": "For flexibility: apply unit force R_j, the displacements are column j of F.",
    "about": "The definition you use to write down a stiffness matrix by inspection, one column at a time. A DoF is one independent movement of the structure."
   },
   {
@@ -99,6 +101,7 @@
    "q": "Axial stiffness of a bar",
    "a": "EA/ℓ",
    "ask": "using E, A and ℓ",
+   "key": "A: cross-sectional area; ℓ: length of the bar",
    "accept": [
     "ea/l",
     "ea/ell"
@@ -117,6 +120,7 @@
    "tier": "K",
    "q": "Bar extension from end displacements (bar at angle α)",
    "a": "δ = (ρ3 − ρ1)cosα + (ρ4 − ρ2)sinα",
+   "key": "ρ₁, ρ₂: movement of end 1 along x and y; ρ₃, ρ₄: the same at end 2",
    "accept": [
     "(rho3-rho1)cosalpha+(rho4-rho2)sinalpha"
    ],
@@ -125,12 +129,12 @@
     "δ = ρ3 + ρ4 − ρ1 − ρ2",
     "δ = (ρ3 − ρ1)cosα − (ρ4 − ρ2)sinα"
    ],
-   "note": "Only the component along the bar stretches it (small displacements).",
    "near": [
     "δ = (ρ3 − ρ1)cosα + (ρ4 + ρ2)sinα",
     "δ = (ρ1 − ρ3)cosα + (ρ2 − ρ4)sinα",
     "δ = (ρ3 + ρ1)cosα + (ρ4 − ρ2)sinα"
    ],
+   "note": "Only the component along the bar stretches it (small displacements).",
    "about": "Turns joint movements into bar stretch. ρ1 and ρ2 are the horizontal and vertical movements of end 1, ρ3 and ρ4 those of end 2, and α is the bar’s angle. Use it to get bar forces once the displacements are known."
   },
   {
@@ -145,12 +149,12 @@
     "[1 −1; −1 1] in global axes",
     "[c² −cs; −cs s²] repeated"
    ],
-   "note": "c = cosα, s = sinα. Assemble by adding into the global matrix at the DoFs of each end.",
    "near": [
     "[c² −cs −c² cs; −cs s² cs −s²; −c² cs c² −cs; cs −s² −cs s²]",
     "[s² cs −s² −cs; cs c² −cs −c²; −s² −cs s² cs; −cs −c² cs c²]",
     "[c² cs c² cs; cs s² cs s²; c² cs c² cs; cs s² cs s²]"
    ],
+   "note": "c = cosα, s = sinα. Assemble by adding into the global matrix at the DoFs of each end.",
    "about": "The stiffness of one angled bar, written in horizontal and vertical directions so that different bars can be added together. Rows and columns go in the order ρ1, ρ2, ρ3, ρ4."
   },
   {
@@ -169,12 +173,12 @@
     "delete only the rows",
     "add a large spring to every DoF"
    ],
-   "note": "Then solve the reduced system; reactions come from the deleted rows.",
    "near": [
     "delete the rows and columns of the free DoFs",
     "delete only the columns of the fixed DoFs",
     "set the rows and columns of the fixed DoFs to 1"
    ],
+   "note": "Then solve the reduced system; reactions come from the deleted rows.",
    "about": "How you put the supports in. Fixed DoFs do not move, so their rows and columns drop out and you solve a smaller system for the free ones."
   },
   {
@@ -184,6 +188,7 @@
    "q": "Bar with varying section EA(s): N = …",
    "a": "δ / ∫ ds/EA(s)",
    "ask": "Formula using the extension δ and an integral of EA(s) over ds",
+   "key": "δ: extension of the bar; s: distance along it",
    "accept": [
     "delta/intds/ea",
     "delta/(intds/ea)"
@@ -203,6 +208,23 @@
    "q": "Unit load method for beams: F_ij = …",
    "a": "∫ M_i M̄_j / EI dz",
    "ask": "Integral along z, using M_i, M̄_j and EI",
+   "key": "M_i: moment from a unit load at i; M̄_j: moment from a unit load at j; z: distance along the beam",
+   "mode": "choose",
+   "lead": "F_ij =",
+   "blocks": [
+    "∫",
+    "M_i",
+    "M̄_j",
+    "/",
+    "EI",
+    "dz"
+   ],
+   "decoys": [
+    "M_j",
+    "M_i²",
+    "EA",
+    "Σ"
+   ],
    "accept": [
     "intmimj/eidz",
     "int(mi*mj/ei)dz",
@@ -214,6 +236,11 @@
     "∫ M_i / EI dz",
     "∫ S_i S̄_j / GA dz"
    ],
+   "near": [
+    "∫ M_i M̄_j EI dz",
+    "∫ M_i² / EI dz",
+    "½ ∫ M_i M̄_j / EI dz"
+   ],
    "note": "Virtual work: unit virtual load × real displacement = ∫ virtual moment × real curvature.",
    "about": "Finds the deflection of a beam at any point you choose. M_i is the bending moment from a unit load at DoF i and M̄_j the one from a unit load at j. Draw both diagrams, multiply them and integrate along the beam."
   },
@@ -224,6 +251,24 @@
    "q": "Unit load method for pin-jointed frames",
    "a": "r = Σ N_b N̄_b L_b /(E_b A_b)",
    "ask": "as a sum over bars, using N_b, N̄_b, L_b, E_b and A_b",
+   "key": "N_b: force in bar b from the real loads; N̄_b: from a unit load; L_b, E_b, A_b: its length, Young’s modulus and area",
+   "mode": "choose",
+   "lead": "r =",
+   "blocks": [
+    "Σ",
+    "N_b",
+    "N̄_b",
+    "L_b",
+    "/",
+    "(E_b A_b)"
+   ],
+   "decoys": [
+    "N_b²",
+    "E_b",
+    "(L_b A_b)",
+    "(2E_b A_b)",
+    "∫"
+   ],
    "accept": [
     "sumnbnbarlb/ebab",
     "sumnnbarl/ea"
@@ -232,6 +277,11 @@
     "r = Σ N_b L_b /(EA)",
     "r = Σ N_b² L_b/(2EA)",
     "r = Σ N̄_b L_b/(EA)"
+   ],
+   "near": [
+    "r = Σ N_b N̄_b E_b /(L_b A_b)",
+    "r = Σ N_b N̄_b L_b² /(E_b A_b)",
+    "r = Σ N_b² L_b /(E_b A_b)"
    ],
    "note": "N̄_b = bar forces from a unit load at the DoF you want.",
    "about": "Finds the deflection of a truss joint. N_b are the bar forces from the real loads and N̄_b those from a unit load where you want the answer. Add up over every bar b."
@@ -243,6 +293,7 @@
    "q": "Engineers’ theory of bending: curvature = …",
    "a": "M/EI",
    "ask": "using M, E and I",
+   "key": "M: bending moment",
    "accept": [
     "m/ei"
    ],
@@ -270,8 +321,27 @@
     "length/EI",
     "1/EI"
    ],
-   "note": "Rotation/force or displacement/moment: length²/EI; rotation/moment: length/EI.",
+   "note": "From PL³/(3EI) with P = 1.",
    "about": "A quick check that a flexibility term is plausible before you use it. For beams every term is a power of length over EI."
+  },
+  {
+   "id": "s2-246",
+   "topic": "Flexibility",
+   "tier": "K",
+   "q": "Units of a flexibility coefficient for rotation/force (and displacement/moment)",
+   "a": "length²/EI",
+   "ask": "using length and EI",
+   "accept": [
+    "l^2/ei",
+    "length^2/ei"
+   ],
+   "wrong": [
+    "length³/EI",
+    "length/EI",
+    "1/EI"
+   ],
+   "note": "From PL²/(2EI) with P = 1.",
+   "about": "A quick check on the off-diagonal terms of a flexibility matrix that mixes movements and rotations."
   },
   {
    "id": "s2-012",
@@ -280,6 +350,7 @@
    "q": "Maxwell’s reciprocal theorem: F_ij vs F_ji",
    "a": "F_ij = F_ji (F is symmetric)",
    "ask": "Whole equation",
+   "mode": "type",
    "accept": [
     "fij=fji",
     "symmetric",
@@ -329,7 +400,8 @@
    "tier": "K",
    "q": "Degree of indeterminacy of a pin-jointed plane frame",
    "a": "m = b + r − 2j",
-   "ask": "using b bars, r reactions and j joints",
+   "ask": "using b, r and j",
+   "key": "b: bars; r: support reactions; j: joints",
    "accept": [
     "b+r-2j",
     "m=b+r-2j"
@@ -343,12 +415,74 @@
    "about": "Counts how many more unknown forces there are than equilibrium equations. b is the number of bars, r the support reactions and j the joints. Zero means statics alone is enough."
   },
   {
+   "id": "s2-245",
+   "topic": "Redundant structures",
+   "tier": "K",
+   "q": "Pin-jointed frame with m = b + r − 2j = 0 and no local mechanism: what is it?",
+   "a": "statically determinate",
+   "key": "b: bars; r: support reactions; j: joints",
+   "accept": [
+    "determinate"
+   ],
+   "wrong": [
+    "a mechanism",
+    "redundant",
+    "singular"
+   ],
+   "near": [
+    "indeterminate to one degree",
+    "unstable",
+    "statically indeterminate"
+   ],
+   "note": "Equilibrium alone gives every bar force.",
+   "about": "m counts the spare unknowns. At zero there are exactly as many equations as unknowns."
+  },
+  {
+   "id": "s2-244",
+   "topic": "Redundant structures",
+   "tier": "K",
+   "q": "Pin-jointed frame with m = b + r − 2j below zero: what is it?",
+   "a": "a mechanism",
+   "key": "b: bars; r: support reactions; j: joints",
+   "accept": [
+    "mechanism"
+   ],
+   "wrong": [
+    "redundant",
+    "statically determinate",
+    "in resonance"
+   ],
+   "near": [
+    "pre-stressed",
+    "a rigid body with spare bars",
+    "indeterminate"
+   ],
+   "note": "There are too few bars or supports to hold it still.",
+   "about": "m counts the spare unknowns. Below zero there are not enough, so the frame can move without any bar stretching."
+  },
+  {
    "id": "s2-015",
    "topic": "Redundant structures",
    "tier": "K",
    "q": "Condensed flexibility after releasing redundancies: G = …",
    "a": "F_nn − F_nm F_mm⁻¹ F_mn",
    "ask": "using F_nn, F_nm, F_mm and F_mn",
+   "key": "m: the released redundancies; n: the degrees of freedom you keep",
+   "mode": "choose",
+   "lead": "G =",
+   "blocks": [
+    "F_nn",
+    "−",
+    "F_nm",
+    "F_mm⁻¹",
+    "F_mn"
+   ],
+   "decoys": [
+    "+",
+    "F_mm",
+    "F_nn⁻¹",
+    "F_nm⁻¹"
+   ],
    "accept": [
     "fnn-fnmfmm^-1fmn"
    ],
@@ -356,6 +490,11 @@
     "F_nn + F_nm F_mm⁻¹ F_mn",
     "F_nn − F_mm⁻¹",
     "F_mm − F_mn F_nn⁻¹ F_nm"
+   ],
+   "near": [
+    "F_nn − F_mn F_mm⁻¹ F_nm",
+    "F_mm − F_nm F_mm⁻¹ F_mn",
+    "F_nn − F_nm F_mm F_mn"
    ],
    "note": "From r_m = 0 at the redundancies: R_m = −F_mm⁻¹F_mn R_n.",
    "about": "Reduces the flexibility matrix to the DoFs you care about. n marks the loaded DoFs and m the redundant ones, which must not move. It gives the real structure from the released one."
@@ -367,6 +506,21 @@
    "q": "Redundant forces from compatibility",
    "a": "R_m = −F_mm⁻¹ F_mn R_n",
    "ask": "using F_mm, F_mn and R_n",
+   "key": "m: the released redundancies; R_n: loads on the degrees of freedom you keep",
+   "mode": "choose",
+   "lead": "R_m =",
+   "blocks": [
+    "−",
+    "F_mm⁻¹",
+    "F_mn",
+    "R_n"
+   ],
+   "decoys": [
+    "+",
+    "F_nm",
+    "F_nn⁻¹",
+    "F_mm"
+   ],
    "accept": [
     "rm=-fmm^-1fmnrn",
     "-fmm^-1fmnrn"
@@ -375,6 +529,11 @@
     "R_m = F_mm⁻¹ F_mn R_n",
     "R_m = −F_mn R_n",
     "R_m = 0"
+   ],
+   "near": [
+    "R_m = −F_mm F_mn R_n",
+    "R_m = −F_mn⁻¹ F_mm R_n",
+    "R_m = −F_mm⁻¹ F_nm R_n"
    ],
    "note": "Gap closure: the released supports really have zero displacement.",
    "about": "Finds the extra forces that statics cannot. R_n are the applied loads and R_m the redundant forces that must bring the released points back to zero displacement."
@@ -394,12 +553,12 @@
     "ignore the redundant bars",
     "use stiffness of each bar alone"
    ],
-   "note": "Bar forces N = N^A + X1 N^B + X2 N^C, then compatibility for X1, X2.",
    "near": [
     "release redundancies, solve determinate base, leave the gaps open",
     "fix every joint, then add forces to balance each joint",
     "remove the redundant bars for good and solve what is left"
    ],
+   "note": "Bar forces N = N^A + X1 N^B + X2 N^C, then compatibility for X1, X2.",
    "about": "The overall plan for a structure with too many bars or supports. Cut it until statics can solve it, then add back the forces that make the cuts fit together."
   },
   {
@@ -409,6 +568,7 @@
    "q": "Natural frequency of a mass–spring system",
    "a": "ω = √(k/m)",
    "ask": "using k and m",
+   "key": "k: stiffness; m: mass",
    "accept": [
     "sqrt(k/m)",
     "omega=sqrt(k/m)"
@@ -435,12 +595,12 @@
     "r̈ + 2ξṙ + ω_u r = R/m",
     "m r̈ + 2ξ ṙ + k r = R"
    ],
-   "note": "ξ = c/(2√(km)) = c/c_crit.",
    "near": [
     "r̈ + 2ξω_u ṙ + ω_u r = R/m",
     "r̈ + 2ξω_u² ṙ + ω_u² r = R/m",
     "r̈ + 2ξω_u ṙ + ω_u² r = R"
    ],
+   "note": "ξ = c/(2√(km)) = c/c_crit.",
    "about": "The equation of motion of any one-DoF vibrating system, written so the two numbers that matter can be read off. ω_u is the undamped natural frequency, ξ the damping ratio and R the applied force."
   },
   {
@@ -450,6 +610,7 @@
    "q": "Damping ratio ξ",
    "a": "c/(2√(km))",
    "ask": "using c, k and m",
+   "key": "k: stiffness; m: mass",
    "accept": [
     "c/(2sqrt(km))",
     "c/2sqrt(km)",
@@ -490,6 +651,7 @@
    "q": "MDOF natural frequencies come from …",
    "a": "det(K − ω²M) = 0",
    "ask": "Whole equation, using K, M and ω",
+   "key": "K: stiffness matrix; M: mass matrix",
    "accept": [
     "det(k-omega^2m)=0",
     "det(k-lambdam)=0"
@@ -509,6 +671,7 @@
    "q": "Orthogonality of mode shapes with the mass matrix (i ≠ j)",
    "a": "φ_iᵀ M φ_j = 0",
    "ask": "Whole equation, using φ_i, φ_j and M",
+   "key": "K: stiffness matrix; M: mass matrix",
    "accept": [
     "phiitmphij=0"
    ],
@@ -527,6 +690,7 @@
    "q": "Orthogonality of mode shapes with the stiffness matrix (i ≠ j)",
    "a": "φ_iᵀ K φ_j = 0",
    "ask": "Whole equation, using φ_i, φ_j and K",
+   "key": "K: stiffness matrix; M: mass matrix",
    "accept": [
     "phiitkphij=0"
    ],
@@ -545,6 +709,7 @@
    "q": "Modal mass of mode i",
    "a": "m_i = φ_iᵀ M φ_i",
    "ask": "using φ_i and M",
+   "key": "K: stiffness matrix; M: mass matrix",
    "accept": [
     "phiitmphii"
    ],
@@ -557,11 +722,31 @@
    "about": "The mass that mode i seems to have when it is treated as a single oscillator. You need it to find how strongly a force excites that mode."
   },
   {
+   "id": "s2-249",
+   "topic": "Free vibration",
+   "tier": "K",
+   "q": "Modal stiffness of mode i",
+   "a": "k_i = φ_iᵀ K φ_i",
+   "ask": "using φ_i and K",
+   "key": "K: stiffness matrix",
+   "accept": [
+    "phii^tkphii"
+   ],
+   "wrong": [
+    "k_i = φ_iᵀ M φ_i",
+    "k_i = K φ_i",
+    "k_i = φ_i K⁻¹ φ_iᵀ"
+   ],
+   "note": "Divide it by the modal mass to get ω_i².",
+   "about": "The spring stiffness of the single oscillator that stands for mode i."
+  },
+  {
    "id": "s2-024",
    "topic": "Free vibration",
    "tier": "K",
    "q": "Modal (principal) coordinates",
    "a": "r = Φq, then ΦᵀMΦ and ΦᵀKΦ are diagonal",
+   "key": "K: stiffness matrix; M: mass matrix",
    "accept": [
     "r=phiq"
    ],
@@ -570,12 +755,12 @@
     "r = Φᵀq, matrices unchanged",
     "r = Mq"
    ],
-   "note": "Each q_i is an independent SDOF oscillator.",
    "near": [
     "r = Φq, then ΦMΦᵀ and ΦKΦᵀ are diagonal",
     "r = Φ⁻¹q, then ΦᵀMΦ and ΦᵀKΦ are diagonal",
     "r = Φq, then MΦ and KΦ are diagonal"
    ],
+   "note": "Each q_i is an independent SDOF oscillator.",
    "about": "A change of variables that separates the equations of motion. Φ has the mode shapes as its columns and q says how much of each mode is present."
   },
   {
@@ -594,6 +779,11 @@
     "resonance",
     "critical damping"
    ],
+   "near": [
+    "a bending mode",
+    "a buckled shape",
+    "a repeated mode"
+   ],
    "note": "The structure can move without straining.",
    "about": "What it means when the frequency equation gives ω = 0. It happens when a structure is not held by enough supports, such as an aircraft in flight."
   },
@@ -603,6 +793,7 @@
    "tier": "K",
    "q": "Steady-state amplitude of an SDOF under R0 e^(iωt)",
    "a": "r0 = R0/(k − ω²m + iωc)",
+   "key": "R0: size of the load; ω: its frequency; k: stiffness; m: mass",
    "accept": [
     "r0/(k-omega^2m+iomegac)"
    ],
@@ -611,12 +802,12 @@
     "r₀ = R₀/(k − ω²m)",
     "r₀ = R₀(k − ω²m)"
    ],
-   "note": "|r0| = (R0/k)/√((1 − Ω²)² + (2ξΩ)²), Ω = ω/ω_u.",
    "near": [
     "r₀ = R₀/(k − ωm + iωc)",
     "r₀ = R₀/(k − ω²m + iω²c)",
     "r₀ = R₀/(m − ω²k + iωc)"
    ],
+   "note": "|r0| = (R0/k)/√((1 − Ω²)² + (2ξΩ)²), Ω = ω/ω_u.",
    "about": "Gives the size and phase of the vibration once a harmonic force has been acting for a while. R₀ is the force amplitude and ω the forcing frequency."
   },
   {
@@ -656,8 +847,60 @@
     "180°",
     "45°"
    ],
-   "note": "Below resonance ≈ 0°, well above ≈ 180°.",
+   "near": [
+    "90° lead",
+    "60° lag",
+    "180° lag"
+   ],
+   "note": "The spring and inertia forces cancel, so only the damping balances the load.",
    "about": "How far the motion trails behind the force when driven at its natural frequency. It is a reliable way to spot resonance in a test."
+  },
+  {
+   "id": "s2-248",
+   "topic": "Forced response",
+   "tier": "K",
+   "q": "Phase of the response well above resonance",
+   "a": "opposite, about 180° behind",
+   "accept": [
+    "180",
+    "180°"
+   ],
+   "wrong": [
+    "in phase, about 0°",
+    "a quarter turn, about 90° behind",
+    "half way, about 45° behind"
+   ],
+   "near": [
+    "ahead, about 90°",
+    "behind, about 135°",
+    "a full turn, about 360° behind"
+   ],
+   "note": "Inertia controls the motion, so the mass moves against the load.",
+   "about": "Shows how the mass moves compared with the load when the load is fast."
+  },
+  {
+   "id": "s2-247",
+   "topic": "Forced response",
+   "tier": "K",
+   "q": "Phase of the response well below resonance",
+   "a": "in phase, about 0°",
+   "accept": [
+    "0",
+    "0°",
+    "in phase"
+   ],
+   "wrong": [
+    "a quarter turn behind, about 90°",
+    "opposite, about 180°",
+    "half way, about 45°"
+   ],
+   "near": [
+    "ahead, about 90°",
+    "behind, about 60°",
+    "behind, about 135°"
+   ],
+   "note": "The load changes slowly, so the spring simply follows it.",
+   "about": "Shows how the mass moves compared with the load when the load is slow."
   },
   {
    "id": "s2-029",
@@ -666,6 +909,7 @@
    "q": "MDOF receptance matrix in modal form",
    "a": "H(ω) = Φ D(ω) Φᵀ",
    "ask": "using Φ and D(ω)",
+   "key": "D(ω): diagonal matrix with one response term for each mode",
    "accept": [
     "phidphit",
     "h=phidphit"
@@ -685,6 +929,19 @@
    "q": "Undamped forced response, direct method",
    "a": "r0 = (K − ω²M)⁻¹ R0",
    "ask": "using K, M, ω and R0",
+   "key": "R0: sizes of the loads; ω: their frequency",
+   "mode": "choose",
+   "lead": "r0 =",
+   "blocks": [
+    "(K − ω²M)⁻¹",
+    "R0"
+   ],
+   "decoys": [
+    "(K + ω²M)⁻¹",
+    "(K − ωM)⁻¹",
+    "(M − ω²K)⁻¹",
+    "(K − ω²M)"
+   ],
    "accept": [
     "(k-omega^2m)^-1r0"
    ],
@@ -692,6 +949,11 @@
     "r0 = (K + ω²M)⁻¹ R0",
     "r0 = K⁻¹ R0",
     "r0 = M⁻¹ R0/ω²"
+   ],
+   "near": [
+    "r0 = (K − ωM)⁻¹ R0",
+    "r0 = (K − ω²M) R0",
+    "r0 = (M − ω²K)⁻¹ R0"
    ],
    "note": "Singular at a natural frequency (resonance).",
    "about": "The direct way to find vibration amplitudes when there is no damping: invert one matrix at the forcing frequency. Quick for two DoFs."
@@ -702,6 +964,7 @@
    "tier": "K",
    "q": "Impulse response of an undamped oscillator at rest",
    "a": "r = I sin(ω_u t)/(mω_u)",
+   "key": "I: impulse; m: mass",
    "accept": [
     "isin(omegat)/(momega)",
     "i/(momega)sin(omegat)"
@@ -711,12 +974,12 @@
     "r = I sin(ω_u t)/k",
     "r = Iω_u sin(ω_u t)/m"
    ],
-   "note": "Initial velocity I/m. Damped: e^(−αt) sin βt/(βm).",
    "near": [
     "r = I sin(ω_u t)/m",
     "r = I sin(ω_u t)/(mω_u²)",
     "r = I cos(ω_u t)/(mω_u)"
    ],
+   "note": "Initial velocity I/m. Damped: e^(−αt) sin βt/(βm).",
    "about": "The motion after a sharp tap. I is the impulse, meaning force times its short duration. It is the building block for any other loading."
   },
   {
@@ -725,6 +988,7 @@
    "tier": "K",
    "q": "Duhamel integral (undamped)",
    "a": "r = ∫₀ᵗ R(τ) sin ω_u(t − τ)/(mω_u) dτ",
+   "key": "R(τ): load at time τ; m: mass",
    "accept": [
     "intr(tau)sinomega(t-tau)/(momega)dtau"
    ],
@@ -733,12 +997,12 @@
     "r = ∫ R(τ)/(k) dτ",
     "r = R(t)/(mω_u²)"
    ],
-   "note": "Superposition of impulse responses.",
    "near": [
     "r = ∫₀ᵗ R(τ) cos ω_u(t − τ)/(mω_u) dτ",
     "r = ∫₀ᵗ R(τ) sin ω_u(t + τ)/(mω_u) dτ",
     "r = ∫₀ᵗ R(τ) sin ω_u(t − τ)/(mω_u²) dτ"
    ],
+   "note": "Superposition of impulse responses.",
    "about": "Gives the response to a force of any shape by treating it as a string of tiny taps. τ is when each tap happens and t is now."
   },
   {
@@ -747,6 +1011,7 @@
    "tier": "K",
    "q": "Suddenly applied constant load R0 on an undamped SDOF: maximum response",
    "a": "2R0/k",
+   "key": "k: stiffness",
    "accept": [
     "2r0/k"
    ],
@@ -765,6 +1030,7 @@
    "q": "Beam statics: shear force S and distributed load w",
    "a": "dS/dz = −w",
    "ask": "Whole equation, for dS/dz (z along the beam)",
+   "key": "z: distance along the beam",
    "accept": [
     "-w",
     "dS/dx = −w"
@@ -784,6 +1050,7 @@
    "q": "Beam statics: bending moment M and shear force S",
    "a": "dM/dz = S",
    "ask": "Whole equation, for dM/dz (z along the beam)",
+   "key": "z: distance along the beam",
    "accept": [
     "s",
     "dM/dx = S"
@@ -821,6 +1088,7 @@
    "q": "Beam vibration equation",
    "a": "ρA v̈ + EI v⁗ = w",
    "ask": "Whole equation, using ρA, EI, v and w",
+   "key": "v: deflection of the beam",
    "accept": [
     "rhoav..+eiv\"\"=w"
    ],
@@ -839,6 +1107,23 @@
    "q": "General solution of V⁗ = λ⁴V",
    "a": "C1 sinh λz + C2 cosh λz + C3 sin λz + C4 cos λz",
    "ask": "Four terms in λz, with constants C1 to C4",
+   "mode": "choose",
+   "lead": "V =",
+   "blocks": [
+    "C1 sinh λz",
+    "+",
+    "C2 cosh λz",
+    "+",
+    "C3 sin λz",
+    "+",
+    "C4 cos λz"
+   ],
+   "decoys": [
+    "C3 z",
+    "C4 z²",
+    "C1 tan λz",
+    "C2 e^(iλz)"
+   ],
    "accept": [
     "sinh,cosh,sin,cos",
     "C1 sinh λx + C2 cosh λx + C3 sin λx + C4 cos λx"
@@ -847,6 +1132,11 @@
     "A sin λz + B cos λz",
     "e^(λz) only",
     "C1 + C2z + C3z² + C4z³"
+   ],
+   "near": [
+    "C1 sinh λz + C2 cosh λz + C3 z + C4",
+    "C1 e^(λz) + C2 e^(−λz) + C3 z + C4",
+    "C1 sin λz + C2 cos λz + C3 z sin λz + C4 z cos λz"
    ],
    "note": "Four constants, four BCs (two per end).",
    "about": "The shape of any vibrating uniform beam before the supports are used. The boundary conditions then fix the constants and the allowed values of λ."
@@ -857,6 +1147,7 @@
    "tier": "K",
    "q": "Simply supported beam natural frequencies",
    "a": "ω_n = (nπ/L)² √(EI/ρA)",
+   "key": "n: mode number; L: length of the beam; z: distance along it",
    "accept": [
     "(npi/l)^2sqrt(ei/rhoa)"
    ],
@@ -865,12 +1156,12 @@
     "ω_n = (nπ/L)² √(ρA/EI)",
     "ω_n = nπ√(EI/ρAL)"
    ],
-   "note": "Mode shapes sin(nπz/L).",
    "near": [
     "ω_n = (nπ/L)² √(EI/ρ)",
     "ω_n = (nπ/2L)² √(EI/ρA)",
     "ω_n = (nπ/L)⁴ √(EI/ρA)"
    ],
+   "note": "Mode shapes sin(nπz/L).",
    "about": "The frequencies of the simplest beam. n counts the half-waves along the span L. Worth knowing by heart as a check on other answers."
   },
   {
@@ -880,6 +1171,7 @@
    "q": "Boundary conditions: clamped end",
    "a": "V = 0, V′ = 0",
    "ask": "Two conditions on V or its derivatives",
+   "key": "V: deflected shape of the vibrating beam; z: distance along it",
    "accept": [
     "v=0,v'=0",
     "v=0andv'=0"
@@ -889,7 +1181,7 @@
     "V″ = 0, V‴ = 0",
     "V′ = 0, V‴ = 0"
    ],
-   "note": "Pinned: V = V″ = 0. Free: V″ = V‴ = 0 (no moment, no shear).",
+   "note": "The wall gives both a force and a moment, so neither V″ nor V‴ is zero there.",
    "about": "What to write down at a built-in end. V is the mode shape: the beam cannot move there and cannot rotate."
   },
   {
@@ -899,6 +1191,7 @@
    "q": "Boundary conditions: free end",
    "a": "V″ = 0, V‴ = 0",
    "ask": "Two conditions on V or its derivatives",
+   "key": "V: deflected shape of the vibrating beam; z: distance along it",
    "accept": [
     "v\"=0,v'\"=0",
     "v''=0,v'''=0",
@@ -918,6 +1211,7 @@
    "tier": "K",
    "q": "Lagrange’s equation (with dissipation D)",
    "a": "d/dt(∂T/∂q̇) − ∂T/∂q + ∂U/∂q + ∂D/∂q̇ = Q",
+   "key": "q: generalised coordinate; Q: generalised force",
    "accept": [
     "d/dt(dt/dq.)-dt/dq+du/dq+dd/dq.=q"
    ],
@@ -926,12 +1220,12 @@
     "∂T/∂q̇ + ∂U/∂q = Q",
     "d/dt(∂U/∂q̇) + ∂T/∂q = Q"
    ],
-   "note": "D = ½ c q̇² (Rayleigh dissipation function).",
    "near": [
     "d/dt(∂T/∂q̇) + ∂T/∂q + ∂U/∂q + ∂D/∂q̇ = Q",
     "d/dt(∂T/∂q̇) − ∂T/∂q − ∂U/∂q + ∂D/∂q̇ = Q",
     "d/dt(∂T/∂q̇) − ∂T/∂q + ∂U/∂q + ∂D/∂q = Q"
    ],
+   "note": "D = ½ c q̇² (Rayleigh dissipation function).",
    "about": "Gets equations of motion from energies instead of force diagrams. T is kinetic energy, U potential energy, D dissipation, q a coordinate and Q the force on it. Best for linkages and pendulums."
   },
   {
@@ -941,6 +1235,7 @@
    "q": "Generalised forces when r = Φq",
    "a": "Q = Φᵀ R",
    "ask": "using Φ and R",
+   "key": "R: loads",
    "accept": [
     "q=phitr",
     "phitr"
@@ -960,6 +1255,7 @@
    "q": "Gravity potential of a pendulum of length ℓ for small θ",
    "a": "U = mgℓθ²/2",
    "ask": "using m, g, ℓ and θ",
+   "key": "m: mass of the bob; θ: angle from the vertical",
    "accept": [
     "mglthe^2/2",
     "mgltheta^2/2",
@@ -988,12 +1284,12 @@
     "a continuous band",
     "only the fundamental"
    ],
-   "note": "A discrete N-DoF model gives N, accurate for the low modes only.",
    "near": [
     "infinitely many, spread over a continuous band",
     "infinitely many, all equally spaced",
     "finite in number, one per boundary condition"
    ],
+   "note": "A discrete N-DoF model gives N, accurate for the low modes only.",
    "about": "How a real beam differs from a lumped model. Every point can move, so there is no end to the modes, but each still has its own frequency."
   },
   {
@@ -1003,6 +1299,7 @@
    "q": "Euler buckling load (pinned–pinned)",
    "a": "P_crit = π²EI/L²",
    "ask": "using E, I and L",
+   "key": "L: length of the strut",
    "accept": [
     "pi^2ei/l^2"
    ],
@@ -1021,6 +1318,21 @@
    "q": "Buckling ODE for a pinned strut",
    "a": "EI v″ + P v = 0, μ² = P/EI",
    "ask": "Whole equation, using E, I, v and P",
+   "key": "v: sideways deflection; P: axial load",
+   "mode": "choose",
+   "blocks": [
+    "EI v″",
+    "+",
+    "P v",
+    "=",
+    "0"
+   ],
+   "decoys": [
+    "EI v⁗",
+    "P v′",
+    "−",
+    "1"
+   ],
    "accept": [
     "eiv\"+pv=0"
    ],
@@ -1028,6 +1340,11 @@
     "EI v⁗ + P v = 0",
     "EI v″ − P v = 0",
     "EI v″ + P v′ = 0"
+   ],
+   "near": [
+    "EI v″ − P v = 0, μ² = P/EI",
+    "EI v″ + P v = 0, μ² = EI/P",
+    "EI v″ + P v′ = 0, μ² = P/EI"
    ],
    "note": "Write equilibrium in the deformed shape: moment Pv depends on v.",
    "about": "The equation behind Euler buckling. The load P acts through the sideways deflection v, which makes a moment, which makes more deflection."
@@ -1039,6 +1356,7 @@
    "q": "Effective length: clamped–free (flagpole)",
    "a": "2L",
    "ask": "A multiple of L",
+   "key": "L: actual length of the strut",
    "accept": [
     "2l"
    ],
@@ -1047,8 +1365,48 @@
     "0.5L",
     "0.7L"
    ],
-   "note": "Clamped–clamped 0.5L; clamped–pinned ≈ 0.7L; pinned–pinned L.",
+   "note": "The free end can move and turn, so this is the weakest case: a quarter of the pinned–pinned load.",
    "about": "Lets you reuse the Euler formula for other supports: swap L for the effective length L_eff, the distance between points of zero moment. A flagpole is the worst case."
+  },
+  {
+   "id": "s2-243",
+   "topic": "Buckling",
+   "tier": "K",
+   "q": "Buckling load of a clamped–free strut (flagpole)",
+   "a": "π²EI/(4L²)",
+   "ask": "using E, I and L",
+   "key": "L: actual length of the strut",
+   "accept": [
+    "pi^2ei/(4l^2)",
+    "pi^2ei/4l^2"
+   ],
+   "wrong": [
+    "4π²EI/L²",
+    "π²EI/L²",
+    "π²EI/(2L²)"
+   ],
+   "note": "Doubling the effective length makes the load four times smaller.",
+   "about": "The Euler formula with the effective length for one built-in end and one free end."
+  },
+  {
+   "id": "s2-241",
+   "topic": "Buckling",
+   "tier": "K",
+   "q": "Effective length: pinned–pinned",
+   "a": "L",
+   "ask": "A multiple of L",
+   "key": "L: actual length of the strut",
+   "accept": [
+    "1L",
+    "1.0L"
+   ],
+   "wrong": [
+    "2L",
+    "0.5L",
+    "0.7L"
+   ],
+   "note": "This is the case the Euler formula is written for.",
+   "about": "Both ends can rotate but not move sideways. Every other support case is compared with this one."
   },
   {
    "id": "s2-047",
@@ -1057,6 +1415,7 @@
    "q": "Effective length: clamped–clamped",
    "a": "0.5L",
    "ask": "A multiple of L",
+   "key": "L: actual length of the strut",
    "accept": [
     "0.5l",
     "l/2"
@@ -1070,12 +1429,45 @@
    "about": "The same idea with both ends built in, which is the stiffest case. Halving the effective length makes the strut four times stronger."
   },
   {
+   "id": "s2-242",
+   "topic": "Buckling",
+   "tier": "K",
+   "q": "Buckling load of a clamped–clamped strut",
+   "a": "4π²EI/L²",
+   "ask": "using E, I and L",
+   "key": "L: actual length of the strut",
+   "accept": [
+    "4pi^2ei/l^2"
+   ],
+   "wrong": [
+    "π²EI/L²",
+    "2π²EI/L²",
+    "π²EI/(4L²)"
+   ],
+   "note": "Halving the effective length makes the load four times larger.",
+   "about": "The Euler formula with the effective length for two built-in ends."
+  },
+  {
    "id": "s2-048",
    "topic": "Buckling",
    "tier": "K",
    "q": "Critical stress and slenderness",
    "a": "σ_crit = π²E/(L_eff/r)², r = √(I/A)",
    "ask": "using E, L_eff, I and A",
+   "key": "A: cross-sectional area",
+   "mode": "choose",
+   "lead": "σ_crit =",
+   "blocks": [
+    "π²E",
+    "/",
+    "(L_eff/r)²"
+   ],
+   "decoys": [
+    "πE",
+    "(L_eff/r)",
+    "(r/L_eff)²",
+    "EI"
+   ],
    "accept": [
     "pi^2e/(leff/r)^2",
     "σ_crit = π²E/(L_eff/r)²"
@@ -1084,6 +1476,11 @@
     "σ_crit = πE/(L_eff/r)",
     "σ_crit = π²E (L_eff/r)²",
     "σ_crit = π²EI/A"
+   ],
+   "near": [
+    "σ_crit = π²E/(L_eff/r), r = √(I/A)",
+    "σ_crit = π²E/(L_eff/r)², r = √(A/I)",
+    "σ_crit = π²E(L_eff/r)², r = √(I/A)"
    ],
    "note": "Euler governs if L_eff/r ≥ R_trans = π√(2E/σ_Y).",
    "about": "Euler’s load written as a stress, so it can be compared with the yield stress. L_eff/r is the slenderness ratio and r the radius of gyration."
@@ -1095,6 +1492,7 @@
    "q": "Transition slenderness ratio",
    "a": "R_trans = π√(2E/σ_Y)",
    "ask": "using E and σ_Y",
+   "key": "σ_Y: yield stress",
    "accept": [
     "pisqrt(2e/sigmay)"
    ],
@@ -1113,6 +1511,7 @@
    "q": "Rankine (interaction) formula",
    "a": "1/P = 1/P_crit + 1/P_Y",
    "ask": "Whole equation, using P, P_crit and P_Y",
+   "key": "P: predicted failure load; P_crit: Euler buckling load",
    "accept": [
     "1/p=1/pcrit+1/py"
    ],
@@ -1130,6 +1529,7 @@
    "tier": "K",
    "q": "Eccentrically loaded strut: mid-height deflection v_c/e",
    "a": "1/cos(½π√(P/P_crit)) − 1",
+   "key": "e: distance the load is off-centre; P: axial load",
    "accept": [
     "1/cos(pi/2sqrt(p/pcrit))-1",
     "sec(pi/2sqrt(p/pcrit))-1"
@@ -1139,12 +1539,12 @@
     "sin(½π√(P/P_crit))",
     "tan(π√(P/P_crit))"
    ],
-   "note": "Grows without limit as P → P_crit (secant formula).",
    "near": [
     "1/cos(½π√(P/P_crit))",
     "1/cos(π√(P/P_crit)) − 1",
     "1/cos(½π P/P_crit) − 1"
    ],
+   "note": "Grows without limit as P → P_crit (secant formula).",
    "about": "What happens when the load is off-centre by e. The strut bends from the start instead of buckling suddenly. v_c is the deflection at mid-height."
   },
   {
@@ -1163,12 +1563,12 @@
     "integrate the beam ODE",
     "use P = π²EI/L²"
    ],
-   "note": "Smallest root is P_crit (e.g. three bars: P = kL/3).",
    "near": [
     "equilibrium in the undeformed shape, set det = 0",
     "equilibrium in the displaced shape, take the largest root",
     "energy in the displaced shape, set U = 0"
    ],
+   "note": "Smallest root is P_crit (e.g. three bars: P = kL/3).",
    "about": "The method for struts made of stiff links and springs. A load is critical when the displaced shape can also be in equilibrium."
   },
   {
@@ -1189,6 +1589,25 @@
    "about": "How well a rectangular section resists bending. h is the depth in the bending direction, and it is cubed, so depth matters most."
   },
   {
+   "id": "s2-253",
+   "topic": "Standard results",
+   "tier": "K",
+   "q": "Second moment of area of a rectangle b × h about its base",
+   "a": "bh³/3",
+   "ask": "using b and h",
+   "key": "b: width; h: height",
+   "accept": [
+    "bh^3/3"
+   ],
+   "wrong": [
+    "bh³/12",
+    "bh³/6",
+    "bh³/4"
+   ],
+   "note": "The parallel axis theorem with d = h/2.",
+   "about": "Handy for building up T and L sections from rectangles."
+  },
+  {
    "id": "s2-054",
    "topic": "Standard results",
    "tier": "Q",
@@ -1207,11 +1626,30 @@
    "about": "The same for a solid round bar or strut. d is the diameter."
   },
   {
+   "id": "s2-254",
+   "topic": "Standard results",
+   "tier": "K",
+   "q": "Polar second moment of area J, solid circle of diameter d",
+   "a": "πd⁴/32",
+   "ask": "using d",
+   "accept": [
+    "pi d^4/32"
+   ],
+   "wrong": [
+    "πd⁴/64",
+    "πd⁴/16",
+    "πd³/32"
+   ],
+   "note": "Twice the I about a diameter.",
+   "about": "Used for twisting a shaft, where I is used for bending it."
+  },
+  {
    "id": "s2-055",
    "topic": "Standard results",
    "tier": "Q",
    "q": "Cantilever tip deflection under end load P",
    "a": "PL³/(3EI)",
+   "key": "L or ℓ: length of the beam",
    "accept": [
     "pl^3/(3ei)",
     "pl^3/3ei"
@@ -1230,6 +1668,7 @@
    "tier": "Q",
    "q": "Cantilever tip deflection under end moment M",
    "a": "ML²/(2EI)",
+   "key": "L or ℓ: length of the beam",
    "accept": [
     "ml^2/(2ei)",
     "ml^2/2ei"
@@ -1248,6 +1687,7 @@
    "tier": "Q",
    "q": "Simply supported beam, central load P: mid-span deflection",
    "a": "PL³/(48EI)",
+   "key": "L or ℓ: length of the beam",
    "accept": [
     "pl^3/(48ei)",
     "pl^3/48ei"
@@ -1267,6 +1707,7 @@
    "q": "Moment of inertia of a uniform rod (mass M) about its end",
    "a": "ML²/3",
    "ask": "using M and L",
+   "key": "L: length of the rod",
    "accept": [
     "ml^2/3"
    ],
@@ -1285,6 +1726,7 @@
    "q": "Rotational kinetic energy",
    "a": "½Jθ̇²",
    "ask": "using J and θ̇",
+   "key": "θ̇: angular velocity",
    "accept": [
     "1/2jthetadot^2",
     "0.5jthetadot^2",
@@ -1305,6 +1747,7 @@
    "q": "Small-angle approximations",
    "a": "sinθ ≈ θ, cosθ ≈ 1 − θ²/2",
    "ask": "Give both sinθ and cosθ",
+   "mode": "choose",
    "accept": [
     "theta,1-theta^2/2"
    ],
@@ -1312,6 +1755,11 @@
     "sinθ ≈ 1, cosθ ≈ θ",
     "sinθ ≈ θ, cosθ ≈ 1 − θ",
     "sinθ ≈ θ²/2, cosθ ≈ 1"
+   ],
+   "near": [
+    "sinθ ≈ θ, cosθ ≈ 1 + θ²/2",
+    "sinθ ≈ θ, cosθ ≈ 1 − θ²",
+    "sinθ ≈ θ, cosθ ≈ 1 − θ/2"
    ],
    "note": "Keep θ² in energies, linear terms in equations of motion.",
    "about": "Makes equations of motion linear when the angle θ, in radians, is small. Without it most vibration questions could not be solved by hand."
@@ -1322,6 +1770,7 @@
    "tier": "Q",
    "q": "Frequency in Hz from ω",
    "a": "f = ω/2π",
+   "key": "ω: angular frequency, in rad/s",
    "accept": [
     "omega/2pi",
     "omega/(2pi)"
@@ -1340,6 +1789,7 @@
    "tier": "Q",
    "q": "Period from ω",
    "a": "T = 2π/ω",
+   "key": "ω: angular frequency, in rad/s",
    "accept": [
     "2pi/omega",
     "1/f"
@@ -1370,6 +1820,11 @@
     "bulk modulus",
     "yield stress"
    ],
+   "near": [
+    "Poisson’s ratio",
+    "strain energy",
+    "tangent modulus"
+   ],
    "note": "About 70 GPa for aluminium, 200 GPa for steel.",
    "about": "Stiffness of the material: stress per unit strain.",
    "order": -100
@@ -1386,12 +1841,12 @@
     "radius of gyration",
     "mass moment of inertia"
    ],
-   "note": "Rectangle bh³/12; circle πd⁴/64.",
    "near": [
     "first moment of area",
     "polar second moment of area",
     "second moment of mass"
    ],
+   "note": "Rectangle bh³/12; circle πd⁴/64.",
    "about": "How the section’s area is spread from the bending axis.",
    "order": -99
   },
@@ -1409,6 +1864,11 @@
     "axial rigidity",
     "torsional rigidity",
     "shear modulus"
+   ],
+   "near": [
+    "flexural stress",
+    "bending moment",
+    "section modulus"
    ],
    "note": "Curvature = M/EI.",
    "about": "How hard a beam is to bend.",
@@ -1428,6 +1888,11 @@
     "torsional rigidity",
     "shear stiffness"
    ],
+   "near": [
+    "axial stress",
+    "axial force",
+    "axial strain"
+   ],
    "note": "A bar’s stiffness is EA/ℓ.",
    "about": "How hard a bar is to stretch.",
    "order": -97
@@ -1446,6 +1911,11 @@
     "log decrement",
     "frequency ratio"
    ],
+   "near": [
+    "damped frequency",
+    "critical damping",
+    "decay rate"
+   ],
    "note": "ξ = c/(2√(km)); ξ = 1 is critical damping.",
    "about": "The damping compared with the amount that just stops oscillation.",
    "order": -96
@@ -1462,12 +1932,12 @@
     "frequency ratio",
     "modal mass"
    ],
-   "note": "ω_u = √(k/m), in rad/s.",
    "near": [
     "damped natural frequency",
     "forcing frequency",
     "undamped frequency in Hz"
    ],
+   "note": "ω_u = √(k/m), in rad/s.",
    "about": "The frequency the system would vibrate at with no damping.",
    "order": -95
   },
@@ -1478,6 +1948,7 @@
    "q": "Frequency ratio Ω in forced vibration",
    "a": "Ω = ω/ω_u",
    "ask": "using ω and ω_u",
+   "key": "ω: frequency of the load",
    "accept": [
     "w/wu",
     "omega/omegau"
@@ -1503,12 +1974,12 @@
     "density",
     "weight of the beam"
    ],
-   "note": "Density times cross-sectional area, kg/m.",
    "near": [
     "mass per unit volume",
     "mass per unit area",
     "stiffness per unit length"
    ],
+   "note": "Density times cross-sectional area, kg/m.",
    "about": "The beam’s inertia per metre of length.",
    "order": -93
   },
@@ -1527,9 +1998,34 @@
     "slenderness ratio",
     "radius of curvature"
    ],
+   "near": [
+    "radius of the section",
+    "second moment of area",
+    "effective length"
+   ],
    "note": "r = √(I/A).",
    "about": "A length that measures how spread out the section is.",
    "order": -92
+  },
+  {
+   "id": "s2-252",
+   "topic": "Symbols",
+   "tier": "K",
+   "q": "Radius of gyration",
+   "a": "r = √(I/A)",
+   "ask": "using I and A",
+   "key": "A: cross-sectional area",
+   "accept": [
+    "sqrt(i/a)"
+   ],
+   "wrong": [
+    "r = √(A/I)",
+    "r = I/A",
+    "r = √(IA)"
+   ],
+   "note": "Use the smallest I, because the strut bends the easy way.",
+   "about": "Measures how far the area sits from the axis. It goes into the slenderness ratio.",
+   "order": -91.5
   },
   {
    "id": "s2-078",
@@ -1543,12 +2039,12 @@
     "the stiffnesses as rows",
     "the receptances as columns"
    ],
-   "note": "Then r = Φq.",
    "near": [
     "mode shapes as rows",
     "natural frequencies on the diagonal",
     "mode shapes as diagonal terms"
    ],
+   "note": "Then r = Φq.",
    "about": "How the mode shapes are stored for modal analysis.",
    "order": -91
   },
@@ -1559,6 +2055,7 @@
    "q": "Bending stress at distance y from the neutral axis",
    "a": "σ = My/I",
    "ask": "using M, y and I",
+   "key": "M: bending moment",
    "accept": [
     "my/i"
    ],
@@ -1578,6 +2075,7 @@
    "q": "Hooke’s law for a material",
    "a": "σ = Eε",
    "ask": "using E and ε",
+   "key": "σ: stress; ε: strain",
    "accept": [
     "e*eps",
     "e epsilon",
@@ -1616,6 +2114,7 @@
    "tier": "K",
    "q": "Extension of a bar under axial load P",
    "a": "δ = PL/(EA)",
+   "key": "L: length of the bar; A: cross-sectional area",
    "accept": [
     "pl/(ea)",
     "pl/ea"
@@ -1636,6 +2135,7 @@
    "q": "Parallel axis theorem for a section",
    "a": "I = I_c + Ad²",
    "ask": "using I_c, A and d",
+   "key": "I_c: value about the centroid; A: area; d: distance between the axes",
    "accept": [
     "ic+ad^2",
     "ic+ad²"
@@ -1656,6 +2156,7 @@
    "q": "Two springs in series",
    "a": "1/k = 1/k₁ + 1/k₂",
    "ask": "using k₁ and k₂",
+   "key": "k₁, k₂: stiffnesses of the two springs",
    "accept": [
     "1/k1+1/k2"
    ],
@@ -1675,6 +2176,7 @@
    "q": "Two springs in parallel",
    "a": "k = k₁ + k₂",
    "ask": "using k₁ and k₂",
+   "key": "k₁, k₂: stiffnesses of the two springs",
    "accept": [
     "k1+k2"
    ],
@@ -1694,6 +2196,7 @@
    "q": "Strain energy in a spring stretched by x",
    "a": "U = ½kx²",
    "ask": "using k and x",
+   "key": "k: stiffness",
    "accept": [
     "0.5kx^2",
     "0.5kx²",
@@ -1719,6 +2222,7 @@
    "q": "Strain energy in a bar with tension N",
    "a": "U = N²L/(2EA)",
    "ask": "using N, L, E and A",
+   "key": "L: length of the bar; A: cross-sectional area",
    "accept": [
     "n^2l/(2ea)",
     "n²l/(2ea)",
@@ -1741,6 +2245,7 @@
    "q": "Strain energy in a beam in bending",
    "a": "U = ∫ M²/(2EI) dz",
    "ask": "as an integral along z, using M, E and I",
+   "key": "M: bending moment; z: distance along the beam",
    "accept": [
     "∫m^2/(2ei)dz",
     "∫m²/(2ei)dz",
@@ -1783,6 +2288,7 @@
    "q": "Effective length: clamped–pinned",
    "a": "0.7L",
    "ask": "A multiple of L",
+   "key": "L: actual length of the strut",
    "accept": [
     "0.699l",
     "0.7l"
@@ -1792,7 +2298,7 @@
     "2L",
     "L"
    ],
-   "note": "Pinned–pinned L, clamped–clamped 0.5L, clamped–free 2L.",
+   "note": "Between the pinned–pinned and clamped–clamped cases.",
    "about": "Turns a strut with these ends into the standard pinned one.",
    "order": -79
   },
@@ -1821,6 +2327,7 @@
    "tier": "Q",
    "q": "Cantilever tip deflection under uniform load w",
    "a": "wL⁴/(8EI)",
+   "key": "L or ℓ: length of the beam",
    "accept": [
     "wl^4/(8ei)",
     "wl⁴/(8ei)",
@@ -1841,6 +2348,7 @@
    "tier": "Q",
    "q": "Simply supported beam, uniform load w: mid-span deflection",
    "a": "5wL⁴/(384EI)",
+   "key": "L or ℓ: length of the beam",
    "accept": [
     "5wl^4/(384ei)",
     "5wl⁴/(384ei)",
@@ -1861,6 +2369,7 @@
    "tier": "Q",
    "q": "Simply supported beam, uniform load w: largest bending moment",
    "a": "wL²/8",
+   "key": "L or ℓ: length of the beam",
    "accept": [
     "wl^2/8",
     "wl²/8"
@@ -1879,6 +2388,7 @@
    "tier": "Q",
    "q": "Simply supported beam, central load P: largest bending moment",
    "a": "PL/4",
+   "key": "L or ℓ: length of the beam",
    "accept": [
     "pl/4"
    ],
@@ -1896,6 +2406,7 @@
    "tier": "Q",
    "q": "Moment of inertia of a uniform rod (mass M) about its centre",
    "a": "ML²/12",
+   "key": "L: length of the rod",
    "accept": [
     "ml^2/12",
     "ml²/12"
@@ -1920,12 +2431,12 @@
     "invert each bar k; add them; solve",
     "method of joints; then unit load"
    ],
-   "note": "Bar forces afterwards: N = (EA/ℓ)δ.",
    "near": [
     "number DoFs; bar k in local axes; assemble K; delete fixed DoFs; solve",
     "number DoFs; bar k in global axes; assemble K; solve; delete fixed DoFs",
     "number DoFs; bar k in global axes; assemble F; delete free DoFs; solve"
    ],
+   "note": "Bar forces afterwards: N = (EA/ℓ)δ.",
    "about": "The order for any stiffness-method question."
   },
   {
@@ -1940,12 +2451,12 @@
     "integrate M/EI once only",
     "PL³/(3EI) for every beam"
    ],
-   "note": "For a frame: Σ N N̄ L/(EA).",
    "near": [
     "M from real loads; M̄ from unit load at the support; ∫ MM̄/EI dz",
     "M from real loads; M̄ from unit load there; ∫ MM̄EI dz",
     "M from real loads; M̄ from unit load there; ∫ M²/EI dz"
    ],
+   "note": "For a frame: Σ N N̄ L/(EA).",
    "about": "How to find one displacement quickly."
   },
   {
@@ -1960,12 +2471,12 @@
     "EI v″ = M, then v_max",
     "unit load at mid-span"
    ],
-   "note": "y_max is the distance to the outer fibre.",
    "near": [
     "reactions; S(z) diagram; find |S|max; σ = S y_max/I",
     "reactions; M(z) diagram; find |M|_max; σ = M I/y_max",
     "reactions; M(z) diagram; find |M|_max; σ = M y_max/A"
    ],
+   "note": "y_max is the distance to the outer fibre.",
    "about": "Year 1 method, still needed for strut and beam questions."
   },
   {
@@ -1980,12 +2491,12 @@
     "Duhamel integral for each mass",
     "det(M) = 0; φ from K"
    ],
-   "note": "Set one entry of φ to 1 and find the others.",
    "near": [
     "write M, K; det(K − ωM) = 0; each ω into (K − ωM)φ = 0",
     "write M, K; det(K − ω²M) = 0; each ω² into (M − ω²K)φ = 0",
     "write M, K; det(K + ω²M) = 0; each ω² into (K + ω²M)φ = 0"
    ],
+   "note": "Set one entry of φ to 1 and find the others.",
    "about": "The eigenvalue route."
   },
   {
@@ -2000,12 +2511,12 @@
     "det(K − ω²M) = 0 only",
     "Duhamel on the coupled equations"
    ],
-   "note": "Each q equation is a single-DoF problem.",
    "near": [
     "find Φ; uncouple with ΦMΦᵀ, ΦKΦᵀ, ΦR; solve each q; r = Φq",
     "find Φ; uncouple with ΦᵀMΦ, ΦᵀKΦ, ΦᵀR; solve each q; r = Φᵀq",
     "find Φ; uncouple with ΦᵀMΦ, ΦᵀKΦ, R; solve each q; r = Φq"
    ],
+   "note": "Each q equation is a single-DoF problem.",
    "about": "Modal superposition."
   },
   {
@@ -2020,12 +2531,12 @@
     "Euler load, then ω = √(P/m)",
     "unit load method for each mode"
    ],
-   "note": "λ⁴ = ρAω²/EI.",
    "near": [
     "general V(z); 2 end conditions; det = 0 for λ; ω = λ²√(EI/ρA)",
     "general V(z); 4 end conditions; det = 0 for λ; ω = λ√(EI/ρA)",
     "general V(z); 4 end conditions; det = 0 for λ; ω = λ²√(ρA/EI)"
    ],
+   "note": "λ⁴ = ρAω²/EI.",
    "about": "The continuous-beam route."
   },
   {
@@ -2040,12 +2551,12 @@
     "assemble K; delete fixed DoFs",
     "det(K − ω²M) = 0 straight away"
    ],
-   "note": "Small angles: sin θ ≈ θ, cos θ ≈ 1 − θ²/2 inside U.",
    "near": [
     "choose q; write T and U only; Lagrange for each q; linearise",
     "choose q; write T, U, D in q; Newton for each mass; linearise",
     "choose q; write T, U, D in r; Lagrange once; linearise"
    ],
+   "note": "Small angles: sin θ ≈ θ, cos θ ≈ 1 − θ²/2 inside U.",
    "about": "How every Lagrange question runs."
   },
   {
@@ -2060,12 +2571,12 @@
     "effective length from a table only",
     "unit load method for P"
    ],
-   "note": "μ² = P/EI; general v = A sin μz + B cos μz + particular part.",
    "near": [
     "EIv″ − Pv = 0 (+ end terms); general v; end conditions; det = 0 for P",
     "EIv″ + Pv = 0 (+ end terms); general v; end conditions; v = 0 for P",
     "EIv⁗ + Pv = 0 (+ end terms); general v; end conditions; det = 0 for P"
    ],
+   "note": "μ² = P/EI; general v = A sin μz + B cos μz + particular part.",
    "about": "The route when the ends are not standard."
   },
   {
@@ -2080,12 +2591,12 @@
     "force in bar ij",
     "displacement of joint ij"
    ],
-   "note": "All other DoFs held at zero.",
    "near": [
     "displacement at i for unit force at j",
     "force at j for unit displacement at i",
     "force at i for unit force at j"
    ],
+   "note": "All other DoFs held at zero.",
    "about": "One entry of the stiffness matrix.",
    "order": -50
   },
@@ -2101,12 +2612,12 @@
     "flexibility of bar ij",
     "strain in bar ij"
    ],
-   "note": "F = K⁻¹, and F_ij = F_ji (Maxwell).",
    "near": [
     "force at i for unit displacement at j",
     "displacement at j for unit load at i",
     "load at i for unit displacement at j"
    ],
+   "note": "F = K⁻¹, and F_ij = F_ji (Maxwell).",
    "about": "One entry of the flexibility matrix.",
    "order": -49
   },
@@ -2127,9 +2638,36 @@
     "number of bars",
     "bending moment"
    ],
+   "near": [
+    "axial stress",
+    "axial strain",
+    "shear force"
+   ],
    "note": "N = (EA/ℓ)δ, tension positive.",
    "about": "The pull or push carried along the bar.",
    "order": -48
+  },
+  {
+   "id": "s2-250",
+   "topic": "Symbols",
+   "tier": "K",
+   "q": "Force in a bar from its extension δ",
+   "a": "N = EAδ/ℓ",
+   "ask": "using E, A, ℓ and δ",
+   "key": "A: cross-sectional area; ℓ: length of the bar",
+   "accept": [
+    "ea/l delta",
+    "(ea/l)delta",
+    "eadelta/l"
+   ],
+   "wrong": [
+    "N = EAℓ/δ",
+    "N = Eδ/(Aℓ)",
+    "N = EAδℓ"
+   ],
+   "note": "The last step of the stiffness method: extensions give bar forces.",
+   "about": "Turns how far a bar has stretched into the force it carries.",
+   "order": -47.5
   },
   {
    "id": "s2-108",
@@ -2172,6 +2710,11 @@
     "radii of gyration",
     "end forces"
    ],
+   "near": [
+    "end rotations",
+    "bar extensions",
+    "joint coordinates"
+   ],
    "note": "x then y at end 1, then x then y at end 2.",
    "about": "The four movements that describe where the bar ends go. Not densities here.",
    "order": -46
@@ -2190,6 +2733,11 @@
     "stiffness",
     "slope",
     "strain"
+   ],
+   "near": [
+    "bending moment",
+    "deflection",
+    "rotation"
    ],
    "note": "κ = M/EI.",
    "about": "How sharply the beam bends.",
@@ -2212,6 +2760,11 @@
     "maximum moment",
     "mean moment"
    ],
+   "near": [
+    "unit-load axial force",
+    "unit-displacement moment",
+    "redundant moment"
+   ],
    "note": "Displacement = ∫ M M̄ / EI dz.",
    "about": "The bending moment caused by a unit load placed where you want the deflection.",
    "order": -44
@@ -2232,6 +2785,11 @@
     "external load",
     "reaction"
    ],
+   "near": [
+    "bar extension",
+    "unit force",
+    "bar force from the loads"
+   ],
    "note": "X = −δ_A/δ_B, so the cut closes.",
    "about": "The force in the bar you cut to make the frame determinate.",
    "order": -43
@@ -2251,6 +2809,11 @@
     "damping ratio",
     "stiffness",
     "speed of sound"
+   ],
+   "near": [
+    "critical damping",
+    "decay rate",
+    "damped frequency"
    ],
    "note": "ξ = c/(2√(km)).",
    "about": "Force per unit velocity from the dashpot.",
@@ -2296,6 +2859,11 @@
     "natural frequency",
     "modal force"
    ],
+   "near": [
+    "modal mass",
+    "modal coordinate",
+    "deflection under load"
+   ],
    "note": "Scale it however you like; the ratios matter.",
    "about": "The pattern of relative movements in mode i.",
    "order": -40
@@ -2317,6 +2885,11 @@
     "damping",
     "flexibility"
    ],
+   "near": [
+    "mode shapes",
+    "modal masses",
+    "modal frequencies"
+   ],
    "note": "Each q_i obeys its own 1-DoF equation.",
    "about": "How much of each mode is present.",
    "order": -39
@@ -2336,6 +2909,11 @@
     "stiffness matrix",
     "Hamiltonian",
     "mass matrix"
+   ],
+   "near": [
+    "flexibility matrix",
+    "modal matrix",
+    "damping matrix"
    ],
    "note": "Response amplitude = H(ω) × load amplitude.",
    "about": "Displacement per unit harmonic load at each frequency.",
@@ -2358,6 +2936,11 @@
     "time constant",
     "torque"
    ],
+   "near": [
+    "observation time",
+    "time since the impulse",
+    "decay time"
+   ],
    "note": "Integrate R(τ) dτ impulses from 0 to t.",
    "about": "A dummy time: the moment each small slice of load is applied.",
    "order": -37
@@ -2376,6 +2959,11 @@
     "stress",
     "section modulus",
     "slope"
+   ],
+   "near": [
+    "bending moment",
+    "axial force",
+    "shear stress"
    ],
    "note": "dS/dz = −w, dM/dz = S.",
    "about": "The sideways force carried across a cut in the beam.",
@@ -2397,6 +2985,11 @@
     "weight",
     "width"
    ],
+   "near": [
+    "total load",
+    "point load",
+    "shear force"
+   ],
    "note": "Units N/m.",
    "about": "Load spread along the beam.",
    "order": -35
@@ -2417,6 +3010,11 @@
     "wavelength",
     "load factor"
    ],
+   "near": [
+    "natural frequency",
+    "mode number",
+    "mass per unit length"
+   ],
    "note": "Solutions use sin λz, cos λz, sinh λz, cosh λz.",
    "about": "Sets how tightly the mode shape waves along the beam.",
    "order": -34
@@ -2435,6 +3033,11 @@
     "period",
     "potential energy",
     "torque"
+   ],
+   "near": [
+    "strain energy",
+    "dissipated energy",
+    "total energy"
    ],
    "note": "Written in the generalised coordinates and their rates.",
    "about": "Energy of motion.",
@@ -2456,6 +3059,11 @@
     "velocity",
     "work done"
    ],
+   "near": [
+    "total energy",
+    "dissipated energy",
+    "Lagrangian"
+   ],
    "note": "Springs, bending and gravity all add to U.",
    "about": "Stored energy: strain plus gravity.",
    "order": -32
@@ -2476,6 +3084,11 @@
     "flexural rigidity",
     "displacement"
    ],
+   "near": [
+    "damping coefficient",
+    "damping force",
+    "dissipated energy per cycle"
+   ],
    "note": "D = ½cq̇² for one dashpot.",
    "about": "Accounts for damping.",
    "order": -31
@@ -2487,6 +3100,7 @@
    "q": "What is μ in v″ + μ²v = 0 for a strut?",
    "a": "√(P/EI)",
    "ask": "using P, E and I",
+   "key": "P: axial load",
    "accept": [
     " √(P/EI)",
     "sqrt(p/ei)",
@@ -2516,7 +3130,12 @@
     "buckled length",
     "slenderness"
    ],
-   "note": "Pinned–pinned L, clamped–free 2L, clamped–clamped 0.5L.",
+   "near": [
+    "slenderness ratio",
+    "half the actual length",
+    "radius of gyration"
+   ],
+   "note": "Put it in place of L in π²EI/L².",
    "about": "The length of pinned strut that buckles at the same load.",
    "order": -29
   },
@@ -2536,6 +3155,11 @@
     "extra deflection",
     "yield deflection",
     "eccentricity"
+   ],
+   "near": [
+    "total deflection",
+    "buckled deflection",
+    "end shortening"
    ],
    "note": "The moment uses y_o + y_d; the curvature only y_d.",
    "about": "How bent the strut is before any load.",
@@ -2557,9 +3181,35 @@
     "proof load",
     "buckling load"
    ],
-   "note": "P_Y = σ_Y A. Rankine: 1/P = 1/P_crit + 1/P_Y.",
+   "near": [
+    "Rankine load",
+    "yield stress",
+    "working load"
+   ],
+   "note": "The whole section yields before the strut has a chance to buckle.",
    "about": "The load that would yield a short, stocky strut.",
    "order": -27
+  },
+  {
+   "id": "s2-251",
+   "topic": "Symbols",
+   "tier": "K",
+   "q": "Squash load P_Y of a strut",
+   "a": "P_Y = σ_Y A",
+   "ask": "using σ_Y and A",
+   "key": "σ_Y: yield stress; A: cross-sectional area",
+   "accept": [
+    "sigmay a",
+    "a sigmay"
+   ],
+   "wrong": [
+    "P_Y = σ_Y/A",
+    "P_Y = EA",
+    "P_Y = σ_Y I"
+   ],
+   "note": "Compare it with the buckling load: the lower one happens first.",
+   "about": "The load at which the whole section yields, with no buckling.",
+   "order": -26.5
   },
   {
    "id": "s2-129",
@@ -2573,12 +3223,12 @@
     "A = trace M, C = trace K",
     "A = 1, C = det K"
    ],
-   "note": "A quick check on the expansion before solving the quadratic.",
    "near": [
     "A = det M, C = −det K",
     "A = −det M, C = det K",
     "A = det M, C = trace K"
    ],
+   "note": "A quick check on the expansion before solving the quadratic.",
    "about": "Setting λ = 0 leaves det K; the λ² terms only come from M.",
    "order": 28.005
   },
@@ -2594,12 +3244,12 @@
     "[c s; s c]",
     "[c² s²; s² c²]"
    ],
-   "note": "c = cosα, s = sinα. Measuring α from either end gives the same block. Add one for every bar at the node.",
    "near": [
     "[s² cs; cs c²]",
     "[c² cs; −cs s²]",
     "[c² 2cs; 2cs s²]"
    ],
+   "note": "c = cosα, s = sinα. Measuring α from either end gives the same block. Add one for every bar at the node.",
    "about": "The fastest way to build K when only one node is free.",
    "order": 8.005
   },
@@ -2618,12 +3268,12 @@
     "minus the spring between i and j",
     "the product of the springs touching mass i"
    ],
-   "note": "The off-diagonal K_ij is minus the spring joining i and j.",
    "near": [
     "sum of the springs to the left of mass i",
     "sum of all the springs in the chain",
     "minus the sum of the springs touching mass i"
    ],
+   "note": "The off-diagonal K_ij is minus the spring joining i and j.",
    "about": "Lets you write K for a chain straight down.",
    "order": 8.01
   },
@@ -2639,12 +3289,12 @@
     "the sum of the springs touching i",
     "always zero"
    ],
-   "note": "Zero if no spring joins them.",
    "near": [
     "minus twice the spring joining i and j",
     "minus the sum of the springs touching i and j",
     "minus half the spring joining i and j"
    ],
+   "note": "Zero if no spring joins them.",
    "about": "Moving mass j by 1 pulls mass i the same way, so the holding force is negative.",
    "order": 8.015
   },
@@ -2654,6 +3304,20 @@
    "tier": "K",
    "q": "Cantilever, root at 0: deflection at z_j for a unit force at z_i ≤ z_j",
    "a": "z_i²(3z_j − z_i)/(6EI)",
+   "mode": "choose",
+   "blocks": [
+    "z_i²",
+    "(3z_j − z_i)",
+    "/",
+    "(6EI)"
+   ],
+   "decoys": [
+    "z_j²",
+    "(3z_i − z_j)",
+    "(3EI)",
+    "(2z_j − z_i)",
+    "z_i"
+   ],
    "accept": [
     "zi^2(3zj-zi)/(6ei)"
    ],
@@ -2662,12 +3326,12 @@
     "z_j²(3z_i − z_j)/(6EI)",
     "z_i²(3z_j − z_i)/(3EI)"
    ],
-   "note": "With z_i = z_j = L it gives L³/(3EI). Use it to check your ∫ M M̄/EI dz.",
    "near": [
     "z_i²(3z_j + z_i)/(6EI)",
     "z_i(3z_j − z_i)/(6EI)",
     "z_i²(2z_j − z_i)/(6EI)"
    ],
+   "note": "With z_i = z_j = L it gives L³/(3EI). Use it to check your ∫ M M̄/EI dz.",
    "about": "The flexibility coefficient for two forces on a cantilever.",
    "order": 14.005
   },
@@ -2677,6 +3341,20 @@
    "tier": "K",
    "q": "Cantilever: deflection at z_j for a unit moment at z_i ≤ z_j",
    "a": "z_i(2z_j − z_i)/(2EI)",
+   "mode": "choose",
+   "blocks": [
+    "z_i",
+    "(2z_j − z_i)",
+    "/",
+    "(2EI)"
+   ],
+   "decoys": [
+    "z_j",
+    "z_i²",
+    "(3z_j − z_i)",
+    "(6EI)",
+    "(2z_i − z_j)"
+   ],
    "accept": [
     "zi(2zj-zi)/(2ei)"
    ],
@@ -2685,12 +3363,12 @@
     "z_j(2z_i − z_j)/(2EI)",
     "z_i(2z_j − z_i)/(6EI)"
    ],
-   "note": "With z_i = z_j = L it gives L²/(2EI).",
    "near": [
     "z_i(2z_j + z_i)/(2EI)",
     "z_i(z_j − z_i)/(2EI)",
     "z_i(2z_j − z_i)/(3EI)"
    ],
+   "note": "With z_i = z_j = L it gives L²/(2EI).",
    "about": "The flexibility coefficient between a moment and a force on a cantilever.",
    "order": 14.01
   },
@@ -2709,12 +3387,12 @@
     "z_i/(2EI)",
     "1/(EI)"
    ],
-   "note": "Constant moment 1 over a length z_i. Beyond it the beam is straight, so the angle stays the same.",
    "near": [
     "2z_i/(EI)",
     "z_i²/(EI)",
     "z_i/(3EI)"
    ],
+   "note": "Constant moment 1 over a length z_i. Beyond it the beam is straight, so the angle stays the same.",
    "about": "The flexibility coefficient between two moments on a cantilever.",
    "order": 14.015
   },
@@ -2734,12 +3412,12 @@
     "length³/EI",
     "1/EI"
    ],
-   "note": "Rotation/force and displacement/moment are length²/EI.",
    "near": [
     "length⁴/EI",
     "EI/length",
     "length/(EI)²"
    ],
+   "note": "From ML/(EI) with M = 1.",
    "about": "A quick check on every term of F.",
    "order": 14.02
   },
@@ -2758,12 +3436,12 @@
     "X = −δ_B/δ_A",
     "X = δ_A + δ_B"
    ],
-   "note": "The cut must close: δ_A + Xδ_B = 0. Final forces are N = N_A + X N_B.",
    "near": [
     "X = −δ_A/(2δ_B)",
     "X = −δ_A/δ_B²",
     "X = 1 − δ_A/δ_B"
    ],
+   "note": "The cut must close: δ_A + Xδ_B = 0. Final forces are N = N_A + X N_B.",
    "about": "Compatibility for a single redundancy.",
    "order": 18.005
   },
@@ -2773,6 +3451,7 @@
    "tier": "K",
    "q": "Unit pair across a cut bar: δ_B = …",
    "a": "Σ N_B² L/(EA)",
+   "key": "N_B: bar force from the unit pair; L: length of the bar; A: its area",
    "accept": [
     "ΣN_B²L/(EA)"
    ],
@@ -2781,14 +3460,39 @@
     "Σ N_B L/(EA)",
     "Σ N_A² L/(EA)"
    ],
-   "note": "Include the cut bar itself, with N_B = 1. The load case uses δ_A = Σ N_A N_B L/(EA).",
    "near": [
     "Σ N_B² L²/(EA)",
     "½ Σ N_B² L/(EA)",
     "Σ N_B² EA/L"
    ],
+   "note": "Include the cut bar itself, with N_B = 1. The load case uses δ_A = Σ N_A N_B L/(EA).",
    "about": "The gap that opens per unit of redundant force.",
    "order": 18.01
+  },
+  {
+   "id": "s2-255",
+   "topic": "Redundant structures",
+   "tier": "K",
+   "q": "Framework with one redundant bar: δ_A = …",
+   "a": "Σ N_A N_B L/(EA)",
+   "key": "N_A: bar force from the loads, with the bar cut; N_B: bar force from a unit pair at the cut; L: length; A: area",
+   "accept": [
+    "sum na nb l/(ea)",
+    "sum na nb l/ea"
+   ],
+   "wrong": [
+    "Σ N_A² L/(EA)",
+    "Σ N_B² L/(EA)",
+    "Σ N_A L/(EA)"
+   ],
+   "near": [
+    "Σ N_A N_B EA/L",
+    "½ Σ N_A N_B L/(EA)",
+    "Σ (N_A + N_B) L/(EA)"
+   ],
+   "note": "The cut bar adds nothing here, because N_A is zero in it.",
+   "about": "How far the cut opens under the real loads. It is the unit load method applied at the cut.",
+   "order": 18.51
   },
   {
    "id": "s2-139",
@@ -2806,12 +3510,12 @@
     "no change",
     "they change sign"
    ],
-   "note": "That is why G = F_nn − F_nm F_mm⁻¹ F_mn has a minus sign.",
    "near": [
     "they become zero",
     "they double",
     "they become equal"
    ],
+   "note": "That is why G = F_nn − F_nm F_mm⁻¹ F_mn has a minus sign.",
    "about": "More support means a stiffer structure. A sign check on the condensed matrix.",
    "order": 18.015
   },
@@ -2821,18 +3525,19 @@
    "tier": "K",
    "q": "Several redundancies: compatibility equation at release i",
    "a": "δ_0i + Σ X_j δ_ij = 0",
+   "key": "δ_0i: gap at i from the loads; δ_ij: gap at i from a unit force at j; X_j: unknown force at j",
    "accept": [],
    "wrong": [
     "δ_0i = Σ X_j",
     "δ_0i · Σ X_j δ_ij = 0",
     "Σ X_j δ_ij = 1"
    ],
-   "note": "One equation for each redundancy: [δ_ij] X = −δ₀.",
    "near": [
     "δ_0i − Σ X_j δ_ij = 0",
     "δ_0i + Σ X_j² δ_ij = 0",
     "δ_0i + Σ δ_ij = 0"
    ],
+   "note": "One equation for each redundancy: [δ_ij] X = −δ₀.",
    "about": "Every gap opened by the loads must be closed by the redundant forces.",
    "order": 18.02
   },
@@ -2843,6 +3548,7 @@
    "q": "Critical damping coefficient",
    "a": "2√(km)",
    "ask": "using k and m",
+   "key": "k: stiffness; m: mass",
    "accept": [
     "2sqrt(km)"
    ],
@@ -2851,12 +3557,12 @@
     "2√(k/m)",
     "km/2"
    ],
-   "note": "ξ = c/c₀. The mass stops overshooting at this value.",
    "near": [
     "4√(km)",
     "2km",
     "√(2km)"
    ],
+   "note": "ξ = c/c₀. The mass stops overshooting at this value.",
    "about": "The least damping that stops any oscillation.",
    "order": 28.01
   },
@@ -2877,12 +3583,12 @@
     "ω_u√(1 − ξ²)",
     "2ξω_u"
    ],
-   "note": "The same as c/(2m).",
    "near": [
     "ξ/ω_u",
     "ξ²ω_u",
     "½ξω_u"
    ],
+   "note": "The same as c/(2m).",
    "about": "How fast a damped vibration dies away.",
    "order": 28.015
   },
@@ -2892,18 +3598,19 @@
    "tier": "K",
    "q": "Free response of a lightly damped SDOF",
    "a": "e^(−αt)(A sin βt + B cos βt)",
+   "key": "α: decay rate; β: damped natural frequency",
    "accept": [],
    "wrong": [
     "A sin ω_u t + B cos ω_u t",
     "A e^(−αt) + B e^(−βt)",
     "e^(αt)(A sin βt + B cos βt)"
    ],
-   "note": "α = ξω_u and β = ω_u√(1 − ξ²). Only for ξ < 1.",
    "near": [
     "e^(−βt)(A sin αt + B cos αt)",
     "e^(−αt)(A sinh βt + B cosh βt)",
     "e^(−αt) + A sin βt + B cos βt"
    ],
+   "note": "α = ξω_u and β = ω_u√(1 − ξ²). Only for ξ < 1.",
    "about": "A swing at the damped frequency inside a shrinking envelope.",
    "order": 28.02
   },
@@ -2919,12 +3626,12 @@
     "−(K₁₂ − λ_iM₁₂)/(K₁₁ − λ_iM₁₁)",
     "−K₁₁/K₁₂"
    ],
-   "note": "φ_2i is entry 2 of mode i. Check it in row 2.",
    "near": [
     "−(K₁₁ + λ_iM₁₁)/(K₁₂ + λ_iM₁₂)",
     "−(K₂₂ − λ_iM₂₂)/(K₁₂ − λ_iM₁₂)",
     "−(K₁₁ − λ_iM₁₁)/(K₂₂ − λ_iM₂₂)"
    ],
+   "note": "φ_2i is entry 2 of mode i. Check it in row 2.",
    "about": "How to get a mode shape once you have its λ.",
    "order": 28.025
   },
@@ -2945,12 +3652,12 @@
     "1",
     "φ_i"
    ],
-   "note": "That is ω_i². A check on your eigenvalue.",
    "near": [
     "2λ_i",
     "1/λ_i",
     "λ_i²"
    ],
+   "note": "That is ω_i². A check on your eigenvalue.",
    "about": "Each mode behaves as its own mass on a spring.",
    "order": 28.03
   },
@@ -2960,18 +3667,19 @@
    "tier": "K",
    "q": "Two-DoF modal mass φᵀMφ written out",
    "a": "M₁₁φ₁² + 2M₁₂φ₁φ₂ + M₂₂φ₂²",
+   "key": "φ₁, φ₂: entries of the mode shape",
    "accept": [],
    "wrong": [
     "M₁₁φ₁² + M₂₂φ₂²",
     "M₁₁φ₁ + 2M₁₂ + M₂₂φ₂",
     "(M₁₁φ₁ + M₂₂φ₂)²"
    ],
-   "note": "Do not forget the 2 on the cross term. The same pattern gives k_i from K.",
    "near": [
     "M₁₁φ₁² + M₁₂φ₁φ₂ + M₂₂φ₂²",
     "M₁₁φ₁² − 2M₁₂φ₁φ₂ + M₂₂φ₂²",
     "M₂₂φ₁² + 2M₁₂φ₁φ₂ + M₁₁φ₂²"
    ],
+   "note": "Do not forget the 2 on the cross term. The same pattern gives k_i from K.",
    "about": "Saves a matrix multiplication in the exam.",
    "order": 28.035
   },
@@ -2990,12 +3698,12 @@
     "m_i on the diagonal",
     "K itself"
    ],
-   "note": "The squares of the natural frequencies on the diagonal.",
    "near": [
     "ω_i on the diagonal",
     "λ_i² on the diagonal",
     "1/λ_i on the diagonal"
    ],
+   "note": "The squares of the natural frequencies on the diagonal.",
    "about": "Why mass-normalised modes are convenient.",
    "order": 28.04
   },
@@ -3011,12 +3719,12 @@
     "none exist",
     "[1, 0]ᵀ only"
    ],
-   "note": "With a repeated frequency any combination is also a mode, so they are not unique. These are the simplest.",
    "near": [
     "[1, 0]ᵀ and [1, 1]ᵀ",
     "[0, 0]ᵀ and [1, 1]ᵀ",
     "[1, 0]ᵀ and [−1, 0]ᵀ"
    ],
+   "note": "With a repeated frequency any combination is also a mode, so they are not unique. These are the simplest.",
    "about": "Each uncoupled equation is its own mode.",
    "order": 28.045
   },
@@ -3026,6 +3734,20 @@
    "tier": "K",
    "q": "Undamped steady-state amplitude r₀ in terms of R₀/k and Ω",
    "a": "(R₀/k)/(1 − Ω²)",
+   "key": "R₀: size of the load; k: stiffness",
+   "mode": "choose",
+   "lead": "r₀ =",
+   "blocks": [
+    "(R₀/k)",
+    "/",
+    "(1 − Ω²)"
+   ],
+   "decoys": [
+    "(1 + Ω²)",
+    "(1 − Ω)",
+    "(k/R₀)",
+    "2ξΩ"
+   ],
    "accept": [
     "(r0/k)/(1-omega^2)"
    ],
@@ -3034,12 +3756,12 @@
     "(R₀/k)(1 − Ω²)",
     "(R₀/k)/(1 − Ω)"
    ],
-   "note": "Ω = ω/ω_u. Negative above resonance: the mass moves against the load.",
    "near": [
     "(R₀/k)/√(1 − Ω²)",
     "(R₀/k)/(1 − 2Ω²)",
     "(R₀/k)/(Ω² + 1)²"
    ],
+   "note": "Ω = ω/ω_u. Negative above resonance: the mass moves against the load.",
    "about": "Static deflection times the dynamic magnification.",
    "order": 36.005
   },
@@ -3049,18 +3771,19 @@
    "tier": "K",
    "q": "Damped steady-state amplitude |r₀| in terms of Ω and ξ",
    "a": "(R₀/k)/√((1 − Ω²)² + (2ξΩ)²)",
+   "key": "R₀: size of the load; k: stiffness",
    "accept": [],
    "wrong": [
     "(R₀/k)/((1 − Ω²)² + (2ξΩ)²)",
     "(R₀/k)/√((1 − Ω²) + 2ξΩ)",
     "(R₀/k)/√(1 − Ω²)"
    ],
-   "note": "At Ω = 1 it is (R₀/k)/(2ξ).",
    "near": [
     "(R₀/k)/√((1 − Ω²)² + (ξΩ)²)",
     "(R₀/k)/√((1 + Ω²)² + (2ξΩ)²)",
     "(R₀/k)/√((1 − Ω²)² − (2ξΩ)²)"
    ],
+   "note": "At Ω = 1 it is (R₀/k)/(2ξ).",
    "about": "The resonance curve with damping.",
    "order": 36.01
   },
@@ -3070,6 +3793,7 @@
    "tier": "K",
    "q": "Phase of the damped response: tanθ = …",
    "a": "−ωc/(k − ω²m)",
+   "key": "ω: frequency of the load; k: stiffness; m: mass",
    "accept": [
     "-omegac/(k-omega^2m)"
    ],
@@ -3078,12 +3802,12 @@
     "ωc/k",
     "−ωc/(k + ω²m)"
    ],
-   "note": "For r = r₀cos(ωt + θ). The lag runs from 0 to 180° and is 90° at resonance.",
    "near": [
     "−ω²c/(k − ω²m)",
     "−2ωc/(k − ω²m)",
     "−c/(k − ω²m)"
    ],
+   "note": "For r = r₀cos(ωt + θ). The lag runs from 0 to 180° and is 90° at resonance.",
    "about": "How far the response lags the load.",
    "order": 36.015
   },
@@ -3104,12 +3828,12 @@
     "90° behind",
     "independently of"
    ],
-   "note": "Inertia dominates, so the undamped amplitude is negative.",
    "near": [
     "45° behind",
     "90° ahead of",
     "twice as far as"
    ],
+   "note": "Inertia dominates, so the undamped amplitude is negative.",
    "about": "Below resonance the spring dominates and the mass follows the load.",
    "order": 36.02
   },
@@ -3119,6 +3843,7 @@
    "tier": "K",
    "q": "Vibration absorber: tune k_a and m_a so that k_a/m_a = …",
    "a": "the forcing frequency squared",
+   "key": "k_a, m_a: stiffness and mass of the absorber",
    "accept": [
     "forcing frequency squared",
     "Ω²",
@@ -3129,12 +3854,12 @@
     "the forcing frequency",
     "2ξ"
    ],
-   "note": "The machine then stands still. Two new resonances appear, one on each side.",
    "near": [
     "twice the forcing frequency squared",
     "one over the forcing frequency squared",
     "half the forcing frequency squared"
    ],
+   "note": "The machine then stands still. Two new resonances appear, one on each side.",
    "about": "A small added mass and spring that cancels the applied force.",
    "order": 36.025
   },
@@ -3145,6 +3870,7 @@
    "q": "Rayleigh (proportional) damping matrix",
    "a": "C = αM + βK",
    "ask": "using M, K and constants α and β",
+   "key": "K: stiffness matrix; M: mass matrix",
    "accept": [
     "alpham+betak",
     "αM + βK"
@@ -3154,12 +3880,12 @@
     "C = α(M + K)²",
     "C = βKM"
    ],
-   "note": "The modes then uncouple even with damping.",
    "near": [
     "C = αM − βK⁻¹",
     "C = αM + βΦ",
     "C = αM · βK"
    ],
+   "note": "The modes then uncouple even with damping.",
    "about": "The damping model that ΦᵀCΦ makes diagonal.",
    "order": 36.03
   },
@@ -3169,6 +3895,7 @@
    "tier": "K",
    "q": "Direct form of the damped receptance matrix H(ω)",
    "a": "(K − ω²M + iωC)⁻¹",
+   "key": "K, M, C: stiffness, mass and damping matrices",
    "accept": [
     "(k-omega^2m+iomegac)^-1"
    ],
@@ -3177,12 +3904,12 @@
     "(K + ω²M + iωC)⁻¹",
     "(K − ω²M)⁻¹ + iωC"
    ],
-   "note": "Equal to ΦD(ω)Φᵀ when the damping is proportional.",
    "near": [
     "(K − ω²M + ωC)⁻¹",
     "(K − ωM + iωC)⁻¹",
     "(K − ω²M − iω²C)⁻¹"
    ],
+   "note": "Equal to ΦD(ω)Φᵀ when the damping is proportional.",
    "about": "Turns load amplitudes into displacement amplitudes: r₀ = HR₀.",
    "order": 36.035
   },
@@ -3192,6 +3919,19 @@
    "tier": "K",
    "q": "Suddenly applied constant load R₀ on an undamped SDOF at rest: r(t)",
    "a": "(R₀/k)(1 − cos ω_u t)",
+   "key": "k: stiffness",
+   "mode": "choose",
+   "lead": "r(t) =",
+   "blocks": [
+    "(R₀/k)",
+    "(1 − cos ω_u t)"
+   ],
+   "decoys": [
+    "(1 + cos ω_u t)",
+    "sin ω_u t",
+    "(k/R₀)",
+    "(R₀/m)"
+   ],
    "accept": [
     "(r0/k)(1-cosomegaut)"
    ],
@@ -3200,12 +3940,12 @@
     "(R₀/k) cos ω_u t",
     "2R₀/k"
    ],
-   "note": "Peaks at 2R₀/k, twice the static deflection.",
    "near": [
     "(R₀/k)(1 + cos ω_u t)",
     "(R₀/k)(1 − sin ω_u t)",
     "(R₀/m)(1 − cos ω_u t)"
    ],
+   "note": "Peaks at 2R₀/k, twice the static deflection.",
    "about": "The standard Duhamel result.",
    "order": 36.04
   },
@@ -3223,12 +3963,12 @@
     "I m",
     "I/k"
    ],
-   "note": "Then it swings freely: r = I sin(ω_u t)/(mω_u).",
    "near": [
     "I/(2m)",
     "I²/(2m)",
     "I/√m"
    ],
+   "note": "Then it swings freely: r = I sin(ω_u t)/(mω_u).",
    "about": "An impulse is a change of momentum.",
    "order": 36.045
   },
@@ -3238,18 +3978,19 @@
    "tier": "K",
    "q": "Damped Duhamel kernel: response at t to a unit impulse at τ",
    "a": "e^(−α(t − τ)) sin β(t − τ)/(βm)",
+   "key": "α: decay rate; β: damped natural frequency; m: mass",
    "accept": [],
    "wrong": [
     "e^(−α(t − τ)) cos β(t − τ)/(βm)",
     "sin β(t − τ)/(βm)",
     "e^(−ατ) sin βτ/(βm)"
    ],
-   "note": "Set α = 0 and β = ω_u for the undamped one.",
    "near": [
     "e^(−α(t − τ)) sin β(t − τ)/m",
     "e^(α(t − τ)) sin β(t − τ)/(βm)",
     "e^(−β(t − τ)) sin α(t − τ)/(αm)"
    ],
+   "note": "Set α = 0 and β = ω_u for the undamped one.",
    "about": "Multiply by R(τ) and integrate from 0 to t.",
    "order": 36.05
   },
@@ -3260,6 +4001,7 @@
    "q": "Boundary conditions: simply supported end",
    "a": "V = 0, V″ = 0",
    "ask": "Two conditions on V or its derivatives",
+   "key": "V: deflected shape of the vibrating beam; z: distance along it",
    "accept": [
     "v=0,v''=0"
    ],
@@ -3268,12 +4010,12 @@
     "V″ = 0, V‴ = 0",
     "V′ = 0, V‴ = 0"
    ],
-   "note": "No deflection and no moment.",
    "near": [
     "V = 0, V‴ = 0",
     "V′ = 0, V″ = 0",
     "V = 0, V⁗ = 0"
    ],
+   "note": "No deflection and no moment.",
    "about": "A pin or roller lets the beam rotate freely.",
    "order": 48.005
   },
@@ -3283,18 +4025,19 @@
    "tier": "K",
    "q": "Mass m on the free end z = L of a vibrating beam: two conditions",
    "a": "V″ = 0, EIV‴ = −mω²V",
+   "key": "V: deflected shape; ω: frequency of vibration",
    "accept": [],
    "wrong": [
     "V″ = 0, V‴ = 0",
     "V = 0, EIV″ = −mω²V",
     "V′ = 0, EIV‴ = −mω²V"
    ],
-   "note": "The shear force accelerates the mass: EIv‴ = mv̈.",
    "near": [
     "V″ = 0, EIV‴ = mω²V",
     "V″ = 0, EIV‴ = −mωV",
     "V″ = 0, EIV″ = −mω²V"
    ],
+   "note": "The shear force accelerates the mass: EIv‴ = mv̈.",
    "about": "A tip mass has no moment (point mass) but it does need a shear force.",
    "order": 48.01
   },
@@ -3304,18 +4047,19 @@
    "tier": "K",
    "q": "Translational spring k on the free end z = L of a beam: two conditions",
    "a": "V″ = 0, EIV‴ = k V",
+   "key": "V: deflected shape of the vibrating beam; z: distance along it",
    "accept": [],
    "wrong": [
     "V″ = 0, V‴ = 0",
     "V = 0, EIV″ = k V",
     "V′ = 0, EIV″ = k V"
    ],
-   "note": "No moment, but the shear must balance the spring force.",
    "near": [
     "V″ = 0, EIV‴ = −kV",
     "V″ = 0, EIV‴ = k V′",
     "V″ = 0, EIV″ = k V"
    ],
+   "note": "No moment, but the shear must balance the spring force.",
    "about": "An end held by a spring sits between free and pinned.",
    "order": 48.015
   },
@@ -3333,12 +4077,12 @@
     "λ⁴EI/ρA",
     "λ²√(ρA/EI)"
    ],
-   "note": "From λ⁴ = ρAω²/EI. For simply supported ends λ = nπ/L.",
    "near": [
     "λ²EI/ρA",
     "½λ²√(EI/ρA)",
     "λ⁴√(EI/ρA)"
    ],
+   "note": "From λ⁴ = ρAω²/EI. For simply supported ends λ = nπ/L.",
    "about": "The last step of every beam-frequency question.",
    "order": 48.02
   },
@@ -3349,6 +4093,7 @@
    "q": "Mode shapes of a simply supported beam",
    "a": "sin(nπz/L)",
    "ask": "using n, z and L",
+   "key": "n: mode number; L: length of the beam; z: distance along it",
    "accept": [
     "sin(npiz/l)",
     "sin(nπx/L)"
@@ -3358,12 +4103,12 @@
     "sinh(nπz/L)",
     "sin(nπz/2L)"
    ],
-   "note": "n half-waves along the beam.",
    "near": [
     "sin(2nπz/L)",
     "sin(nz/L)",
     "1 − cos(nπz/L)"
    ],
+   "note": "n half-waves along the beam.",
    "about": "Both sinh and cosh drop out for pinned ends.",
    "order": 48.025
   },
@@ -3374,6 +4119,22 @@
    "q": "Cantilever beam: frequency equation",
    "a": "1 + cos λL cosh λL = 0",
    "ask": "Whole equation, in λL",
+   "key": "L or ℓ: length of the beam",
+   "mode": "choose",
+   "blocks": [
+    "1",
+    "+",
+    "cos λL",
+    "cosh λL",
+    "=",
+    "0"
+   ],
+   "decoys": [
+    "−",
+    "sin λL",
+    "sinh λL",
+    "tan λL"
+   ],
    "accept": [
     "cosλLcoshλL=-1"
    ],
@@ -3382,12 +4143,12 @@
     "1 − cos λL cosh λL = 0",
     "tan λL = λL"
    ],
-   "note": "The first root is λL = 1.875.",
    "near": [
     "1 + sin λL sinh λL = 0",
     "cos λL + cosh λL = 0",
     "1 + cos λL sinh λL = 0"
    ],
+   "note": "The first root is λL = 1.875.",
    "about": "From clamped at one end and free at the other. You may be asked to derive it.",
    "order": 48.03
   },
@@ -3397,6 +4158,7 @@
    "tier": "K",
    "q": "Cantilever beam: first root λ₁L",
    "a": "1.875",
+   "key": "L or ℓ: length of the beam",
    "accept": [
     "1.88"
    ],
@@ -3405,12 +4167,12 @@
     "4.73",
     "1.571"
    ],
-   "note": "So ω₁ = (1.875/L)²√(EI/ρA).",
    "near": [
     "3.927",
     "2.365",
     "1.5"
    ],
+   "note": "So ω₁ = (1.875/L)²√(EI/ρA).",
    "about": "The first natural frequency of a cantilever.",
    "order": 48.035
   },
@@ -3420,6 +4182,7 @@
    "tier": "K",
    "q": "A cantilever tip as a spring: k = …",
    "a": "3EI/ℓ³",
+   "key": "L or ℓ: length of the beam",
    "accept": [
     "3ei/l^3"
    ],
@@ -3428,12 +4191,12 @@
     "48EI/ℓ³",
     "3EI/ℓ²"
    ],
-   "note": "So its strain energy is (3EI/2ℓ³)r².",
    "near": [
     "6EI/ℓ³",
     "12EI/ℓ³",
     "2EI/ℓ³"
    ],
+   "note": "So its strain energy is (3EI/2ℓ³)r².",
    "about": "One over the tip deflection per unit load.",
    "order": 48.04
   },
@@ -3452,12 +4215,12 @@
     "0",
     "ℓθ²"
    ],
-   "note": "From ℓ(1 − cosθ). Using cosθ ≈ 1 here loses the gravity stiffness.",
    "near": [
     "ℓθ²/4",
     "ℓθ³/6",
     "2ℓθ²"
    ],
+   "note": "From ℓ(1 − cosθ). Using cosθ ≈ 1 here loses the gravity stiffness.",
    "about": "Heights need the second-order term; velocities do not.",
    "order": 48.045
   },
@@ -3467,6 +4230,7 @@
    "tier": "K",
    "q": "Natural frequency of a simple pendulum, ω² = …",
    "a": "g/ℓ",
+   "key": "ℓ: length of the pendulum",
    "accept": [
     "g/l"
    ],
@@ -3475,14 +4239,33 @@
     "mg/ℓ",
     "g/ℓ²"
    ],
-   "note": "A uniform rod hung from its end has ω² = 3g/(2L) instead.",
    "near": [
     "2g/ℓ",
     "3g/(2ℓ)",
     "g/(2ℓ)"
    ],
+   "note": "A uniform rod hung from its end has ω² = 3g/(2L) instead.",
    "about": "A quick check on any Lagrange answer with gravity.",
    "order": 48.05
+  },
+  {
+   "id": "s2-256",
+   "topic": "Beams & Lagrange",
+   "tier": "K",
+   "q": "Uniform rod of length L hung from one end: ω² = …",
+   "a": "3g/(2L)",
+   "ask": "using g and L",
+   "accept": [
+    "3g/2l"
+   ],
+   "wrong": [
+    "g/L",
+    "2g/(3L)",
+    "3g/L"
+   ],
+   "note": "From J = ML²/3 and a centre of mass at L/2.",
+   "about": "A swinging rod is quicker than a bob on a string of the same length, because its mass is nearer the pivot.",
+   "order": 48.55
   },
   {
    "id": "s2-169",
@@ -3498,12 +4281,12 @@
     "½md²",
     "md²/3"
    ],
-   "note": "Add these up for several masses on a rod.",
    "near": [
     "2md²",
     "md²/12",
     "md³"
    ],
+   "note": "Add these up for several masses on a rod.",
    "about": "Rotational inertia about a pivot.",
    "order": 48.055
   },
@@ -3521,12 +4304,12 @@
     "mL³/12",
     "mL²/12"
    ],
-   "note": "The total mass is mL. Read whether m is per unit length.",
    "near": [
     "mL³/2",
     "mL³/6",
     "mL⁴/3"
    ],
+   "note": "The total mass is mL. Read whether m is per unit length.",
    "about": "Same as ML²/3 with M = mL.",
    "order": 48.06
   },
@@ -3545,12 +4328,12 @@
     "T + U = 0",
     "∫(T − U) dt = 0"
    ],
-   "note": "Lagrange’s equations follow from it.",
    "near": [
     "δ∫TU dt = 0",
     "δ(T − U) = 0",
     "δ∫(T − 2U) dt = 0"
    ],
+   "note": "Lagrange’s equations follow from it.",
    "about": "Of all paths between two instants, the real motion makes this integral stationary.",
    "order": 48.065
   },
@@ -3566,12 +4349,12 @@
     "∂F/∂u̇ − d/dt(∂F/∂u) = 0",
     "∂F/∂u − ∂F/∂u̇ = 0"
    ],
-   "note": "With F = T − U it gives Lagrange’s equations.",
    "near": [
     "∂F/∂u − d/dt(∂F/∂u) = 0",
     "∂F/∂u − 2 d/dt(∂F/∂u̇) = 0",
     "∂F/∂t − d/dt(∂F/∂u̇) = 0"
    ],
+   "note": "With F = T − U it gives Lagrange’s equations.",
    "about": "The condition for an integral to be stationary.",
    "order": 48.07
   },
@@ -3587,12 +4370,12 @@
     "∂T/∂q̇_i",
     "∂²T/(∂q_i ∂q_j)"
    ],
-   "note": "Likewise K_ij = ∂²U/(∂q_i ∂q_j) and C_ij = ∂²D/(∂q̇_i ∂q̇_j).",
    "near": [
     "½ ∂²T/(∂q̇_i ∂q̇_j)",
     "∂²T/(∂q̇_i ∂q_j)",
     "∂²D/(∂q̇_i ∂q̇_j)"
    ],
+   "note": "Likewise K_ij = ∂²U/(∂q_i ∂q_j) and C_ij = ∂²D/(∂q̇_i ∂q̇_j).",
    "about": "Reads the mass matrix straight off T.",
    "order": 48.075
   },
@@ -3602,6 +4385,20 @@
    "tier": "K",
    "q": "Dissipation function of a damper c between DoFs r₁ and r₂",
    "a": "½c(ṙ₂ − ṙ₁)²",
+   "mode": "choose",
+   "lead": "D =",
+   "blocks": [
+    "½",
+    "c",
+    "(ṙ₂ − ṙ₁)²"
+   ],
+   "decoys": [
+    "(ṙ₂ + ṙ₁)²",
+    "(r₂ − r₁)²",
+    "c²",
+    "(ṙ₂ − ṙ₁)",
+    "2"
+   ],
    "accept": [
     "1/2c(r2dot-r1dot)^2"
    ],
@@ -3610,12 +4407,12 @@
     "½c(r₂ − r₁)²",
     "½c(ṙ₂² − ṙ₁²)"
    ],
-   "note": "It enters Lagrange’s equation as ∂D/∂q̇.",
    "near": [
     "¼c(ṙ₂ − ṙ₁)²",
     "½c²(ṙ₂ − ṙ₁)²",
     "½c(ṙ₂ + ṙ₁)²"
    ],
+   "note": "It enters Lagrange’s equation as ∂D/∂q̇.",
    "about": "Rayleigh’s way of putting viscous damping into Lagrange.",
    "order": 48.08
   },
@@ -3633,12 +4430,12 @@
     "½k_θΔθ",
     "k_θΔθ²"
    ],
-   "note": "Δθ is the relative rotation of the two parts it joins.",
    "near": [
     "¼k_θΔθ²",
     "½k_θ²Δθ²",
     "2k_θΔθ²"
    ],
+   "note": "Δθ is the relative rotation of the two parts it joins.",
    "about": "The rotational version of ½kx².",
    "order": 48.085
   },
@@ -3649,6 +4446,7 @@
    "q": "Buckling load of mode n, pinned–pinned strut",
    "a": "n²π²EI/L²",
    "ask": "using n, E, I and L",
+   "key": "L: length of the strut",
    "accept": [
     "n^2pi^2ei/l^2"
    ],
@@ -3657,12 +4455,12 @@
     "π²EI/(n²L²)",
     "n²πEI/L²"
    ],
-   "note": "The mode shape is sin(nπz/L). Higher modes need restraint at the nodes.",
    "near": [
     "n²π²EI/(4L²)",
     "2n²π²EI/L²",
     "n³π²EI/L²"
    ],
+   "note": "The mode shape is sin(nπz/L). Higher modes need restraint at the nodes.",
    "about": "Buckling loads beyond the first.",
    "order": 57.005
   },
@@ -3673,6 +4471,7 @@
    "q": "Pinned strut with a support at mid-height: P_crit",
    "a": "4π²EI/L²",
    "ask": "using E, I and L",
+   "key": "L: length of the strut",
    "accept": [
     "4pi^2ei/l^2"
    ],
@@ -3681,12 +4480,12 @@
     "2π²EI/L²",
     "π²EI/(4L²)"
    ],
-   "note": "The support forces mode 2: each half buckles as a strut of length L/2.",
    "near": [
     "8π²EI/L²",
     "9π²EI/L²",
     "2.05π²EI/L²"
    ],
+   "note": "The support forces mode 2: each half buckles as a strut of length L/2.",
    "about": "Why bracing a strut makes it four times stronger.",
    "order": 57.01
   },
@@ -3697,6 +4496,7 @@
    "q": "Clamped–pinned strut: buckling equation",
    "a": "tan μL = μL",
    "ask": "Whole equation, in μL",
+   "key": "L: length of the strut",
    "accept": [
     "tanmul=mul"
    ],
@@ -3705,12 +4505,12 @@
     "cos μL = 0",
     "tan μL = −μL"
    ],
-   "note": "The smallest non-zero root is μL = 4.49, which gives L_eff ≈ 0.7L.",
    "near": [
     "tan μL = 1/μL",
     "tan μL = 2μL",
     "sin μL = μL"
    ],
+   "note": "The smallest non-zero root is μL = 4.49, which gives L_eff ≈ 0.7L.",
    "about": "Comes out of v = A cos μz + B sin μz + C z + D.",
    "order": 57.015
   },
@@ -3721,6 +4521,7 @@
    "q": "Strut with a fixed end: what is added to A cos μz + B sin μz?",
    "a": "C z + D",
    "ask": "Two terms, with constants C and D",
+   "key": "z: distance along the strut",
    "accept": [
     "cz+d",
     "C x + D"
@@ -3730,12 +4531,12 @@
     "Cz²",
     "nothing"
    ],
-   "note": "From the end moment and the sideways reaction.",
    "near": [
     "C cosh μz + D",
     "Cz³ + D",
     "C/z + D"
    ],
+   "note": "From the end moment and the sideways reaction.",
    "about": "The particular solution when the ends push back.",
    "order": 57.02
   },
@@ -3753,12 +4554,12 @@
     "k/L²",
     "2k/L"
    ],
-   "note": "PLθ = kθ in the tilted position.",
    "near": [
     "k/(2L)",
     "4k/L",
     "πk/L"
    ],
+   "note": "PLθ = kθ in the tilted position.",
    "about": "The simplest buckling problem: overturning moment against spring moment.",
    "order": 57.025
   },
@@ -3778,12 +4579,12 @@
     "the vertical axis",
     "always the x-axis"
    ],
-   "note": "Work out I both ways for a rectangle.",
    "near": [
     "the axis of smallest A",
     "the axis of smallest E",
     "the axis of largest r"
    ],
+   "note": "Work out I both ways for a rectangle.",
    "about": "A strut bends the easy way.",
    "order": 57.03
   },
@@ -3793,6 +4594,7 @@
    "tier": "K",
    "q": "Ideal strut: buckling governs when L_eff/r is at least …",
    "a": "π√(E/σ_Y)",
+   "key": "σ_Y: yield stress",
    "accept": [
     "pisqrt(e/sigmay)"
    ],
@@ -3801,12 +4603,12 @@
     "√(E/σ_Y)",
     "π²E/σ_Y"
    ],
-   "note": "From σ_crit = σ_Y. The practical limit uses σ_Y/2, giving π√(2E/σ_Y).",
    "near": [
     "π√(E/2σ_Y)",
     "2π√(E/σ_Y)",
     "π√(4E/σ_Y)"
    ],
+   "note": "From σ_crit = σ_Y. The practical limit uses σ_Y/2, giving π√(2E/σ_Y).",
    "about": "Where the Euler curve meets the yield stress.",
    "order": 57.035
   },
@@ -3816,18 +4618,19 @@
    "tier": "K",
    "q": "Rankine formula as a stress",
    "a": "σ = σ_Y/(1 + a(L/r)²)",
+   "key": "L/r: slenderness ratio; σ_Y: yield stress",
    "accept": [],
    "wrong": [
     "σ = σ_Y(1 + a(L/r)²)",
     "σ = σ_Y/(1 + a(L/r))",
     "σ = σ_Y/(1 − a(L/r)²)"
    ],
-   "note": "a = σ_Y/(π²E). The same as 1/P = 1/P_crit + 1/P_Y.",
    "near": [
     "σ = σ_Y/(1 + a(r/L)²)",
     "σ = σ_Y/√(1 + a(L/r)²)",
     "σ = 2σ_Y/(1 + a(L/r)²)"
    ],
+   "note": "a = σ_Y/(π²E). The same as 1/P = 1/P_crit + 1/P_Y.",
    "about": "The failure stress between crushing and buckling.",
    "order": 57.04
   },
@@ -3838,6 +4641,7 @@
    "q": "Constant a in the Rankine stress formula",
    "a": "σ_Y/(π²E)",
    "ask": "using σ_Y and E",
+   "key": "L/r: slenderness ratio; σ_Y: yield stress",
    "accept": [
     "sigmay/(pi^2e)"
    ],
@@ -3846,12 +4650,12 @@
     "σ_Y/E",
     "σ_Y²/(π²E)"
    ],
-   "note": "Makes the formula agree with Euler for a long strut.",
    "near": [
     "σ_Y/(πE)",
     "2σ_Y/(π²E)",
     "σ_Y/(4π²E)"
    ],
+   "note": "Makes the formula agree with Euler for a long strut.",
    "about": "Links the yield stress and the stiffness.",
    "order": 57.045
   },
@@ -3869,12 +4673,12 @@
     "(a⁴ − b⁴)/64",
     "(a³ − b³)/12"
    ],
-   "note": "b = a − 2t. Then r² = (a² + b²)/12.",
    "near": [
     "(a⁴ − b⁴)/6",
     "(a⁴ + b⁴)/12",
     "(a⁴ − b⁴)/24"
    ],
+   "note": "b = a − 2t. Then r² = (a² + b²)/12.",
    "about": "Outer square minus the hole.",
    "order": 57.05
   },
@@ -3884,6 +4688,20 @@
    "tier": "K",
    "q": "Second moment of area of a circular tube, diameters D_o and D_i",
    "a": "π(D_o⁴ − D_i⁴)/64",
+   "mode": "choose",
+   "blocks": [
+    "π",
+    "(D_o⁴ − D_i⁴)",
+    "/",
+    "64"
+   ],
+   "decoys": [
+    "(D_o⁴ + D_i⁴)",
+    "(D_o² − D_i²)",
+    "32",
+    "12",
+    "π²"
+   ],
    "accept": [
     "pi(do^4-di^4)/64"
    ],
@@ -3892,12 +4710,12 @@
     "π(D_o² − D_i²)/4",
     "π(D_o − D_i)⁴/64"
    ],
-   "note": "Then r² = (D_o² + D_i²)/16. For a solid circle of radius R, I = πR⁴/4.",
    "near": [
     "π(D_o³ − D_i³)/64",
     "π(D_o⁴ − D_i⁴)/16",
     "π(D_o⁴ + D_i⁴)/64"
    ],
+   "note": "Then r² = (D_o² + D_i²)/16. For a solid circle of radius R, I = πR⁴/4.",
    "about": "Outer circle minus the hole.",
    "order": 57.055
   },
@@ -3918,12 +4736,12 @@
     "y = y_d + y_o",
     "neither"
    ],
-   "note": "The moment P y uses the total y. So EI y_d″ + P(y_d + y_o) = 0.",
    "near": [
     "½(y_d + y_o)",
     "y_d − y_o",
     "2y_d"
    ],
+   "note": "The moment P y uses the total y. So EI y_d″ + P(y_d + y_o) = 0.",
    "about": "Bending stress comes only from the change in shape.",
    "order": 57.06
   },
@@ -3934,6 +4752,7 @@
    "q": "Safety factor against buckling",
    "a": "P_crit/P",
    "ask": "using P and P_crit",
+   "key": "P: the actual load; P_crit: the buckling load",
    "accept": [
     "pcrit/p",
     "σ_crit/σ"
@@ -3943,12 +4762,12 @@
     "P_Y/P",
     "P_crit − P"
    ],
-   "note": "Or σ_crit/σ. Below 1 the strut fails.",
    "near": [
     "P_crit/(2P)",
     "P_crit²/P²",
     "1 − P/P_crit"
    ],
+   "note": "Or σ_crit/σ. Below 1 the strut fails.",
    "about": "How many times the load could grow before buckling.",
    "order": 57.065
   },
@@ -3966,12 +4785,12 @@
     "a d + b c",
     "a c − b d"
    ],
-   "note": "A x = 0 has a non-zero solution only if it is 0.",
    "near": [
     "b c − a d",
     "2(a d − b c)",
     "a + d − b c"
    ],
+   "note": "A x = 0 has a non-zero solution only if it is 0.",
    "about": "The test behind natural frequencies and buckling loads.",
    "order": -77.995
   },
@@ -3990,12 +4809,12 @@
     "A cosh ωt + B sinh ωt",
     "(A + Bt)e^(−ωt)"
    ],
-   "note": "Anything you can put in this form oscillates at ω.",
    "near": [
     "A cos ω²t + B sin ω²t",
     "A cos ωt + B t",
     "A cos ωt · B sin ωt"
    ],
+   "note": "Anything you can put in this form oscillates at ω.",
    "about": "Simple harmonic motion.",
    "order": -77.99
   },
@@ -4013,12 +4832,12 @@
     "0",
     "4"
    ],
-   "note": "Release one wall: its force and its moment are the unknowns. The conditions are no movement and no rotation there.",
    "near": [
     "3",
     "6",
     "5"
    ],
+   "note": "Release one wall: its force and its moment are the unknowns. The conditions are no movement and no rotation there.",
    "about": "Four reactions, two equilibrium equations.",
    "order": 18.0202
   },
@@ -4028,6 +4847,7 @@
    "tier": "K",
    "q": "Wall moment of a built-in beam under uniform load w",
    "a": "wL²/12",
+   "key": "L or ℓ: length of the beam",
    "accept": [
     "wl^2/12"
    ],
@@ -4036,12 +4856,12 @@
     "wL²/4",
     "wL²/6"
    ],
-   "note": "Hogging at the walls. The middle carries wL²/24, sagging.",
    "near": [
     "wL²/8",
     "wL²/24",
     "wL²/16"
    ],
+   "note": "Hogging at the walls. The middle carries wL²/24, sagging.",
    "about": "Both ends fixed, load spread evenly.",
    "order": 18.0204
   },
@@ -4051,6 +4871,7 @@
    "tier": "K",
    "q": "Wall moment of a built-in beam with a central load P",
    "a": "PL/8",
+   "key": "L or ℓ: length of the beam",
    "accept": [
     "pl/8"
    ],
@@ -4059,12 +4880,12 @@
     "PL",
     "PL/3"
    ],
-   "note": "Half the PL/4 that the same beam would have in the middle if it were simply supported.",
    "near": [
     "PL/4",
     "PL/16",
     "PL/12"
    ],
+   "note": "Half the PL/4 that the same beam would have in the middle if it were simply supported.",
    "about": "Both ends fixed, load in the middle.",
    "order": 18.0206
   },
@@ -4080,12 +4901,12 @@
     "(A − Bt)e^(ω_u t)",
     "A cosh ω_u t + B sinh ω_u t"
    ],
-   "note": "The two roots are equal, so the second solution picks up a factor t.",
    "near": [
     "(A + Bt)e^(ω_u t)",
     "(A + Bt²)e^(−ω_u t)",
     "(A + B)e^(−ω_u t)"
    ],
+   "note": "The two roots are equal, so the second solution picks up a factor t.",
    "about": "The fastest return to rest without overshooting.",
    "order": 28.0452
   },
@@ -4095,6 +4916,7 @@
    "tier": "K",
    "q": "B in e^(−αt)(A cos βt + B sin βt), started at r₀ with velocity v₀",
    "a": "(v₀ + αr₀)/β",
+   "key": "α: decay rate; β: damped natural frequency",
    "accept": [
     "(v0+alpha*r0)/beta"
    ],
@@ -4103,12 +4925,12 @@
     "r₀/β",
     "αv₀/β"
    ],
-   "note": "A = r₀. The αr₀ comes from differentiating the exponential, and is easily forgotten.",
    "near": [
     "(v₀ − αr₀)/β",
     "(v₀ + βr₀)/α",
     "(v₀ + αr₀)/ω²"
    ],
+   "note": "A = r₀. The αr₀ comes from differentiating the exponential, and is easily forgotten.",
    "about": "Fixes the free vibration from how it was let go.",
    "order": 28.0454
   },
@@ -4118,18 +4940,19 @@
    "tier": "K",
    "q": "How to scale a mode shape so that its modal mass is 1",
    "a": "divide it by √(m_i)",
+   "key": "m_i: modal mass",
    "accept": [],
    "wrong": [
     "divide it by m_i",
     "multiply it by m_i",
     "divide it by ω_i"
    ],
-   "note": "φ appears twice in φᵀMφ, so scaling by s multiplies the modal mass by s². Then k_i = λ_i.",
    "near": [
     "multiply it by √(m_i)",
     "divide it by m_i²",
     "divide it by √(k_i)"
    ],
+   "note": "φ appears twice in φᵀMφ, so scaling by s multiplies the modal mass by s². Then k_i = λ_i.",
    "about": "One of two usual ways to fix the size of a mode shape. The other makes the largest entry 1.",
    "order": 28.0456
   },
@@ -4145,12 +4968,12 @@
     "only the first one",
     "all of them, always"
    ],
-   "note": "Real shapes are matched well by a few low modes.",
    "near": [
     "those with frequencies above the loading range",
     "those with frequencies outside the loading range",
     "those with masses inside the loading range"
    ],
+   "note": "Real shapes are matched well by a few low modes.",
    "about": "Large models have thousands of modes, and most hardly move.",
    "order": 28.0458
   },
@@ -4166,12 +4989,12 @@
     "where the strut breaks in two",
     "where the load reaches zero"
    ],
-   "note": "Above P_crit the straight branch still exists but is unstable.",
    "near": [
     "where the load path splits into elastic and plastic branches",
     "where the load path ends at a maximum",
     "where the load path joins straight and buckled branches"
    ],
+   "note": "Above P_crit the straight branch still exists but is unstable.",
    "about": "What happens to a perfect strut at P_crit.",
    "order": 57.0652
   },
@@ -4190,12 +5013,12 @@
     "cos θ",
     "1/θ"
    ],
-   "note": "It rises slowly from 1, so the buckled path is stable but very soft: 30° needs only 5 percent more load.",
    "near": [
     "θ/tan θ",
     "θ/cos θ",
     "2θ/sin θ"
    ],
+   "note": "It rises slowly from 1, so the buckled path is stable but very soft: 30° needs only 5 percent more load.",
    "about": "What the strut can carry after it has buckled.",
    "order": 57.0654
   },
@@ -4211,12 +5034,12 @@
     "Newton, Euler, Lagrange",
     "force, moment, shear"
    ],
-   "note": "This course uses equilibrium in the bent shape. Dynamic: P_crit is where the natural frequency falls to zero.",
    "near": [
     "equilibrium, energy, plastic",
     "equilibrium, strain, dynamic",
     "compatibility, energy, dynamic"
    ],
+   "note": "This course uses equilibrium in the bent shape. Dynamic: P_crit is where the natural frequency falls to zero.",
    "about": "Different routes to the same critical load.",
    "order": 57.0656
   },
@@ -4232,12 +5055,12 @@
     "apply a unit load and find the displacement",
     "count m = b + r − 2j"
    ],
-   "note": "A bar in tension pulls the node towards its far end. The external force balances that pull.",
    "near": [
     "set r_j = 1, others 0; stretch Δℓ of each bar; N = EA ℓ/Δℓ; equilibrium at node i gives K_ij",
     "set R_j = 1, others 0; stretch Δℓ of each bar; N = EA Δℓ/ℓ; equilibrium at node i gives K_ij",
     "set r_j = 1, others 0; stretch Δℓ of each bar; N = EA Δℓ; equilibrium at node i gives K_ij"
    ],
+   "note": "A bar in tension pulls the node towards its far end. The external force balances that pull.",
    "about": "K_ij is the force needed at DoF i when only DoF j moves by 1. Making a small table of the bars keeps the signs safe.",
    "order": 96.021
   },
@@ -4253,12 +5076,12 @@
     "use joint equilibrium only",
     "remove a support until it is a mechanism"
    ],
-   "note": "δ_A = Σ N_A N_B L/EA and δ_B = Σ N_B² L/EA. The cut bar counts in δ_B.",
    "near": [
     "cut it; N_A from the loads; N_B from a unit pair at the cut; X = δ_A/δ_B; N = N_A + X N_B",
     "cut it; N_A from the loads; N_B from a unit pair at the cut; X = −δ_B/δ_A; N = N_A + X N_B",
     "cut it; N_A from the loads; N_B from a unit pair at the cut; X = −δ_A/δ_B; N = N_A + N_B"
    ],
+   "note": "δ_A = Σ N_A N_B L/EA and δ_B = Σ N_B² L/EA. The cut bar counts in δ_B.",
    "about": "The cut opens under the loads. X is the force that closes it again.",
    "order": 97.021
   },
@@ -4274,12 +5097,12 @@
     "assemble K and delete rows",
     "apply unit displacements one at a time"
    ],
-   "note": "The equations are δ_0i + Σ X_j δ_ij = 0, one for each release, and they must be solved together.",
    "near": [
     "count n; choose a mechanism as base; forces from the loads and from each unit X; find δ_0i and δ_ij; solve for the X_i; superpose",
     "count n; choose a determinate base; forces from the loads only; find δ_0i; solve for the X_i; superpose",
     "count n; choose a determinate base; forces from the loads and from each unit X; find δ_0i and δ_ij; set the X_i to zero; superpose"
    ],
+   "note": "The equations are δ_0i + Σ X_j δ_ij = 0, one for each release, and they must be solved together.",
    "about": "A question can ask for this procedure in words, with no numbers. Each step is worth marks.",
    "order": 97.041
   },
@@ -4295,12 +5118,12 @@
     "use ΣF and ΣM only",
     "set the wall moments to zero"
    ],
-   "note": "The R and M parts are the same every time. Only the load part changes.",
    "near": [
     "release one end; tip movement and rotation from the load; add those from R and M; set only the movement to zero",
     "release both ends; tip movement and rotation from the load; add those from R and M; set both totals to zero",
     "release one end; tip movement and rotation from the load; add those from R and M; set both totals to one"
    ],
+   "note": "The R and M parts are the same every time. Only the load part changes.",
    "about": "A built-in end can neither move nor rotate. Those are two conditions for the two unknowns R and M.",
    "order": 97.061
   },
@@ -4316,12 +5139,12 @@
     "compare E with σ_Y",
     "compare the length with the width"
    ],
-   "note": "If the supports differ between the two planes, check I/L_eff² for each.",
    "near": [
     "P_crit = π²EI/L_eff² with the largest I; P_Y = σ_Y A; the lower load happens first",
     "P_crit = π²EI/L_eff² with the smallest I; P_Y = σ_Y A; the higher load happens first",
     "P_crit = π²EI/L_eff² with the smallest I; P_Y = σ_Y I; the lower load happens first"
    ],
+   "note": "If the supports differ between the two planes, check I/L_eff² for each.",
    "about": "Long thin struts buckle; short thick ones yield. Work out both loads and compare them.",
    "order": 103.021
   },
@@ -4337,12 +5160,12 @@
     "ignore M",
     "divide [K] by [M] entry by entry"
    ],
-   "note": "Then ω = √λ × √(k/m).",
    "near": [
     "use the numbers only, [K] − λ[M]; the answers for λ are in units of m/k",
     "use the numbers only, [K] − λ[M]; the answers for λ are in units of √(k/m)",
     "use the numbers only, λ[K] − [M]; the answers for λ are in units of k/m"
    ],
+   "note": "Then ω = √λ × √(k/m).",
    "about": "Writing λ as a number times k/m makes the m cancel and leaves a k in every entry, which divides out.",
    "order": 28.026
   },
@@ -4358,12 +5181,12 @@
     "the matrix was set up wrongly",
     "the damping is critical"
    ],
-   "note": "The load cannot excite the mode when φᵀR = 0. Then use symmetry or the modal method.",
    "near": [
     "ω is a natural frequency: zero response, unless the load cannot excite that mode",
     "ω is a natural frequency: infinite response, whatever the shape of the load",
     "ω is above every natural frequency: infinite response, unless the load cannot excite that mode"
    ],
+   "note": "The load cannot excite the mode when φᵀR = 0. Then use symmetry or the modal method.",
    "about": "You cannot invert the matrix here. Check φᵀR for that mode before saying that the response is infinite.",
    "order": 33.021
   },
@@ -4373,6 +5196,7 @@
    "tier": "K",
    "q": "Cantilever tip rotation under end load P",
    "a": "PL²/(2EI)",
+   "key": "L or ℓ: length of the beam",
    "accept": [
     "PL^2/2EI"
    ],
@@ -4381,12 +5205,12 @@
     "PL³/(48EI)",
     "PL/(2EI)"
    ],
-   "note": "The same L²/(2EI) as the deflection from a unit end moment.",
    "near": [
     "PL²/(3EI)",
     "PL²/(6EI)",
     "PL³/(2EI)"
    ],
+   "note": "The same L²/(2EI) as the deflection from a unit end moment.",
    "about": "How much the free end tilts. Needed for a built-in beam, where the tilt must be cancelled.",
    "order": 61.021
   },
@@ -4396,6 +5220,7 @@
    "tier": "K",
    "q": "Cantilever tip rotation under end moment M",
    "a": "ML/(EI)",
+   "key": "L or ℓ: length of the beam",
    "accept": [
     "ML/EI"
    ],
@@ -4404,12 +5229,12 @@
     "ML²/(8EI)",
     "M/(EI)"
    ],
-   "note": "The moment is the same all along, so the curvature M/EI just adds up over L.",
    "near": [
     "ML/(2EI)",
     "ML²/(EI)",
     "ML/(3EI)"
    ],
+   "note": "The moment is the same all along, so the curvature M/EI just adds up over L.",
    "about": "How much the free end tilts when it is twisted by a moment.",
    "order": 61.041
   },
@@ -4419,6 +5244,7 @@
    "tier": "K",
    "q": "Cantilever tip rotation under uniform load w",
    "a": "wL³/(6EI)",
+   "key": "L or ℓ: length of the beam",
    "accept": [
     "wL^3/6EI"
    ],
@@ -4427,12 +5253,12 @@
     "wL²/8",
     "wL²/(6EI)"
    ],
-   "note": "The integral of ws²/2 from the tip to the wall.",
    "near": [
     "wL³/(8EI)",
     "wL³/(3EI)",
     "wL⁴/(6EI)"
    ],
+   "note": "The integral of ws²/2 from the tip to the wall.",
    "about": "Goes with the tip deflection wL⁴/(8EI) in built-in beam questions.",
    "order": 91.021
   },
@@ -4448,12 +5274,12 @@
     "rotation = height/EI",
     "deflection = A²/EI"
    ],
-   "note": "The unit-load integral with M̄ = 1 or M̄ = s, done by areas. If EI varies, integrate.",
    "near": [
     "rotation = A/EI; deflection = A × (centroid to wall)/EI",
     "rotation = A × (centroid to tip)/EI; deflection = A/EI",
     "rotation = A/EI; deflection = A × (centroid to tip)²/EI"
    ],
+   "note": "The unit-load integral with M̄ = 1 or M̄ = s, done by areas. If EI varies, integrate.",
    "about": "A quick way to evaluate the unit load integral. The distance is measured from the free end.",
    "order": 9.021
   },
@@ -4469,14 +5295,35 @@
     "area hL/2; centroid at 2L/3",
     "area hL/4; centroid at 4L/5"
    ],
-   "note": "Rectangle: hL and L/2. Triangle: hL/2 and 2L/3.",
    "near": [
     "area hL/3; centroid at 2L/3",
     "area hL/3; centroid at L/4",
     "area hL/2; centroid at 3L/4"
    ],
+   "note": "Rectangle: hL and L/2. Triangle: hL/2 and 2L/3.",
    "about": "The shape of the moment diagram for a uniform load on a cantilever.",
    "order": 9.041
+  },
+  {
+   "id": "s2-257",
+   "topic": "Flexibility",
+   "tier": "K",
+   "q": "Triangle M diagram, base L and height h: area, and centroid from the pointed end",
+   "a": "area hL/2; centroid at 2L/3",
+   "accept": [],
+   "wrong": [
+    "area hL/2; centroid at L/3",
+    "area hL/3; centroid at 3L/4",
+    "area hL; centroid at L/2"
+   ],
+   "near": [
+    "area hL/2; centroid at 3L/4",
+    "area hL/3; centroid at 2L/3",
+    "area hL/2; centroid at L/2"
+   ],
+   "note": "A tip load gives this shape.",
+   "about": "Used to find rotations and deflections from areas instead of integrals.",
+   "order": 9.541
   },
   {
    "id": "s2-214",
@@ -4490,12 +5337,12 @@
     "the time: t = 0",
     "the area: A = 0"
    ],
-   "note": "If it says undamped, C = 0 too.",
    "near": [
     "the displacements: r = 0",
     "the stiffness: K = 0",
     "the accelerations: r̈ = 0"
    ],
+   "note": "If it says undamped, C = 0 too.",
    "about": "The structure moves on its own after being let go. Its natural frequencies come from this.",
    "order": 19.0007
   },
@@ -4511,12 +5358,12 @@
     "R(0) = 0, k = 0",
     "r(0) = r₀, ω = 0"
    ],
-   "note": "“At rest” by itself, with no displacement, means that both are zero.",
    "near": [
     "r(0) = 0, ṙ(0) = r₀",
     "r(0) = 0, ṙ(0) = 0",
     "r(0) = r₀, r̈(0) = 0"
    ],
+   "note": "“At rest” by itself, with no displacement, means that both are zero.",
    "about": "“From rest” is about velocity. You need one displacement and one velocity to find A and B.",
    "order": 28.0207
   },
@@ -4532,12 +5379,12 @@
     "r(0) = 0, r̈(0) = 0",
     "R = I for all t"
    ],
-   "note": "The hit is over before the mass has moved.",
    "near": [
     "r(0) = 0, ṙ(0) = I/k",
     "r(0) = I/m, ṙ(0) = 0",
     "r(0) = 0, ṙ(0) = mI"
    ],
+   "note": "The hit is over before the mass has moved.",
    "about": "An impulse is a sudden change of momentum, mṙ. After it the motion is free vibration.",
    "order": 36.0457
   },
@@ -4553,12 +5400,12 @@
     "the mass",
     "the amplitude"
    ],
-   "note": "So assume r = r₀ cos ωt and solve for r₀.",
    "near": [
     "the free vibration: r then moves at the natural frequency",
     "the load: r then moves at the natural frequency",
     "the damping: r then moves at twice the load’s frequency"
    ],
+   "note": "So assume r = r₀ cos ωt and solve for r₀.",
    "about": "Any real damping kills the free part after a while.",
    "order": 29.0007
   },
@@ -4574,12 +5421,12 @@
     "one is damped, the other is not",
     "one is in Hz"
    ],
-   "note": "R₀/k is the static deflection.",
    "near": [
     "amplitude is in metres; amplification is amplitude × (R₀/k)",
     "amplitude has no units; amplification is in metres",
     "amplitude is in metres; amplification is amplitude ÷ (R₀/m)"
    ],
+   "note": "R₀/k is the static deflection.",
    "about": "Amplification has no units: it is how many times bigger the motion is than for a slow load.",
    "order": 36.0057
   },
@@ -4595,12 +5442,12 @@
     "always a ratio",
     "it is the damping"
    ],
-   "note": "You can only take something from 1 if it has no units.",
    "near": [
     "cos Ωt or Ω² = k/m: ratio; 1 − Ω² or 2ξΩ: frequency",
     "cos Ωt or 2ξΩ: frequency; 1 − Ω² or Ω² = k/m: ratio",
     "cos Ωt or 1 − Ω²: frequency; Ω² = k/m or 2ξΩ: ratio"
    ],
+   "note": "You can only take something from 1 if it has no units.",
    "about": "The lectures use Ω = ω/ω_u, but a tutorial writes the driving frequency as Ω.",
    "order": -93.9993
   },
@@ -4621,8 +5468,8 @@
     "ω = 2ω_u",
     "ξ = 1"
    ],
-   "note": "Then k − ω²m = 0, and only damping limits the motion.",
    "near": [],
+   "note": "Then k − ω²m = 0, and only damping limits the motion.",
    "about": "The load is shaking the structure at its own natural frequency.",
    "order": 30.0007
   },
@@ -4638,12 +5485,12 @@
     "[1, 1]ᵀ",
     "[0, 0]ᵀ"
    ],
-   "note": "Its modal loads are Q_i = φ_iᵀR = φ_1i R₀.",
    "near": [
     "[0, R₀]ᵀ",
     "[R₀, R₀]ᵀ",
     "[R₀, −R₀]ᵀ"
    ],
+   "note": "Its modal loads are Q_i = φ_iᵀR = φ_1i R₀.",
    "about": "A load on one mass still moves both, because it feeds every mode with a non-zero first entry.",
    "order": 46.0007
   },
@@ -4662,8 +5509,8 @@
     "r₁ = 0",
     "r₁ = 2r₂"
    ],
-   "note": "Useful when K − ω²M cannot be inverted.",
    "near": [],
+   "note": "Useful when K − ω²M cannot be inverted.",
    "about": "The two halves see exactly the same thing, so they must move the same way.",
    "order": 27.0007
   },
@@ -4679,12 +5526,12 @@
     "stress and strain",
     "axial force only"
    ],
-   "note": "The wall can give both a force and a moment there.",
    "near": [
     "displacement and bending moment",
     "bending moment and shear force",
     "rotation and shear force"
    ],
+   "note": "The wall can give both a force and a moment there.",
    "about": "Two things are prevented, so there are two unknown reactions (three with axial force).",
    "order": 43.0007
   },
@@ -4700,12 +5547,12 @@
     "stress and strain",
     "axial force only"
    ],
-   "note": "The end is free to rotate, so no moment can build up.",
    "near": [
     "displacement and rotation",
     "bending moment and shear force",
     "rotation and shear force"
    ],
+   "note": "The end is free to rotate, so no moment can build up.",
    "about": "The support gives a force but no moment.",
    "order": 48.0057
   },
@@ -4721,12 +5568,12 @@
     "stress and strain",
     "axial force only"
    ],
-   "note": "A mass or spring fixed to the end changes the shear condition.",
    "near": [
     "displacement and rotation",
     "displacement and bending moment",
     "rotation and shear force"
    ],
+   "note": "A mass or spring fixed to the end changes the shear condition.",
    "about": "Nothing is holding it, so there is nothing to supply a force or a moment.",
    "order": 44.0007
   },
@@ -4742,12 +5589,12 @@
     "shear force only",
     "torsion only"
    ],
-   "note": "So each bar has one unknown, and each plane joint gives two equations.",
    "near": [
     "axial force and bending moment",
     "axial force and shear force",
     "bending moment only"
    ],
+   "note": "So each bar has one unknown, and each plane joint gives two equations.",
    "about": "Pins cannot pass on a moment, and loads act only at the joints.",
    "order": 15.0007
   },
@@ -4763,12 +5610,12 @@
     "it has no mass",
     "it cannot buckle"
    ],
-   "note": "All the energy is in the springs.",
    "near": [
     "it does not bend but can stretch: use EA",
     "it does not stretch but can bend: use EI",
     "it does not move: only its ends rotate"
    ],
+   "note": "All the energy is in the springs.",
    "about": "One or two coordinates, usually angles, describe the whole thing.",
    "order": 57.0007
   },
@@ -4784,12 +5631,12 @@
     "to find the mode shape",
     "it is not needed"
    ],
-   "note": "The lower load is the one that fails it.",
    "near": [
     "check yielding, P_Y = σ_Y L, as well as buckling",
     "check yielding, P_Y = σ_Y A, instead of buckling",
     "check yielding, P_Y = σ_Y/A, as well as buckling"
    ],
+   "note": "The lower load is the one that fails it.",
    "about": "A short strut squashes before it buckles.",
    "order": 54.0007
   },
@@ -4805,12 +5652,12 @@
     "temperature",
     "transverse"
    ],
-   "note": "[1, −1]ᵀ in a question is just a column written sideways.",
    "near": [
     "inverse: rows and columns are divided",
     "transpose: the signs are swapped",
     "time derivative: every entry is differentiated"
    ],
+   "note": "[1, −1]ᵀ in a question is just a column written sideways.",
    "about": "It turns a column into a row, so that a row times a column gives one number.",
    "order": -90.9993
   },
@@ -4830,8 +5677,8 @@
     "p × m",
     "m × n"
    ],
-   "note": "The inside sizes must match. The outside sizes are what is left.",
    "near": [],
+   "note": "The inside sizes must match. The outside sizes are what is left.",
    "about": "So φᵀMφ is (1 × 2)(2 × 2)(2 × 1), a single number, and ΦᵀMΦ is 2 × 2.",
    "order": -77.9943
   },
@@ -4850,8 +5697,12 @@
     "torsional stiffness",
     "angular momentum"
    ],
+   "near": [
+    "mass per unit length",
+    "kinetic energy",
+    "polar second moment of area"
+   ],
    "note": "In kg m². It does for spinning what mass does for moving in a line.",
-   "near": [],
    "about": "How hard a body is to spin. It depends on the mass and on how far that mass is from the axis.",
    "order": -32.9993
   },
@@ -4870,8 +5721,8 @@
     "∫ y² dA",
     "∫ r² dA"
    ],
-   "note": "r is the distance of each bit of mass from the axis. For point masses it is Σ mr².",
    "near": [],
+   "note": "r is the distance of each bit of mass from the axis. For point masses it is Σ mr².",
    "about": "Mass further out counts much more, because the distance is squared.",
    "order": 64.0007
   },
@@ -4887,12 +5738,12 @@
     "J is for beams, I is for rods",
     "J is a force, I is a length"
    ],
-   "note": "Some books use I for both, so check the units.",
    "near": [
     "J is about area, in m⁴; I is about mass, in kg m²",
     "J is about mass, in kg m²; I is about mass, in m⁴",
     "J is about mass, in kg/m²; I is about area, in m²"
    ],
+   "note": "Some books use I for both, so check the units.",
    "about": "J says how hard something is to spin. I says how stiff a cross-section is in bending.",
    "order": 64.0014
   },
@@ -4908,12 +5759,12 @@
     "zero",
     "½Mθ̇²"
    ],
-   "note": "The other way is J about the centre plus ½Mv² of the centre. Both give the same answer.",
    "near": [
     "½Jθ̇² with J about the centre, and nothing else",
     "½Jθ̇² with J about the hinge, plus ½Mv² of the centre",
     "½Jθ̇² with J about the free end, and nothing else"
    ],
+   "note": "The other way is J about the centre plus ½Mv² of the centre. Both give the same answer.",
    "about": "J about the fixed point already counts all the motion. Adding ½Mv² as well would count it twice.",
    "order": 48.0607
   },
@@ -4929,12 +5780,12 @@
     "a wall and a roller",
     "a wall and a free end"
    ],
-   "note": "For bending, pin–pin gives the same conditions. It differs only for forces along the beam.",
    "near": [
     "two pins",
     "a pin and a built-in end",
     "a roller and a free end"
    ],
+   "note": "For bending, pin–pin gives the same conditions. It differs only for forces along the beam.",
    "about": "Neither end can move up or down, and both can rotate. The roller lets the length change.",
    "order": 48.0057
   },
@@ -4950,12 +5801,12 @@
     "count the loads on each side",
     "always V = V′ = V″ = V‴ = 0"
    ],
-   "note": "V″ is the bending moment and V‴ is the shear force. A mass or spring on the end changes these.",
    "near": [
     "held up? V = 0, if not V″ = 0. Stopped from rotating? V′ = 0, if not V‴ = 0",
     "held up? V′ = 0, if not V‴ = 0. Stopped from rotating? V = 0, if not V″ = 0",
     "held up? V‴ = 0, if not V = 0. Stopped from rotating? V″ = 0, if not V′ = 0"
    ],
+   "note": "V″ is the bending moment and V‴ is the shear force. A mass or spring on the end changes these.",
    "about": "A roller moves along the beam, not up and down, so V = 0 there.",
    "order": 43.0007
   },
@@ -4978,8 +5829,8 @@
     "C₁ = C₂ = 0",
     "C₃ = C₄ = 0"
    ],
-   "note": "From C₂ + C₄ = 0 and C₂ − C₄ = 0. The far end then gives C₁ = 0 and sin λL = 0.",
    "near": [],
+   "note": "From C₂ + C₄ = 0 and C₂ − C₄ = 0. The far end then gives C₁ = 0 and sin λL = 0.",
    "about": "At z = 0, sinh and sin are 0 while cosh and cos are 1.",
    "order": 48.0064
   },
@@ -4999,12 +5850,12 @@
     "C₁ = C₃ = 0",
     "all four are zero"
    ],
-   "note": "Then two equations in C₁ and C₂ are left, and their determinant must be zero.",
    "near": [
     "C₃ = C₁ and C₄ = C₂",
     "C₄ = −C₁ and C₃ = −C₂",
     "C₃ = −C₂ and C₁ = −C₄"
    ],
+   "note": "Then two equations in C₁ and C₂ are left, and their determinant must be zero.",
    "about": "V = 0 gives C₂ + C₄ = 0, and V′ = 0 gives C₁ + C₃ = 0.",
    "order": 48.0307
   },
@@ -5020,12 +5871,12 @@
     "ω₁ = √(k/m)",
     "ω₁ = sin λL"
    ],
-   "note": "λ₁ is just a number here: there is no ω in it.",
    "near": [
     "λ₁ = π/L, then ω₁ = λ₁√(EI/ρA)",
     "λ₁ = πL, then ω₁ = λ₁²√(EI/ρA)",
     "λ₁ = π/L, then ω₁ = λ₁²√(ρA/EI)"
    ],
+   "note": "λ₁ is just a number here: there is no ω in it.",
    "about": "The supports give λ. The definition of λ then turns it into a frequency.",
    "order": 48.0207
   },
@@ -5041,12 +5892,12 @@
     "w is width; ω is weight",
     "w is work; ω is power"
    ],
-   "note": "w is in N/m and is zero in free vibration. ω is in rad/s.",
    "near": [
     "w is the angular frequency; ω is the load per length",
     "w is the total load; ω is the angular frequency",
     "w is the load per length; ω is the frequency in Hz"
    ],
+   "note": "w is in N/m and is zero in free vibration. ω is in rad/s.",
    "about": "In handwriting they look alike. Inside a cos or squared, it is the frequency.",
    "order": -34.9993
   }

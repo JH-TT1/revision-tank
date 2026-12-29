@@ -92,6 +92,7 @@ body.drill #app{min-height:100vh;display:flex;flex-direction:column;padding-top:
 .ask{padding:4px 0 20px}.ask.see{display:grid;gap:16px}.ask.see>*{min-width:0}
 .lv{color:var(--accent);font-size:14.5px;font-weight:600;margin-bottom:6px}.see .lv{margin:0 0 -10px}
 .q{font-family:var(--serif);font-size:22px;line-height:1.42;font-weight:400;text-wrap:balance;letter-spacing:0}
+.key{margin-top:10px;color:var(--mut);font-size:16px;line-height:1.45}
 .cue{margin:-8px 0 14px;color:var(--mut);font-size:17px;line-height:1.5}
 .about,.why,.card>p{font-family:var(--serif);font-size:17px;line-height:1.55}
 .ans{font-family:var(--serif);font-size:21px;line-height:1.5;background:var(--soft);padding:16px;border-radius:12px;text-align:center}
@@ -107,6 +108,9 @@ body.drill #app{min-height:100vh;display:flex;flex-direction:column;padding-top:
 .hint{font-family:var(--serif);font-size:21px;line-height:1.5;margin-bottom:12px;padding:4px 0}
 .in{width:100%;min-height:54px;padding:12px 14px;font-family:Mono,ui-monospace,monospace;font-weight:500;font-size:18px;background:var(--page);border:1.5px solid var(--accent);border-radius:12px}
 .in::placeholder{color:var(--mut);font-family:var(--sans);font-weight:400}.in:focus-visible{outline-width:2px;outline-offset:0}
+.build{display:flex;flex-wrap:wrap;align-items:center;gap:8px;min-height:72px;padding:10px 0;margin-bottom:14px;border-bottom:1.5px solid var(--line)}.build .lead{font-family:var(--serif);font-size:19px}
+.blocks{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:18px}
+.blk{min-height:48px;min-width:48px;padding:6px 12px;font-family:var(--serif);font-size:18px;background:var(--soft);border:0;border-radius:10px;color:var(--ink)}.blocks .blk:disabled{opacity:.25}.build .blk{background:var(--page);box-shadow:inset 0 0 0 1.5px var(--line)}
 .live{min-height:52px;padding:10px 2px;font-size:20px;display:flex;align-items:center;overflow-x:auto;scrollbar-width:none}
 .type{flex:1;display:flex;flex-direction:column}.dock{flex:none;position:sticky;bottom:0;background:var(--page);padding:4px 0 8px;margin-bottom:-16px;z-index:2}.dock .foot{padding-top:0;margin-top:0}
 .foot>*,.two>*{min-width:0}#sym{overflow:hidden}
@@ -120,7 +124,7 @@ body.drill #app{min-height:100vh;display:flex;flex-direction:column;padding-top:
 .sum{justify-items:center;text-align:center;padding-top:34px}.sum>.goal,.sum>div:first-child{width:100%}.sum .won{font:600 40px/1 var(--serif);color:var(--accent)}
 .katex{font-size:1.06em}
 /* short screen: the keyboard is open, so make room for the question */
-@media(max-height:520px){.where{margin:8px 0}.ask{padding:2px 0 10px}body.drill:has(.dock) .qh,body.drill:has(.dock) .where,body.drill:has(.dock) .lv{display:none}body.drill:has(.dock) .seg,body.drill:has(.dock) .meter{margin-bottom:10px}.cue{margin:-6px 0 4px;font-size:15.5px}.hint{margin-bottom:2px;font-size:18px;padding:0}.dock .in{min-height:46px;padding:8px 12px}.dock .btn{min-height:42px;padding:6px}.dock .tabs button{min-height:34px}.dock .keys{padding:4px 0 0}.dock .keys button{height:42px}.q{font-size:18px}.live{min-height:40px;padding:4px 2px}.live .small{display:none}}
+@media(max-height:520px){.where{margin:8px 0}.ask{padding:2px 0 10px}body.drill:has(.dock) .qh,body.drill:has(.dock) .where,body.drill:has(.dock) .lv{display:none}body.drill:has(.dock) .seg,body.drill:has(.dock) .meter{margin-bottom:10px}.key{margin-top:4px;font-size:14.5px}.cue{margin:-6px 0 4px;font-size:15.5px}.hint{margin-bottom:2px;font-size:18px;padding:0}.dock .in{min-height:46px;padding:8px 12px}.dock .btn{min-height:42px;padding:6px}.dock .tabs button{min-height:34px}.dock .keys{padding:4px 0 0}.dock .keys button{height:42px}.q{font-size:18px}.live{min-height:40px;padding:4px 2px}.live .small{display:none}}
 /* lists and settings */
 .group{display:grid;gap:12px;padding:22px 0;border-top:1px solid var(--line)}
 summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:48px}summary::-webkit-details-marker{display:none}

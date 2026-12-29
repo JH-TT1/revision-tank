@@ -37,7 +37,7 @@ const boost=S=>1+Math.min(20,S.tank.streak)*.02;
 const give=(S,n)=>{const x=Math.round(n*boost(S));S.tank.gained+=x;return x};
 /* what a right answer is worth. level is the level the card was asked at. A mastered card asked before it is due earns a little,
    so that repeating easy cards is never the quickest way to XP */
-function worth(c,level,review,mastered,early){if(review&&early)return XP.early;const t=C.mode(c)==='type',b=review?(t?XP.reviewType:XP.reviewChoose):level===0?XP.see:level===1?XP.spot:level===2?(t?XP.type:XP.choose):(t?XP.knowType:XP.knowChoose);return b+(mastered?XP.mastered:0)}
+function worth(c,level,review,mastered,early){if(review&&early)return XP.early;const t=C.mode(c)!=='choose',b=review?(t?XP.reviewType:XP.reviewChoose):level===0?XP.see:level===1?XP.spot:level===2?(t?XP.type:XP.choose):(t?XP.knowType:XP.knowChoose);return b+(mastered?XP.mastered:0)}
 /* ---------- tokens and buying ---------- */
 /* and one for every HOURS minutes of finished study timer sessions, added up over any number of days */
 const HOURS=120;

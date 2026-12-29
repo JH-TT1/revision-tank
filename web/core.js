@@ -102,10 +102,15 @@ const accepts=(card,v)=>{const n=norm(v);if(!n)return false;const al=[card.a,...
 const fills=(gaps,v)=>{if(!gaps.length)return false;const n=norm('='+String(v).replace(/[,;]|\band\b/gi,' '));return n===norm('='+gaps.join(' '))||n===norm('='+[...new Set(gaps)].join(' '))};
 const mask=a=>{let k=0;return [...a].map((c,j)=>/[A-Za-z0-9α-ωΑ-Ω]/.test(c)?((k++%2===0||j===0)?c:'_'):c).join('')};
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
-/* typed only when the answer is reasonable to type on a phone; otherwise options at every level */
+/* typed only when the answer is a formula, symbol or number that is quick to type on a phone; otherwise options at every level.
+   An answer in words is about recognising the idea, not spelling it, so it is always chosen */
 const LONG=20;
-const wordy=a=>a.split(/[\s;,]+/).filter(w=>/^[A-Za-z’'-]{3,}$/.test(w)&&!/^(sin|cos|tan|sinh|cosh|det|curl|grad|div)$/.test(w)).length>2;
-const mode=c=>c.mode||(c.tier==='S'||wordy(c.a)||!c.accept.length||Math.min(...c.accept.map(a=>a.length))>LONG?'choose':'type');
+const wordy=a=>a.replace(/_[A-Za-z]+/g,'').replace(/f\((start|end)\)/g,'').split(/[^A-Za-z]+/).some(w=>/^[A-Za-z]?[a-z]{2,}$/.test(w)&&w.length>2&&!/^(and|a?sinh?|a?cosh?|tanh?|sec|cot|exp|det|curl|grad|div|with|length)$/.test(w));
+/* a long formula is put together from blocks, with near-miss blocks mixed in. Such a card also has mode 'choose', for screens older than this */
+const mode=c=>c.blocks?'build':c.mode||(c.tier==='S'||wordy(c.a)||!c.accept.length||Math.min(...c.accept.map(a=>a.length))>LONG?'choose':'type');
+const pool=(c,l)=>shuffle([...c.blocks,...(l>2?c.decoys:[])]);
+/* right in the order given, or in any other order that means the same */
+const built=(c,l)=>l.length>0&&(l.join('|')===c.blocks.join('|')||l.length===c.blocks.length&&l.slice().sort().join('|')===c.blocks.slice().sort().join('|')&&(accepts(c,l.join(' '))||!!c.lead&&accepts(c,c.lead+' '+l.join(' '))));
 const choiceOnly=c=>mode(c)==='choose';
 /* options for a level: four at first, then more and closer ones. Returns indexes: 0 is right, 1-3 are c.wrong, 4+ are c.near */
 function options(c,l){const near=(c.near||[]).map((_,i)=>i+4),wrong=[1,2,3];if(l<=1||!near.length)return shuffle([0,...wrong]);const n=l===2?5:7,pool=l===2?[...near.slice(0,2),...wrong]:[...near,...shuffle(wrong)];return shuffle([0,...pool.slice(0,n-1)])}
@@ -134,7 +139,7 @@ function checkPack(p){
  for(const c of p.cards){
   if(!c||typeof c.id!=='string'||!c.id.startsWith(p.id+'-')||ids.has(c.id))return 'Card IDs must be unique and start with "'+p.id+'-".';
   ids.add(c.id);
-  if(!c.q||!c.a||!c.topic||!TIERS[c.tier]||!Array.isArray(c.accept)||!Array.isArray(c.wrong)||c.wrong.length!==3||new Set([c.a,...c.wrong,...(c.near||[])]).size!==4+(c.near||[]).length||c.mode&&!['type','choose'].includes(c.mode)||c.mode==='type'&&!c.accept.length)return 'Card '+c.id+' is incomplete.';
+  if(!c.q||!c.a||!c.topic||!TIERS[c.tier]||!Array.isArray(c.accept)||!Array.isArray(c.wrong)||c.wrong.length!==3||new Set([c.a,...c.wrong,...(c.near||[])]).size!==4+(c.near||[]).length||c.mode&&!['type','choose'].includes(c.mode)||c.mode==='type'&&!c.accept.length||c.blocks&&!(Array.isArray(c.blocks)&&c.blocks.length>1&&Array.isArray(c.decoys)&&c.decoys.length>2&&!c.decoys.some(b=>c.blocks.includes(b))))return 'Card '+c.id+' is incomplete.';
  }
  return '';
 }
@@ -232,7 +237,7 @@ function pickShort(S,s){
  const again=s.mine.filter(i=>x(i).lv<4&&i!==prev).sort(by),take=l=>l.find(i=>!s.mine.includes(i)&&fine(i)),ids=s.cards.map(c=>c.id);
  const raw=again.filter(i=>x(i).lv<2); /* no third new idea until one of the last two has been asked */
  return again.find(i=>x(i).due<=t)||(raw.length>1?raw[0]:null)||take(s.plan)||take(ids.filter(i=>x(i).seen&&x(i).lv<4))||(again.length<2&&take(ids.filter(i=>!x(i).seen)))||again[0]
-  ||take(ids.filter(i=>x(i).lv>=4).sort((a,b)=>x(a).next<x(b).next?-1:1))||s.mine.find(i=>x(i).lv<4)||null;
+  ||take(ids.filter(i=>x(i).lv>=4).sort((a,b)=>x(a).next<x(b).next?-1:1))||s.mine.find(i=>x(i).lv<4)||(late&&ids.some(i=>!x(i).seen)&&s.mine.find(i=>i!==prev))||null; /* too late for a new idea and nothing half learned: go over one again */
 }
 
 function pick(S,s){
@@ -271,7 +276,9 @@ function answer(S,s,p,ok,d){
   else{log.wrong++;x.lv=2;x.step=0;x.due=m.t+2;delete x.next;s.relearn.push(id);s.due[id]=s.t+2}
  }else{
   if(was>0){s.asked++;if(ok){s.right++;log.right++}else log.wrong++}
-  x.lv=ok?Math.min(4,x.lv+1):Math.max(1,x.lv-1);
+  /* a card that is typed goes from the options straight to memory, so that it is typed once. The hint is for when that goes wrong */
+  const skip=ok&&was===1&&!choiceOnly(p.cards.find(c=>c.id===id));
+  x.lv=ok?Math.min(4,x.lv+(skip?2:1)):Math.max(1,x.lv-1);
   const gap=ok?GAP[Math.min(x.lv,3)]:2;x.due=m.t+gap;
   if(s.kind==='review'){s.t++;s.due[id]=s.t+gap;if(x.lv>=4)s.relearn=s.relearn.filter(i=>i!==id)}
   if(x.lv>=4){x.step=0;x.next=nextDate(0,d,exam);if((x.best||0)<4)log.mastered++}
@@ -291,6 +298,6 @@ function overturn(S,s,p,d){
  return answer(S,s,p,true,d);
 }
 const setExam=(S,p,exam,d)=>{mod(S,p.id).exam=exam;for(const c of p.cards){const x=S.cards[c.id];if(x&&x.lv>=4&&x.next>d){const n=nextDate(x.step||0,x.last||d,exam);x.next=n>d?n:addDays(d,1)}}};
-return {LEVELS,TIERS,STAGES,STEPS,day,addDays,daysBetween,norm,canon,accepts,fills,cue,mask,shuffle,mode,choiceOnly,options,optionText,strength,tally,weakCards,suggest,tookTurn,checkPack,freshState,checkState,mod,card,today,examOf,nextDate,counts,markStages,dueCards,learnSession,reviewSession,shortSession,untilSession,reached,LENGTH,REVIEW,pick,level,answer,overturn,setExam,modOf,pace,quota,goalCount};
+return {LEVELS,TIERS,STAGES,STEPS,day,addDays,daysBetween,norm,canon,accepts,fills,cue,mask,shuffle,mode,choiceOnly,pool,built,options,optionText,strength,tally,weakCards,suggest,tookTurn,checkPack,freshState,checkState,mod,card,today,examOf,nextDate,counts,markStages,dueCards,learnSession,reviewSession,shortSession,untilSession,reached,LENGTH,REVIEW,pick,level,answer,overturn,setExam,modOf,pace,quota,goalCount};
 })();
 if(typeof module!=='undefined')module.exports=Core;

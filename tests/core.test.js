@@ -6,12 +6,12 @@ const D='2026-12-22';
 const learn=(S,p,tier='all',right=()=>true,d=D)=>{const s=C.learnSession(p,tier);let n=0,id;while((id=C.pick(S,s))){C.answer(S,s,p,right(n),d);if(++n>20000)throw Error('never ends')}return n};
 
 test('packs are valid and card IDs are unique across packs',()=>{const ids=packs.flatMap(p=>{A.equal(C.checkPack(p),'');return p.cards.map(c=>c.id)});A.equal(new Set(ids).size,ids.length)});
-test('typed answers: right ones pass, distractors fail',()=>{for(const p of packs)for(const c of p.cards){for(const v of [c.a,...c.accept])A.ok(C.accepts(c,v),c.id+' rejects '+v);if(!C.choiceOnly(c))for(const w of c.wrong)A.ok(!C.accepts(c,w),c.id+' accepts wrong answer '+w)}});
+test('typed answers: right ones pass, distractors fail',()=>{for(const p of packs)for(const c of p.cards){for(const v of [c.a,...c.accept])A.ok(C.accepts(c,v),c.id+' rejects '+v);if(C.mode(c)==="type")for(const w of c.wrong)A.ok(!C.accepts(c,w),c.id+' accepts wrong answer '+w)}});
 test('half, powers and Greek names are interchangeable',()=>{A.equal(C.norm('½ρU²'),C.norm('1/2 rho U^2'));A.equal(C.norm('0.5rhoU^2'),C.norm('(1/2)ρU²'));A.equal(C.norm('K⁻¹'),C.norm('k^-1'));A.equal(C.norm('½Jθ̇²'),C.norm('0.5 J theta.^2'));A.notEqual(C.norm('½Jθ̇²'),C.norm('½Jθ²'));A.notEqual(C.norm('11/2'),C.norm('1½'));A.notEqual(C.norm('05'),C.norm('0.5'))});
 test('norms may be typed with two plain bars',()=>{const c=packs.flatMap(p=>p.cards).find(c=>c.id==='m2-001');A.ok(C.accepts(c,'||x+y||²+||x-y||²=2||x||²+2||y||²'));A.ok(!C.accepts(c,'||x+y||²+||x-y||²=||x||²+||y||²'));for(const p of packs)for(const c of p.cards)for(const v of [c.a,...c.accept])A.ok(C.accepts(c,v.replace(/‖/g,'||')),c.id+' rejects '+v+' with plain bars')});
 test("a phone keyboard's own dots, dashes and division sign are understood",()=>{const all=packs.flatMap(p=>p.cards),c=all.find(c=>c.id==='m2-080');A.ok(C.accepts(c,'a • b = 0'));A.ok(!C.accepts(c,'a × b = 0'));for(const c of all)for(const v of [c.a,...c.accept]){for(const d of '•∙⋅‧')A.ok(C.accepts(c,v.replace(/·/g,d)),c.id+' rejects '+v+' with '+d);A.ok(C.accepts(c,v.replace(/[−–]/g,'—')),c.id+' rejects '+v+' with a long dash')}A.equal(C.norm('M ÷ I'),C.norm('M/I'))});
 test('symbol bar input is understood',()=>{A.equal(C.norm('∫ M_i M̄_j/EI dz'),C.norm('int(MiMbarj/EI dz)').replace(/[()]/g,''));A.equal(C.norm('ℓ⁴'),C.norm('l^4'));A.equal(C.norm('∇²φ'),C.norm('del^2phi'));A.equal(C.norm('θ\u0307'),C.norm('thetadot'))});
-test('learning a module reaches all three stages',()=>{for(const p of packs){const S=C.freshState();const n=learn(S,p);A.equal(n,p.cards.length*4);A.deepEqual(Object.keys(S.modules[p.id].stages),['see','practise','master']);A.equal(S.days[D].mastered,p.cards.length)}});
+test('learning a module reaches all three stages',()=>{for(const p of packs){const S=C.freshState();const n=learn(S,p);A.equal(n,p.cards.reduce((a,c)=>a+(C.choiceOnly(c)?4:3),0));A.deepEqual(Object.keys(S.modules[p.id].stages),['see','practise','master']);A.equal(S.days[D].mastered,p.cards.length)}});
 test('learning still finishes with mistakes',()=>{const S=C.freshState();learn(S,packs[0],'all',n=>n%3!==0);A.equal(C.counts(S,packs[0].cards).now,packs[0].cards.length)});
 test('at most 7 cards are in play',()=>{const S=C.freshState(),p=packs[0],s=C.learnSession(p,'all');for(let i=0;i<150;i++){if(!C.pick(S,s))break;C.answer(S,s,p,true,D);A.ok(p.cards.filter(c=>{const x=C.card(S,c.id);return x.seen&&x.lv<4}).length<=7)}});
 test('review: due tomorrow, a miss is relearned, stages are kept',()=>{const S=C.freshState(),p=packs[0];learn(S,p);A.equal(C.dueCards(S,[p],D).length,0);const d='2026-12-23',due=C.dueCards(S,[p],d);A.equal(due.length,p.cards.length);const s=C.reviewSession(due);let first=true,n=0;while(C.pick(S,s)){C.answer(S,s,p,!first,d);first=false;n++}A.equal(n,due.length+2);A.equal(s.first,due.length-1);A.equal(C.dueCards(S,[p],d).length,0);A.equal(S.modules[p.id].stages.master,D)});
@@ -57,7 +57,7 @@ test('a formula may be typed without its "r ="',()=>{const all=packs.flatMap(p=>
  A.ok(C.accepts(by('s2-009'),'ΣN_b N̄_b L_b/(E_b A_b)'));A.ok(C.accepts(by('m2-134'),'2a cosθ'));A.ok(C.accepts(by('m2-124'),'a tan t'));
  A.ok(!C.accepts(by('m2-124'),'tan t'));A.ok(!C.accepts(by('m2-133'),'π/4'));A.ok(!C.accepts(by('s2-009'),'ΣN_b L_b/(E_b A_b)'));
  for(const id of ['a2-125','m2-055','m2-126','s2-022'])for(const v of ['0','1'])A.ok(!C.accepts(by(id),v),id);
- for(const c of all)if(!C.choiceOnly(c))for(const w of c.wrong){const i=w.indexOf('=');const v=w.slice(i+1);if(i>0&&!c.accept.some(a=>C.norm(a)===C.norm(v)))A.ok(!C.accepts(c,v),c.id+' accepts part of '+w)}});
+ for(const c of all)if(C.mode(c)==="type")for(const w of c.wrong){const i=w.indexOf('=');const v=w.slice(i+1);if(i>0&&!c.accept.some(a=>C.norm(a)===C.norm(v)))A.ok(!C.accepts(c,v),c.id+' accepts part of '+w)}});
 test('from memory, every typed card says what to give without giving it away',()=>{const all=packs.flatMap(p=>p.cards),by=id=>all.find(c=>c.id===id);
  for(const c of all){if(C.choiceOnly(c))continue;const k=C.cue(c);A.ok(k||/= …$/.test(c.q),c.id+' says nothing');A.ok(!k||!C.accepts(c,k),c.id);if(C.norm(c.a).length>4)A.ok(!C.norm(k).includes(C.norm(c.a)),c.id+' gives the answer away: '+k)}
  A.equal(C.cue(by('m2-084')),'x = …, y = …, using r and θ');A.equal(C.cue(by('a2-020')),'Formula using ρ, V, L and μ');A.equal(C.cue(by('m2-137')),'One word');
@@ -72,7 +72,7 @@ test('the order of terms and factors does not matter, but signs, divisions and v
  for(const id in no)for(const v of no[id])A.ok(!C.accepts(by(id),v),id+' accepts '+v);
  const card=(a,accept=[])=>({a,accept,wrong:[]});
  for(const [a,v] of [['a × b','b × a'],['[B]ᵀ[D][B]','[D][B][B]ᵀ'],['(A + B)⁻¹(C + D)','(C + D)(A + B)⁻¹'],['a/b','b/a'],['x − y','y − x'],['x^2 y','x y^2'],['N_a L_b','N_b L_a'],['a1b2','a2b1']])A.ok(!C.accepts(card(a),v),a+' accepts '+v);
- for(const c of all)if(!C.choiceOnly(c))for(const w of [...c.wrong,...(c.near||[])])if(!['m2-161 M = ∭ ρ dA','a2-200 p₀A'].includes(c.id+' '+w))A.ok(!C.accepts(c,w),c.id+' accepts '+w); /* those two: norm() reads every integral sign alike and a star as multiply */
+ for(const c of all)if(C.mode(c)==="type")for(const w of [...c.wrong,...(c.near||[])])if(!['m2-161 M = ∭ ρ dA','a2-200 p₀A'].includes(c.id+' '+w))A.ok(!C.accepts(c,w),c.id+' accepts '+w); /* those two: norm() reads every integral sign alike and a star as multiply */
  for(const c of all)for(const v of ['(','a+','|','^','^(','sin','/','=','a^-',')(','+-','a=(','sin^','[x)'])C.accepts(c,v)});
 
 test('subscripts, integrals, derivatives and halves may be typed in any correct order, along x or z',()=>{const all=packs.flatMap(p=>p.cards),by=id=>all.find(c=>c.id===id);
@@ -86,3 +86,14 @@ test('a one-word answer may be typed as a sentence, but not with the wrong subje
  for(const v of ['F is symmetric','it is symmetric','The matrix is symmetric','They are equal','Fij = Fji','F_ij = F_ji, F is symmetric'])A.ok(C.accepts(c,v),'rejects '+v);
  for(const v of ['F is not symmetric','F is antisymmetric','the inverse is symmetric','not equal','Fij = -Fji'])A.ok(!C.accepts(c,v),'accepts '+v);
  for(const k of all)if(!C.choiceOnly(k))for(const w of k.wrong)A.ok(!C.accepts(k,'it is '+w),k.id+' accepts it is '+w)});
+
+test('an answer in words is chosen, and a typed card is typed once unless it is missed',()=>{const all=packs.flatMap(p=>p.cards),by=id=>all.find(c=>c.id===id);
+ for(const id of ['s2-069','a2-106','m2-137','s2-028'])A.ok(C.choiceOnly(by(id)),id);for(const id of ['s2-014','s2-044','s2-054','a2-001','m2-024'])A.ok(!C.choiceOnly(by(id)),id);
+ const p=packs.find(p=>p.id==='s2'),run=oks=>{const S=C.freshState(),s=C.learnSession(p,'all',c=>c.id==='s2-044');return oks.map(ok=>{C.pick(S,s);const l=C.level(S,s);C.answer(S,s,p,ok,D);return l})};
+ A.deepEqual(run([true,true,true]),[0,1,3]);A.deepEqual(run([true,true,false,true,true]),[0,1,3,2,3])});
+test('the key never gives the answer away',()=>{for(const c of packs.flatMap(p=>p.cards))if(c.key&&C.norm(c.a).length>3)A.ok(!C.norm(c.key).includes(C.norm(c.a)),c.id)});
+
+test('formulas built from blocks: only the right blocks in a right order pass',()=>{const all=packs.flatMap(p=>p.cards).filter(c=>c.blocks);A.ok(all.length>40);
+ for(const c of all){A.equal(c.mode,'choose');A.ok(C.built(c,c.blocks),c.id);A.ok(!C.built(c,[]));A.ok(!C.built(c,c.blocks.slice(1)),c.id);A.deepEqual(C.pool(c,3).sort(),[...c.blocks,...c.decoys].sort());A.equal(C.pool(c,2).length,c.blocks.length);
+  c.blocks.forEach((b,i)=>c.decoys.forEach(d=>{const l=c.blocks.slice();l[i]=d;A.ok(!C.built(c,l),c.id+' takes '+l.join(' '))}))}
+ const by=id=>all.find(c=>c.id===id);A.ok(C.built(by('m2-017'),['∂F3/∂z','+','∂F1/∂x','+','∂F2/∂y']));A.ok(!C.built(by('s2-015'),['F_nn','−','F_mn','F_mm⁻¹','F_nm']));A.ok(!C.built(by('m2-018'),['∂F1/∂y','−','∂F2/∂x']))});
